@@ -60,7 +60,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const path = location === '/documents.html' ? '/documents' : location;
   return (
     <nav aria-label="Điều hướng chính" className="flex flex-col gap-1">
-      {NAV.map((item, i) => {
+      {NAV.map((item) => {
         const active = item.match(path);
         const Icon = item.icon;
         return (
@@ -76,7 +76,6 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             )}
           >
             {active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-sidebar-primary" aria-hidden="true" />}
-            <span className="font-mono text-[.65rem] opacity-50 w-4">{String(i + 1).padStart(2, '0')}</span>
             <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="flex-1 min-w-0">
               <span className="block text-sm font-medium">{item.label}</span>
