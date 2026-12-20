@@ -48,7 +48,7 @@ function load(): Prefs {
     theme: theme === 'dark' || theme === 'system' ? theme : 'light',
     aiEnabled: llmMode !== 'off',
     llmMode,
-    openAiExplain: read(KEYS.openAiExplain) === 'true',
+    openAiExplain: llmMode !== 'off' && read(KEYS.openAiExplain) === 'true',
     voice: VOICES.some((v) => v.id === voice) ? (voice as string) : VOICES[0].id,
     rate: RATES.some((r) => r.id === rate) ? (rate as string) : '+0%',
     autoSpeak: read(KEYS.autoSpeak) === 'true',
@@ -89,20 +89,24 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
       if (key === 'llmMode') {
         const nextMode = value as LlmMode;
         const nextEnabled = nextMode !== 'off';
+        const nextOpenAi = nextEnabled ? p.openAiExplain : false;
         try {
           localStorage.setItem(KEYS.llmMode, nextMode);
           localStorage.setItem(KEYS.aiEnabled, String(nextEnabled));
+          if (!nextEnabled) localStorage.setItem(KEYS.openAiExplain, 'false');
         } catch { /* ignore */ }
-        return { ...p, llmMode: nextMode, aiEnabled: nextEnabled };
+        return { ...p, llmMode: nextMode, aiEnabled: nextEnabled, openAiExplain: nextOpenAi };
       }
       if (key === 'aiEnabled') {
         const nextEnabled = Boolean(value);
         const nextMode: LlmMode = nextEnabled ? (p.llmMode === 'off' ? 'api' : p.llmMode) : 'off';
+        const nextOpenAi = nextEnabled ? p.openAiExplain : false;
         try {
           localStorage.setItem(KEYS.aiEnabled, String(nextEnabled));
           localStorage.setItem(KEYS.llmMode, nextMode);
+          if (!nextEnabled) localStorage.setItem(KEYS.openAiExplain, 'false');
         } catch { /* ignore */ }
-        return { ...p, aiEnabled: nextEnabled, llmMode: nextMode };
+        return { ...p, aiEnabled: nextEnabled, llmMode: nextMode, openAiExplain: nextOpenAi };
       }
       try { localStorage.setItem(KEYS[key], String(value)); } catch { /* ignore */ }
       return { ...p, [key]: value };

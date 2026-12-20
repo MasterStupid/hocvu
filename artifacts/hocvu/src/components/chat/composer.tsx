@@ -49,6 +49,7 @@ export function Composer({
   const [dateOpen, setDateOpen] = useState(Boolean(refDate));
   const effectiveMode: LlmMode = llmMode ?? (useAi ? 'api' : 'off');
   const setMode = (next: LlmMode) => {
+    if (next === 'off' && openAiExplain) onOpenAiExplain?.(false);
     if (onLlmMode) onLlmMode(next);
     else onUseAi(next !== 'off');
   };

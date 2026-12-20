@@ -435,6 +435,9 @@ describe('Demand-driven knowledge UI (Confidence Tier, Verified Date, MOCK badge
     );
     expect(screen.getByTestId('panel-open-ai-explanation')).toHaveTextContent('Xin chào bạn! Mình là HocVu AI');
     expect(screen.getByTestId('note-open-ai-disclaimer')).toHaveTextContent('Miễn trừ trách nhiệm');
+
+    await user.click(screen.getByTestId('button-toggle-ai'));
+    expect(onOpenAiExplain).toHaveBeenCalledWith(false);
   });
 
   it('shows Stop generating button while sending and cancels via click or Escape', async () => {
