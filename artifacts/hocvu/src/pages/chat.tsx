@@ -144,8 +144,14 @@ export default function ChatPage() {
     prefs.set('autoSpeak', next);
   };
 
+  const stopGenerating = useCallback(() => {
+    chat.stopAsk();
+    speaker.stop();
+  }, [chat, speaker]);
+
   const toggleLive = () => {
     if (live.active) {
+      chat.stopAsk();
       live.stopLive();
       setStageOpen(false);
     } else {
@@ -351,9 +357,38 @@ export default function ChatPage() {
                       </div>
                     </div>
                     {t.status === 'pending' && (
-                      <div className="paper px-5 py-4 flex items-center gap-3 text-sm text-muted-foreground" role="status">
-                        <span className="dots flex gap-1" aria-hidden="true"><span /><span /><span /></span>
-                        Đang truy xuất điều khoản và soạn câu trả lời…
+                      <div className="paper border-l-[3px] border-l-primary/50 px-5 py-4 flex items-center justify-between gap-3 text-sm text-muted-foreground shadow-sm" role="status" data-testid={`status-pending-${t.key}`}>
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="dots flex gap-1 shrink-0" aria-hidden="true"><span /><span /><span /></span>
+                          <span className="truncate">
+                            {prefs.openAiExplain || prefs.llmMode !== 'off'
+                              ? 'Đang truy xuất và diễn giải câu trả lời…'
+                              : 'Đang truy xuất điều khoản và soạn câu trả lời…'}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={stopGenerating}
+                          className="btn btn-outline btn-sm shrink-0 !min-h-8 text-seal border-seal/35 hover:bg-seal/10"
+                          aria-label="Dừng diễn giải"
+                          data-testid={`button-stop-${t.key}`}
+                        >
+                          <Square className="w-3 h-3 fill-current" aria-hidden="true" />
+                          <span>Dừng</span>
+                        </button>
+                      </div>
+                    )}
+                    {t.status === 'cancelled' && (
+                      <div role="status" className="paper border-l-[3px] border-l-border px-5 py-3.5 text-sm shadow-sm" data-testid={`status-cancelled-${t.key}`}>
+                        <p className="font-medium text-foreground">Đã dừng diễn giải</p>
+                        <p className="text-muted-foreground text-xs mt-0.5">Yêu cầu đã được dừng theo lựa chọn của bạn.</p>
+                        <div className="flex flex-wrap gap-2 mt-2.5">
+                          <button type="button" className="btn btn-outline btn-sm" disabled={!chat.canSend}
+                            onClick={() => { chat.dismissTurn(t.key); void send(t.question); }} data-testid={`button-retry-cancelled-${t.key}`}><RotateCw /> Gửi lại</button>
+                          <button type="button" className="btn btn-ghost btn-sm"
+                            onClick={() => { chat.dismissTurn(t.key); setDraft(t.question); document.getElementById('composer')?.focus(); }} data-testid={`button-edit-cancelled-${t.key}`}>Sửa câu hỏi</button>
+                          <button type="button" className="btn btn-ghost btn-sm" onClick={() => chat.dismissTurn(t.key)} data-testid={`button-dismiss-cancelled-${t.key}`}>Bỏ qua</button>
+                        </div>
                       </div>
                     )}
                     {t.status === 'error' && (
@@ -394,6 +429,7 @@ export default function ChatPage() {
               onVoice={(v) => prefs.set('voice', v)}
               onRate={(r) => prefs.set('rate', r)}
               onExpand={() => setStageOpen(true)}
+              onStopProcessing={stopGenerating}
             />
             {!live.active && speaker.phase !== 'idle' && (
               <div className="voice-bar mb-2 flex items-center gap-3 rounded-full border border-seal/30 bg-paper px-3 py-1.5 text-xs shadow-sm" role="status" data-testid="status-playback">
@@ -417,7 +453,9 @@ export default function ChatPage() {
               key={chat.sessionId}
               onVoiceStart={() => { if (live.active) live.stopLive(); speaker.stop(); }}
               voiceRequest={voiceRequest}
-              value={draft} onChange={setDraft} onSubmit={() => void send(draft)} canSend={chat.canSend}
+              value={draft} onChange={setDraft} onSubmit={() => void send(draft)}
+              sending={chat.sending} onStop={stopGenerating}
+              canSend={chat.canSend}
               blockedReason={blockedReason} refDate={refDate} onRefDate={setRefDate}
               useAi={prefs.aiEnabled} onUseAi={(v) => prefs.set('aiEnabled', v)}
               llmMode={prefs.llmMode} onLlmMode={(m) => prefs.set('llmMode', m)}
@@ -476,6 +514,7 @@ export default function ChatPage() {
         rate={prefs.rate}
         onVoice={(v) => prefs.set('voice', v)}
         onRate={(r) => prefs.set('rate', r)}
+        onStopProcessing={stopGenerating}
       />
 
       <ConfirmDialog

@@ -394,7 +394,8 @@ export class ApiError extends Error {
   get unconfirmed() { return this.status === 0; }
 }
 
-export const isAbort = (e: unknown) => e instanceof DOMException && e.name === 'AbortError';
+export const isAbort = (e: unknown) =>
+  (e instanceof DOMException || e instanceof Error) && e.name === 'AbortError';
 
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : '');
 const FIELD_LABELS: Record<string, string> = {
@@ -502,7 +503,8 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   if (!res.ok) throw await failure(res, fallback);
   try {
     return (await res.json()) as T;
-  } catch {
+  } catch (e) {
+    if (isAbort(e)) throw e;
     throw new ApiError('Máy chủ trả về dữ liệu không hợp lệ.', res.status);
   }
 }

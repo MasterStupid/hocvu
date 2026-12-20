@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AnswerCard } from '@/components/chat/answer-card';
 import { Composer } from '@/components/chat/composer';
 import LibraryPage from '@/pages/library';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { Answer } from '@/hooks/use-chat';
+import { useChat, type Answer } from '@/hooks/use-chat';
 import { click, json, mockHttp, mountAdmin } from './admin-harness';
 
 const dummySpeaker = {
@@ -435,5 +435,90 @@ describe('Demand-driven knowledge UI (Confidence Tier, Verified Date, MOCK badge
     );
     expect(screen.getByTestId('panel-open-ai-explanation')).toHaveTextContent('Xin chào bạn! Mình là HocVu AI');
     expect(screen.getByTestId('note-open-ai-disclaimer')).toHaveTextContent('Miễn trừ trách nhiệm');
+  });
+
+  it('shows Stop generating button while sending and cancels via click or Escape', async () => {
+    const user = userEvent.setup();
+    const onStop = vi.fn();
+
+    render(
+      <Composer
+        value=""
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+        sending
+        onStop={onStop}
+        canSend={false}
+        blockedReason={null}
+        refDate=""
+        onRefDate={vi.fn()}
+        useAi
+        onUseAi={vi.fn()}
+        llmMode="api"
+        onLlmMode={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByTestId('button-send')).not.toBeInTheDocument();
+    const stopBtn = screen.getByTestId('button-stop-generating');
+    expect(stopBtn).toHaveTextContent('Dừng');
+
+    await user.click(stopBtn);
+    expect(onStop).toHaveBeenCalledTimes(1);
+
+    await user.keyboard('{Escape}');
+    expect(onStop).toHaveBeenCalledTimes(2);
+  });
+
+  it('aborts an in-flight /api/ask request via stopAsk and marks the pending turn cancelled', async () => {
+    let capturedSignal: AbortSignal | undefined;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((_url, init) => {
+      capturedSignal = init?.signal ?? undefined;
+      return new Promise((_resolve, reject) => {
+        capturedSignal?.addEventListener('abort', () => {
+          const err = new Error('The operation was aborted.');
+          err.name = 'AbortError';
+          reject(err);
+        });
+      });
+    });
+
+    try {
+      const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+      const wrapper = ({ children }: { children: React.ReactNode }) => (
+        <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+      );
+      const { result } = renderHook(() => useChat(), { wrapper });
+
+      let askPromise: Promise<unknown> | null = null;
+      act(() => {
+        askPromise = result.current.ask('Học phí nhập học trực tuyến khi nào?', {
+          refDate: '',
+          useAi: true,
+          llmMode: 'api',
+          allowOpenAi: true,
+        });
+      });
+
+      expect(result.current.sending).toBe(true);
+      expect(result.current.turns).toHaveLength(1);
+      expect(result.current.turns[0].status).toBe('pending');
+      expect(capturedSignal?.aborted).toBe(false);
+
+      act(() => {
+        result.current.stopAsk();
+      });
+
+      expect(capturedSignal?.aborted).toBe(true);
+      expect(result.current.sending).toBe(false);
+      expect(result.current.canSend).toBe(true);
+      expect(result.current.turns[0].status).toBe('cancelled');
+
+      const askRes = await askPromise;
+      expect(askRes).toEqual({ ok: false });
+      expect(result.current.turns[0].status).toBe('cancelled');
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });

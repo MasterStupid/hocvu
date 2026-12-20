@@ -45,9 +45,10 @@ interface DockProps {
   onVoice: (v: string) => void;
   onRate: (r: string) => void;
   onExpand: () => void;
+  onStopProcessing?: () => void;
 }
 
-export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, onVoice, onRate, onExpand }: DockProps) {
+export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, onVoice, onRate, onExpand, onStopProcessing }: DockProps) {
   const micLevel = useMicLevel(!stageOpen && live.active && live.phase !== 'paused');
   if (!live.active || live.phase === 'off') return null;
   const meta = PHASE_META[live.phase];
@@ -79,6 +80,11 @@ export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, o
           {live.phase === 'listening' && live.interimText && (
             <button type="button" className="btn btn-primary btn-sm !min-h-7 !px-2.5 text-xs" onClick={live.submitNow} data-testid="button-live-send-now">
               <ArrowUp className="w-3.5 h-3.5" /> Gửi ngay
+            </button>
+          )}
+          {live.phase === 'processing' && onStopProcessing && (
+            <button type="button" className="btn btn-outline btn-sm !min-h-7 !px-2.5 text-xs text-seal border-seal/40" onClick={onStopProcessing} data-testid="button-live-stop-processing">
+              <Square className="w-3 h-3 fill-current" /> Dừng diễn giải
             </button>
           )}
           {live.phase === 'speaking' && (
@@ -163,10 +169,11 @@ interface StageModalProps {
   rate: string;
   onVoice: (v: string) => void;
   onRate: (r: string) => void;
+  onStopProcessing?: () => void;
 }
 
 export function VoiceStageModal({
-  open, onClose, live, speaker, latestQuestion, latestAnswer, voice, rate, onVoice, onRate,
+  open, onClose, live, speaker, latestQuestion, latestAnswer, voice, rate, onVoice, onRate, onStopProcessing,
 }: StageModalProps) {
   const micLevel = useMicLevel(open && live.active && live.phase !== 'paused');
 
@@ -311,6 +318,11 @@ export function VoiceStageModal({
           {live.phase === 'listening' && live.interimText && (
             <button type="button" onClick={live.submitNow} className="btn btn-sm btn-seal" data-testid="button-stage-send-now">
               <ArrowUp className="w-3.5 h-3.5" /> Gửi ngay
+            </button>
+          )}
+          {live.phase === 'processing' && onStopProcessing && (
+            <button type="button" className="btn btn-sm btn-seal" onClick={onStopProcessing} data-testid="button-stage-stop-processing">
+              <Square className="w-3.5 h-3.5 fill-current" /> Dừng diễn giải
             </button>
           )}
           {live.phase === 'speaking' && (

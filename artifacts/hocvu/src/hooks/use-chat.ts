@@ -21,7 +21,7 @@ export interface Answer {
 export interface ChatTurn {
   key: string;
   question: string;
-  status: 'pending' | 'done' | 'error';
+  status: 'pending' | 'done' | 'error' | 'cancelled';
   answer?: Answer;
   error?: string;
 }
@@ -92,6 +92,8 @@ export function useChat() {
   const closed = useRef(new Set<string>());
   const abortRef = useRef<AbortController | null>(null);
   const askAbortRef = useRef<AbortController | null>(null);
+  const pendingKeyRef = useRef<string | null>(null);
+  const cancelledKeysRef = useRef(new Set<string>());
 
   const freshId = useCallback(() => {
     let id = uuid();
@@ -105,6 +107,7 @@ export function useChat() {
     abortRef.current = null;
     askAbortRef.current?.abort();
     askAbortRef.current = null;
+    pendingKeyRef.current = null;
     sessionRef.current = id;
     storeSessionId(id);
     setSessionId(id);
@@ -177,6 +180,20 @@ export function useChat() {
     }
   }, [open]);
 
+  const stopAsk = useCallback(() => {
+    const key = pendingKeyRef.current;
+    const ctrl = askAbortRef.current;
+    if (!key && !ctrl) return;
+    if (key) {
+      cancelledKeysRef.current.add(key);
+      pendingKeyRef.current = null;
+      setTurns((t) => t.map((x) => (x.key === key && x.status === 'pending' ? { ...x, status: 'cancelled' } : x)));
+    }
+    askAbortRef.current = null;
+    ctrl?.abort();
+    setSending(false);
+  }, []);
+
   type SendResult = { ok: true; answer: Answer } | { ok: false; restoreText?: string };
   const ask = useCallback(async (question: string, opts: { refDate: string; useAi: boolean; llmMode?: LlmMode; allowOpenAi?: boolean }): Promise<SendResult> => {
     const q = question.trim();
@@ -187,6 +204,7 @@ export function useChat() {
     askAbortRef.current?.abort();
     const askCtrl = new AbortController();
     askAbortRef.current = askCtrl;
+    pendingKeyRef.current = key;
     setTurns((t) => [...t, { key, question: q, status: 'pending' }]);
     setSending(true);
     setNotice(null);
@@ -202,12 +220,17 @@ export function useChat() {
         with_audio: false,
       }, askCtrl.signal);
       void qc.invalidateQueries({ queryKey: conversationsKey });
-      if (v !== version.current) return { ok: false };
+      if (v !== version.current || cancelledKeysRef.current.has(key)) return { ok: false };
       const answer = fromResponse(res);
       setTurns((t) => t.map((x) => (x.key === key ? { ...x, status: 'done', answer } : x)));
       return { ok: true, answer };
     } catch (e) {
-      if (v !== version.current || isAbort(e)) return { ok: false };
+      if (v !== version.current || cancelledKeysRef.current.has(key) || isAbort(e)) {
+        if (v === version.current && isAbort(e) && !cancelledKeysRef.current.has(key)) {
+          setTurns((t) => t.map((x) => (x.key === key && x.status === 'pending' ? { ...x, status: 'cancelled' } : x)));
+        }
+        return { ok: false };
+      }
       if (e instanceof ApiError && e.status === 410 && e.code === 'session_closed' && (!e.sessionId || e.sessionId === id)) {
         forget(id, 'Hội thoại này đã bị xóa ở nơi khác nên câu hỏi chưa được gửi. Câu hỏi đã được đặt lại vào ô nhập trong hội thoại mới.');
         return { ok: false, restoreText: q };
@@ -220,6 +243,8 @@ export function useChat() {
       setTurns((t) => t.map((x) => (x.key === key ? { ...x, status: 'error', error: describeError(e) } : x)));
       return { ok: false };
     } finally {
+      if (pendingKeyRef.current === key) pendingKeyRef.current = null;
+      if (askAbortRef.current === askCtrl) askAbortRef.current = null;
       if (v === version.current) setSending(false);
     }
   }, [deleting, forget, freshId, qc, resetTo, restore.state, sending]);
@@ -294,7 +319,7 @@ export function useChat() {
 
   return {
     sessionId, turns, restore, sending, deleting, notice, setNotice,
-    open, retryRestore, newChat, ask, dismissTurn, deleteCurrent,
+    open, retryRestore, newChat, ask, stopAsk, dismissTurn, deleteCurrent,
     canSend: restore.state === 'ready' && !sending && !deleting,
   };
 }

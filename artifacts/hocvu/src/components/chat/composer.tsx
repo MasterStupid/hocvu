@@ -9,6 +9,8 @@ interface Props {
   value: string;
   onChange: (v: string) => void;
   onSubmit: () => void;
+  sending?: boolean;
+  onStop?: () => void;
   canSend: boolean;
   blockedReason: string | null;
   refDate: string;
@@ -38,7 +40,7 @@ const PHASE_TEXT: Record<MicPhase, string> = {
 };
 
 export function Composer({
-  value, onChange, onSubmit, canSend, blockedReason, refDate, onRefDate,
+  value, onChange, onSubmit, sending = false, onStop, canSend, blockedReason, refDate, onRefDate,
   useAi, onUseAi, llmMode, onLlmMode, llmModes, openAiExplain = false, onOpenAiExplain,
   autoSpeak = false, onToggleAutoSpeak,
   onVoiceStart, voiceRequest = 0, sttPostProcess = false,
@@ -77,16 +79,27 @@ export function Composer({
     el.style.height = `${Math.min(el.scrollHeight, 200)}px`;
   }, [value]);
 
+  const onStopRef = useRef(onStop);
+  onStopRef.current = onStop;
   useEffect(() => {
     const fn = (e: globalThis.KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !t.matches('input, textarea, select, [contenteditable="true"]')) {
+      if (e.key === 'Escape' && sending && onStopRef.current && !document.querySelector('[role="dialog"]')) {
+        e.preventDefault();
+        onStopRef.current();
+        return;
+      }
+      const t = e.target;
+      if (
+        e.key === '/'
+        && !e.ctrlKey && !e.metaKey && !e.altKey
+        && !(t instanceof HTMLElement && t.matches('input, textarea, select, [contenteditable="true"]'))
+      ) {
         e.preventDefault(); area.current?.focus();
       }
     };
     document.addEventListener('keydown', fn);
     return () => document.removeEventListener('keydown', fn);
-  }, []);
+  }, [sending]);
 
   const toggleMic = () => {
     if (!dict.supported) return;
@@ -194,9 +207,23 @@ export function Composer({
             {!dict.supported ? <MicOff className="w-4 h-4" /> : active ? <Square className="w-3.5 h-3.5" /> : <Mic className="w-4 h-4" />}
             {active && <span className="text-xs">Dừng</span>}
           </button>
-          <button type="submit" disabled={!canSend || !value.trim()} aria-label="Gửi câu hỏi" className="btn btn-primary rounded-full !min-h-9 h-9 !w-9 px-0" data-testid="button-send">
-            <ArrowUp className="w-4 h-4" />
-          </button>
+          {sending && onStop ? (
+            <button
+              type="button"
+              onClick={onStop}
+              aria-label="Dừng diễn giải"
+              title="Dừng diễn giải (Esc)"
+              className="btn btn-seal rounded-full !min-h-9 h-9 px-3 gap-1.5 text-xs shadow-sm"
+              data-testid="button-stop-generating"
+            >
+              <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+              <span>Dừng</span>
+            </button>
+          ) : (
+            <button type="submit" disabled={!canSend || !value.trim()} aria-label="Gửi câu hỏi" className="btn btn-primary rounded-full !min-h-9 h-9 !w-9 px-0" data-testid="button-send">
+              <ArrowUp className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
