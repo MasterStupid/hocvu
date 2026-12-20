@@ -8,6 +8,7 @@ from unittest.mock import patch
 from core.corpus import build_corpus
 from core.engine import HocVuEngine
 from core.generator import Generator
+from core.models import Article, Clause, Regulation
 from core.numeric_conditions import numeric_verdict
 from core.question_focus import question_focus
 from core.scenarios import comparison_topic, is_version_comparison_query
@@ -294,3 +295,52 @@ class NumericConditionTests(unittest.TestCase):
         self.assertIn("GPA 2.8 <= 2.8", numeric_verdict(
             "GPA 2.8 có đủ điều kiện không?", "Điểm trung bình tích lũy trên 2.8.",
         ))
+
+    def test_tuition_price_questions_refuse_without_rate_and_answer_when_uploaded(self):
+        config = AppConfig(semantic_enabled=False)
+        corpus = build_corpus()
+        base_chunks = [c for r in corpus for c in split_regulation(r, 800, 1)]
+        searcher = HybridSearcher(config)
+        searcher.build(base_chunks)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch("core.engine.SESSION_DB", root / "s.db"), patch("core.engine.DOCS", root / "docs"):
+                engine = HocVuEngine(config, searcher)
+                for question in (
+                    "học phí bao nhiêu một tín chỉ?",
+                    "Học phí 1 tín chỉ là bao nhiêu?",
+                    "Học phí bao nhiêu?",
+                    "Học phí đại học Hải Phòng bao nhiêu tiền một năm?",
+                    "Tiền học phí một kỳ là bao nhiêu?",
+                ):
+                    with self.subTest(question=question):
+                        response = engine.ask(question, "tuition-missing", ref_date="2026-10-20", record_session=False)
+                        self.assertTrue(response.refused, response.answer)
+                        self.assertEqual(response.references, [])
+                # Related percentage, allowance, scholarship, and non-price "gia" questions stay answered.
+                for question, expected_rid in (
+                    ("Trường trích bao nhiêu phần trăm học phí cho quỹ học bổng?", "QD-HBHT-HPU-2026"),
+                    ("Sinh viên hộ nghèo được hỗ trợ sinh hoạt phí bao nhiêu?", "QD-HBHT-HPU-2026"),
+                    ("Trị giá học bổng doanh nghiệp là bao nhiêu?", "QD-HBHT-HPU-2026"),
+                    ("Quy trình đánh giá điểm rèn luyện gồm mấy bước?", "QD-RLSV-HPU-2026"),
+                ):
+                    with self.subTest(supported=question):
+                        response = engine.ask(question, "tuition-supported", ref_date="2026-10-20", record_session=False)
+                        self.assertFalse(response.refused, question)
+                        self.assertEqual(response.references[0].rid, expected_rid)
+
+                tuition_reg = Regulation(
+                    "QD-HP-HPU-2026", "Quy định mức thu học phí", "Tài chính", "2026", "2026-01-01", None, "HPU",
+                    [Article("Điều 1", "Mức thu học phí", [
+                        Clause("1", "Mức học phí hệ đại học chính quy năm 2026 là 450.000 đồng/tín chỉ."),
+                    ])],
+                )
+                searcher_with_rate = HybridSearcher(config)
+                searcher_with_rate.build(base_chunks + split_regulation(tuition_reg, 800, 1))
+                engine_with_rate = HocVuEngine(config, searcher_with_rate)
+                response = engine_with_rate.ask(
+                    "học phí bao nhiêu một tín chỉ?", "tuition-uploaded", ref_date="2026-10-20", record_session=False,
+                )
+                self.assertFalse(response.refused)
+                self.assertIn("450.000", response.answer)
+                self.assertEqual(response.references[0].rid, "QD-HP-HPU-2026")

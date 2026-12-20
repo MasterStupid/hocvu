@@ -1,5 +1,6 @@
 """Conversation discovery is scoped, not an index of everybody's session IDs."""
 import asyncio
+from contextlib import closing
 import hashlib
 from pathlib import Path
 import sqlite3
@@ -12,7 +13,10 @@ import httpx
 
 from core.session import LEGACY_API_OWNER, SessionAccessError, SessionStore
 from server import app as server
-from test_history_metadata import make_engine
+try:
+    from tests.test_history_metadata import make_engine
+except ImportError:  # run via `unittest discover -s tests`
+    from test_history_metadata import make_engine
 
 
 def add_turn(store, session_id, question="Điều kiện bảo lưu?"):
@@ -44,7 +48,7 @@ class ConversationStoreTests(unittest.TestCase):
 
     def test_legacy_schema_migration_is_additive_and_does_not_auto_assign_ownership(self):
         # Simulate a database created before owner records were introduced.
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute("DROP TABLE session_owners")
         store = SessionStore(self.path)
         add_turn(store, "hội thoại 2024")
@@ -74,7 +78,7 @@ class ConversationStoreTests(unittest.TestCase):
         add_turn(self.store, "hội thoại / 1?", "Còn điều kiện nào khác?")
         # Keep residual turns deliberately: exclusion must use the tombstone,
         # not rely on delete_history having physically removed every row.
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.executemany(
                 "INSERT INTO closed_sessions VALUES (?)",
                 [("closed-owned",), ("closed-legacy",)],
@@ -112,7 +116,7 @@ class ConversationStoreTests(unittest.TestCase):
         previous_count = 0
         for count in (0, 1, 100):
             # Seed in bulk so fixture setup does not dominate this regression.
-            with connect(self.path) as conn:
+            with closing(connect(self.path)) as conn, conn:
                 for index in range(previous_count, count):
                     for owner in ("a", LEGACY_API_OWNER, None):
                         session_id = f"{owner}-{index}"
@@ -259,13 +263,16 @@ class ConversationApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.a.send(request)).status_code, 401)
         # The database stores the digest, not the browser's bearer secret.
         await self.ask(self.a, "hashed")
-        with sqlite3.connect(self.engine.session.db_path) as conn:
+        with closing(sqlite3.connect(self.engine.session.db_path)) as conn:
             owner = conn.execute("SELECT owner FROM session_owners WHERE session_id='hashed'").fetchone()[0]
         self.assertEqual(owner, hashlib.sha256(("a" * 64).encode()).hexdigest())
 
     async def test_origin_auth_rate_limit_and_empty_greeting_policy_are_preserved(self):
         await self.ask(self.a, "greeting", "Xin chào")
-        self.assertEqual((await self.a.get("/api/conversations")).json(), [])
+        # A greeting is shown again after a reload, but is never context.
+        listed = (await self.a.get("/api/conversations")).json()
+        self.assertEqual([(row["session_id"], row["title"], row["turn_count"]) for row in listed], [("greeting", "Xin chào", 1)])
+        self.assertIsNone(self.engine.session.latest_grounded_turn("greeting"))
         forbidden = await self.a.delete(
             "/api/history", params={"session_id": "greeting"},
             headers={"Origin": "https://attacker.test"},

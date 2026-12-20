@@ -12,12 +12,14 @@ import io
 import json
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+import threading
 from zipfile import BadZipFile
 
 from .index_storage import atomic_write, index_write_lock
 
 
 DEFAULT_MODEL = "intfloat/multilingual-e5-small"
+_ENCODE_SEMAPHORE = threading.BoundedSemaphore(2)
 
 
 class SemanticEncoder:
@@ -87,11 +89,12 @@ class SemanticEncoder:
     def _encode_passages(self, passages: list[str]):
         # E5 is trained for asymmetric retrieval. Preserve the same prefixes
         # and normalization for both fresh and cached passage embeddings.
-        embeddings = self.model.encode(
-            [f"passage: {passage}" for passage in passages],
-            normalize_embeddings=True, convert_to_numpy=True,
-            show_progress_bar=False,
-        )
+        with _ENCODE_SEMAPHORE:
+            embeddings = self.model.encode(
+                [f"passage: {passage}" for passage in passages],
+                normalize_embeddings=True, convert_to_numpy=True,
+                show_progress_bar=False,
+            )
         if not self._valid_embeddings(embeddings, len(passages)):
             raise ValueError("Model returned invalid passage embeddings")
         return embeddings
@@ -137,9 +140,10 @@ class SemanticEncoder:
     def similarities(self, question: str) -> list[float]:
         if not self.available:
             return []
-        query = self.model.encode(
-            [f"query: {question}"], normalize_embeddings=True,
-            convert_to_numpy=True, show_progress_bar=False,
-        )[0]
+        with _ENCODE_SEMAPHORE:
+            query = self.model.encode(
+                [f"query: {question}"], normalize_embeddings=True,
+                convert_to_numpy=True, show_progress_bar=False,
+            )[0]
         # Embeddings are unit-normalized, so a dot product is cosine similarity.
         return [float(score) for score in self.embeddings @ query]

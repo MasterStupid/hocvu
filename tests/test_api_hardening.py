@@ -16,6 +16,17 @@ import httpx
 from server import app as server
 
 
+def _try_symlink(link: Path, target: Path) -> bool:
+    """Create a symlink, returning False only when Windows lacks symlink privilege."""
+    try:
+        link.symlink_to(target)
+        return True
+    except OSError as exc:
+        if os.name == "nt" and getattr(exc, "winerror", None) == 1314:
+            return False
+        raise
+
+
 class ApiHardeningTests(unittest.IsolatedAsyncioTestCase):
     async def test_audio_rejects_traversal_non_audio_and_external_symlinks(self):
         with tempfile.TemporaryDirectory() as root:
@@ -25,15 +36,18 @@ class ApiHardeningTests(unittest.IsolatedAsyncioTestCase):
             (root / "sessions.db").write_bytes(b"private sessions")
             (root / "index.json").write_bytes(b"private index")
             (root / "outside.mp3").write_bytes(b"private outside file")
-            (audio / "private.mp3").symlink_to(root / "sessions.db")
+            has_symlink = _try_symlink(audio / "private.mp3", root / "sessions.db")
             (audio / "index.json").write_bytes(b"not audio")
             (audio / "valid.mp3").write_bytes(b"synthetic audio")
+            cases = [
+                "../sessions.db", "../index.json", "../outside.mp3",
+                str(root / "outside.mp3"), "index.json",
+                "..\\sessions.db", "missing.mp3", "bad\x00.mp3",
+            ]
+            if has_symlink:
+                cases.append("private.mp3")
             with patch.object(server, "AUD", audio):
-                for filename in (
-                    "../sessions.db", "../index.json", "../outside.mp3",
-                    str(root / "outside.mp3"), "private.mp3", "index.json",
-                    "..\\sessions.db", "missing.mp3", "bad\x00.mp3",
-                ):
+                for filename in cases:
                     with self.subTest(filename=filename):
                         with self.assertRaises(HTTPException) as caught:
                             await server.get_audio_file(filename)
@@ -50,13 +64,16 @@ class ApiHardeningTests(unittest.IsolatedAsyncioTestCase):
             audio = Path(root) / "audio"
             audio.mkdir()
             (Path(root) / "sessions.db").write_bytes(b"private marker")
-            (audio / "leak.mp3").symlink_to(Path(root) / "sessions.db")
+            has_symlink = _try_symlink(audio / "leak.mp3", Path(root) / "sessions.db")
             (audio / "valid.mp3").write_bytes(b"synthetic audio")
+            suffixes = ["..%2fsessions.db", "%2e%2e%2fsessions.db", "sessions.db"]
+            if has_symlink:
+                suffixes.append("leak.mp3")
             with patch.object(server, "AUD", audio):
                 async with httpx.AsyncClient(
                     transport=httpx.ASGITransport(app=server.app), base_url="http://test"
                 ) as client:
-                    for suffix in ("..%2fsessions.db", "%2e%2e%2fsessions.db", "leak.mp3", "sessions.db"):
+                    for suffix in suffixes:
                         result = await client.get("/api/audio/" + suffix)
                         self.assertEqual(result.status_code, 404)
                         self.assertNotIn(b"private marker", result.content)

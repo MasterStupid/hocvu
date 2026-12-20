@@ -1,14 +1,34 @@
 """Ground document identity/effectivity answers in validated document metadata."""
 from datetime import date
+import re
 
 from .generator import DECLINE_MSG
 from .models import RankedChunk, Reference
 from .nlp import accented_content_tokens
 
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _strict_iso_date(val: str | None) -> date | None:
+    if not isinstance(val, str) or not _ISO_DATE_RE.fullmatch(val):
+        return None
+    try:
+        return date.fromisoformat(val)
+    except ValueError:
+        return None
+
 
 def answer_metadata(focus, searcher, ref_date):
+    at_date = _strict_iso_date(ref_date) if ref_date else date.today()
+    if at_date is None:
+        return DECLINE_MSG, [], [], 0.0
     terms = {searcher._query_form(term) for term in accented_content_tokens(focus.topic)
              if not searcher._is_non_specific(term)}
+    if not terms:
+        terms = {
+            searcher._query_form(term) for term in accented_content_tokens(focus.topic)
+            if term not in {"quy", "định", "văn", "bản"}
+        }
     if not terms:
         return DECLINE_MSG, [], [], 0.0
     documents = {}
@@ -16,9 +36,9 @@ def answer_metadata(focus, searcher, ref_date):
         # Neither a future rule nor malformed metadata establishes current law.
         if not chunk.valid_from or not searcher._is_valid(chunk, ref_date):
             continue
-        try:
-            date.fromisoformat(chunk.valid_from)
-        except (TypeError, ValueError):
+        if _strict_iso_date(chunk.valid_from) is None:
+            continue
+        if chunk.valid_until and _strict_iso_date(chunk.valid_until) is None:
             continue
         title = searcher._chunk_features(chunk).title
         supported, anchored = searcher._support_from_features(
@@ -43,7 +63,7 @@ def answer_metadata(focus, searcher, ref_date):
             validity += f" đến hết {date.fromisoformat(chunk.valid_until):%d/%m/%Y}"
         line = f"{chunk.reg_title} — {chunk.rid}, phiên bản {chunk.version}, {validity}."
         if focus.kind == "metadata_current":
-            line += f" Văn bản này có hiệu lực tại ngày tra cứu {date.fromisoformat(ref_date):%d/%m/%Y}."
+            line += f" Văn bản này có hiệu lực tại ngày tra cứu {at_date:%d/%m/%Y}."
         answers.append(line)
         references.append(Reference(
             rid=chunk.rid, reg_title=chunk.reg_title, aid=chunk.aid,

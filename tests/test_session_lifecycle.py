@@ -1,6 +1,7 @@
 """Deleted IDs stay closed across overlapping requests and independent stores."""
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 import subprocess
 import sqlite3
@@ -127,7 +128,7 @@ sys.exit(1)
                 other = SessionStore(path)
                 # Initialization now deliberately selects WAL. Set the alternate
                 # test mode after both stores exist to keep testing both snapshots.
-                with sqlite3.connect(path) as conn:
+                with closing(sqlite3.connect(path)) as conn, conn:
                     self.assertEqual(conn.execute(f"PRAGMA journal_mode={mode}").fetchone()[0], mode.lower())
                 for session_id in ("selected", "survivor"):
                     store.authorize(session_id, "a", create=True)

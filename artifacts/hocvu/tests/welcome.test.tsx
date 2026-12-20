@@ -1,9 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AppShell, PageHeader } from '@/components/app-shell';
 import { Welcome } from '@/components/chat/welcome';
 
 vi.mock('@/hooks/use-public', () => ({
   useSuggestions: () => ({ isSuccess: true, data: [] }),
+  useHealth: () => ({ isSuccess: true, isLoading: false, isError: false, data: { status: 'ok', documents: 7 } }),
 }));
 
 describe('Welcome quick actions', () => {
@@ -28,5 +30,33 @@ describe('Welcome quick actions', () => {
     expect(document.getElementById('voice-flow')).not.toHaveClass('hidden');
     fireEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+describe('Collapsible AppShell sidebar', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('collapses and restores the left sidebar via toggle buttons and Ctrl+B', () => {
+    render(
+      <AppShell>
+        <PageHeader kicker="Kicker" title="Tiêu đề" />
+      </AppShell>,
+    );
+    expect(screen.getByTestId('button-toggle-sidebar')).toBeInTheDocument();
+    expect(screen.queryByTestId('button-expand-sidebar')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('button-toggle-sidebar'));
+    expect(screen.queryByTestId('button-toggle-sidebar')).not.toBeInTheDocument();
+    expect(screen.getByTestId('button-expand-sidebar')).toBeInTheDocument();
+    expect(localStorage.getItem('hv_sidebar_collapsed')).toBe('true');
+
+    fireEvent.click(screen.getByTestId('button-expand-sidebar'));
+    expect(screen.getByTestId('button-toggle-sidebar')).toBeInTheDocument();
+    expect(localStorage.getItem('hv_sidebar_collapsed')).toBe('false');
+
+    fireEvent.keyDown(window, { key: 'b', ctrlKey: true });
+    expect(screen.getByTestId('button-expand-sidebar')).toBeInTheDocument();
   });
 });

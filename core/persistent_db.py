@@ -1,27 +1,113 @@
-"""PostgreSQL connections and the SQL dialect boundary for conversation storage."""
+"""PostgreSQL connections (with bounded thread-safe pooling) and SQL dialect boundary for conversation storage."""
 from __future__ import annotations
 
+from collections import deque
 import os
 import re
+import threading
 
 
 class StorageUnavailable(RuntimeError):
     pass
 
 
+_POOL_LOCK = threading.Lock()
+_IDLE_POOLS: dict[str, deque] = {}
+_MAX_IDLE_PER_DSN = 10
+
+
+class _PooledPgConnection:
+    """Thin proxy around a psycopg Connection that returns healthy connections to a bounded idle pool on close()."""
+
+    def __init__(self, raw, dsn_key: str):
+        self._raw = raw
+        self._dsn_key = dsn_key
+        self._released = False
+
+    def __getattr__(self, name):
+        return getattr(self._raw, name)
+
+    def close(self) -> None:
+        if self._released:
+            return
+        self._released = True
+        raw = self._raw
+        # Never pool autocommit connections (e.g. session-level pg_advisory_lock holders):
+        # closing them must release session locks immediately.
+        if getattr(raw, "closed", True) or getattr(raw, "broken", False) or getattr(raw, "autocommit", False):
+            try:
+                raw.close()
+            except Exception:
+                pass
+            return
+        try:
+            raw.rollback()
+        except Exception:
+            try:
+                raw.close()
+            except Exception:
+                pass
+            return
+        with _POOL_LOCK:
+            bucket = _IDLE_POOLS.setdefault(self._dsn_key, deque())
+            if len(bucket) < _MAX_IDLE_PER_DSN:
+                bucket.append(raw)
+                return
+        try:
+            raw.close()
+        except Exception:
+            pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        try:
+            if exc_type is None:
+                self._raw.commit()
+            else:
+                self._raw.rollback()
+        finally:
+            self.close()
+
+
 def connect_database():
-    """Credentials stay in the process; never return or log a connection string."""
+    """Credentials stay in the process; reuse healthy pooled connections instead of opening a new TCP+TLS socket per query."""
     import psycopg
-    if not os.environ.get("DATABASE_URL"):
+
+    dsn = os.environ.get("DATABASE_URL")
+    if not dsn:
         raise StorageUnavailable("Chưa cấu hình PostgreSQL. Không chuyển sang lưu cục bộ.")
+
+    while True:
+        candidate = None
+        with _POOL_LOCK:
+            bucket = _IDLE_POOLS.get(dsn)
+            if bucket:
+                candidate = bucket.pop()
+        if candidate is None:
+            break
+        if not getattr(candidate, "closed", True) and not getattr(candidate, "broken", False):
+            try:
+                candidate.execute("SELECT 1")
+                candidate.rollback()
+                return _PooledPgConnection(candidate, dsn)
+            except Exception:
+                try:
+                    candidate.close()
+                except Exception:
+                    pass
+
     try:
-        return psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=10)
+        raw = psycopg.connect(dsn, connect_timeout=10)
+        return _PooledPgConnection(raw, dsn)
     except psycopg.Error:
         raise StorageUnavailable("Không kết nối được PostgreSQL. Không chuyển sang lưu cục bộ.") from None
 
 
 class DatabaseRow(dict):
     """Support the existing store's positional authorization and named results."""
+
     def __getitem__(self, key):
         return tuple(self.values())[key] if isinstance(key, int) else super().__getitem__(key)
 
@@ -42,7 +128,7 @@ def conversation_sql(sql: str) -> str:
     )
     ignore = "INSERT OR IGNORE INTO closed_sessions" in sql
     sql = sql.replace("INSERT OR IGNORE", "INSERT")
-    for table in ("turns", "session_owners", "closed_sessions"):
+    for table in ("turns", "session_owners", "closed_sessions", "runtime_authoring_queue"):
         sql = re.sub(rf"\b{table}\b", f"hv_{table}", sql)
     sql = sql.replace("?", "%s")
     if ignore:
@@ -86,6 +172,7 @@ class ConversationCursor:
 
 class ConversationConnection:
     """Small adapter so both stores share evidence, context and ownership rules."""
+
     row_factory = None
 
     def __init__(self, raw):

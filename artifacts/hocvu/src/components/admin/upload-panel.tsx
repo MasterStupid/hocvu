@@ -31,7 +31,8 @@ export function UploadPanel({ busy, uploading, onUpload, onMessage }: {
       if (!/\.(pdf|docx|png|jpe?g|webp)$/i.test(file.name) || !file.size || file.size > MAX_FILE) { errors.push(`${file.name}: chỉ nhận PDF/DOCX/PNG/JPG/WEBP, từ 1 byte đến 25 MB.`); continue; }
       if (next.length >= MAX_FILES || size + file.size > MAX_BATCH) { errors.push('Hàng đợi tối đa 20 tệp, tổng 50 MB. Hãy tải lô hiện tại trước khi thêm tệp.'); break; }
       size += file.size;
-      next.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, file, ocr: defaultOcr, order: String(next.length + 1), decision_number: '', article_clause: '', document_date: todayISO() });
+      const isImage = /\.(png|jpe?g|webp)$/i.test(file.name);
+      next.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, file, ocr: isImage ? true : defaultOcr, order: String(next.length + 1), decision_number: '', article_clause: '', document_date: todayISO() });
     }
     setQueue(next);
     if (errors.length) onMessage('error', errors.join(' '));

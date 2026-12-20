@@ -23,8 +23,17 @@ class BlobStorage:
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9/_-]{0,120}", self.prefix) or ".." in self.prefix:
             raise StorageUnavailable("HV_STORAGE_PREFIX không hợp lệ.")
         if client is None:
-            from replit.object_storage import Client
-            client = Client(bucket_id=os.environ.get("HV_STORAGE_BUCKET_ID") or None)
+            try:
+                from replit.object_storage import Client
+            except ImportError as exc:
+                raise StorageUnavailable(
+                    "Gói replit-object-storage chưa được cài đặt (hỗ trợ Python < 3.13); "
+                    "hãy dùng Python 3.12 cho chế độ Replit hoặc dùng HV_STORAGE_BACKEND=local."
+                ) from exc
+            bucket = os.environ.get("HV_STORAGE_BUCKET_ID") or os.environ.get("DEFAULT_OBJECT_STORAGE_BUCKET_ID")
+            if not bucket:
+                raise StorageUnavailable("Chưa cấu hình bucket App Storage của dự án. Không lưu thay thế trên ổ đĩa.")
+            client = Client(bucket_id=bucket)
         self.client = client
 
     def check(self):

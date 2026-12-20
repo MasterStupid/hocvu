@@ -379,6 +379,36 @@ class DocumentRepositoryTests(unittest.TestCase):
         self.repository.manifest.write_text("{broken", encoding="utf-8")
         self.assertEqual(self.repository.list(), [{"id": "old", "order": 1}])
 
+    def test_legal_articles_keep_dieu_khoan_structure_without_duplicating_lines(self):
+        text = "\n".join([
+            "TRƯỜNG ĐẠI HỌC HẢI PHÒNG",
+            "Số: 185/TB-ĐHHP",
+            "Điều 1. Đơn giá học phí tín chỉ theo chương trình đào tạo",
+            "1. Đối với chương trình đại trà, mức thu học phí",
+            "là 420.000 đồng trên một tín chỉ.",
+            "2. Đối với chương trình chất lượng cao, mức thu học phí",
+            "là 680.000 đồng trên một tín chỉ.",
+            "Điều 2. Quy trình đối soát thanh toán QR",
+            "1. Hệ thống tự động gạch nợ trong vòng 24 giờ làm việc.",
+        ])
+        articles = DocumentRepository._make_articles(text, "Thông báo 185/TB-ĐHHP")
+        dieu_map = {a.aid: a for a in articles if a.aid.startswith("Điều ")}
+        self.assertIn("Điều 1", dieu_map)
+        self.assertIn("Điều 2", dieu_map)
+        self.assertEqual(dieu_map["Điều 1"].heading, "Đơn giá học phí tín chỉ theo chương trình đào tạo")
+        self.assertEqual([c.cid for c in dieu_map["Điều 1"].clauses], ["1", "2"])
+        self.assertIn("680.000 đồng", dieu_map["Điều 1"].clauses[1].content)
+        reg = self.repository.regulations()[0] if self.repository.list() else None
+        from core.models import Regulation
+        chunks = split_regulation(
+            Regulation("UPL-1", "Thông báo", "Tải lên", "185", "2026-08-15", None, "HPU", articles),
+            max_chars=800,
+            overlap_sents=1,
+        )
+        c_d1_k2 = next(c for c in chunks if c.aid == "Điều 1" and c.clause_ids == ["2"])
+        lines = [ln.strip() for ln in c_d1_k2.text.splitlines() if ln.strip()]
+        self.assertEqual(len(lines), len(set(lines)), f"Duplicate line in chunk: {c_d1_k2.text!r}")
+
 
 if __name__ == "__main__":
     unittest.main()

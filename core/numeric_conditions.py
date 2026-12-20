@@ -42,7 +42,11 @@ def numeric_verdict(question: str, primary_body: str) -> str:
     if not re.search(r"\b(?:du dieu kien|co duoc)\b", q):
         return ""
     body = strip_accents(normalize(primary_body)).lower()
-    if re.search(r"\b(?:hoac|ngoai tru|tru khi|dac biet|khong yeu cau|khong can|khong bat buoc|vi du)\b", body):
+    if re.search(
+        r"\b(?:hoac|ngoai tru|tru khi|dac biet|khong yeu cau|khong can|khong bat buoc|vi du"
+        r"|canh bao|buoc thoi hoc|dinh chi|cam thi|ky luat|bi tru|ha bac)\b",
+        body,
+    ):
         return ""
     checked = []
     failures = []

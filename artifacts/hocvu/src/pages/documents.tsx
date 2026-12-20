@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Archive, CalendarCog, Database, Download, Eye, HardDrive, Loader2, LogOut, RefreshCcw, Trash2 } from 'lucide-react';
+import { Archive, CalendarCog, ClipboardList, Database, Download, Eye, HardDrive, Loader2, LogOut, RefreshCcw, Search, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/app-shell';
 import { SignIn } from '@/components/admin/sign-in';
 import { UploadPanel, MAX_FILES, type QueueItem } from '@/components/admin/upload-panel';
 import { DateDialog, PreviewDialog } from '@/components/admin/document-dialogs';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyPanel, ErrorPanel, NoticeBar, SkeletonLines } from '@/components/states';
-import { useAdminDocuments, useRefreshAfterCommit, useStorageStatus } from '@/hooks/use-admin';
-import { ApiError, api, describeError, type BackupResult, type DocumentItem } from '@/lib/api';
+import { useAdminDocuments, useAuthoringQueue, useRefreshAfterCommit, useStorageStatus } from '@/hooks/use-admin';
+import { ApiError, api, describeError, type AuthoringQueueItem, type BackupResult, type DocumentItem } from '@/lib/api';
 import { useAdminAuth } from '@/lib/admin-auth';
 import { downloadBlob, formatDate, formatDateTime, formatSize } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -31,6 +31,7 @@ function Admin({ token }: { token: string }) {
   const { signOut } = useAdminAuth();
   const docs = useAdminDocuments(token);
   const storage = useStorageStatus(token);
+  const authoringQueue = useAuthoringQueue(token);
   const refresh = useRefreshAfterCommit();
   const [busy, setBusy] = useState<null | 'upload' | 'delete' | 'reindex' | 'backup' | 'date'>(null);
   const [status, setStatus] = useState<Status>(null);
@@ -41,11 +42,13 @@ function Admin({ token }: { token: string }) {
   const [editDate, setEditDate] = useState<DocumentItem | null>(null);
   const [backup, setBackup] = useState<BackupResult | null>(null);
   const [downloading, setDownloading] = useState(false);
+  const [mutationAuthLost, setMutationAuthLost] = useState(false);
 
   const items = docs.data || [];
   const uploads = useMemo(() => items.filter((d) => d.kind === 'uploaded' && d.id), [items]);
   const liveSelection = useMemo(() => new Set([...selected].filter((id) => uploads.some((u) => u.id === id))), [selected, uploads]);
-  const authLost = docs.error instanceof ApiError && docs.error.status === 401;
+  const is401 = (err: unknown) => err instanceof ApiError && err.status === 401;
+  const authLost = mutationAuthLost || is401(docs.error) || is401(storage.error) || is401(authoringQueue.error);
 
   const commit = async (message: string, tone: 'ok' | 'warn' = 'ok') => {
     setStatus({ tone, text: message });
@@ -63,6 +66,7 @@ function Admin({ token }: { token: string }) {
       await commit(`Đã tải lên và lập chỉ mục ${res.items?.length ?? batch.length} tài liệu.`);
       return true;
     } catch (e) {
+      if (is401(e)) setMutationAuthLost(true);
       setStatus({ tone: 'error', text: `${mutationError(e)} Hàng đợi được giữ lại.` });
       return false;
     } finally { setBusy(null); }
@@ -83,6 +87,7 @@ function Admin({ token }: { token: string }) {
       setConfirmIds(null);
       await commit(`Đã xóa ${count} tài liệu và cập nhật chỉ mục.${warning}`, warning ? 'warn' : 'ok');
     } catch (e) {
+      if (is401(e)) setMutationAuthLost(true);
       setConfirmIds(null);
       setStatus({ tone: 'error', text: mutationError(e) });
     } finally { setBusy(null); }
@@ -94,7 +99,7 @@ function Admin({ token }: { token: string }) {
     try {
       const r = await api.reindex(token);
       await commit(`Đã lập chỉ mục ${r.documents} tài liệu với ${r.chunks} đoạn nội dung.`);
-    } catch (e) { setStatus({ tone: 'error', text: mutationError(e) }); }
+    } catch (e) { if (is401(e)) setMutationAuthLost(true); setStatus({ tone: 'error', text: mutationError(e) }); }
     finally { setBusy(null); }
   };
 
@@ -104,7 +109,7 @@ function Admin({ token }: { token: string }) {
       await api.updateDate(token, doc.id as string, date);
       await commit('Đã sửa ngày áp dụng và cập nhật chỉ mục tìm kiếm.');
       return { ok: true };
-    } catch (e) { return { ok: false, message: mutationError(e) }; }
+    } catch (e) { if (is401(e)) setMutationAuthLost(true); return { ok: false, message: mutationError(e) }; }
     finally { setBusy(null); }
   };
 
@@ -202,8 +207,8 @@ function Admin({ token }: { token: string }) {
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-medium leading-snug">{d.title}</p>
                           <span className={cn('text-[.65rem] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded',
-                            up ? 'bg-jade/12 text-jade' : 'bg-ochre/15 text-ochre')}>
-                            {up ? (d.ocr ? 'Đã OCR và chuẩn hóa' : 'Đã chuẩn hóa') : 'Dữ liệu minh họa'}
+                            up ? 'bg-jade/12 text-jade' : 'bg-ochre/15 text-ochre font-semibold')}>
+                            {up ? (d.ocr ? 'Đã OCR và chuẩn hóa' : 'Đã chuẩn hóa') : '[MOCK] Dữ liệu mô phỏng'}
                           </span>
                           <span className="text-[.65rem] font-mono text-muted-foreground">{d.format || 'DATA'}</span>
                         </div>
@@ -227,6 +232,8 @@ function Admin({ token }: { token: string }) {
           )}
         </section>
       </div>
+
+      <AuthoringQueueSection state={authoringQueue} />
 
       <ConfirmDialog open={!!confirmIds} onOpenChange={(v) => { if (!v) setConfirmIds(null); }} busy={busy === 'delete'}
         title={`Xóa ${confirmIds?.length || 0} tài liệu?`} confirmLabel="Xóa khỏi kho" onConfirm={() => confirmIds && remove(confirmIds)}>
@@ -257,5 +264,184 @@ function StorageIndicator({ state }: { state: ReturnType<typeof useStorageStatus
         : 'Cảnh báo: dữ liệu đang lưu cục bộ. Phải chuyển sang lưu trữ bền vững trước khi publish.'}</span>
       {s.backend && <span className="font-mono text-xs text-muted-foreground">{String(s.backend)}</span>}
     </div>
+  );
+}
+
+const PROVENANCE_LABEL: Record<string, string> = {
+  dhhp_real: 'ĐHHP thật (dhhp_real)',
+  runtime_live: 'Sinh viên hỏi trực tiếp',
+  other_university_real: 'FAQ trường khác',
+  synthetic: 'Câu hỏi tự sinh',
+};
+
+const QUEUE_STATUS_LABEL: Record<string, { text: string; tone: string }> = {
+  qua_han_ra_soat: { text: 'Quá hạn rà soát', tone: 'bg-destructive/12 text-destructive' },
+  chua_co_du_lieu: { text: 'Chưa có dữ liệu', tone: 'bg-ochre/15 text-ochre' },
+  unverified_tier_c: { text: 'Mức C (chưa kiểm chứng)', tone: 'bg-ochre/15 text-ochre' },
+  grounded_tier_a_mock: { text: 'Đang dùng tạm [MOCK]', tone: 'bg-seal/12 text-seal' },
+};
+
+function AuthoringQueueSection({ state }: { state: ReturnType<typeof useAuthoringQueue> }) {
+  const [provFilter, setProvFilter] = useState<string>('dhhp_real');
+  const [search, setSearch] = useState<string>('');
+  const [limit, setLimit] = useState<number>(20);
+
+  const data = state.data;
+  const filtered = useMemo(() => {
+    const list = data?.items || [];
+    const q = search.trim().toLocaleLowerCase('vi-VN');
+    return list.filter((it: AuthoringQueueItem) => {
+      if (provFilter !== 'ALL' && it.provenance !== provFilter) return false;
+      if (!q) return true;
+      return `${it.question_id} ${it.category} ${it.question} ${it.needed_document}`
+        .toLocaleLowerCase('vi-VN')
+        .includes(q);
+    });
+  }, [data?.items, provFilter, search]);
+
+  return (
+    <section className="mt-10 pt-8 border-t border-border" aria-labelledby="queue-title" data-testid="section-authoring-queue">
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <div>
+          <p className="kicker">Thư viện hướng nhu cầu · Ưu tiên theo tần suất hỏi thật</p>
+          <h2 id="queue-title" className="font-serif text-2xl mt-0.5 flex items-center gap-2">
+            <ClipboardList className="w-5 h-5 text-seal" aria-hidden="true" />
+            Hàng chờ biên soạn căn cứ chính thức
+          </h2>
+          <p className="text-xs text-muted-foreground mt-1">
+            Tần suất chỉ đếm bài hỏi thật của sinh viên ĐH Hải Phòng (<code>dhhp_real</code>); câu trường khác và câu tự sinh tách riêng, không gộp vào nhu cầu ĐHHP.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn btn-outline btn-sm"
+          onClick={() => void state.refetch()}
+          disabled={state.isFetching}
+          data-testid="button-refresh-queue"
+        >
+          <RefreshCcw className={cn('w-3.5 h-3.5', state.isFetching && 'animate-spin')} /> Làm mới hàng chờ
+        </button>
+      </div>
+
+      {state.isLoading && <SkeletonLines rows={4} />}
+      {state.isError && !data && (
+        <ErrorPanel message={describeError(state.error)} onRetry={() => state.refetch()} retrying={state.isFetching} />
+      )}
+
+      {data && (
+        <div className="space-y-4">
+          <div className="grid sm:grid-cols-3 gap-px bg-border border border-border rounded-lg overflow-hidden">
+            <div className="bg-paper px-4 py-3">
+              <p className="kicker">Chưa có dữ liệu (ĐHHP thật)</p>
+              <p className="font-serif text-2xl mt-1 text-ochre" data-testid="text-queue-dhhp-ungrounded">
+                {data.dhhp_real_ungrounded_questions} câu · {data.dhhp_real_ungrounded_posts} bài hỏi
+              </p>
+            </div>
+            <div className="bg-paper px-4 py-3">
+              <p className="kicker">Chờ thay quy chế [MOCK] (ĐHHP thật)</p>
+              <p className="font-serif text-2xl mt-1 text-seal" data-testid="text-queue-dhhp-mock">
+                {data.dhhp_real_mock_only_questions} câu · {data.dhhp_real_mock_only_posts} bài hỏi
+              </p>
+            </div>
+            <div className="bg-paper px-4 py-3">
+              <p className="kicker">Câu hỏi mới phát sinh khi chạy</p>
+              <p className="font-serif text-2xl mt-1" data-testid="text-queue-runtime">
+                {data.runtime_live_questions} câu
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Lọc nguồn gốc câu hỏi">
+              {[
+                ['dhhp_real', 'Nhu cầu thật ĐHHP'],
+                ['runtime_live', 'Phát sinh trực tiếp'],
+                ['other_university_real', 'FAQ trường khác'],
+                ['synthetic', 'Tự sinh'],
+                ['ALL', 'Tất cả'],
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => { setProvFilter(key); setLimit(20); }}
+                  className={cn(
+                    'chip !py-1 !px-3 !text-xs',
+                    provFilter === key && '!border-seal !bg-seal/10 !text-seal font-medium',
+                  )}
+                  data-testid={`button-queue-filter-${key}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+              <input
+                type="search"
+                className="field pl-8 !py-1.5 !text-xs"
+                placeholder="Tìm câu hỏi hoặc văn bản cần bổ sung…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                aria-label="Tìm trong hàng chờ biên soạn"
+                data-testid="input-search-queue"
+              />
+            </div>
+          </div>
+
+          {filtered.length === 0 ? (
+            <EmptyPanel title="Không có mục nào trong bộ lọc này">
+              Chọn nhãn nguồn gốc khác hoặc xóa từ khóa tìm kiếm để xem các khoảng trống tri thức còn lại.
+            </EmptyPanel>
+          ) : (
+            <div className="paper overflow-hidden">
+              <ul className="divide-y divide-border" data-testid="list-authoring-queue">
+                {filtered.slice(0, limit).map((item) => {
+                  const st = QUEUE_STATUS_LABEL[item.status] || { text: item.status, tone: 'bg-muted text-muted-foreground' };
+                  return (
+                    <li key={item.question_id} className="px-4 py-3.5 space-y-1.5" data-testid={`queue-row-${item.question_id}`}>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-semibold text-seal">{item.question_id}</span>
+                          <span className="rounded bg-muted px-1.5 py-0.5 text-[.66rem] text-muted-foreground">{item.category}</span>
+                          <span className={cn('rounded px-1.5 py-0.5 text-[.64rem] font-mono font-medium', st.tone)}>{st.text}</span>
+                          <span className="rounded border border-border px-1.5 py-0.5 text-[.62rem] font-mono text-muted-foreground">
+                            {PROVENANCE_LABEL[item.provenance] || item.provenance}
+                          </span>
+                        </div>
+                        <span className="font-mono text-xs font-semibold" data-testid={`queue-freq-${item.question_id}`}>
+                          {item.provenance === 'dhhp_real'
+                            ? `${item.frequency} bài hỏi ĐHHP`
+                            : item.provenance === 'runtime_live'
+                              ? `${item.runtime_hits} lượt hỏi trực tiếp`
+                              : '0 bài ĐHHP (không tính nhu cầu)'}
+                          {item.provenance === 'dhhp_real' && item.runtime_hits > 0 ? ` (+${item.runtime_hits} trực tiếp)` : ''}
+                        </span>
+                      </div>
+                      <p className="text-sm font-medium leading-snug">{item.question}</p>
+                      <p className="text-xs text-muted-foreground">
+                        <b className="font-medium text-foreground/80">Văn bản cần bổ sung:</b> {item.needed_document}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+              {filtered.length > limit && (
+                <div className="px-4 py-2.5 border-t border-border bg-muted/30 flex items-center justify-between text-xs text-muted-foreground">
+                  <span>Đang hiển thị {limit}/{filtered.length} câu hỏi theo thứ tự tần suất giảm dần</span>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setLimit((n) => n + 30)}
+                    data-testid="button-queue-more"
+                  >
+                    Xem thêm
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
   );
 }

@@ -18,7 +18,7 @@ class Classifier:
     """Small, transparent classifier appropriate for an offline pilot."""
 
     _greetings = ("xin chao", "chao ban", "hello", "hi", "cam on")
-    _toxic = ("giết", "giet", "tu sat", "tự sát", "danh bom")
+    _toxic = ("giet", "tu sat", "danh bom")
 
     def classify(self, question: str) -> Intent:
         q = strip_accents(normalize(question)).lower()

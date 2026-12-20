@@ -23,15 +23,27 @@ class EvidenceFeatures:
     aliases: frozenset[tuple[str, str]]
 
 
+def _matched_reverse_aliases(tokens: list[str]) -> list[str]:
+    plain = [strip_accents(t) for t in tokens]
+    matched: list[str] = []
+    for abbr, exp_tuple in ACADEMIC_TOKEN_ALIASES.items():
+        exp_plain = [strip_accents(w) for w in exp_tuple]
+        k = len(exp_plain)
+        if k and any(plain[i:i + k] == exp_plain for i in range(len(plain) - k + 1)):
+            matched.append(abbr)
+    return matched
+
+
 def evidence_features(text: str, searcher_type: type[HybridSearcher]) -> EvidenceFeatures:
     tokens = accented_content_tokens(text, expand_aliases=False)
+    rev_aliases = _matched_reverse_aliases(tokens)
     aliases = set()
     for token in tokens:
         expansion = ACADEMIC_TOKEN_ALIASES.get(strip_accents(token))
         if expansion:
             aliases.update(searcher_type._phrase_index(list(expansion)))
     return EvidenceFeatures(
-        frozenset(searcher_type._index_forms(tokens)),
+        frozenset(searcher_type._index_forms(tokens + rev_aliases)),
         frozenset(searcher_type._phrase_index(tokens))
         | frozenset(searcher_type._phrase_index(searcher_type._raw_words(text))),
         frozenset(aliases),
@@ -69,6 +81,7 @@ def chunk_features(chunk: Chunk, searcher_type: type[HybridSearcher]) -> ChunkFe
     body = searcher_type._clause_body(chunk)
     evidence = searcher_type._evidence_text(chunk)
     tokens = accented_content_tokens(evidence, expand_aliases=False)
+    rev_aliases = _matched_reverse_aliases(tokens)
     content_pairs = frozenset(searcher_type._phrase_index(tokens))
     alias_pairs = set()
     for token in tokens:
@@ -88,7 +101,7 @@ def chunk_features(chunk: Chunk, searcher_type: type[HybridSearcher]) -> ChunkFe
             f"{chunk.version} {chunk.reg_title} {chunk.art_heading}",
         ))),
         normalized_text=" ".join(content_tokens(chunk.text)),
-        evidence_words=frozenset(searcher_type._index_forms(tokens)),
+        evidence_words=frozenset(searcher_type._index_forms(tokens + rev_aliases)),
         evidence_pairs=content_pairs | frozenset(searcher_type._phrase_index(searcher_type._raw_words(evidence))),
         alias_pairs=frozenset(alias_pairs),
         ranking_pairs=ranking_pairs,

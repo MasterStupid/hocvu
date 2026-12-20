@@ -1,4 +1,4 @@
-"""Private, verified backups and explicit, empty-target-only storage imports."""
+"""Private, verified backups (with streaming Zip-Bomb protection) and empty-target-only storage imports."""
 from __future__ import annotations
 
 from contextlib import closing
@@ -19,7 +19,7 @@ from .blob_storage import BlobStorage, safe_relative_path
 from .documents import DocumentRepository
 from .persistent_db import StorageUnavailable, connect_database
 from .persistent_documents import DocumentState, repository_files
-from .settings import ROOT
+from .settings import DATA, ROOT
 
 
 TURN_COLUMNS = (
@@ -27,7 +27,41 @@ TURN_COLUMNS = (
     "context_question", "context_root", "refused", "references_json", "card_json",
     "confidence", "refusal_reason",
 )
-HISTORY_TABLES = ("turns", "session_owners", "closed_sessions")
+RUNTIME_QUEUE_COLUMNS = (
+    "norm_key", "sanitized_question", "matched_question_id", "category",
+    "status", "needed_document", "runtime_hits", "first_asked_at", "last_asked_at",
+)
+REQUIRED_HISTORY_TABLES = ("turns", "session_owners", "closed_sessions")
+OPTIONAL_HISTORY_TABLES = ("runtime_authoring_queue",)
+HISTORY_TABLES = (*REQUIRED_HISTORY_TABLES, *OPTIONAL_HISTORY_TABLES)
+
+MAX_BACKUP_ENTRIES = 50_000
+MAX_BACKUP_SINGLE_FILE_BYTES = 128 * 1024 * 1024
+MAX_BACKUP_TOTAL_UNCOMPRESSED_BYTES = 512 * 1024 * 1024
+MAX_CACHED_BACKUPS = 15
+
+
+def default_backup_dir() -> Path:
+    """Prefer HV_DATA_DIR/backups on external volume mounts; retain legacy local path otherwise."""
+    if DATA != (ROOT / "data").resolve():
+        return DATA / "backups"
+    return ROOT / "generated-artifacts" / "backups"
+
+
+def _prune_old_backups(output_dir: Path, *, keep: int = MAX_CACHED_BACKUPS) -> None:
+    try:
+        backups = sorted(
+            (p for p in output_dir.glob("hocvu-*.zip") if p.is_file() and not p.is_symlink()),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        for stale in backups[keep:]:
+            try:
+                stale.unlink()
+            except OSError:
+                pass
+    except OSError:
+        pass
 
 
 def _json(value):
@@ -39,6 +73,14 @@ def _digest(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
+def _table_order_column(table: str) -> str:
+    if table == "turns":
+        return "id"
+    if table == "runtime_authoring_queue":
+        return "norm_key"
+    return "session_id"
+
+
 def _sqlite_history(path):
     history = {table: [] for table in HISTORY_TABLES}
     if not path.exists():
@@ -48,7 +90,7 @@ def _sqlite_history(path):
         tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         for table in HISTORY_TABLES:
             if table in tables:
-                order = "id" if table == "turns" else "session_id"
+                order = _table_order_column(table)
                 history[table] = [dict(row) for row in connection.execute(f"SELECT * FROM {table} ORDER BY {order}")]
     # Legacy columns are absent, not invented evidence or inferred ownership.
     for row in history["turns"]:
@@ -64,7 +106,7 @@ def _postgres_history():
         history = {}
         with connection.cursor(row_factory=dict_row) as cursor:
             for table in HISTORY_TABLES:
-                order = "id" if table == "turns" else "session_id"
+                order = _table_order_column(table)
                 cursor.execute(f"SELECT * FROM hv_{table} ORDER BY {order}")
                 history[table] = cursor.fetchall()
     return history
@@ -83,7 +125,7 @@ def _finish_backup(repository, history, directory, sqlite_snapshot=None, output_
         "source_digest": hashlib.sha256(_json(source).encode()).hexdigest(),
         "files": hashes,
     }
-    output_dir = Path(output_dir) if output_dir else ROOT / "generated-artifacts" / "backups"
+    output_dir = Path(output_dir) if output_dir else default_backup_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     destination = output_dir / f"hocvu-{stamp}-{uuid.uuid4().hex[:8]}.zip"
@@ -101,12 +143,15 @@ def _finish_backup(repository, history, directory, sqlite_snapshot=None, output_
     if repository.list() != entries or any(_digest(path) != hashes[name] for name, path in files.items()):
         raise StorageUnavailable("Tài liệu thay đổi khi sao lưu. Hãy tạm dừng tải lên/xóa và thử lại.")
     descriptor = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-    with os.fdopen(descriptor, "wb") as target, temporary.open("rb") as source:
-        shutil.copyfileobj(source, target)
+    with os.fdopen(descriptor, "wb") as target, temporary.open("rb") as src_stream:
+        shutil.copyfileobj(src_stream, target)
+    _prune_old_backups(output_dir)
     return {
         "path": str(destination), "documents": len(entries),
         "turns": len(history["turns"]), "owners": len(history["session_owners"]),
-        "closed_sessions": len(history["closed_sessions"]), "source_digest": info["source_digest"],
+        "closed_sessions": len(history["closed_sessions"]),
+        "authoring_gaps": len(history.get("runtime_authoring_queue", [])),
+        "source_digest": info["source_digest"],
     }
 
 
@@ -133,32 +178,79 @@ def backup_persistent(repository, *, output_dir=None):
         return result
 
 
+class _ZipByteBudget:
+    """Count actual decompressed bytes across the entire archive to defeat forged-header Zip-Bombs."""
+
+    def __init__(self, max_total: int = MAX_BACKUP_TOTAL_UNCOMPRESSED_BYTES, max_single: int = MAX_BACKUP_SINGLE_FILE_BYTES):
+        self.max_total = max_total
+        self.max_single = max_single
+        self.total = 0
+
+    def read_bytes(self, archive: zipfile.ZipFile, member: str, *, max_bytes: int | None = None) -> bytes:
+        single_cap = min(self.max_single, max_bytes) if max_bytes is not None else self.max_single
+        chunks: list[bytes] = []
+        seen = 0
+        with archive.open(member) as stream:
+            while True:
+                buf = stream.read(65536)
+                if not buf:
+                    break
+                seen += len(buf)
+                self.total += len(buf)
+                if seen > single_cap or self.total > self.max_total:
+                    raise StorageUnavailable("Bản sao lưu vượt giới hạn dung lượng giải nén an toàn.")
+                chunks.append(buf)
+        return b"".join(chunks)
+
+    def copy_to_path(self, archive: zipfile.ZipFile, member: str, destination: Path) -> None:
+        seen = 0
+        with archive.open(member) as stream, destination.open("wb") as out:
+            while True:
+                buf = stream.read(65536)
+                if not buf:
+                    break
+                seen += len(buf)
+                self.total += len(buf)
+                if seen > self.max_single or self.total > self.max_total:
+                    raise StorageUnavailable("Bản sao lưu vượt giới hạn dung lượng giải nén an toàn.")
+                out.write(buf)
+
+
 def _read_backup(path, directory):
+    budget = _ZipByteBudget()
     with zipfile.ZipFile(path) as archive:
-        if len(archive.infolist()) > 50000 or any(item.file_size > 128 * 1024 * 1024 for item in archive.infolist()):
+        infos = archive.infolist()
+        if (
+            len(infos) > MAX_BACKUP_ENTRIES
+            or any(item.file_size > MAX_BACKUP_SINGLE_FILE_BYTES for item in infos)
+            or sum(item.file_size for item in infos) > MAX_BACKUP_TOTAL_UNCOMPRESSED_BYTES
+        ):
             raise StorageUnavailable("Bản sao lưu vượt giới hạn an toàn.")
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise StorageUnavailable("Bản sao lưu có tên tệp trùng nhau.")
         for name in names:
             safe_relative_path(name)
-        info = json.loads(archive.read("backup-info.json"))
+        info = json.loads(budget.read_bytes(archive, "backup-info.json", max_bytes=16 * 1024 * 1024))
         if info.get("format") != "hocvu-backup-v1":
             raise StorageUnavailable("Định dạng bản sao lưu không được hỗ trợ.")
-        entries = json.loads(archive.read("documents/manifest.json"))
-        history = json.loads(archive.read("history.json"))
-        if not isinstance(entries, list) or set(history) != set(HISTORY_TABLES):
+        entries = json.loads(budget.read_bytes(archive, "documents/manifest.json", max_bytes=16 * 1024 * 1024))
+        history = json.loads(budget.read_bytes(archive, "history.json", max_bytes=64 * 1024 * 1024))
+        if (
+            not isinstance(entries, list)
+            or not isinstance(history, dict)
+            or not (set(REQUIRED_HISTORY_TABLES) <= set(history) <= set(HISTORY_TABLES))
+        ):
             raise StorageUnavailable("Danh mục hoặc lịch sử sao lưu không hợp lệ.")
         repository = DocumentRepository(Path(directory) / "documents")
         files = repository_files(repository, entries)
         if set(files) != set(info["files"]):
             raise StorageUnavailable("Danh mục không khớp danh sách tệp sao lưu.")
         for name in files:
-            path = repository.root / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with archive.open("documents/" + name) as source, path.open("wb") as destination:
-                shutil.copyfileobj(source, destination)
-            if _digest(path) != info["files"][name]:
+            target_path = repository.root / name
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            budget.copy_to_path(archive, "documents/" + name, target_path)
+            if _digest(target_path) != info["files"][name]:
                 raise StorageUnavailable("Bản sao lưu không khớp mã kiểm tra.")
         source = {"manifest": entries, "history": history, "files": info["files"]}
         if hashlib.sha256(_json(source).encode()).hexdigest() != info["source_digest"]:
@@ -167,11 +259,7 @@ def _read_backup(path, directory):
 
 
 def import_backup(path, *, apply=False, confirmed=False, blobs=None, state=None):
-    """Import data only; production schema is exclusively managed by Publish.
-
-    The operator runs this in development. The first Publish can initialize
-    production from the verified development data through Replit's own UI.
-    """
+    """Import data only; production schema is exclusively managed by Publish."""
     if os.environ.get("REPLIT_DEPLOYMENT") == "1":
         raise StorageUnavailable("Chuyển dữ liệu chỉ chạy trong development; dùng luồng Publish cho production.")
     if apply and not confirmed:
@@ -211,11 +299,9 @@ def import_backup(path, *, apply=False, confirmed=False, blobs=None, state=None)
                 for name in repository_files(repository, entries)
             }
             with connect_database() as connection:
-                # Recheck under table locks after object uploads. A concurrent
-                # history writer must not turn an empty-target import into a merge.
                 connection.execute("""
                     LOCK TABLE hv_document_state, hv_turns, hv_session_owners,
-                        hv_closed_sessions, hv_storage_imports IN EXCLUSIVE MODE
+                        hv_closed_sessions, hv_runtime_authoring_queue, hv_storage_imports IN EXCLUSIVE MODE
                 """)
                 occupied = connection.execute("""
                     SELECT EXISTS(SELECT 1 FROM hv_document_state)
@@ -237,6 +323,12 @@ def import_backup(path, *, apply=False, confirmed=False, blobs=None, state=None)
                     )
                 for row in history["closed_sessions"]:
                     connection.execute("INSERT INTO hv_closed_sessions (session_id) VALUES (%s)", (row["session_id"],))
+                for row in history.get("runtime_authoring_queue", []):
+                    connection.execute(
+                        f"INSERT INTO hv_runtime_authoring_queue ({','.join(RUNTIME_QUEUE_COLUMNS)}) "
+                        f"VALUES ({','.join(['%s'] * len(RUNTIME_QUEUE_COLUMNS))})",
+                        tuple(row.get(col, 1 if col == "runtime_hits" else "") for col in RUNTIME_QUEUE_COLUMNS),
+                    )
                 connection.execute("""
                     SELECT setval(pg_get_serial_sequence('hv_turns', 'id'),
                         COALESCE((SELECT MAX(id) FROM hv_turns), 1),

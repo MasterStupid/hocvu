@@ -3,10 +3,9 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import hashlib
+import os
 from pathlib import Path
 import tempfile
-
-from psycopg.types.json import Jsonb
 
 from .blob_storage import BlobStorage, safe_relative_path
 from .documents import DocumentRepository
@@ -14,18 +13,44 @@ from .persistent_db import StorageUnavailable, connect_database
 
 
 class DocumentState:
-    def snapshot(self, *, initialized=True):
+    def initialize_empty(self, *, confirmed=False, blobs=None):
+        """Explicit dev-only setup, never an import or overwrite of existing data."""
+        if os.environ.get("REPLIT_DEPLOYMENT") == "1":
+            raise StorageUnavailable("Chỉ khởi tạo kho trong development, không trong bản publish.")
+        if not confirmed:
+            raise StorageUnavailable("Khởi tạo kho trống cần --confirm; không chuyển dữ liệu local.")
+        (blobs or BlobStorage()).check()
+        with self.writer(), connect_database() as connection:
+            result = connection.execute("""
+                INSERT INTO hv_document_state (id, revision, manifest, objects)
+                VALUES (1, 1, '[]'::jsonb, '{}'::jsonb)
+                ON CONFLICT (id) DO NOTHING
+            """)
+            return {"initialized": bool(result.rowcount), "environment": "development"}
+
+    @staticmethod
+    def _read(sql):
+        from psycopg.errors import UndefinedTable
         with connect_database() as connection:
-            row = connection.execute("SELECT revision, manifest, objects FROM hv_document_state WHERE id = 1").fetchone()
+            try:
+                return connection.execute(sql).fetchone()
+            except UndefinedTable:
+                # A database without the schema is a setup step, not a crash.
+                raise StorageUnavailable(
+                    "Thiếu bảng PostgreSQL. Áp dụng schema development (python manage.py init-storage-schema) "
+                    "và publish; không dùng lưu trữ cục bộ thay thế."
+                ) from None
+
+    def snapshot(self, *, initialized=True):
+        row = self._read("SELECT revision, manifest, objects FROM hv_document_state WHERE id = 1")
         if row is None:
             if initialized:
-                raise StorageUnavailable("Chưa chuyển dữ liệu. Chạy migrate-storage trước khi bật HV_STORAGE_BACKEND=replit.")
+                raise StorageUnavailable("Chưa khởi tạo kho. Chạy init-empty-storage --confirm cho kho mới hoặc migrate-storage khi chủ động chuyển dữ liệu.")
             return 0, [], {}
         return row
 
     def revision(self):
-        with connect_database() as connection:
-            row = connection.execute("SELECT revision FROM hv_document_state WHERE id = 1").fetchone()
+        row = self._read("SELECT revision FROM hv_document_state WHERE id = 1")
         if row is None:
             raise StorageUnavailable("Chưa chuyển dữ liệu sang kho bền vững.")
         return row[0]
@@ -34,17 +59,26 @@ class DocumentState:
     def writer(self):
         # Session-level lock: serialize cache staging + remote commits without
         # keeping a PostgreSQL transaction open around extraction/model work.
+        import psycopg
+
         connection = connect_database()
         connection.autocommit = True
         try:
-            connection.execute("SET lock_timeout = '10s'")
-            connection.execute("SELECT pg_advisory_lock(hashtextextended('hocvu-documents', 0))")
+            try:
+                connection.execute("SET lock_timeout = '10s'")
+                connection.execute("SELECT pg_advisory_lock(hashtextextended('hocvu-documents', 0))")
+            except psycopg.Error:
+                raise StorageUnavailable(
+                    "Kho tài liệu đang bận xử lý tác vụ khác; hãy thử lại sau ít giây."
+                ) from None
             yield
         finally:
             # Closing releases the advisory lock even after cancellation/error.
             connection.close()
 
     def commit(self, revision, entries, objects):
+        from psycopg.types.json import Jsonb
+
         with connect_database() as connection:
             result = connection.execute("""
                 INSERT INTO hv_document_state (id, revision, manifest, objects)

@@ -12,8 +12,8 @@ from .models import Chunk, RankedChunk
 from .index_storage import atomic_write, index_write_lock
 from .index_version import index_fingerprint
 from .nlp import accent_key, accented_content_tokens, content_tokens, has_diacritics, normalize, strip_accents
-from .retrieval_features import ChunkFeatures, chunk_features
-from .question_focus import causal_consequence, causal_focus, facet_supported, question_focus, reward_amount
+from .retrieval_features import ChunkFeatures, _matched_reverse_aliases, chunk_features
+from .question_focus import causal_consequence, causal_focus, facet_supported, question_focus, reward_amount, tuition_amount_supported
 from .semantic import SemanticEncoder
 from .settings import MODELS
 
@@ -45,7 +45,11 @@ class HybridSearcher:
         self.chunks = chunks
         # The splitter prepends the heading to every clause; index it once so
         # heading words are not counted twice on top of the heading boost.
-        token_lists = [accented_content_tokens(f"{chunk.version} {chunk.reg_title} {chunk.art_heading} {self._clause_body(chunk)}") for chunk in chunks]
+        token_lists = [
+            toks + _matched_reverse_aliases(toks)
+            for chunk in chunks
+            for toks in [accented_content_tokens(f"{chunk.version} {chunk.reg_title} {chunk.art_heading} {self._clause_body(chunk)}")]
+        ]
         # Each indexed word is counted under two forms: unaccented, for a
         # query typed without diacritics, and accent-sensitive, so that a
         # query typed with diacritics is not credited with (or diluted by)
@@ -430,8 +434,9 @@ class HybridSearcher:
     _generic_institutional_words = (
         "đại", "học", "trường", "sinh", "viên", "quy", "định", "văn", "bản",
         "tổ", "chức", "có", "cơ", "sở", "số", "yêu", "cầu", "bộ", "làm", "vào", "ở",
+        "đào", "tạo", "thủ", "tục",
     )
-    _conversational_words = ("em", "mình", "gặp", "xin", "ạ", "dạ")
+    _conversational_words = ("em", "mình", "gặp", "xin", "ạ", "dạ", "muốn", "gồm")
     _non_specific_accented = frozenset(map(accent_key, _generic_institutional_words + _conversational_words))
     _non_specific_ascii = frozenset(map(strip_accents, _generic_institutional_words + _conversational_words))
 
@@ -482,15 +487,21 @@ class HybridSearcher:
         while words and cls._query_form(words[-1]) in polite:
             words.pop()
         forms = [cls._query_form(word) for word in words]
-        for ending in (("như", "thế", "nào"), ("thế", "nào"), ("ra", "sao"), ("như", "nào")):
+        for ending in (
+            ("như", "thế", "nào"), ("thế", "nào"), ("ra", "sao"), ("như", "nào"),
+            ("là", "gì"), ("là", "bao", "nhiêu"),
+        ):
             if len(words) <= len(ending):
                 continue
             if not all(form in cls._term_forms(marker) for form, marker in zip(forms[-len(ending):], ending)):
                 continue
             topic = words[:-len(ending)]
+            # Strip leading temporal scope modifiers ("Năm 2024, TOEIC tối thiểu là bao nhiêu?").
+            if len(topic) > 2 and cls._query_form(topic[0]) in cls._term_forms("năm") and re.fullmatch(r"20\d{2}", topic[1]):
+                topic = topic[2:]
             # These introduce a request for rules/information, rather than
             # naming the requested subject ("Chính sách học phí ...").
-            for prefix in (("chính", "sách"), ("quy", "định"), ("thông", "tin")):
+            for prefix in (("chính", "sách"), ("quy", "định"), ("thông", "tin"), ("thủ", "tục"), ("mức",), ("muốn",), ("xin",)):
                 if all(cls._query_form(word) in cls._term_forms(marker) for word, marker in zip(topic, prefix)) and len(topic) > len(prefix):
                     topic = topic[len(prefix):]
                     break
@@ -500,6 +511,190 @@ class HybridSearcher:
                     return " ".join(topic[:index])
             return " ".join(topic)
         return ""
+
+    @classmethod
+    def _off_topic_guard_violated(cls, original_query: str, hit: RankedChunk) -> bool:
+        """Answer-relevance gate: verify the candidate passage actually answers the question's focus,
+        interrogated unit/dimension, intact domain concepts, and target cohort rather than bag-of-words overlap.
+        """
+        raw_cased = normalize(original_query)
+        raw_norm = raw_cased.lower()
+        q_ascii = strip_accents(raw_norm)
+        features = cls._chunk_features(hit.chunk)
+        body_lower = features.body_lower
+        body_ascii = features.body_ascii
+
+        # 0. Explicit single-year scope: a regulation effective only in 2026 cannot answer an explicit 2024 query
+        years = set(re.findall(r"\b(20\d{2})\b", raw_norm))
+        if len(years) == 1:
+            year = next(iter(years))
+            if year not in body_lower and hit.chunk.version != year:
+                vf_year = (hit.chunk.valid_from or "")[:4]
+                vu_year = (hit.chunk.valid_until or "9999")[:4]
+                if (vf_year and year < vf_year) or (vu_year and year > vu_year):
+                    return True
+
+        # 1. Subjective advisory asks ("Nên học/chọn...", "có nên đăng ký không?")
+        if re.search(r"\bnên\s+(?:học|chọn|thi|đổi|đăng\s+ký)\b", raw_norm) or re.search(
+            r"\bcó\s+nên\b", raw_norm
+        ):
+            if not re.search(r"\b(?:nên|khuyến\s+nghị)\b", body_lower):
+                return True
+
+        # 2. Named-major curriculum/quality review or major offering/discontinuation
+        if not re.search(r"\b(?:song\s+ngành|chuyển\s+ngành|hai\s+ngành)\b", raw_norm):
+            if re.search(
+                r"\b(?:các\s+)?ngành\b.+?\b(?:học\s+(?:như\s+thế\s+nào|thế\s+nào|những\s+gì|có\s+khó\s+không|có\s+ổn\s+không|trực\s+tiếp)|cơ\s+hội\s+việc\s+làm|chất\s+lượng\s+giảng\s+dạy)",
+                raw_norm,
+            ):
+                if not re.search(r"\b(?:chương\s+trình\s+đào\s+tạo\s+ngành|cơ\s+hội\s+việc\s+làm|môn\s+học\s+chuyên\s+ngành)\b", body_lower):
+                    return True
+            if re.search(r"\btrường\s+có\s+(?:bỏ|mở|tuyển\s+sinh|đào\s+tạo)\s+(?:chương\s+trình\s+)?ngành\b", raw_norm):
+                if not re.search(r"\b(?:bỏ\s+ngành|mở\s+ngành|ngừng\s+tuyển\s+sinh|danh\s+mục\s+ngành)\b", body_lower):
+                    return True
+
+        # 3. Idiomatic compound terms must occur as intact adjacent bigrams, never split across unrelated clauses
+        for w1, w2 in (
+            ("điểm", "chuẩn"), ("xét", "tuyển"), ("lịch", "thi"), ("thi", "lại"),
+            ("mở", "lớp"), ("nước", "ngoài"), ("hủy", "đăng"), ("hoàn", "lại"),
+            ("bảng", "điểm"), ("vùng", "tuyển"), ("sớm", "hơn"), ("điểm", "cũ"),
+            ("trùng", "nhau"), ("hết", "hạn"), ("thực", "tập"), ("phụ", "thu"),
+        ):
+            w1_a, w2_a = strip_accents(w1), strip_accents(w2)
+            if re.search(rf"\b{w1}\s+{w2}\b", raw_norm) or (
+                not has_diacritics(raw_norm) and re.search(rf"\b{w1_a}\s+{w2_a}\b", q_ascii)
+            ):
+                req_pairs = {
+                    (left, right)
+                    for left in cls._term_forms(w1)
+                    for right in cls._term_forms(w2)
+                }
+                if not (req_pairs & features.evidence_pairs):
+                    return True
+
+        # "chuyên ngành" (when not "không chuyên") must match as an intact bigram, not "không chuyên ... ngành"
+        if re.search(r"(?<!không\s)\bchuyên\s+ngành\b", raw_norm):
+            if "chuyên ngành" not in body_lower:
+                return True
+
+        # 4. Specific admission/external/course/weekend/reissue/tampering qualifiers must be present when explicitly asked
+        for phrase in (
+            "sửa điểm", "cấp lại", "học bạ", "thi năng khiếu", "luyện thi", "ôn thi", "ôn tập", "gần trường",
+            "trường đại học khác", "trường khác", "công nghệ số", "tin học cơ sở",
+            "ở hải phòng", "có làm việc", "thứ bảy", "chủ nhật", "điểm thành phần",
+            "hiện tại", "học kỳ 1 hay học kỳ 2",
+        ):
+            if re.search(rf"\b{re.escape(phrase)}\b", raw_norm) and phrase not in body_lower:
+                return True
+
+        # 5. Financial / fee answer-dimension check: a question explicitly asking about tuition/fees/refunds
+        # cannot be answered by a non-financial clause that mentions no fee/monetary policy at all.
+        if re.search(r"\b(?:học\s+phí|lệ\s+phí|phụ\s+thu|hoàn\s+tiền|hoàn\s+lại\s+tiền|miễn\s+đóng\s+tiền)\b", raw_norm):
+            if not re.search(
+                r"\b(?:học\s+phí|lệ\s+phí|phụ\s+phí|phụ\s+thu|kinh\s+phí|tiền|đồng|vnđ|miễn|giảm|hoàn)\b",
+                body_lower,
+            ):
+                return True
+
+        # 6. Counted-unit answer-type check ("bao nhiêu người / nguyện vọng / đợt / kỹ năng"):
+        # the passage must quantify or address the interrogated unit, not an unrelated quantity.
+        for unit_pat, body_unit_pat in (
+            (r"\b(?:bao\s+nhiêu|mấy)\s+(?:người|sinh\s+viên|bạn|học\s+viên)\b", r"\b\d+\s*(?:sinh\s+viên|người|học\s+viên)\b"),
+            (r"\b(?:bao\s+nhiêu|mấy)\s+nguyện\s+vọng\b", r"\bnguyện\s+vọng\b"),
+            (r"\bnợ\s+(?:bao\s+nhiêu|mấy|quá\s+\d+)\s+(?:tín\s+chỉ|học\s+phần|môn)\b", r"\bnợ\b"),
+        ):
+            if re.search(unit_pat, raw_norm) and not re.search(body_unit_pat, body_lower):
+                return True
+
+        # 7. Target cohort / program / named-major check:
+        # "Sinh viên sư phạm / liên thông / tại chức..." must not borrow rules for "hộ nghèo" or general cohorts.
+        for cohort in ("sư phạm", "liên thông", "vừa làm vừa học", "tại chức", "cao đẳng", "thạc sĩ", "văn bằng 2"):
+            if re.search(rf"\b{re.escape(cohort)}\b", raw_norm):
+                cohort_pat = r"\b(?:văn\s+bằng\s+2|văn\s+bằng\s+thứ\s+hai)\b" if cohort == "văn bằng 2" else rf"\b{re.escape(cohort)}\b"
+                if not re.search(cohort_pat, body_lower):
+                    return True
+
+        # 8. Post-"nhưng ... thì" contrastive interrogated-action check:
+        # In "Đã X rồi nhưng Y thì [HỎI]?", background premise X must not mask an unsupported action in [HỎI].
+        contrast_m = re.search(r"\bnhưng\b.+?\bthì\s+(.+)$", raw_norm)
+        if contrast_m:
+            asked_clause = contrast_m.group(1)
+            asked_clause_clean = re.sub(
+                r"\b(?:làm\s+thế\s+nào|như\s+thế\s+nào|thế\s+nào|ra\s+sao|có\s+được\s+không|được\s+không|hay\s+không|không)\b",
+                " ",
+                asked_clause,
+            )
+            asked_specific = [
+                cls._query_form(term) for term in accented_content_tokens(asked_clause_clean)
+                if not cls._is_non_specific(term) and not term.isdigit()
+            ]
+            if asked_specific:
+                sup, anc = cls._evidence_support(asked_clause_clean, hit.chunk)
+                if len(set(asked_specific) & sup) / len(set(asked_specific)) < 0.5 or not (set(asked_specific) & anc):
+                    return True
+
+        # 9. How-a-course-is-studied vs registration-only mismatch ("Học kỳ phụ học như thế nào")
+        if re.search(r"\bhọc\s+kỳ\s+phụ\b.*\bhọc\s+(?:như\s+thế\s+nào|thế\s+nào)\b", raw_norm) and "đăng ký" not in raw_norm:
+            if not re.search(r"\b(?:hình\s+thức\s+học|tổ\s+chức\s+giảng\s+dạy|số\s+tuần\s+học)\b", body_lower):
+                return True
+
+        # 10. Alphanumeric/acronym credential & program codes (general uppercase acronyms + known lowercase codes)
+        acronym_synonyms = {
+            "clc": r"\b(?:clc|chất\s+lượng\s+cao)\b",
+            "gdtx": r"\b(?:gdtx|giáo\s+dục\s+thường\s+xuyên)\b",
+            "hsa": r"\b(?:hsa|đánh\s+giá\s+năng\s+lực)\b",
+            "tsa": r"\b(?:tsa|đánh\s+giá\s+tư\s+duy)\b",
+            "b1": r"\b(?:b1|bậc\s+3)\b",
+            "b2": r"\b(?:b2|bậc\s+4)\b",
+            "c1": r"\b(?:c1|bậc\s+5)\b",
+            "c2": r"\b(?:c2|bậc\s+6)\b",
+            "gpa": r"\b(?:gpa|điểm\s+trung\s+bình|thang\s+điểm\s+4)\b",
+            "drl": r"\b(?:đrl|điểm\s+rèn\s+luyện)\b",
+            "đrl": r"\b(?:đrl|điểm\s+rèn\s+luyện)\b",
+            "hbkkht": r"\b(?:hbkkht|học\s+bổng\s+khuyến\s+khích)\b",
+            "ktx": r"\b(?:ktx|ký\s+túc\s+xá)\b",
+            "cntt": r"\b(?:cntt|công\s+nghệ\s+thông\s+tin)\b",
+            "gdqp": r"\b(?:gdqp|giáo\s+dục\s+quốc\s+phòng)\b",
+            "gdtc": r"\b(?:gdtc|giáo\s+dục\s+thể\s+chất)\b",
+            "cccd": r"\b(?:cccd|căn\s+cước)\b",
+            "hpu": r"\b(?:hpu|đại\s+học\s+hải\s+phòng)\b",
+            "dhhp": r"\b(?:đhhp|hpu|đại\s+học\s+hải\s+phòng)\b",
+            "đhhp": r"\b(?:đhhp|hpu|đại\s+học\s+hải\s+phòng)\b",
+        }
+        explicit_codes = set(re.findall(r"\b(?:hsk\d*|icdl|ic3|aptis|pte|jlpt|topik|toefl|sat|b2|c1|c2|gdtx|hsa|tsa|clc)\b", raw_norm))
+        # Also detect any uppercase Latin credential/code token (e.g. ICDL, APTIS, PTE) in single-sentence queries.
+        # Multi-question inputs ("...? ...?") may ground each sentence from a complementary clause of the regulation.
+        multi_question = raw_cased.count("?") >= 2
+        if not raw_cased.isupper() and not multi_question:
+            for tok in re.findall(r"\b[A-ZĐ][A-Z0-9Đ]{2,}\b", raw_cased):
+                low_tok = tok.lower()
+                if low_tok not in {"pdf", "otp", "sms", "atm", "ubnd"}:
+                    explicit_codes.add(low_tok)
+        for code in explicit_codes:
+            pat = acronym_synonyms.get(code, rf"\b{re.escape(code)}\b")
+            if not re.search(pat, body_lower) and not re.search(pat, body_ascii):
+                return True
+
+        # 11. Purpose-restriction asks ("chỉ để ngủ trưa có được không", "có được ... để dạy tiểu học ... không")
+        if re.search(r"\bcó\b", raw_norm):
+            purpose_match = re.search(r"\b(?:chỉ\s+)?để\s+(.+?)\s+(?:(?:có\s+)?được\s+)?không\b", raw_norm)
+            if purpose_match:
+                purpose = purpose_match.group(1)
+                purpose_ordered = [
+                    cls._query_form(term) for term in accented_content_tokens(purpose)
+                    if not cls._is_non_specific(term)
+                ]
+                if purpose_ordered:
+                    purpose_supported, purpose_anchored = cls._evidence_support(purpose, hit.chunk)
+                    if purpose_ordered[0] not in purpose_supported or not (set(purpose_ordered) & purpose_anchored):
+                        return True
+
+        # 12. Accented venue/target-change permission ("có đổi sang địa điểm thực tập khác được không")
+        if re.search(r"\bcó\s+(?:đổi|chuyển)\s+sang\b.+?\bđược\s+không\b", raw_norm):
+            if not re.search(r"\b(?:đổi|chuyển|thay\s+đổi)\b", body_lower):
+                return True
+
+        return False
 
     @classmethod
     def has_specific_evidence(cls, query: str, hits: list[RankedChunk]) -> bool:
@@ -538,15 +733,22 @@ class HybridSearcher:
                     # abbreviation support rather than testing it alone.
                     groups.append((text, {ordered_specific[0]}, 1.0, False))
         for hit in hits:
+            if cls._off_topic_guard_violated(original_query, hit):
+                continue
             body = cls._chunk_features(hit.chunk).body_ascii
             duration_evidence = requested.duration and bool(re.search(r"\bthoi (?:han|gian)\b", body))
             if not facet_supported(requested.kind, body) and not duration_evidence:
                 continue
+            if requested.kind == "monetary_amount":
+                query_ascii = strip_accents(normalize(query)).lower()
+                if "hoc phi" in query_ascii and not re.search(r"\b(?:tro cap|hoc bong|sinh hoat)\b", query_ascii):
+                    if not tuition_amount_supported(body):
+                        continue
             if requested.kind == "conditions":
                 category = re.search(r"\b(?:loại|loai)\s+(\w+)", query)
                 if category and cls._query_form(category[1]) not in cls._supported_terms(query, hit.chunk):
                     continue
-            if requested.kind in {"timing", "payment_time", "trigger", "actor", "amount", "conditions"}:
+            if requested.kind in {"timing", "payment_time", "trigger", "actor", "amount", "monetary_amount", "conditions"}:
                 terms = {cls._query_form(term) for term in accented_content_tokens(query)
                          if not cls._is_non_specific(term) and not term.isdigit()}
                 if requested.kind == "trigger":
@@ -625,10 +827,22 @@ class HybridSearcher:
             return True
         if not ref_date:
             return True
+        if not isinstance(ref_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", ref_date):
+            return False
         try:
-            at = datetime.strptime(ref_date, "%Y-%m-%d").date()
-            start = datetime.strptime(chunk.valid_from, "%Y-%m-%d").date() if chunk.valid_from else date.min
-            end = datetime.strptime(chunk.valid_until, "%Y-%m-%d").date() if chunk.valid_until else date.max
+            at = date.fromisoformat(ref_date)
+            if chunk.valid_from:
+                if not isinstance(chunk.valid_from, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", chunk.valid_from):
+                    return False
+                start = date.fromisoformat(chunk.valid_from)
+            else:
+                start = date.min
+            if chunk.valid_until:
+                if not isinstance(chunk.valid_until, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", chunk.valid_until):
+                    return False
+                end = date.fromisoformat(chunk.valid_until)
+            else:
+                end = date.max
             return start <= at <= end
         except (ValueError, TypeError):
             # Invalid metadata must never make a document appear valid.

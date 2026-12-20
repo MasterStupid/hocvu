@@ -367,15 +367,27 @@ class Generator:
         ) for hit in selected]
         absent = re.search(r"\b(?:nghỉ|vắng mặt|bỏ học)\s+(\d+(?:[.,]\d+)?)\s+(tiết|buổi)\b", question, re.IGNORECASE)
         stated_absence = f"Việc nghỉ {absent.group(1)} {absent.group(2)}" if absent else "Việc nghỉ học"
-        parts = [f"{stated_absence} có thể ảnh hưởng đến tiêu chí ý thức học tập và chuyên cần khi chấm điểm rèn luyện; tiêu chí này tối đa 30 điểm."]
+        max_pts = re.search(r"\btối\s*đa\s*(\d+(?:[.,]\d+)?)\s*điểm\b", training.chunk.text, re.IGNORECASE)
+        if max_pts:
+            parts = [f"{stated_absence} có thể ảnh hưởng đến tiêu chí ý thức học tập và chuyên cần khi chấm điểm rèn luyện; tiêu chí này tối đa {max_pts.group(1)} điểm."]
+        else:
+            parts = [f"{stated_absence} có thể ảnh hưởng đến tiêu chí ý thức học tập và chuyên cần khi chấm điểm rèn luyện ({training.chunk.text.splitlines()[-1].strip()})."]
         if course_score:
-            parts.append("Với học phần, điểm chuyên cần cũng chiếm 10% tổng điểm và được đánh giá qua mức độ tham gia trên lớp.")
+            cs_pct = re.search(r"chiếm\s*(\d+(?:[.,]\d+)?\s*%)", course_score.chunk.text, re.IGNORECASE)
+            if cs_pct:
+                parts.append(f"Với học phần, điểm chuyên cần cũng chiếm {cs_pct.group(1)} tổng điểm và được đánh giá qua mức độ tham gia trên lớp.")
+            else:
+                parts.append(f"Với học phần: {course_score.chunk.text.splitlines()[-1].strip()}")
         if exact_deduction:
             parts.append(f"Văn bản có nêu mức xử lý trực tiếp cho trường hợp vắng/nghỉ học: {exact_deduction.chunk.text.splitlines()[-1]}")
         else:
             parts.append("Tuy nhiên, tài liệu hiện có không quy định mức trừ điểm rèn luyện cố định chỉ theo số tiết vắng mặt bạn nêu, nên chưa thể kết luận bạn bị trừ bao nhiêu điểm. Mức cụ thể còn phụ thuộc quy định điểm danh/chấm rèn luyện của lớp hoặc khoa.")
         if attendance:
-            parts.append("Ngưỡng được nêu rõ là vắng quá 25% tổng số tiết của một học phần sẽ bị cấm thi cuối kỳ.")
+            att_pct = re.search(r"(?:quá|trên)\s*(\d+(?:[.,]\d+)?\s*%)", attendance.chunk.text, re.IGNORECASE) or re.search(r"(\d+(?:[.,]\d+)?\s*%)", attendance.chunk.text)
+            if att_pct:
+                parts.append(f"Ngưỡng được nêu rõ là vắng quá {att_pct.group(1)} tổng số tiết của một học phần sẽ bị cấm thi cuối kỳ.")
+            else:
+                parts.append(f"Quy định chuyên cần nêu rõ: {attendance.chunk.text.splitlines()[-1].strip()}")
         return "\n\n".join(parts), references
 
 

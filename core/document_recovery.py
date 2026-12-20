@@ -21,6 +21,55 @@ from .settings import AppConfig
 from .splitter import split_regulation
 
 
+def is_process_running(pid: int) -> bool:
+    """Check whether a process ID is alive without sending a signal on Windows.
+
+    On Windows, ``os.kill(pid, 0)`` sends ``CTRL_C_EVENT`` (0) to the console
+    process group instead of probing liveness. Use Win32 ``OpenProcess`` and
+    ``GetExitCodeProcess`` there, keeping POSIX ``os.kill(pid, 0)`` elsewhere.
+    """
+    if os.name != "nt":
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        return True
+
+    import ctypes
+    from ctypes import wintypes
+
+    if pid > 0xFFFFFFFF:
+        return False
+    PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+    STILL_ACTIVE = 259
+    ERROR_ACCESS_DENIED = 5
+    ERROR_INVALID_PARAMETER = 87
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+    kernel32.GetExitCodeProcess.restype = wintypes.BOOL
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel32.CloseHandle.restype = wintypes.BOOL
+
+    handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not handle:
+        err = ctypes.get_last_error()
+        if err == ERROR_INVALID_PARAMETER:
+            return False
+        if err == ERROR_ACCESS_DENIED:
+            return True
+        raise ctypes.WinError(err)
+    try:
+        exit_code = wintypes.DWORD()
+        if not kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        return exit_code.value == STILL_ACTIVE
+    finally:
+        kernel32.CloseHandle(handle)
+
+
 def require_stopped_server(server_meta: Path) -> None:
     """Fail closed when the bundled server is still using its in-memory index."""
     if not server_meta.exists():
@@ -29,11 +78,11 @@ def require_stopped_server(server_meta: Path) -> None:
         pid = json.loads(server_meta.read_text(encoding="utf-8"))["pid"]
         if not isinstance(pid, int) or isinstance(pid, bool) or pid <= 0:
             raise ValueError()
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return  # Stale marker from a server that is no longer running.
+        running = is_process_running(pid)
     except (OSError, ValueError, KeyError, TypeError):
         raise DocumentError("Không xác minh được máy chủ đã dừng. Kiểm tra server.json trước khi phục hồi.") from None
+    if not running:
+        return  # Stale marker from a server that is no longer running.
     raise DocumentError("Hãy dừng máy chủ và mọi tiến trình ghi dữ liệu trước khi phục hồi; khởi động lại sau khi xong.")
 
 

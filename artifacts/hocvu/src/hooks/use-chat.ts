@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, api, describeError, isAbort, type AnswerCard, type AskResponse, type Conversation, type HistoryRow, type Reference } from '@/lib/api';
+import { ApiError, api, describeError, isAbort, type AnswerCard, type AskMetadata, type AskResponse, type Conversation, type HistoryRow, type LlmMode, type Reference } from '@/lib/api';
 import { DELETED_STORAGE_KEY, announceDeletion, ownerKey, storeSessionId, storedSessionId, uuid } from '@/lib/identity';
 
 export type Presentation = 'answer' | 'refusal' | 'greeting' | 'legacy';
@@ -14,6 +14,9 @@ export interface Answer {
   presentation: Presentation;
   restored: boolean;
   providers?: Record<string, string>;
+  confidence?: number;
+  timing?: Record<string, number>;
+  metadata?: AskMetadata;
 }
 export interface ChatTurn {
   key: string;
@@ -37,6 +40,7 @@ export function fromResponse(res: AskResponse): Answer {
   return {
     text: res.answer, references: res.references || [], card: res.card || {}, intent: res.intent,
     refused: res.refused, refusalReason: res.refusal_reason || '', restored: false, providers: res.providers,
+    confidence: res.confidence, timing: res.timing, metadata: res.metadata,
     presentation: res.refused ? 'refusal' : res.intent === 'greeting' ? 'greeting' : 'answer',
   };
 }
@@ -73,9 +77,12 @@ export function useConversations() {
 
 export function useChat() {
   const qc = useQueryClient();
-  const [sessionId, setSessionId] = useState<string>(() => storedSessionId() || uuid());
+  const initialStoredRef = useRef<string | null>(storedSessionId());
+  const [sessionId, setSessionId] = useState<string>(() => initialStoredRef.current || uuid());
   const [turns, setTurns] = useState<ChatTurn[]>([]);
-  const [restore, setRestore] = useState<RestoreState>({ state: 'loading' });
+  const [restore, setRestore] = useState<RestoreState>(() =>
+    initialStoredRef.current ? { state: 'loading' } : { state: 'ready' },
+  );
   const [sending, setSending] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -84,6 +91,7 @@ export function useChat() {
   const sessionRef = useRef(sessionId);
   const closed = useRef(new Set<string>());
   const abortRef = useRef<AbortController | null>(null);
+  const askAbortRef = useRef<AbortController | null>(null);
 
   const freshId = useCallback(() => {
     let id = uuid();
@@ -95,6 +103,8 @@ export function useChat() {
     version.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
+    askAbortRef.current?.abort();
+    askAbortRef.current = null;
     sessionRef.current = id;
     storeSessionId(id);
     setSessionId(id);
@@ -155,35 +165,49 @@ export function useChat() {
     setNotice(null);
   }, [deleting, freshId, resetTo]);
 
-  // Initial restore of the stored session.
+  // Initial restore of the stored session (skip network round-trip for a brand-new locally generated UUID).
   const booted = useRef(false);
   useEffect(() => {
     if (booted.current) return;
     booted.current = true;
-    void open(sessionRef.current);
+    if (initialStoredRef.current) {
+      void open(sessionRef.current);
+    } else {
+      storeSessionId(sessionRef.current);
+    }
   }, [open]);
 
   type SendResult = { ok: true; answer: Answer } | { ok: false; restoreText?: string };
-  const ask = useCallback(async (question: string, opts: { refDate: string; useAi: boolean }): Promise<SendResult> => {
+  const ask = useCallback(async (question: string, opts: { refDate: string; useAi: boolean; llmMode?: LlmMode; allowOpenAi?: boolean }): Promise<SendResult> => {
     const q = question.trim();
     if (!q || sending || deleting || restore.state !== 'ready') return { ok: false, restoreText: question };
     const v = version.current;
     const id = sessionRef.current;
     const key = uuid();
+    askAbortRef.current?.abort();
+    const askCtrl = new AbortController();
+    askAbortRef.current = askCtrl;
     setTurns((t) => [...t, { key, question: q, status: 'pending' }]);
     setSending(true);
     setNotice(null);
     try {
+      const effectiveMode: LlmMode = opts.llmMode ?? (opts.useAi ? 'api' : 'off');
       const res = await api.ask(ownerKey(), {
-        question: q, session_id: id, ref_date: opts.refDate || null, use_ai: opts.useAi, with_audio: false,
-      });
+        question: q,
+        session_id: id,
+        ref_date: opts.refDate || null,
+        use_ai: effectiveMode !== 'off',
+        llm_mode: effectiveMode,
+        allow_open_ai: Boolean(opts.allowOpenAi),
+        with_audio: false,
+      }, askCtrl.signal);
       void qc.invalidateQueries({ queryKey: conversationsKey });
       if (v !== version.current) return { ok: false };
       const answer = fromResponse(res);
       setTurns((t) => t.map((x) => (x.key === key ? { ...x, status: 'done', answer } : x)));
       return { ok: true, answer };
     } catch (e) {
-      if (v !== version.current) return { ok: false };
+      if (v !== version.current || isAbort(e)) return { ok: false };
       if (e instanceof ApiError && e.status === 410 && e.code === 'session_closed' && (!e.sessionId || e.sessionId === id)) {
         forget(id, 'Hội thoại này đã bị xóa ở nơi khác nên câu hỏi chưa được gửi. Câu hỏi đã được đặt lại vào ô nhập trong hội thoại mới.');
         return { ok: false, restoreText: q };
@@ -238,6 +262,7 @@ export function useChat() {
         if (typeof n.sessionId === 'string') forget(n.sessionId);
       } catch { /* ignore */ }
     };
+    let checkTimer: ReturnType<typeof setTimeout> | null = null;
     const check = async () => {
       if (document.visibilityState !== 'visible') return;
       const id = sessionRef.current; const v = version.current;
@@ -247,17 +272,25 @@ export function useChat() {
       } catch { /* keep current view */ }
       void qc.invalidateQueries({ queryKey: conversationsKey });
     };
+    const scheduleCheck = () => {
+      if (checkTimer) clearTimeout(checkTimer);
+      checkTimer = setTimeout(() => { checkTimer = null; void check(); }, 250);
+    };
     window.addEventListener('storage', onStorage);
-    window.addEventListener('focus', check);
-    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', scheduleCheck);
+    document.addEventListener('visibilitychange', scheduleCheck);
     return () => {
+      if (checkTimer) clearTimeout(checkTimer);
       window.removeEventListener('storage', onStorage);
-      window.removeEventListener('focus', check);
-      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', scheduleCheck);
+      document.removeEventListener('visibilitychange', scheduleCheck);
     };
   }, [forget, qc]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => () => {
+    abortRef.current?.abort();
+    askAbortRef.current?.abort();
+  }, []);
 
   return {
     sessionId, turns, restore, sending, deleting, notice, setNotice,
@@ -300,6 +333,58 @@ export function exportTranscript(turns: ChatTurn[]): string {
   ].join('\n');
 }
 
+export function exportMarkdown(turns: ChatTurn[]): string {
+  let n = 0;
+  const done = turns.filter((t) => t.status === 'done' && t.answer);
+  const lines = [
+    '# HocVu AI — Biên bản tư vấn quy chế đào tạo',
+    '',
+    `- **Đơn vị:** Trường Đại học Hải Phòng`,
+    `- **Thời điểm xuất:** ${new Date().toLocaleString('vi-VN')}`,
+    `- **Số lượt hỏi đáp:** ${done.length}`,
+    '',
+    '---',
+    '',
+  ];
+  for (const t of done) {
+    const a = t.answer as Answer;
+    lines.push(`## Lượt ${++n}: ${t.question}`, '');
+    if (a.presentation === 'refusal') {
+      const openAi = a.card.open_ai_explanation || a.metadata?.open_ai_explanation;
+      if (openAi?.text) {
+        lines.push('> **Trạng thái:** AI diễn giải mở (tham khảo — chưa xác minh văn bản quy chế gốc).', '', openAi.text, '', `> *Miễn trừ trách nhiệm:* ${openAi.disclaimer || 'Nội dung chỉ mang tính tham khảo, không thay thế quy chế chính thức của Trường ĐH Hải Phòng.'}`, '');
+      } else {
+        lines.push('> **Trạng thái:** Từ chối trả lời — chưa đủ căn cứ trong kho quy chế.', '', a.text, '');
+        const sampleRef = a.card.sample_reference || a.metadata?.sample_reference;
+        if (sampleRef?.sample_answer) {
+          lines.push(`> **Gợi ý tham khảo từ Thư viện mẫu (${sampleRef.question_id}, chờ xác minh):**`, '', sampleRef.sample_answer, '');
+          if (sampleRef.office_contact) lines.push(`*Đầu mối liên hệ:* ${sampleRef.office_contact}`, '');
+        }
+      }
+    } else if (a.presentation === 'greeting') {
+      lines.push(a.text, '');
+    } else {
+      const segs = a.card.verdict_segments?.length ? a.card.verdict_segments : [{ text: a.text, cites: [] }];
+      for (const s of segs) {
+        const citeStr = (s.cites || []).map((c) => `[${c}]`).join(' ');
+        lines.push(`${s.text}${citeStr ? ` ${citeStr}` : ''}`, '');
+      }
+      const g = a.card.grounding;
+      if (g) lines.push(`*Mức căn cứ: **${g.label}** (${g.level}/5 · ${g.source_count} nguồn)*`, '');
+      if (a.references.length) {
+        lines.push('### Nguồn trích dẫn', '');
+        a.references.forEach((r, i) => {
+          lines.push(`**[${i + 1}] ${citeLabel(r)}** — *${r.reg_title}*${r.version ? ` (Bản ${r.version})` : ''}`);
+          if (r.art_heading) lines.push(`> *${r.art_heading}*`);
+          lines.push(`> ${r.excerpt.replace(/\n/g, '\n> ')}`, '');
+        });
+      }
+    }
+    lines.push('---', '');
+  }
+  return lines.join('\n');
+}
+
 export const citeLabel = (r: Reference) => `${r.aid || 'Nguồn'}, ${r.clause_ids?.length ? `Khoản ${r.clause_ids.join(', ')}` : 'nội dung liên quan'}`;
 
 export function answerMarkdown(a: Answer): string {
@@ -308,6 +393,20 @@ export function answerMarkdown(a: Answer): string {
 }
 
 export function answerSpeech(a: Answer): string {
+  const openAi = a.presentation === 'refusal' ? (a.card.open_ai_explanation || a.metadata?.open_ai_explanation) : null;
+  if (openAi?.text) {
+    return `${openAi.text}. Lưu ý miễn trừ trách nhiệm: đây là nội dung AI diễn giải tham khảo, chưa thay thế quy chế chính thức của trường.`;
+  }
+  const sampleRef = a.presentation === 'refusal' ? (a.card.sample_reference || a.metadata?.sample_reference) : null;
+  if (sampleRef?.sample_answer) {
+    const cleanSample = sampleRef.sample_answer
+      .replace(/^\[CÂU TRẢ LỜI MẪU THAM KHẢO[^\]]*\]\s*/i, '')
+      .replace(/•\s*/g, '')
+      .replace(/\n+/g, ' ')
+      .trim();
+    const contact = sampleRef.office_contact ? ` Bạn nên liên hệ ${sampleRef.office_contact} để xác nhận chính xác.` : '';
+    return `Hiện chưa có văn bản quy chế gốc chính thức để kết luận. Tuy nhiên theo câu trả lời mẫu tham khảo trong thư viện: ${cleanSample}${contact}`;
+  }
   const segs = a.card.verdict_segments?.length ? a.card.verdict_segments : [{ text: a.text }];
   return segs.map((s) => s.text).join('. ');
 }

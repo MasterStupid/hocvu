@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { AudioLines, BookMarked, ChevronRight, Keyboard, Mic, MicOff, ScanSearch, Volume2 } from 'lucide-react';
+import { AudioLines, BookMarked, ChevronRight, Keyboard, Mic, MicOff, Radio, ScanSearch, Volume2 } from 'lucide-react';
 import { useSuggestions } from '@/hooks/use-public';
 import { describeError } from '@/lib/api';
 import { cn } from '@/lib/utils';
@@ -13,111 +13,119 @@ const FLOW = [
   { icon: Volume2, title: 'Nghe', tech: 'Text-to-Speech', body: 'Bấm Nghe hoặc bật tự đọc để nghe câu trả lời bằng giọng Việt.' },
 ];
 
-interface Props { onAsk: (q: string) => void; disabled: boolean; onVoice: () => void; micSupported: boolean }
+interface Props { onAsk: (q: string) => void; disabled: boolean; onVoice: () => void; onLive?: () => void; micSupported: boolean }
 
-export function Welcome({ onAsk, disabled, onVoice, micSupported }: Props) {
+export function Welcome({ onAsk, disabled, onVoice, onLive, micSupported }: Props) {
   const s = useSuggestions();
   const reduce = useReducedMotion();
-  const [open, setOpen] = useState<number | null>(0);
   const [flowOpen, setFlowOpen] = useState(false);
+  const [showAllTopics, setShowAllTopics] = useState(false);
   const startTyping = () => {
     const input = document.getElementById('composer');
     input?.focus({ preventScroll: true });
     input?.scrollIntoView?.({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   };
+  const quickPrompts = (s.data || []).flatMap((t) => t.questions.slice(0, 2)).slice(0, 4);
+
   return (
-    <motion.section initial={{ opacity: 0, y: reduce ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="py-1 sm:py-8">
-      <div className="mb-5 flex items-center gap-3 border-b border-border pb-5">
-        <UniversityLogo size={56} />
-        <div className="min-w-0">
-          <p className="text-xs sm:text-sm font-bold tracking-[.07em] text-primary leading-relaxed">TRƯỜNG ĐẠI HỌC HẢI PHÒNG</p>
-          <p className="mt-1 text-[.72rem] sm:text-xs text-muted-foreground">HocVu AI · Trợ lý tư vấn quy chế đào tạo</p>
-        </div>
-      </div>
-      <div className="voice-stage relative overflow-hidden rounded-2xl px-5 sm:px-10 py-6 sm:py-12 text-sidebar-accent-foreground">
-        <div className="relative grid gap-8 sm:grid-cols-[1fr_auto] items-center">
+    <motion.section initial={{ opacity: 0, y: reduce ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="py-2 sm:py-6 space-y-5">
+      <div className="voice-stage relative overflow-hidden rounded-2xl px-6 sm:px-8 py-6 sm:py-9 text-sidebar-accent-foreground shadow-md">
+        <div className="relative grid gap-6 sm:grid-cols-[1fr_auto] items-center">
           <div>
-            <span className="kicker !text-sidebar-foreground/70">Trợ lý giọng nói · Quy chế đào tạo</span>
-            <h2 className="font-serif text-4xl sm:text-[3.2rem] leading-[1.04] font-medium mt-3">
-              Nói câu hỏi.<br /><em className="italic font-normal text-[hsl(var(--sidebar-primary))]">Nghe điều khoản.</em>
+            <div className="flex items-center gap-2.5 mb-3">
+              <UniversityLogo size={36} />
+              <span className="text-[.72rem] font-semibold tracking-[.08em] text-sidebar-foreground/85 uppercase">
+                Trường Đại học Hải Phòng · HocVu AI
+              </span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-[2.35rem] leading-[1.12] font-semibold">
+              Nói câu hỏi. <em className="not-italic text-[hsl(var(--sidebar-primary))]">Nghe điều khoản.</em>
             </h2>
-            <p className="mt-4 max-w-md text-sidebar-foreground/80 text-[.95rem] hidden sm:block">
-              Hỏi như đang hỏi phòng Đào tạo. HocVu tìm các điều khoản liên quan trong văn bản quy chế, trả lời kèm nguồn và đọc to cho bạn nghe. Khi văn bản không đủ rõ, HocVu nói thẳng là chưa có căn cứ.
+            <p className="mt-3 max-w-md text-sidebar-foreground/80 text-sm leading-relaxed">
+              Tra cứu quy chế đào tạo bằng giọng nói hoặc văn bản, dẫn nguồn điều khoản cụ thể và đọc to câu trả lời.
             </p>
-            <p className="mt-3 text-sm text-sidebar-foreground/80 sm:hidden">
-              Hỏi bằng giọng nói hoặc nhập chữ. Nhận câu trả lời kèm điều khoản để đối chiếu.
-            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {onLive && (
+                <button type="button" onClick={onLive} disabled={disabled || !micSupported}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[hsl(var(--sidebar-primary))] px-3.5 text-sm font-medium text-white shadow-sm hover:opacity-90 disabled:opacity-45"
+                  data-testid="button-live-cta">
+                  <Radio className="w-4 h-4" aria-hidden="true" /> Hội thoại Live
+                </button>
+              )}
+              <button type="button" onClick={startTyping} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-white/25 px-3.5 text-sm text-white hover:bg-white/10"
+                data-testid="button-type-cta" aria-controls="composer">
+                <Keyboard className="w-4 h-4" aria-hidden="true" /> Nhập câu hỏi
+              </button>
+            </div>
           </div>
-          <div className="flex sm:flex-col items-center gap-5 sm:gap-3 justify-self-center py-2 sm:py-0">
+          <div className="flex sm:flex-col items-center gap-3 justify-self-center">
             <button type="button" onClick={onVoice} disabled={disabled || !micSupported}
               aria-label={micSupported ? 'Bắt đầu nói câu hỏi' : 'Trình duyệt chưa hỗ trợ nhận dạng giọng nói'}
-              className="mic-orb" data-testid="button-voice-cta">
-              {micSupported ? <Mic className="w-9 h-9" aria-hidden="true" /> : <MicOff className="w-9 h-9" aria-hidden="true" />}
+              className="mic-orb !w-20 !h-20" data-testid="button-voice-cta">
+              {micSupported ? <Mic className="w-8 h-8" aria-hidden="true" /> : <MicOff className="w-8 h-8" aria-hidden="true" />}
             </button>
-            <div className="sm:text-center max-w-[13rem]">
-            <p className="text-sm font-medium">{micSupported ? 'Bấm để nói' : 'Micro chưa hỗ trợ'}</p>
-            <p className="mt-1 text-[.72rem] text-sidebar-foreground/60">
-              {micSupported ? 'Nhận dạng chạy qua dịch vụ của trình duyệt, cần cấp quyền micro.' : 'Hãy thử Chrome hoặc Edge, hoặc gõ câu hỏi bên dưới.'}
-            </p>
-            <button type="button" onClick={startTyping} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/30 px-3 text-sm text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-              data-testid="button-type-cta" aria-controls="composer">
-              <Keyboard className="w-4 h-4" aria-hidden="true" /> Nhập câu hỏi
-            </button>
-            </div>
+            <span className="text-xs text-sidebar-foreground/75">{micSupported ? 'Bấm để nói' : 'Micro chưa hỗ trợ'}</span>
           </div>
         </div>
       </div>
 
-      <div className="mt-8">
-        <div className="hidden sm:flex items-center gap-2 mb-3">
-          <AudioLines className="w-4 h-4 text-seal" aria-hidden="true" />
-          <h3 className="kicker !text-foreground">Cách một câu hỏi được xử lý</h3>
+      {quickPrompts.length > 0 && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-muted-foreground">Câu hỏi mẫu nhanh</span>
+            {s.data && s.data.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setShowAllTopics((v) => !v)}
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {showAllTopics ? 'Thu gọn' : 'Xem thêm chủ đề'}
+              </button>
+            )}
+          </div>
+          <div className="grid sm:grid-cols-2 gap-2">
+            {(showAllTopics ? (s.data || []).flatMap((t) => t.questions.slice(0, 3)) : quickPrompts).map((q, j) => (
+              <button
+                key={j}
+                type="button"
+                className="text-left rounded-xl border border-border bg-paper px-3.5 py-2.5 text-xs sm:text-[.82rem] text-foreground/90 hover:border-primary/40 hover:shadow-xs transition-all disabled:opacity-50"
+                disabled={disabled}
+                onClick={() => onAsk(q)}
+                data-testid={`button-suggestion-0-${j}`}
+              >
+                {q}
+              </button>
+            ))}
+          </div>
         </div>
-        <button type="button" className="sm:hidden flex w-full items-center gap-2 py-3 text-left text-sm"
+      )}
+
+      {s.isError && (
+        <p className="text-xs text-muted-foreground">
+          Chưa tải được gợi ý: {describeError(s.error)}{' '}
+          <button type="button" className="underline" onClick={() => s.refetch()} data-testid="button-retry-suggestions">Thử lại</button>
+        </p>
+      )}
+
+      <div className="border-t border-border/70 pt-2">
+        <button type="button" className="flex w-full items-center gap-2 py-2 text-left text-xs text-muted-foreground hover:text-foreground transition-colors"
           onClick={() => setFlowOpen(!flowOpen)} aria-expanded={flowOpen} aria-controls="voice-flow">
-          <AudioLines className="w-4 h-4 text-seal" aria-hidden="true" />
-          <span className="flex-1">Cách một câu hỏi được xử lý</span>
-          <ChevronRight className={cn('w-4 h-4 transition-transform', flowOpen && 'rotate-90')} aria-hidden="true" />
+          <AudioLines className="w-3.5 h-3.5 text-seal" aria-hidden="true" />
+          <span className="flex-1 font-medium">Cách một câu hỏi được xử lý</span>
+          <ChevronRight className={cn('w-3.5 h-3.5 transition-transform', flowOpen && 'rotate-90')} aria-hidden="true" />
         </button>
-        <ol id="voice-flow" className={cn('flow gap-px rounded-xl overflow-hidden border border-border bg-border sm:grid sm:grid-cols-2 lg:grid-cols-4', flowOpen ? 'grid' : 'hidden')}>
+        <ol id="voice-flow" className={cn('mt-2 gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4', flowOpen ? 'grid' : 'hidden')}>
           {FLOW.map((f, i) => (
-            <li key={f.title} className="bg-paper p-4 relative">
+            <li key={f.title} className="rounded-lg border border-border bg-paper p-3">
               <div className="flex items-center gap-2">
-                <span className="grid place-items-center w-8 h-8 rounded-full bg-seal/10 text-seal"><f.icon className="w-4 h-4" aria-hidden="true" /></span>
-                <span className="font-mono text-[.65rem] text-muted-foreground">{String(i + 1).padStart(2, '0')} · {f.tech}</span>
+                <span className="grid place-items-center w-7 h-7 rounded-full bg-seal/10 text-seal"><f.icon className="w-3.5 h-3.5" aria-hidden="true" /></span>
+                <span className="font-mono text-[.62rem] text-muted-foreground">{String(i + 1).padStart(2, '0')} · {f.tech}</span>
               </div>
-              <p className="font-serif text-lg mt-2">{f.title}</p>
-              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{f.body}</p>
+              <p className="text-sm font-semibold mt-2">{f.title}</p>
+              <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{f.body}</p>
             </li>
           ))}
         </ol>
-      </div>
-
-      <div className="mt-10">
-        <p className="kicker mb-3">Hoặc chọn câu hỏi thường gặp</p>
-        {s.isLoading && <div className="grid gap-2">{[0, 1, 2].map((i) => <div key={i} className="h-14 rounded-md bg-muted animate-pulse" />)}</div>}
-        {s.isError && <p className="text-sm text-muted-foreground">Chưa tải được gợi ý: {describeError(s.error)} <button type="button" className="underline" onClick={() => s.refetch()} data-testid="button-retry-suggestions">Thử lại</button></p>}
-        {s.isSuccess && s.data.length === 0 && <p className="text-sm text-muted-foreground">Chưa có câu hỏi gợi ý.</p>}
-        <div className="divide-y divide-border border-y border-border">
-          {s.data?.map((t, i) => (
-            <div key={t.topic}>
-              <button type="button" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}
-                className="w-full flex items-center gap-3 py-3.5 text-left group" data-testid={`button-topic-${i}`}>
-                <span className="font-mono text-xs text-muted-foreground w-6">{String(i + 1).padStart(2, '0')}</span>
-                <span className="flex-1 font-medium group-hover:text-seal transition-colors">{t.topic}</span>
-                <span className="text-xs text-muted-foreground">{t.questions.length} câu hỏi</span>
-                <ChevronRight className={cn('w-4 h-4 transition-transform', open === i && 'rotate-90')} aria-hidden="true" />
-              </button>
-              {open === i && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-wrap gap-2 pb-4 pl-9">
-                  {t.questions.map((q, j) => (
-                    <button key={j} type="button" className="chip" disabled={disabled} onClick={() => onAsk(q)} data-testid={`button-suggestion-${i}-${j}`}>{q}</button>
-                  ))}
-                </motion.div>
-              )}
-            </div>
-          ))}
-        </div>
       </div>
     </motion.section>
   );

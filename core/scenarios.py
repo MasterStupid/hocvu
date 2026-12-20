@@ -1,9 +1,12 @@
 """Small, transparent query understanding rules for common student scenarios."""
 from __future__ import annotations
 
+from datetime import date
 import re
 
-from .nlp import accent_key, expand_academic_terms, normalize, strip_accents
+from .nlp import accent_key, content_tokens, expand_academic_terms, normalize, strip_accents
+
+MAX_COMPOUND_QUESTIONS = 4
 
 
 def is_attendance_training_scenario(question: str) -> bool:
@@ -78,10 +81,39 @@ def is_contextual_follow_up(question: str) -> bool:
     return any(_matches_follow_up_phrase(words, phrase) for phrase in prefixes)
 
 
-def is_historical_query(question: str) -> bool:
+def is_conditional_follow_up(question: str) -> bool:
+    """A named condition whose consequence is left open: "Nếu ... thì sao?".
+
+    Unlike a bare reference, the question retrieves evidence on its own. It
+    may still be asking how that condition affects the previous topic, so the
+    engine looks for one clause supporting both, never borrowing either side.
+    """
+    words = re.findall(r"\w+", normalize(question).lower())
+    while words and any(_matches_follow_up_phrase(words, particle, len(words) - 1)
+                        for particle in ("ạ", "nhỉ", "vậy", "thế", "nhé")):
+        words = words[:-1]
+    opening = next((len(phrase.split()) for phrase in (
+        "trong trường hợp", "trường hợp", "giả sử", "nếu như", "nếu", "lỡ", "nhỡ",
+    ) if _matches_follow_up_phrase(words, phrase)), 0)
+    closing = next((len(phrase.split()) for phrase in (
+        "thì có ảnh hưởng gì không", "thì có sao không", "thì như thế nào",
+        "thì thế nào", "thì ra sao", "thì sao",
+    ) if _matches_follow_up_phrase(words, phrase, len(words) - len(phrase.split()))), 0)
+    # At least two words must name the condition itself.
+    return bool(opening and closing) and len(words) - opening - closing >= 2
+
+
+def is_historical_query(question: str, *, ref_year: int | None = None) -> bool:
     """Whether the user explicitly asks to inspect a superseded regulation."""
     q = strip_accents(normalize(question)).lower()
-    return any(phrase in q for phrase in ("quy dinh cu", "ban cu", "phien ban cu", "nam 2024", "2024"))
+    if any(phrase in q for phrase in ("quy dinh cu", "ban cu", "phien ban cu", "nam 2024", "2024")):
+        return True
+    active_year = ref_year if ref_year is not None else date.today().year
+    scoped_years = re.findall(
+        r"\b(?:quy dinh|quy che|van ban|ban|phien ban|quyet dinh)\s+(?:nam\s+)?(20\d{2})\b",
+        q,
+    )
+    return any(2000 <= int(yr) < active_year for yr in scoped_years)
 
 
 def is_comparison_query(question: str) -> bool:
@@ -191,3 +223,121 @@ def expand_retrieval_query(question: str) -> str:
     if is_attendance_training_scenario(expanded):
         return f"{expanded} vắng mặt điểm danh chuyên cần ý thức học tập điểm rèn luyện"
     return expanded
+
+
+_ILLUSTRATIVE_PAREN_RE = re.compile(
+    r"\(\s*(?:ví\s+dụ|vi\s+du|chẳng\s+hạn|chang\s+han|kể\s+cả|ke\s+ca|gom\s+sinh\s+viên|gom\s+nguoi)[^()]*\)",
+    flags=re.IGNORECASE,
+)
+
+_INTERROGATIVE_CLAUSE_RE = re.compile(
+    r"\b(?:như\s+thế\s+nào|thế\s+nào|như\s+nào|ra\s+sao|bao\s+nhiêu|bao\s+lâu|khi\s+nào|bao\s+giờ"
+    r"|ở\s+đâu|mục\s+nào|phòng\s+nào|là\s+gì|những\s+gì|giấy\s+tờ\s+gì|phải\s+không|được\s+không"
+    r"|hay\s+không|chưa)\b|\bcó\b.+\bkhông\b|\bnên\b.+\bhay\b",
+    flags=re.IGNORECASE,
+)
+
+_LEADING_PREDICATE_RE = re.compile(
+    r"\b(?:xem\s+ở\s+đâu|lấy\s+ở\s+đâu|làm\s+thế\s+nào|làm\s+như\s+thế\s+nào|có\s+mở\s+không"
+    r"|khi\s+nào\s+mở|khi\s+nào\s+xét|đăng\s+ký\s+ở\s+đâu)\b",
+    flags=re.IGNORECASE,
+)
+
+
+def strip_illustrative_parentheticals(question: str) -> str:
+    """Remove purely illustrative '(ví dụ ...)' parentheticals that dilute lexical coverage."""
+    cleaned = _ILLUSTRATIVE_PAREN_RE.sub(" ", normalize(question))
+    return normalize(re.sub(r"\s+([?,.;:])", r"\1", cleaned))
+
+
+def is_advisory_clause(clause: str) -> bool:
+    """Detect subjective preference asks ('nên ... hay ...', 'có nên ... không')."""
+    low = normalize(clause).lower()
+    return bool(
+        re.search(r"\bnên\s+(?:học|chọn|thi|đổi|đăng\s+ký)\b.*\bhay\b", low)
+        or re.search(r"\bcó\s+nên\b", low)
+    )
+
+
+def _group_interrogative_clauses(text: str) -> list[str]:
+    """Split comma-separated text only at boundaries between complete interrogative clauses."""
+    raw_parts = [p.strip() for p in text.split(",") if p.strip()]
+    if len(raw_parts) < 2:
+        return []
+    grouped: list[str] = []
+    buffer = raw_parts[0]
+    for part in raw_parts[1:]:
+        if _INTERROGATIVE_CLAUSE_RE.search(buffer):
+            grouped.append(buffer)
+            buffer = part
+        else:
+            buffer = f"{buffer}, {part}"
+    if buffer:
+        grouped.append(buffer)
+    if len(grouped) >= 2 and all(_INTERROGATIVE_CLAUSE_RE.search(c) for c in grouped):
+        return grouped
+    return []
+
+
+def split_compound_questions(question: str) -> list[str]:
+    """Decompose multi-question student posts conservatively into standalone sub-questions."""
+    cleaned = strip_illustrative_parentheticals(question)
+    if not cleaned or is_comparison_query(cleaned) or is_context_dependent(cleaned):
+        return []
+
+    # 1. Explicit multi-sentence questions separated by '?'
+    q_parts = [part.strip(" ?.,;") for part in cleaned.split("?") if part.strip(" ?.,;")]
+    if len(q_parts) > MAX_COMPOUND_QUESTIONS:
+        return []
+    if 2 <= len(q_parts) <= MAX_COMPOUND_QUESTIONS and all(len(content_tokens(part)) >= 3 for part in q_parts):
+        return [f"{part}?" for part in q_parts]
+
+    single = cleaned.rstrip(" ?.;")
+    # 2. Topic-colon lists: "Topic: ask1, ask2"
+    if ":" in single:
+        head, tail = single.split(":", 1)
+        head = head.strip()
+        raw_clauses = _group_interrogative_clauses(tail)
+        if head and 2 <= len(raw_clauses) <= MAX_COMPOUND_QUESTIONS:
+            built = [f"{head} {c}?" for c in raw_clauses]
+            if all(len(content_tokens(item)) >= 3 for item in built):
+                return built
+
+    # 3. Comma-separated interrogative clauses sharing an optional antecedent ("<Subject> thì <ask1>, <ask2>")
+    if "," not in single:
+        return []
+    prefix = ""
+    body = single
+    thi_match = re.match(r"^(.+?)\s+thì\s+(.+)$", single, flags=re.IGNORECASE)
+    if thi_match and not _INTERROGATIVE_CLAUSE_RE.search(thi_match.group(1)):
+        prefix = thi_match.group(1).strip()
+        body = thi_match.group(2).strip()
+
+    clauses = _group_interrogative_clauses(body)
+    if len(clauses) < 2 or len(clauses) > MAX_COMPOUND_QUESTIONS:
+        return []
+
+    if not prefix:
+        pred_match = _LEADING_PREDICATE_RE.search(clauses[0]) or _INTERROGATIVE_CLAUSE_RE.search(clauses[0])
+        candidate_subject = clauses[0][:pred_match.start()].strip() if (pred_match and pred_match.start() >= 6) else ""
+        has_subject = len(content_tokens(candidate_subject)) >= 2
+        result = [f"{clauses[0]}?"]
+        for clause in clauses[1:]:
+            if is_advisory_clause(clause):
+                result.append(f"{clause}?")
+            elif has_subject and (
+                len(content_tokens(clause)) < 4
+                or re.match(r"^(?:đăng\s+ký|xem|lấy|nộp|làm|thủ\s+tục|khi\s+nào|bao\s+lâu|bao\s+nhiêu)\b", clause, flags=re.IGNORECASE)
+            ):
+                result.append(f"{candidate_subject} {clause}?")
+            elif len(content_tokens(clause)) >= 3:
+                result.append(f"{clause}?")
+            else:
+                return []
+        return result if all(len(content_tokens(r)) >= 3 or is_advisory_clause(r) for r in result) else []
+
+    built = [
+        f"{clause}?" if is_advisory_clause(clause) else f"{prefix} thì {clause}?"
+        for clause in clauses
+    ]
+    return built if all(len(content_tokens(r)) >= 3 or is_advisory_clause(r) for r in built) else []

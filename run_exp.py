@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
 import shutil
 import statistics
 import sys
@@ -134,6 +135,7 @@ class Experiment:
                 "qid": item.qid, "should_refuse": item.should_refuse, "refused": response.refused,
                 "document": any(r in item.source_rids for r, _ in refs),
                 "article": any(r in item.source_rids and a in item.source_aids for r, a in refs),
+                "primary_article": bool(refs) and refs[0][0] in item.source_rids and refs[0][1] in item.source_aids,
             })
         seconds = time.perf_counter() - started
         inside = [row for row in rows if not row["should_refuse"]]
@@ -141,6 +143,7 @@ class Experiment:
         return {
             "document": f"{sum(row['document'] for row in inside)}/{len(inside)}",
             "article": f"{sum(row['article'] for row in inside)}/{len(inside)}",
+            "primary_article": f"{sum(row['primary_article'] for row in inside)}/{len(inside)}",
             "refusal": f"{sum(row['refused'] for row in outside)}/{len(outside)}",
             "false_refusal": f"{sum(row['refused'] for row in inside)}/{len(inside)}",
             "seconds": round(seconds, 2), "rows": rows,
@@ -148,14 +151,21 @@ class Experiment:
 
     def group_b(self) -> dict:
         rows = []
+        primary_hits = 0
         for question, rid, aid in GROUP_B:
+            resp = self.ask(question)
+            refs = [] if resp.refused else cited(resp)
+            is_primary = bool(refs) and refs[0] == (rid, aid)
+            if is_primary:
+                primary_hits += 1
             rows.append({"question": question, "expected": f"{rid} {aid}",
-                         "result": verdict(self.ask(question), rid, aid)})
+                         "result": verdict(resp, rid, aid), "primary_article": is_primary})
         results = [row["result"] for row in rows]
         wrong_article = sum(result.startswith("Sai điều") for result in results)
         return {
             "document": f"{results.count('Đúng') + wrong_article}/{len(rows)}",
             "article": f"{results.count('Đúng')}/{len(rows)}",
+            "primary_article": f"{primary_hits}/{len(rows)}",
             "wrong_article": wrong_article,
             "false_refusal": results.count("Từ chối nhầm"),
             "rows": rows,
@@ -313,6 +323,7 @@ def main() -> None:
         config = load_config()
         ensure_dirs()
         engine = HocVuEngine.load_or_build(config, INDEX_JSON)
+        engine.enable_tier_b = False
         if args.semantic and engine.searcher.provider == "bm25":
             raise SystemExit(f"Không nạp được vector nhúng: {engine.searcher.semantic_error}")
         corpus = build_corpus(seed=config.seed)
@@ -325,6 +336,11 @@ def main() -> None:
             "retrieval": engine.searcher.provider,
             "ref_date": REF_DATE,
             "chunks": len(engine.searcher.chunks),
+            "environment": {
+                "python": platform.python_version(),
+                "platform": platform.platform(),
+                "processor": platform.processor(),
+            },
             "group_a": experiment.group_a(),
             "group_b": experiment.group_b(),
             "group_c": experiment.group_c(),
@@ -335,6 +351,7 @@ def main() -> None:
         }
         print_report(report)
         if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"Đã ghi kết quả chi tiết: {args.out}")
     finally:

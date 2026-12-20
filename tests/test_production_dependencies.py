@@ -2,6 +2,7 @@
 import importlib
 from pathlib import Path
 import re
+import sys
 import unittest
 
 
@@ -34,10 +35,13 @@ class ProductionDependencyTests(unittest.TestCase):
         self.assertNotIn("torch", production)
 
     def test_runtime_modules_import_and_upload_routes_register(self):
-        for module in (
+        required_modules = [
             "fastapi", "uvicorn", "python_multipart", "edge_tts",
-            "pypdf", "PIL", "pytesseract", "fitz", "psycopg", "replit.object_storage",
-        ):
+            "pypdf", "PIL", "pytesseract", "pymupdf", "psycopg",
+        ]
+        if sys.version_info < (3, 13):
+            required_modules.append("replit.object_storage")
+        for module in required_modules:
             with self.subTest(module=module):
                 importlib.import_module(module)
         # FastAPI validates multipart support when File/Form routes register.

@@ -6,8 +6,9 @@ from pathlib import Path
 import runpy
 import sys
 
-APP = Path(__file__).resolve().parent / "app"
-WORKSPACE = APP.parents[2]
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parents[1]
+APP = HERE / "app" if (HERE / "app" / "manage.py").is_file() else WORKSPACE
 
 
 def main() -> None:
@@ -20,7 +21,7 @@ def main() -> None:
     if os.environ.get("BASE_PATH", "/") != "/":
         raise RuntimeError("This imported application must be mounted at '/'.")
 
-    ui = APP.parent / "dist" / "public"
+    ui = HERE / "dist" / "public"
     if not (ui / "index.html").is_file():
         raise RuntimeError("React build is missing. Run pnpm --filter @workspace/hocvu run build.")
     os.environ["HV_UI_DIR"] = str(ui)

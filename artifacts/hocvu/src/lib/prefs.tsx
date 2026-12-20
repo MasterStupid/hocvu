@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { LlmMode } from '@/lib/api';
 
 // Only non-sensitive presentation preferences are persisted here.
 export type ThemePref = 'light' | 'dark' | 'system';
@@ -13,9 +14,13 @@ export const RATES = [
 interface Prefs {
   theme: ThemePref;
   aiEnabled: boolean;
+  llmMode: LlmMode;
+  openAiExplain: boolean;
   voice: string;
   rate: string;
   autoSpeak: boolean;
+  sttPostProcess: boolean;
+  echoGuard: boolean;
 }
 interface PrefsCtx extends Prefs {
   resolvedTheme: 'light' | 'dark';
@@ -23,7 +28,9 @@ interface PrefsCtx extends Prefs {
 }
 
 const KEYS: Record<keyof Prefs, string> = {
-  theme: 'hv_theme', aiEnabled: 'hv_ai_enabled', voice: 'hv_voice', rate: 'hv_voice_rate', autoSpeak: 'hv_auto_speak',
+  theme: 'hv_theme', aiEnabled: 'hv_ai_enabled', llmMode: 'hv_llm_mode', openAiExplain: 'hv_open_ai_explain',
+  voice: 'hv_voice', rate: 'hv_voice_rate',
+  autoSpeak: 'hv_auto_speak', sttPostProcess: 'hv_stt_postprocess', echoGuard: 'hv_echo_guard',
 };
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 
@@ -31,12 +38,22 @@ function load(): Prefs {
   const theme = read(KEYS.theme);
   const voice = read(KEYS.voice);
   const rate = read(KEYS.rate);
+  const rawMode = read(KEYS.llmMode);
+  const legacyAi = read(KEYS.aiEnabled) === 'true';
+  const llmMode: LlmMode =
+    rawMode === 'api' || rawMode === 'local_qwen' || rawMode === 'off'
+      ? rawMode
+      : (legacyAi ? 'api' : 'off');
   return {
     theme: theme === 'dark' || theme === 'system' ? theme : 'light',
-    aiEnabled: read(KEYS.aiEnabled) === 'true',
+    aiEnabled: llmMode !== 'off',
+    llmMode,
+    openAiExplain: read(KEYS.openAiExplain) === 'true',
     voice: VOICES.some((v) => v.id === voice) ? (voice as string) : VOICES[0].id,
     rate: RATES.some((r) => r.id === rate) ? (rate as string) : '+0%',
     autoSpeak: read(KEYS.autoSpeak) === 'true',
+    sttPostProcess: read(KEYS.sttPostProcess) !== 'false',
+    echoGuard: read(KEYS.echoGuard) !== 'false',
   };
 }
 
@@ -68,8 +85,28 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const set = useCallback(<K extends keyof Prefs>(key: K, value: Prefs[K]) => {
-    setPrefs((p) => ({ ...p, [key]: value }));
-    try { localStorage.setItem(KEYS[key], String(value)); } catch { /* ignore */ }
+    setPrefs((p) => {
+      if (key === 'llmMode') {
+        const nextMode = value as LlmMode;
+        const nextEnabled = nextMode !== 'off';
+        try {
+          localStorage.setItem(KEYS.llmMode, nextMode);
+          localStorage.setItem(KEYS.aiEnabled, String(nextEnabled));
+        } catch { /* ignore */ }
+        return { ...p, llmMode: nextMode, aiEnabled: nextEnabled };
+      }
+      if (key === 'aiEnabled') {
+        const nextEnabled = Boolean(value);
+        const nextMode: LlmMode = nextEnabled ? (p.llmMode === 'off' ? 'api' : p.llmMode) : 'off';
+        try {
+          localStorage.setItem(KEYS.aiEnabled, String(nextEnabled));
+          localStorage.setItem(KEYS.llmMode, nextMode);
+        } catch { /* ignore */ }
+        return { ...p, aiEnabled: nextEnabled, llmMode: nextMode };
+      }
+      try { localStorage.setItem(KEYS[key], String(value)); } catch { /* ignore */ }
+      return { ...p, [key]: value };
+    });
   }, []);
 
   const value = useMemo(() => ({ ...prefs, resolvedTheme, set }), [prefs, resolvedTheme, set]) as PrefsCtx;

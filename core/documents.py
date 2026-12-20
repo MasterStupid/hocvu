@@ -15,6 +15,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree
 
+from .index_storage import atomic_write
 from .models import Article, Clause, Regulation
 
 
@@ -29,16 +30,24 @@ class DocumentNotFoundError(DocumentError):
 class DocumentRepository:
     allowed_extensions = {".pdf", ".docx", ".png", ".jpg", ".jpeg", ".webp"}
     image_extensions = {".png", ".jpg", ".jpeg", ".webp"}
+    docx_ocr_media_extensions = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff", ".gif"}
     max_bytes = 25 * 1024 * 1024
     max_batch_files = 20
     max_batch_bytes = 50 * 1024 * 1024
+    max_docx_uncompressed_bytes = 100 * 1024 * 1024
+    max_docx_xml_bytes = 32 * 1024 * 1024
+    max_docx_media_files = 40
+    max_ocr_pages = 50
+    ocr_page_timeout_seconds = 15
+    max_ocr_image_pixels = 25_000_000
+    max_ocr_render_dim = 4096
     extraction_version = 5
     pdf_text_min_chars = 40
     # Bump whenever _make_articles (or anything else that changes article
     # headings/clauses of uploaded documents) changes its output. The saved
     # search index records this, and the server rebuilds a stale index at
     # startup so earlier uploads pick up the new citations automatically.
-    article_version = 2
+    article_version = 3
 
     @classmethod
     def article_build_version(cls) -> str:
@@ -80,18 +89,15 @@ class DocumentRepository:
                     entries = None
                 if entries is not None:
                     # Repair the active copy from the last known-good atomic backup.
-                    temp = self.manifest.with_suffix(".restore.tmp")
-                    temp.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
-                    temp.replace(self.manifest)
+                    atomic_write(self.manifest, json.dumps(entries, ensure_ascii=False, indent=2).encode("utf-8"))
                     return entries
             raise DocumentError("Danh mục tài liệu bị lỗi và không có bản sao lưu hợp lệ.") from exc
 
     def _write_manifest(self, entries: list[dict]) -> None:
-        temp = self.manifest.with_suffix(".tmp")
-        temp.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
+        encoded = json.dumps(entries, ensure_ascii=False, indent=2).encode("utf-8")
         if self.manifest.exists():
             shutil.copy2(self.manifest, self.manifest_backup)
-        temp.replace(self.manifest)
+        atomic_write(self.manifest, encoded)
 
     def _content_hash(self, entry: dict) -> str:
         existing = entry.get("sha256")
@@ -478,7 +484,7 @@ class DocumentRepository:
         self._write_manifest(entries)
         try:
             yield dict(selected)
-        except Exception:
+        except BaseException:
             # Restore only this field, preserving any unrelated metadata edits.
             current = self._read_manifest()
             entry = next((item for item in current if item["id"] == item_id), None)
@@ -533,7 +539,7 @@ class DocumentRepository:
             text = extracted_path.read_text(encoding="utf-8")
         else:
             text, _ = self.extract(self.root / entry["stored_name"], use_ocr=entry.get("ocr", False))
-            extracted_path.write_text(text, encoding="utf-8")
+            atomic_write(extracted_path, text.encode("utf-8"))
         return {"id": item_id, "title": entry["title"], "text": text, "chunk_count": None}
 
     def extract(self, path: Path, use_ocr: bool = False) -> tuple[str, int]:
@@ -572,19 +578,31 @@ class DocumentRepository:
         return "\n".join(pages), len(pages)
 
     def _extract_pdf_ocr(self, path: Path, page_texts: list[str]) -> list[str]:
-        """OCR only pages without a usable PDF text layer."""
+        """OCR only pages without a usable PDF text layer, with strict page count and timeout bounds."""
         try:
-            import fitz
+            import pymupdf
         except ImportError as exc:
             raise DocumentError("OCR PDF cần PyMuPDF. Hãy cài lại requirements.txt.") from exc
-        document = fitz.open(str(path))
+        document = pymupdf.open(str(path))
         results = ["" for _ in page_texts]
+        ocr_pages_done = 0
         try:
-            for index, page in enumerate(document):
+            limit = min(len(document), len(page_texts))
+            for index in range(limit):
                 if len(page_texts[index].strip()) >= self.pdf_text_min_chars:
                     continue
-                pixmap = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+                if ocr_pages_done >= self.max_ocr_pages:
+                    raise DocumentError(
+                        f"Tài liệu PDF quét vượt quá giới hạn {self.max_ocr_pages} trang OCR mỗi tệp. Hãy tách nhỏ tài liệu."
+                    )
+                page = document[index]
+                max_side = max(1.0, float(page.rect.width), float(page.rect.height))
+                scale = min(2.0, float(self.max_ocr_render_dim) / max_side)
+                pixmap = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+                if pixmap.width * pixmap.height > self.max_ocr_image_pixels:
+                    raise DocumentError("Trang PDF có kích thước ảnh quá lớn để OCR an toàn.")
                 results[index] = self._ocr_pil_image_from_bytes(pixmap.tobytes("png"))
+                ocr_pages_done += 1
         finally:
             document.close()
         return results
@@ -611,7 +629,10 @@ class DocumentRepository:
     def _ocr_pil_image_from_bytes(self, content: bytes) -> str:
         try:
             from PIL import Image
+            Image.MAX_IMAGE_PIXELS = self.max_ocr_image_pixels
             with Image.open(io.BytesIO(content)) as image:
+                if image.width * image.height > self.max_ocr_image_pixels:
+                    raise DocumentError("Ảnh vượt quá giới hạn số điểm ảnh an toàn cho OCR (tối đa 25 MP).")
                 return self._ocr_pil_image(image)
         except DocumentError:
             raise
@@ -621,11 +642,18 @@ class DocumentRepository:
     def _ocr_pil_image(self, image) -> str:
         try:
             from PIL import Image, ImageOps
+            if image.width * image.height > self.max_ocr_image_pixels:
+                raise DocumentError("Ảnh vượt quá giới hạn số điểm ảnh an toàn cho OCR (tối đa 25 MP).")
             pytesseract = self._configure_ocr()
             prepared = ImageOps.autocontrast(ImageOps.grayscale(image))
-            if max(prepared.size) < 2400:
+            if max(prepared.size) < 2400 and (prepared.width * 2) * (prepared.height * 2) <= self.max_ocr_image_pixels:
                 prepared = prepared.resize((prepared.width * 2, prepared.height * 2), Image.Resampling.LANCZOS)
-            return pytesseract.image_to_string(prepared, lang="vie+eng", config="--oem 1 --psm 6")
+            return pytesseract.image_to_string(
+                prepared,
+                lang="vie+eng",
+                config="--oem 1 --psm 6",
+                timeout=self.ocr_page_timeout_seconds,
+            )
         except DocumentError:
             raise
         except Exception as exc:
@@ -635,21 +663,76 @@ class DocumentRepository:
         """Read a Vietnamese/English image locally through Tesseract OCR."""
         return self._ocr_pil_image_from_bytes(path.read_bytes())
 
-    def _extract_docx(self, path: Path, use_ocr: bool = False) -> str:
-        """Extract DOCX text and, optionally, OCR embedded images.
+    @classmethod
+    def _read_zip_member_bounded(
+        cls,
+        archive: zipfile.ZipFile,
+        member: str,
+        *,
+        max_member_bytes: int,
+        total_counter: list[int],
+    ) -> bytes:
+        chunks: list[bytes] = []
+        member_bytes = 0
+        with archive.open(member) as stream:
+            while True:
+                buf = stream.read(65536)
+                if not buf:
+                    break
+                member_bytes += len(buf)
+                total_counter[0] += len(buf)
+                if member_bytes > max_member_bytes or total_counter[0] > cls.max_docx_uncompressed_bytes:
+                    raise DocumentError("Tệp DOCX vượt quá giới hạn giải nén an toàn.")
+                chunks.append(buf)
+        return b"".join(chunks)
 
-        A Word document's table of contents is made from ordinary-looking
-        paragraphs, so plain XML text extraction accidentally indexed it as
-        document content. Heading styles are reliable metadata: retain them
-        as lightweight markers and skip generated TOC styles completely.
-        """
+    @staticmethod
+    def _parse_docx_xml_safe(xml_bytes: bytes):
+        # Reject XML DTD / entity expansion definitions (Billion Laughs / XXE) before parsing.
+        header_probe = xml_bytes[:65536].upper()
+        if b"<!DOCTYPE" in header_probe or b"<!ENTITY" in header_probe:
+            raise DocumentError("Tệp DOCX chứa khai báo thực thể XML không được phép.")
+        if b"<!DOCTYPE" in xml_bytes.upper() or b"<!ENTITY" in xml_bytes.upper():
+            raise DocumentError("Tệp DOCX chứa khai báo thực thể XML không được phép.")
+        try:
+            return ElementTree.fromstring(xml_bytes)
+        except ElementTree.ParseError as exc:
+            raise DocumentError("Cấu trúc XML của tệp DOCX không hợp lệ.") from exc
+
+    def _extract_docx(self, path: Path, use_ocr: bool = False) -> str:
+        """Extract DOCX text and, optionally, OCR embedded raster images with Zip/XML-Bomb guards."""
+        total_uncompressed = [0]
+        embedded_images: list[bytes] = []
         try:
             with zipfile.ZipFile(path) as archive:
-                xml = archive.read("word/document.xml")
-                embedded_images = [archive.read(name) for name in archive.namelist() if use_ocr and name.startswith("word/media/")]
-        except (KeyError, zipfile.BadZipFile) as exc:
+                if len(archive.infolist()) > 5000:
+                    raise DocumentError("Tệp DOCX có quá nhiều thành phần nén bất thường.")
+                xml = self._read_zip_member_bounded(
+                    archive,
+                    "word/document.xml",
+                    max_member_bytes=self.max_docx_xml_bytes,
+                    total_counter=total_uncompressed,
+                )
+                if use_ocr:
+                    media_names = [
+                        name for name in archive.namelist()
+                        if name.startswith("word/media/")
+                        and Path(name).suffix.lower() in self.docx_ocr_media_extensions
+                    ][:self.max_docx_media_files]
+                    for name in media_names:
+                        embedded_images.append(
+                            self._read_zip_member_bounded(
+                                archive,
+                                name,
+                                max_member_bytes=self.max_bytes,
+                                total_counter=total_uncompressed,
+                            )
+                        )
+        except DocumentError:
+            raise
+        except (KeyError, zipfile.BadZipFile, OSError) as exc:
             raise DocumentError("Tệp DOCX không hợp lệ hoặc bị hỏng.") from exc
-        root = ElementTree.fromstring(xml)
+        root = self._parse_docx_xml_safe(xml)
         namespace = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
         value_attr = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}val"
         blocks = []
@@ -662,7 +745,19 @@ class DocumentRepository:
             heading = re.fullmatch(r"heading([1-6])", style)
             blocks.append(f"{'#' * int(heading.group(1))} {text}" if heading else text)
         for number, image in enumerate(embedded_images, start=1):
-            recognized = self._ocr_pil_image_from_bytes(image).strip()
+            try:
+                recognized = self._ocr_pil_image_from_bytes(image).strip()
+            except DocumentError:
+                # Non-fatal for corrupt/unsupported embedded media inside an otherwise valid DOCX;
+                # still surface missing Tesseract configuration errors immediately.
+                if not shutil.which("tesseract") and not any(
+                    p.exists() for p in (
+                        Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+                        Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+                    )
+                ):
+                    raise
+                continue
             if recognized:
                 blocks.append(f"## Nội dung ảnh OCR {number}\n{recognized}")
         return "\n".join(blocks)
@@ -684,7 +779,7 @@ class DocumentRepository:
                 # automatically on their next reindex.
                 text, _ = self.extract(self.root / entry["stored_name"], use_ocr=entry.get("ocr", False))
                 if refresh_extraction:
-                    extracted_path.write_text(text, encoding="utf-8")
+                    atomic_write(extracted_path, text.encode("utf-8"))
                     entry["extraction_version"] = self.extraction_version
                     upgraded = True
             articles = self._make_articles(text, entry["title"], entry.get("article_clause", ""))
@@ -702,16 +797,32 @@ class DocumentRepository:
         return regulations
 
     @staticmethod
-    def _is_heading(text: str) -> bool:
+    def _is_heading(text: str, *, in_legal_article: bool = False) -> bool:
         compact = re.sub(r"\s+", " ", text).strip()
         if re.match(r"^#{1,6}\s+", compact):
             return True
         if re.match(r"^(CHƯƠNG|PHẦN|MỞ ĐẦU|KẾT LUẬN|TÀI LIỆU THAM KHẢO|PHỤ LỤC)\b", compact, re.IGNORECASE):
             return True
-        if re.match(r"^(?:[IVXLCDM]+\.|\d+(?:\.\d+){0,4}\.?)\s+[A-ZÀ-Ỹ]", compact):
+        if re.match(r"^Điều\s+\d+[a-z]?[\.:\s]", compact, re.IGNORECASE):
             return True
         if re.match(r"^\*\*(?:[IVXLCDM]+\.|\d+\.)\s+", compact):
             return True
+        # Roman sections ("I. Quy định chung") or multi-level decimal headings ("1.1. Mục tiêu")
+        m_hier = re.match(r"^(?:[IVXLCDM]+\.|\d+(?:\.\d{1,2}){1,3}\.?)\s+(\S)", compact)
+        if m_hier and m_hier.group(1)[0].isupper() and not re.match(r"^\d+\.\d{3}\b", compact):
+            if len(compact) <= 110 and not compact.endswith((".", ";", ",")):
+                return True
+        # Single-level "1. ..." is a clause inside a legal "Điều X", never a new article heading.
+        if not in_legal_article:
+            m_single = re.match(r"^\d+\.\s+(\S)", compact)
+            if (
+                m_single
+                and m_single.group(1)[0].isupper()
+                and len(compact) <= 65
+                and "," not in compact
+                and not compact.endswith((".", ";", ":"))
+            ):
+                return True
         return False
 
     @staticmethod
@@ -727,44 +838,105 @@ class DocumentRepository:
         paragraphs = [part for part in paragraphs if part and not cls._is_table_of_contents_line(part)]
         articles: list[Article] = []
         heading = document_title
+        current_aid: str | None = None
+        explicit_heading_pending = False
         buffer: list[str] = []
 
-        def flush() -> None:
-            if not buffer:
+        def _append_clause_chunks(clauses_out: list[Clause], cid_base: str, body_text: str) -> None:
+            if len(body_text) <= 700:
+                clauses_out.append(Clause(cid_base, body_text))
                 return
-            clauses, current = [], ""
-            for paragraph in buffer:
-                if len(current) + len(paragraph) + 1 > 700 and current:
-                    clauses.append(Clause(str(len(clauses) + 1), current))
-                    current = paragraph
+            parts = re.split(r"(?<=[.;!?])\s+", body_text)
+            cur = ""
+            sub_idx = 0
+            for part in parts:
+                if len(cur) + len(part) + 1 > 700 and cur:
+                    sub_idx += 1
+                    clauses_out.append(Clause(cid_base if sub_idx == 1 else f"{cid_base}.{sub_idx}", cur))
+                    cur = part
                 else:
-                    current = f"{current} {paragraph}".strip()
-            if current:
-                clauses.append(Clause(str(len(clauses) + 1), current))
+                    cur = f"{cur} {part}".strip()
+            if cur:
+                sub_idx += 1
+                clauses_out.append(Clause(cid_base if sub_idx == 1 else f"{cid_base}.{sub_idx}", cur))
+
+        def flush() -> None:
+            nonlocal explicit_heading_pending
+            if not buffer:
+                if explicit_heading_pending:
+                    clean_h = re.sub(r"^[\*#\s]+|\*+$", "", heading).strip() or document_title
+                    aid_val = current_aid or f"Mục {len(articles) + 1}"
+                    articles.append(Article(aid_val, clean_h, [Clause("1", clean_h)]))
+                    explicit_heading_pending = False
+                return
+            clauses: list[Clause] = []
+            # Inside a legal "Điều X", group soft-wrapped PDF lines into numbered clauses ("1. ...", "2. ...")
+            if current_aid and any(re.match(r"^\d+\.\s+\S", p) for p in buffer):
+                grouped: list[tuple[str | None, str]] = []
+                for p in buffer:
+                    m_cl = re.match(r"^(\d+)\.\s+(.+)$", p)
+                    if m_cl:
+                        grouped.append((m_cl.group(1), m_cl.group(2).strip()))
+                    elif grouped:
+                        prev_cid, prev_txt = grouped[-1]
+                        grouped[-1] = (prev_cid, f"{prev_txt} {p}".strip())
+                    else:
+                        grouped.append((None, p))
+                auto_seq = 0
+                for cid_opt, ctext in grouped:
+                    if cid_opt is None:
+                        auto_seq += 1
+                        cid_use = str(auto_seq)
+                    else:
+                        cid_use = cid_opt
+                        auto_seq = max(auto_seq, int(cid_opt))
+                    _append_clause_chunks(clauses, cid_use, ctext)
+            else:
+                current = ""
+                for paragraph in buffer:
+                    if len(current) + len(paragraph) + 1 > 700 and current:
+                        clauses.append(Clause(str(len(clauses) + 1), current))
+                        current = paragraph
+                    else:
+                        current = f"{current} {paragraph}".strip()
+                if current:
+                    clauses.append(Clause(str(len(clauses) + 1), current))
             if clauses:
-                # An article heading names only its section. The document
-                # title (and its decision number) is regulation metadata that
-                # citations, the LLM context and the index already carry
-                # separately, so it is not repeated here. Text before the
-                # first section heading falls back to the document title.
                 clean_heading = re.sub(r"^[\*#\s]+|\*+$", "", heading).strip() or document_title
-                articles.append(Article(f"Mục {len(articles) + 1}", clean_heading, clauses))
+                aid_val = current_aid or f"Mục {len(articles) + 1}"
+                articles.append(Article(aid_val, clean_heading, clauses))
             buffer.clear()
+            explicit_heading_pending = False
 
         for paragraph in paragraphs:
-            if cls._is_heading(paragraph):
+            if cls._is_heading(paragraph, in_legal_article=bool(current_aid)):
                 flush()
+                raw_clean = re.sub(r"^#{1,6}\s+", "", paragraph).strip()
+                m_dieu = re.match(r"^\*{0,2}Điều\s+(\d+[a-z]?)\*{0,2}[\.:\s]+(.*)$", raw_clean, re.IGNORECASE)
                 inline_bold = re.match(r"^\*\*([^*]+)\*\*[:\s]*(.*)$", paragraph)
-                if inline_bold:
+                if m_dieu:
+                    current_aid = f"Điều {m_dieu.group(1).lower()}"
+                    rest_title = re.sub(r"^\*+|\*+$", "", m_dieu.group(2)).strip(" .:-")
+                    heading = (rest_title or current_aid)[:120]
+                    explicit_heading_pending = True
+                elif inline_bold:
+                    current_aid = None
                     heading = inline_bold.group(1).strip()
                     remainder = inline_bold.group(2).strip()
                     if remainder:
                         buffer.append(f"**{heading}:** {remainder}")
+                    else:
+                        explicit_heading_pending = True
                 else:
-                    raw_h = re.sub(r"^#{1,6}\s+", "", paragraph)
-                    heading = re.sub(r"^\*\s+", "", raw_h)[:120].strip()
-                    if not re.match(r"^#{1,6}\s+", paragraph):
-                        buffer.append(paragraph)
+                    if re.match(r"^(CHƯƠNG|PHẦN|PHỤ LỤC)\b", raw_clean, re.IGNORECASE):
+                        current_aid = None
+                        # Structural chapter banner: do not emit empty pseudo-article if followed immediately by Điều
+                        heading = re.sub(r"^\*\s+", "", raw_clean)[:120].strip()
+                        explicit_heading_pending = False
+                    else:
+                        current_aid = None
+                        heading = re.sub(r"^\*\s+", "", raw_clean)[:120].strip()
+                        explicit_heading_pending = not re.match(r"^#{1,6}\s+", paragraph)
             else:
                 buffer.append(paragraph)
         flush()

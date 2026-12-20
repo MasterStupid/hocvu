@@ -5,6 +5,7 @@ import { catalogKey, healthKey } from '@/hooks/use-public';
 
 export const adminDocsKey = [...ADMIN_KEY, 'documents'] as const;
 export const adminStorageKey = [...ADMIN_KEY, 'storage'] as const;
+export const adminQueueKey = [...ADMIN_KEY, 'authoring-queue'] as const;
 
 export function useAdminDocuments(token: string | null) {
   return useQuery({
@@ -19,6 +20,15 @@ export function useStorageStatus(token: string | null) {
   return useQuery({
     queryKey: adminStorageKey,
     queryFn: ({ signal }) => api.storage(token as string, signal),
+    enabled: !!token,
+    retry: false,
+  });
+}
+
+export function useAuthoringQueue(token: string | null) {
+  return useQuery({
+    queryKey: adminQueueKey,
+    queryFn: ({ signal }) => api.authoringQueue(token as string, signal),
     enabled: !!token,
     retry: false,
   });
@@ -41,6 +51,7 @@ export function useRefreshAfterCommit() {
     void qc.invalidateQueries({ queryKey: catalogKey });
     void qc.invalidateQueries({ queryKey: healthKey });
     void qc.invalidateQueries({ queryKey: adminStorageKey });
+    void qc.invalidateQueries({ queryKey: adminQueueKey });
     await qc.refetchQueries({ queryKey: adminDocsKey, exact: true });
     const state = qc.getQueryState(adminDocsKey);
     return state?.status === 'error' && state.error ? (state.error as Error).message : null;

@@ -26,6 +26,39 @@ export function mockHttp(handler?: Handler) {
         ? json(fixtures) : json({ detail: 'Unauthorized' }, 401);
     }
     if (path === '/api/admin/storage') return json({ persistent: false, backend: 'synthetic' });
+    if (path.startsWith('/api/admin/authoring-queue')) {
+      return json({
+        ref_date: '2026-12-16',
+        total_queue_items: 2,
+        dhhp_real_ungrounded_questions: 1,
+        dhhp_real_ungrounded_posts: 35,
+        dhhp_real_mock_only_questions: 0,
+        dhhp_real_mock_only_posts: 0,
+        runtime_live_questions: 0,
+        items: [
+          {
+            question_id: 'Q0290',
+            category: 'Học lại, nợ môn & cải thiện điểm',
+            question: 'Muốn mở lớp học lại theo nhu cầu cần bao nhiêu người?',
+            provenance: 'dhhp_real',
+            frequency: 35,
+            runtime_hits: 0,
+            status: 'chua_co_du_lieu',
+            needed_document: 'Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025',
+          },
+          {
+            question_id: 'Q0102',
+            category: 'Tuyển sinh & nhập học',
+            question: 'Câu hỏi FAQ trường khác mẫu',
+            provenance: 'other_university_real',
+            frequency: 0,
+            runtime_hits: 0,
+            status: 'chua_co_du_lieu',
+            needed_document: 'Đề án tuyển sinh ĐHHP',
+          },
+        ],
+      });
+    }
     throw new Error(`Unhandled mock HTTP: ${opts.method || 'GET'} ${path}`);
   });
   vi.stubGlobal('fetch', calls);

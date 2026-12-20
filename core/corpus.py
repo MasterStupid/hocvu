@@ -13,7 +13,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-09-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -89,7 +89,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-01-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -148,7 +148,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-08-15",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -189,6 +189,13 @@ _MOCK_DATA = [
                 "clauses": [
                     {"cid": "1", "content": "Tiền học bổng và trợ cấp sẽ được chuyển khoản trực tiếp vào tài khoản ngân hàng liên kết của sinh viên vào tuần thứ 6 của học kỳ.", "qa": [{"q": "Học bổng được phát vào thời gian nào trong học kỳ?", "category": "factual", "difficulty": "easy"}]}
                 ]
+            },
+            {
+                "aid": "Điều 6",
+                "heading": "Công bố danh sách học bổng theo kỳ",
+                "clauses": [
+                    {"cid": "1", "content": "Danh sách học bổng theo kỳ của từng khoa công bố công khai tại chuyên mục Học bổng trên trang Cổng thông tin sinh viên.", "qa": []}
+                ]
             }
         ]
     },
@@ -199,7 +206,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-08-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -265,7 +272,7 @@ _MOCK_DATA = [
         "version": "2024",
         "valid_from": "2024-09-01",
         "valid_until": "2026-08-31",
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -300,6 +307,97 @@ _MOCK_DATA = [
                 "heading": "Điều khoản thay thế",
                 "clauses": [
                     {"cid": "1", "content": "Quy định này hết hiệu lực vào ngày 31/08/2026 và được thay thế bằng QD-DTDC-HPU-2026.", "qa": []}
+                ]
+            }
+        ]
+    },
+    {
+        "rid": "QD-DKHP-HPU-2026",
+        "title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
+        "category": "Đào tạo",
+        "version": "2026",
+        "valid_from": "2026-08-01",
+        "valid_until": None,
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
+        "articles": [
+            {
+                "aid": "Điều 1",
+                "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+                "clauses": [
+                    {"cid": "1", "content": "Đầu mỗi học kỳ, các học phần trong từng học kỳ đều do sinh viên tự đăng ký trực tuyến trên Cổng thông tin sinh viên (từ 14 đến 24 tín chỉ trong học kỳ chính); sau khi đăng ký học phần, sinh viên xem lịch học cụ thể, giờ học và phòng học tại mục Thời khóa biểu cá nhân trên trang sinh viên.", "qa": [{"q": "Đăng ký học phần xong xem lịch học và phòng học ở đâu?", "category": "factual", "difficulty": "easy"}]},
+                    {"cid": "2", "content": "Sinh viên muốn rút hoặc đổi học phần đã đăng ký, hoặc xin chuyển lớp học phần khi thời khóa biểu trùng lịch cá nhân thì thực hiện trực tuyến trong 2 tuần đầu học kỳ; khi cổng đăng ký đã khóa rút và đã tính học phí hoặc lớp học phần đăng ký bị lỗi, sinh viên tải mẫu đơn đăng ký, rút học phần trên Cổng thông tin sinh viên để nộp trực tiếp tại Phòng Đào tạo xem xét trường hợp bất khả kháng.", "qa": [{"q": "Muốn rút học phần sau khi cổng đăng ký đã khóa rút thì làm thế nào?", "category": "conditional", "difficulty": "medium"}]}
+                ]
+            },
+            {
+                "aid": "Điều 2",
+                "heading": "Quy định đăng ký học vượt",
+                "clauses": [
+                    {"cid": "1", "content": "Sinh viên từ học kỳ 2 năm thứ nhất trở đi được đăng ký học vượt các học phần tiếp theo trong chương trình khi có điểm trung bình tích lũy đạt từ 2.50 trở lên và đã hoàn thành học phần tiên quyết.", "qa": [{"q": "Sinh viên năm thứ nhất học kỳ 2 có được đăng ký học vượt không?", "category": "conditional", "difficulty": "medium"}]}
+                ]
+            },
+            {
+                "aid": "Điều 3",
+                "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+                "clauses": [
+                    {"cid": "1", "content": "Đợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp.", "qa": [{"q": "Học phần đạt điểm D có được đăng ký học cải thiện điểm không?", "category": "factual", "difficulty": "easy"}]},
+                    {"cid": "2", "content": "Lớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo.", "qa": [{"q": "Mở lớp học lại hoặc Giáo dục thể chất theo nhu cầu cần tối thiểu bao nhiêu sinh viên?", "category": "factual", "difficulty": "easy"}]}
+                ]
+            },
+            {
+                "aid": "Điều 4",
+                "heading": "Chuyển ngành, văn bằng thứ hai và thời gian hoàn thành khóa học",
+                "clauses": [
+                    {"cid": "1", "content": "Yêu cầu và thủ tục chuyển ngành: Sinh viên hoàn thành năm học thứ nhất, không bị cảnh báo học vụ hoặc kỷ luật, có điểm trúng tuyển không thấp hơn mức trúng tuyển ngành chuyển đến cùng khóa nộp hồ sơ xin chuyển ngành tại Phòng Đào tạo để hai khoa chuyên môn xét duyệt.", "qa": [{"q": "Điều kiện chuyển ngành sau năm thứ nhất là gì?", "category": "factual", "difficulty": "medium"}]},
+                    {"cid": "2", "content": "Người đã có bằng tốt nghiệp đại học ngành khác được đăng ký học ngành đại học mới theo hệ văn bằng thứ hai vào các đợt tuyển sinh hằng năm; thời gian tối đa để ra trường của khóa chính quy không vượt quá 2 lần thời gian thiết kế chuẩn (tối đa 8 năm đối với khóa 4 năm), tính từ khi nhập học.", "qa": [{"q": "Thời gian tối đa hoàn thành khóa học 4 năm được tính từ khi nào?", "category": "factual", "difficulty": "medium"}]}
+                ]
+            },
+            {
+                "aid": "Điều 5",
+                "heading": "Quy đổi điểm thang 4 và quy định giấy tờ, tài liệu phòng thi",
+                "clauses": [
+                    {"cid": "1", "content": "Bảng quy đổi điểm học phần từ thang điểm 10 sang điểm chữ và thang điểm 4 (GPA) công bố trên Cổng thông tin sinh viên như sau: A (8.5–10.0 quy đổi 4.0), B (7.0–8.4 quy đổi 3.0), C (5.5–6.9 quy đổi 2.0), D (4.0–5.4 quy đổi 1.0) và F (0.0–3.9 quy đổi 0.0).", "qa": [{"q": "Bảng quy đổi điểm thang 10 sang thang 4 tính như thế nào?", "category": "factual", "difficulty": "easy"}]},
+                    {"cid": "2", "content": "Sinh viên đảm bảo chuyên cần (không vắng quá 25% số tiết) khi đi thi kết thúc học phần phải xuất trình thẻ sinh viên hoặc CCCD; nếu mất CCCD và chưa có thẻ sinh viên thì được dùng CCCD trên ứng dụng định danh điện tử VNeID mức độ 2, và chỉ được mang tài liệu vào phòng thi khi đề thi ghi rõ là đề thi mở.", "qa": [{"q": "Mất CCCD chưa có thẻ sinh viên đi thi dùng VNeID được không?", "category": "conditional", "difficulty": "easy"}]}
+                ]
+            }
+        ]
+    },
+    {
+        "rid": "QD-CCDR-HPU-2026",
+        "title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
+        "category": "Chuẩn đầu ra",
+        "version": "2026",
+        "valid_from": "2026-08-01",
+        "valid_until": None,
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
+        "articles": [
+            {
+                "aid": "Điều 1",
+                "heading": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên",
+                "clauses": [
+                    {"cid": "1", "content": "Đầu khóa học, tân sinh viên các ngành không chuyên tiếng Anh dự thi kiểm tra tiếng Anh đầu vào theo lịch từng khoa (bài thi trắc nghiệm đánh giá kỹ năng nghe, đọc và sử dụng ngôn ngữ) để xếp lớp tiếng Anh theo trình độ; sinh viên kiểm tra tiếng Anh đầu vào không đạt sẽ học lớp bổ trợ nền tảng trong kế hoạch học tập mà không phải đóng thêm tiền lệ phí ngoài học phí tín chỉ đăng ký.", "qa": [{"q": "Tân sinh viên không chuyên tiếng Anh có phải kiểm tra tiếng Anh đầu vào không?", "category": "factual", "difficulty": "easy"}]}
+                ]
+            },
+            {
+                "aid": "Điều 2",
+                "heading": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ",
+                "clauses": [
+                    {"cid": "1", "content": "Chuẩn đầu ra tiếng Anh đối với sinh viên ngành không chuyên ngữ yêu cầu đạt bậc 3/6 (B1), tương đương chứng chỉ VSTEP bậc 3, TOEIC từ 450 điểm hoặc IELTS từ 5.0 điểm trở lên.", "qa": [{"q": "Chuẩn đầu ra tiếng Anh ngành không chuyên cần TOEIC bao nhiêu điểm?", "category": "factual", "difficulty": "easy"}]},
+                    {"cid": "2", "content": "Sinh viên có chứng chỉ ngoại ngữ hợp lệ (IELTS, VSTEP, TOEIC còn thời hạn 24 tháng) nộp hồ sơ đăng ký xét duyệt quy đổi, miễn thi đầu vào, miễn học phần và chuẩn đầu ra vào đầu mỗi học kỳ tại Phòng Đào tạo theo thông báo xét duyệt học kỳ.", "qa": [{"q": "Có chứng chỉ VSTEP nộp xét duyệt miễn thi đầu vào và chuẩn đầu ra khi nào?", "category": "factual", "difficulty": "medium"}]}
+                ]
+            },
+            {
+                "aid": "Điều 3",
+                "heading": "Chuẩn đầu ra Tin học và chứng chỉ MOS",
+                "clauses": [
+                    {"cid": "1", "content": "Sinh viên đăng ký dự thi chứng chỉ Ứng dụng công nghệ thông tin cơ bản theo các đợt thi định kỳ tại Trung tâm Ngoại ngữ - Tin học của trường, hoặc sử dụng chứng chỉ quốc tế MOS đạt từ 700/1000 điểm để xét quy đổi chuẩn đầu ra Tin học.", "qa": [{"q": "Chứng chỉ MOS bao nhiêu điểm thì quy đổi được chuẩn đầu ra Tin học?", "category": "factual", "difficulty": "easy"}]}
+                ]
+            },
+            {
+                "aid": "Điều 4",
+                "heading": "Tra cứu chứng chỉ, thời hạn hoàn thiện và thủ tục lấy bằng tốt nghiệp",
+                "clauses": [
+                    {"cid": "1", "content": "Sinh viên kiểm tra thông tin chứng chỉ tại mục Chứng chỉ trên trang Cổng thông tin sinh viên; sinh viên khóa cũ còn thiếu chuẩn đầu ra tiếng Anh hoặc Tin học có thời hạn tối đa để hoàn thiện trong tổng thời gian thiết kế tối đa của khóa học.", "qa": [{"q": "Kiểm tra thông tin chứng chỉ trên trang sinh viên ở mục nào?", "category": "factual", "difficulty": "easy"}]},
+                    {"cid": "2", "content": "Sinh viên đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) lấy bằng trực tiếp tại Phòng Đào tạo khi mang theo CCCD bản chính; trường không gửi bằng qua bưu chính nhưng cho phép nhờ người thân lấy hộ khi có giấy ủy quyền hợp pháp kèm CCCD của hai bên.", "qa": [{"q": "Nhờ người thân lấy hộ bằng tốt nghiệp cần giấy tờ gì?", "category": "factual", "difficulty": "medium"}]}
                 ]
             }
         ]
@@ -343,7 +441,8 @@ def build_corpus(seed: int = 42) -> List[Regulation]:
             valid_from=r_data["valid_from"],
             valid_until=r_data["valid_until"],
             issuer=r_data["issuer"],
-            articles=articles
+            articles=articles,
+            is_mock=True,
         ))
     
     return regulations

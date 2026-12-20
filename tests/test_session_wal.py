@@ -8,6 +8,7 @@ import threading
 import unittest
 from unittest.mock import Mock, patch
 
+from core.persistent_db import StorageUnavailable
 from core.session import SessionClosedError, SessionStore, SQLITE_BUSY_TIMEOUT_MS
 
 
@@ -153,3 +154,12 @@ class SessionWalTests(unittest.TestCase):
         conn.execute.return_value.fetchone.return_value = ("delete",)
         with self.assertRaisesRegex(sqlite3.OperationalError, "WAL"):
             SessionStore._enable_wal(conn)
+
+    def test_corrupt_database_raises_storage_unavailable_without_overwriting_file(self):
+        corrupt = self.root / "corrupt.db"
+        payload = b"this is definitely not a valid sqlite3 database file"
+        corrupt.write_bytes(payload)
+        with self.assertRaises(StorageUnavailable):
+            SessionStore(corrupt)
+        # Never silently destroy or overwrite a corrupt database file.
+        self.assertEqual(corrupt.read_bytes(), payload)

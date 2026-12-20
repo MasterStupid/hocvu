@@ -4,17 +4,33 @@ import time
 from pathlib import Path
 
 from .classifier import Classifier, Intent
+from .persistent_db import StorageUnavailable
 from .scenarios import is_context_dependent
 
 
-def validate_session_id(session_id: str) -> str:
-    """Require an explicit ID while preserving every nonempty legacy name.
+def _is_corrupt_sqlite(exc: sqlite3.DatabaseError) -> bool:
+    code = getattr(exc, "sqlite_errorcode", 0) & 0xFF
+    if code in (sqlite3.SQLITE_CORRUPT, sqlite3.SQLITE_NOTADB):
+        return True
+    message = str(exc).lower()
+    return "not a database" in message or "malformed" in message
 
-    Creation accepts arbitrary strings, including Unicode and punctuation.
-    Never trim, normalize or interpret a name as a wildcard/SQL selector.
+
+MAX_SESSION_ID_LENGTH = 256
+MAX_RUNTIME_QUEUE_ROWS = 2000
+MAX_EMPTY_SESSIONS_PER_OWNER = 500
+
+
+def validate_session_id(session_id: str) -> str:
+    """Require an explicit bounded ID while preserving every nonempty legacy name.
+
+    Creation accepts arbitrary strings up to 256 chars, including Unicode and
+    punctuation. Never trim, normalize or interpret a name as a wildcard/SQL selector.
     """
     if not isinstance(session_id, str) or not session_id:
         raise ValueError("Mã phiên không hợp lệ.")
+    if len(session_id) > MAX_SESSION_ID_LENGTH:
+        raise ValueError(f"Mã phiên không được vượt quá {MAX_SESSION_ID_LENGTH} ký tự.")
     return session_id
 
 
@@ -36,7 +52,9 @@ SQLITE_BUSY_TIMEOUT_MS = 5000
 
 class SessionStore:
     def __init__(self, db_path: Path):
-        self.db_path = db_path
+        self.db_path = Path(db_path)
+        if str(self.db_path) != ":memory:":
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_db()
 
     def _connect(self):
@@ -116,7 +134,26 @@ class SessionStore:
             """)
             cursor.execute("CREATE INDEX IF NOT EXISTS session_owner_idx ON session_owners(owner)")
             cursor.execute("CREATE INDEX IF NOT EXISTS turns_session_idx ON turns(session_id, id)")
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS runtime_authoring_queue (
+                    norm_key TEXT PRIMARY KEY NOT NULL,
+                    sanitized_question TEXT NOT NULL,
+                    matched_question_id TEXT NOT NULL DEFAULT '',
+                    category TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'chua_co_du_lieu',
+                    needed_document TEXT NOT NULL DEFAULT '',
+                    runtime_hits INTEGER NOT NULL DEFAULT 1,
+                    first_asked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                    last_asked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+                ) WITHOUT ROWID
+            """)
             conn.commit()
+        except sqlite3.DatabaseError as exc:
+            if _is_corrupt_sqlite(exc):
+                raise StorageUnavailable(
+                    "Cơ sở dữ liệu hội thoại bị hỏng hoặc không đọc được. Hãy kiểm tra hoặc khôi phục từ bản sao lưu."
+                ) from None
+            raise
         finally:
             conn.close()
 
@@ -151,6 +188,34 @@ class SessionStore:
             if legacy and owner != LEGACY_API_OWNER:
                 raise SessionAccessError()
             if create:
+                if owner != LEGACY_API_OWNER:
+                    empty_cnt_row = conn.execute(
+                        """
+                        SELECT COUNT(*) FROM session_owners
+                        WHERE owner = ?
+                          AND NOT EXISTS (
+                              SELECT 1 FROM turns WHERE turns.session_id = session_owners.session_id
+                          )
+                        """,
+                        (owner,),
+                    ).fetchone()
+                    if empty_cnt_row and int(empty_cnt_row[0]) >= MAX_EMPTY_SESSIONS_PER_OWNER:
+                        stale_row = conn.execute(
+                            """
+                            SELECT session_id FROM session_owners
+                            WHERE owner = ?
+                              AND NOT EXISTS (
+                                  SELECT 1 FROM turns WHERE turns.session_id = session_owners.session_id
+                              )
+                            ORDER BY updated_at ASC
+                            LIMIT 1
+                            """,
+                            (owner,),
+                        ).fetchone()
+                        if stale_row:
+                            stale_sid = stale_row[0]
+                            conn.execute("DELETE FROM closed_sessions WHERE session_id = ?", (stale_sid,))
+                            conn.execute("DELETE FROM session_owners WHERE session_id = ?", (stale_sid,))
                 conn.execute(
                     "INSERT INTO session_owners(session_id, owner) VALUES (?, ?)",
                     (session_id, owner),
@@ -162,13 +227,16 @@ class SessionStore:
         conn.row_factory = sqlite3.Row
         try:
             conn.execute("BEGIN")
-            # Join the first turn by primary key in the same read-only snapshot,
-            # rather than issuing one title lookup per conversation.
+            # Join the title turn by primary key in the same read-only snapshot,
+            # rather than issuing one title lookup per conversation. A saved
+            # greeting is not a useful title when a real question follows it.
             rows = conn.execute("""
                 SELECT summary.session_id, first_turn.question AS title,
                        summary.turn_count, summary.updated_at
                 FROM (
-                    SELECT t.session_id, MIN(t.id) AS first_id, MAX(t.id) AS last_id,
+                    SELECT t.session_id,
+                           COALESCE(MIN(CASE WHEN t.intent <> 'greeting' THEN t.id END), MIN(t.id)) AS first_id,
+                           MAX(t.id) AS last_id,
                            COUNT(*) AS turn_count, o.updated_at
                     FROM turns t LEFT JOIN session_owners o ON o.session_id = t.session_id
                     WHERE (o.owner = ? OR (? = ? AND o.owner IS NULL))
@@ -213,8 +281,9 @@ class SessionStore:
         article_id: str, rid: str, *, context_question: str = "", context_root: str = "",
         response: dict | None = None,
     ):
-        # Also defend callers other than HocVuEngine. Old ungrounded rows remain
-        # readable, but new greetings/refusals must not become conversation state.
+        # Also defend callers other than HocVuEngine: only a grounded academic
+        # answer may become conversation context. Greetings and refusals are
+        # kept for display through ``add_display_turn``.
         if not question.strip() or intent != Intent.ACADEMIC_RULES.value or not article_id or not rid:
             return None
         if Classifier().classify(question) != Intent.ACADEMIC_RULES:
@@ -246,6 +315,46 @@ class SessionStore:
                 context_question or question,
                 context_root or (question if not is_context_dependent(question) else ""),
                 *display_state,
+            ))
+            conn.execute(
+                "UPDATE session_owners SET updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE session_id = ?",
+                (session_id,),
+            )
+            conn.commit()
+            return cursor.lastrowid
+        finally:
+            conn.close()
+
+    def add_display_turn(
+        self, session_id: str, question: str, answer: str, intent: str, *, response: dict,
+    ):
+        """Keep a greeting or refusal in the transcript without making it context.
+
+        The row carries no source IDs and no resolved context, so
+        ``contextualize`` can never select it; a refusal is stored as refused.
+        Grounded academic answers must use ``add_turn`` instead.
+        """
+        if not question.strip():
+            return None
+        refused = bool(response["refused"])
+        if intent == Intent.ACADEMIC_RULES.value and not refused:
+            return None
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if self._is_closed(conn, session_id):
+                raise SessionClosedError(session_id)
+            cursor = conn.cursor()
+            cursor.execute('''
+                INSERT INTO turns (
+                    session_id, question, answer, intent, article_id, rid,
+                    context_question, context_root, refused, references_json,
+                    card_json, confidence, refusal_reason
+                ) VALUES (?, ?, ?, ?, '', '', '', '', ?, ?, ?, ?, ?)
+            ''', (
+                session_id, question, answer, intent, int(refused), "[]",
+                json.dumps(response["card"], ensure_ascii=False),
+                response["confidence"], response["refusal_reason"],
             ))
             conn.execute(
                 "UPDATE session_owners SET updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE session_id = ?",
@@ -307,6 +416,36 @@ class SessionStore:
         finally:
             conn.close()
 
+    def latest_grounded_turn(self, session_id: str) -> dict | None:
+        """The newest answer that may serve as context, under the same policy."""
+        conn = self._connect()
+        try:
+            conn.row_factory = sqlite3.Row
+            row = conn.execute('''
+                SELECT question, article_id, rid, references_json FROM turns
+                WHERE session_id = ? AND intent = ?
+                    AND COALESCE(refused, 0) = 0
+                    AND TRIM(COALESCE(rid, '')) != ''
+                    AND TRIM(COALESCE(article_id, '')) != ''
+                ORDER BY id DESC LIMIT 1
+            ''', (session_id, Intent.ACADEMIC_RULES.value)).fetchone()
+        finally:
+            conn.close()
+        if row is None or Classifier().classify(row["question"]) != Intent.ACADEMIC_RULES:
+            return None
+        raw_refs = row["references_json"]
+        try:
+            parsed = json.loads(raw_refs) if raw_refs is not None else []
+        except (ValueError, TypeError):
+            parsed = []
+        references = parsed if isinstance(parsed, list) else []
+        return {
+            "question": row["question"],
+            "article_id": row["article_id"],
+            "rid": row["rid"],
+            "references": references,
+        }
+
     def contextualize(self, session_id: str, question: str, limit: int = 8) -> tuple[str, str]:
         """Resolve against grounded turns, retaining the root across follow-ups.
 
@@ -351,3 +490,83 @@ class SessionStore:
             tail = list(dict.fromkeys([*tail, question]))
             return " | ".join([root, *tail[-max(1, limit - 1):]]), root
         return question, ""
+
+    def record_authoring_gap(
+        self,
+        question: str,
+        *,
+        matched_question_id: str = "",
+        category: str = "",
+        status: str = "chua_co_du_lieu",
+        needed_document: str = "",
+    ) -> None:
+        """Persist an unanswered or review-expired student query with strict PII scrubbing."""
+        from .knowledge_library import _norm_question_key, redact_student_pii
+
+        sanitized = redact_student_pii(question)
+        norm_key = _norm_question_key(sanitized, keep_accents=True)[:512]
+        if not norm_key or len(norm_key) < 3:
+            return
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            existing = conn.execute(
+                "SELECT 1 FROM runtime_authoring_queue WHERE norm_key = ?",
+                (norm_key,),
+            ).fetchone()
+            if existing is None:
+                count_row = conn.execute("SELECT COUNT(*) FROM runtime_authoring_queue").fetchone()
+                total_rows = int(count_row[0]) if count_row else 0
+                if total_rows >= MAX_RUNTIME_QUEUE_ROWS:
+                    # Evict the single stalest low-frequency entry to bound table growth against spam.
+                    conn.execute(
+                        """
+                        DELETE FROM runtime_authoring_queue
+                        WHERE norm_key IN (
+                            SELECT norm_key FROM runtime_authoring_queue
+                            ORDER BY runtime_hits ASC, last_asked_at ASC
+                            LIMIT 1
+                        )
+                        """
+                    )
+            conn.execute(
+                """
+                INSERT INTO runtime_authoring_queue (
+                    norm_key, sanitized_question, matched_question_id,
+                    category, status, needed_document, runtime_hits
+                ) VALUES (?, ?, ?, ?, ?, ?, 1)
+                ON CONFLICT(norm_key) DO UPDATE SET
+                    runtime_hits = runtime_authoring_queue.runtime_hits + 1,
+                    status = excluded.status,
+                    last_asked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+                """,
+                (
+                    norm_key,
+                    sanitized[:1000],
+                    (matched_question_id or "")[:64],
+                    (category or "")[:120],
+                    (status or "chua_co_du_lieu")[:64],
+                    (needed_document or "")[:500],
+                ),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+    def list_authoring_gaps(self) -> list[dict]:
+        """Return runtime unanswered student questions ordered by hit frequency descending."""
+        conn = self._connect()
+        conn.row_factory = sqlite3.Row
+        try:
+            rows = conn.execute(
+                """
+                SELECT norm_key, sanitized_question, matched_question_id,
+                       category, status, needed_document, runtime_hits,
+                       first_asked_at, last_asked_at
+                FROM runtime_authoring_queue
+                ORDER BY runtime_hits DESC, last_asked_at DESC
+                """
+            ).fetchall()
+            return [dict(r) for r in rows]
+        finally:
+            conn.close()

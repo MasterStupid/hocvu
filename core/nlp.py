@@ -45,6 +45,8 @@ ACADEMIC_TOKEN_ALIASES = {
     "drl": ("điểm", "rèn", "luyện"),
     "rl": ("điểm", "rèn", "luyện"),
     "hbkkht": ("học", "bổng", "khuyến", "khích", "học", "tập"),
+    "clc": ("chất", "lượng", "cao"),
+    "gdtx": ("giáo", "dục", "thường", "xuyên"),
 }
 
 # Vietnamese tone marks (NFD combining characters). Vowel-quality marks such as
@@ -82,6 +84,8 @@ def expand_academic_terms(text: str) -> str:
     replacements = (
         (r"\bgpa\b", "điểm trung bình tích lũy"),
         (r"\bđrl\b|\brl\b", "điểm rèn luyện"),
+        (r"\bra trường\b|\bra truong\b", "tốt nghiệp"),
+        (r"\bmặc sai đồng phục\b|\bmac sai dong phuc\b|\bvi phạm đồng phục\b|\bvi pham dong phuc\b", "vi phạm trang phục"),
         (r"\bnghỉ học\b|\bnghỉ\b", "vắng mặt"),
         (r"%", " phần trăm "),
         (r"\bhọc 2 ngành\b|\bhai ngành\b", "học song ngành"),

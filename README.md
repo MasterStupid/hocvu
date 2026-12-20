@@ -1,14 +1,53 @@
 # HocVu AI
 
-HocVu AI is a Vietnamese, grounded voice assistant for looking up academic regulations. It implements the research proposal's core pipeline: a regulation knowledge base, chunking and retrieval, citation-backed answers with abstention, multi-turn session storage, browser voice input/output, and a repeatable retrieval evaluation.
+HocVu AI is a Vietnamese, grounded voice assistant for looking up academic regulations (**Trợ lý ảo hội thoại tư vấn quy chế đào tạo cho sinh viên, ứng dụng kiến trúc RAG kết hợp Speech-to-Text/Text-to-Speech — Trường Đại học Hải Phòng**).
+
+## Tính năng nổi bật (Bản nộp sản phẩm)
+
+- **Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối — Demand-Driven Dual-Library + Bridge):**
+  - **Thư viện 1 — Nhu cầu (`data/library_1_demand.json`):** `500` câu hỏi chuẩn hóa thuộc 12 chủ đề, tách bạch nhất quán nhãn nguồn gốc `provenance`: **`314` câu `dhhp_real`** (`832` bài hỏi thật trên nhóm Facebook công khai `sinhvien.dhhp` giai đoạn 2019–2026), **`71` câu `other_university_real`** (`frequency = 0`), **`115` câu `synthetic`** (`frequency = 0`); chỉ lưu câu hỏi và liên kết bài gốc công khai (`permalink`) để đối chiếu truy vết nguồn, không chứa câu trả lời (`contains_answers: false`), không trích xuất hay lưu trường họ tên, tên tài khoản, mã sinh viên, CCCD, số điện thoại hoặc email (xem thêm phân tách giấy phép mã nguồn MIT và dữ liệu nghiên cứu tại [`DATA_LICENSE.md`](./DATA_LICENSE.md)).
+  - **Thư viện 2 — Căn cứ (`data/library_2_grounding.json`):** Gồm **Tầng A (`tier_a_regulations`)** cắt theo Điều/Khoản có gắn nhãn tường minh `is_mock: true` (`[MOCK]`) ở cả tiêu đề lẫn `issuer` cho 7 văn bản mô phỏng mặc định, và **Tầng B (`tier_b_compiled_answers` — kho FAQ tra cứu có kiểm chứng)** biên soạn đối chiếu từ các thông báo/văn bản chính thức công khai của Trường ĐH Hải Phòng & Bộ GD&ĐT (`dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`, `Luật NVQS 2015`, `NĐ 116/2020/NĐ-CP`, `TT 08/2021/TT-BGDĐT`, `TT 08/2022/TT-BGDĐT`) kèm mức tin cậy (`A` / `B` / `C`), danh sách đầy đủ `sources` / `source_urls`, `verified_date`, khoảng hiệu lực riêng `[valid_from, valid_until]` và hạn rà soát `review_deadline`.
+  - **Cầu nối & Hàng chờ biên soạn (`data/library_bridge_mapping.json`, `data/authoring_queue_seed.json`, SQLite/PostgreSQL `runtime_authoring_queue`):** Ánh xạ 500 câu hỏi tới căn cứ Tầng B / Tầng A, tự động hạ câu trả lời quá `valid_until` hoặc `review_deadline` xuống `qua_han_ra_soat` theo cơ chế fail-closed (ví dụ `Thông báo 3650/TB-ĐHHP` tự động hạ nhãn sau hạn nộp `2026-09-15`), chặn nguồn cộng đồng mức `C`, ghi câu hỏi bị từ chối (đã lọc thông tin cá nhân qua `redact_student_pii`) vào hàng chờ biên soạn xếp giảm dần theo tần suất (`GET /api/knowledge/stats`, `GET /api/admin/authoring-queue`).
+- **Hội thoại giọng nói rảnh tay (Live Voice Mode & VoiceStageModal):** Chu trình liên tục *STT (`vi-VN`) → RAG có trích dẫn → Edge-TTS Neural (cache đĩa HMAC-SHA-256 32 ký tự có giới hạn LRU, dự phòng giọng trình duyệt) → Bộ lọc dội âm loa (Echo Guard) → Tự mở micro lượt tiếp theo*, hỗ trợ ngắt lời (Barge-in), chọn giọng Hoài My / Nam Minh, tốc độ đọc và tự chuẩn hóa lỗi đồng âm thuật ngữ học vụ (`TOEIC`, `IELTS`, `VSTEP`, `MOS`, `VNeID`, `GPA`, `ĐRL`, `tín chỉ`, `bảo lưu`).
+- **RAG bảo thủ & Cổng kiểm chứng liên quan câu trả lời (`Answer-Relevance Gate`):** Truy xuất *BM25 kép (có dấu + không dấu) kết hợp tùy chọn Multilingual-E5*, đặc trưng tiền tính toán `ChunkFeatures`, cổng kiểm chứng liên quan câu trả lời (`_off_topic_guard_violated` + `has_specific_evidence` — giảm tỷ lệ trả lời sai chủ đề xuống `0/59` trên tập 314 câu chuẩn đã xem và giảm từ `11/30 [36,7%]` xuống `2/30 [6,7%]` trên tập bẫy Hold-out mới), hiển thị huy hiệu mức tin cậy (`Tin cậy A`, `Tin cậy B`, `[MOCK] Quy chế mô phỏng`), toàn bộ danh sách liên kết nguồn, ngày kiểm chứng, ngày hết hiệu lực `valid_until`, bảng truy vết RAG Trace và tô sáng từ khóa.
+- **Trang Kiến trúc & Đánh giá (`/insights`):** Trực quan hóa đường ống RAG + Kiến trúc 2 thư viện, biểu đồ phân bố kho văn bản và bảng điểm đánh giá tự động trực tiếp từ động cơ đang chạy (`/api/system-overview`, `/api/knowledge/stats`, `/api/evaluation`).
+- **2 chế độ LLM diễn đạt theo nguồn (chọn trực tiếp trên giao diện Hỏi đáp / Cài đặt hoặc `.env`):**
+  1. **Cách 1 — API (`llm_mode="api"` / `HV_LLM=api`):** Hỗ trợ tự động **Gemini** (`gemini-2.5-flash`), **OpenAI** (`gpt-4o-mini`) và mọi cổng **OpenAI-compatible `/chat/completions`** (`LLM_API_KEY`, `LLM_API_BASE_URL`, `LLM_API_MODEL` — như Qwen DashScope, DeepSeek, Groq, OpenRouter, vLLM, LM Studio).
+  2. **Cách 2 — Local Qwen (`llm_mode="local_qwen"` / `HV_LLM=local_qwen`):** Tự ưu tiên **Ollama cục bộ** (`qwen2.5:3b` 4-bit GGUF) khi đang chạy, hoặc chạy trực tiếp bằng **Python `transformers`** với **`Qwen/Qwen2.5-1.5B-Instruct`** (phù hợp máy CPU/GPU 8–32 GB RAM; tải trước bằng `python manage.py download-qwen`, kiểm tra bằng `python manage.py llm-status`). Cả hai chế độ đều qua hậu kiểm chống bịa số liệu/URL `verify_grounded_rewrite()`.
+- **Thư viện kiến thức song song (`/library` & `GET /api/knowledge/qa-library`):** Kết hợp song song **(1) Văn bản quy định** và **(2) Thư viện 500 câu hỏi & câu trả lời mẫu** (`data/library_sample_qa_500.json` — phân tách rõ 39 câu nguồn chính thức Tầng B, 28 câu quy chế `[MOCK]` Tầng A và 433 câu trả lời mẫu tham khảo/chờ cập nhật), giao diện sử dụng đồng nhất bộ font **`Be Vietnam Pro`** tự đóng gói ngoại tuyến (`@fontsource/be-vietnam-pro`).
+- **Mật khẩu quản trị mặc định (`/documents`):** `hocvu@2026` khi chưa thiết lập biến môi trường `HV_API_TOKEN` (khuyến nghị đổi khóa mạnh trong `.env` khi triển khai công khai).
+
+## Tái lập Kiến trúc Hai thư viện + Cầu nối, Đo độ phủ & Đánh giá Khái quát hóa (Clone mới)
+
+Toàn bộ dữ liệu hai thư viện, bảng cầu nối, hàng chờ biên soạn, phép đo **độ phủ theo cấu tạo** trên **314 câu `dhhp_real` (832 bài hỏi thật, chế độ `BM25-only` + trích xuất tất định + FAQ Tầng B, tắt LLM & E5: `HV_SEMANTIC=0`, `HV_LLM=local`, `ref_date=2026-12-16`)** và phép đo **khái quát hóa Paraphrase & Hold-out ngoài tập chuẩn (`105` câu viết mới, kèm Wilson 95% CI)** được tái lập bằng các lệnh sau:
+
+```powershell
+$env:HV_SEMANTIC = "0"
+
+# 1. Tái tạo Thư viện 1 (Nhu cầu), Thư viện 2 (Căn cứ Tầng A [MOCK] + Tầng B FAQ nguồn thật), Cầu nối & Hàng chờ
+python scripts/build_knowledge_libraries.py
+
+# 2. Đánh giá khái quát hóa Paraphrase Tầng B (allow_exact=False) & Hold-out cho cổng Answer-Relevance (105 câu ngoài tập chuẩn)
+python scripts/evaluate_generalization_holdout.py --out data/results/generalization_holdout_eval.json
+
+# 3. Đánh giá độ phủ trước/sau trên 314 câu chuẩn dhhp_real -> xuất JSON thô & báo cáo Markdown
+python scripts/evaluate_demand_library.py --out-json data/results/demand_library_eval.json --out-md docs/demand_coverage_report.md
+
+# 4. Chạy bộ kiểm thử tự động: 668 đạt + 17 skipped / 685 bài kiểm thử khai báo (595 Python unittest + 90 Vitest, 0 lỗi)
+python -m unittest discover -s tests -p "test_*.py"
+npm.cmd --prefix artifacts/hocvu run test
+```
+
+Tệp kết quả và quản trị dữ liệu đi kèm:
+- [`LICENSE`](./LICENSE) & [`DATA_LICENSE.md`](./DATA_LICENSE.md) — Tách riêng giấy phép MIT cho mã nguồn phần mềm và điều khoản nghiên cứu phi thương mại cho bộ dữ liệu câu hỏi / trích đoạn thông báo chính thức.
+- `data/library_1_demand.json` — Thư viện 1 (500 câu hỏi chuẩn, `contains_answers: false`, tách bạch `dhhp_real` / `other_university_real` / `synthetic`, giữ `permalink` công khai để truy vết, không lưu trường họ tên/MSSV/SĐT/email).
+- `data/library_2_grounding.json` — Thư viện 2 (Tầng A: 7 văn bản `[MOCK]` gắn `[MOCK]` cả ở `issuer`; Tầng B: các câu trả lời biên soạn từ nguồn chính thức công khai kèm `confidence_tier`, danh sách `sources`/`source_urls`, `verified_date`, `valid_until`, `review_deadline`).
+- `data/library_bridge_mapping.json` & `data/authoring_queue_seed.json` — Bảng ánh xạ câu hỏi ↔ căn cứ và hàng chờ biên soạn 461 mục (tách rõ 252 câu trắng dữ liệu, 3 câu hết hạn/mức C, 23 câu dùng tạm `[MOCK]` và 183 câu trường khác/tổng hợp).
+- `data/results/generalization_holdout_eval.json`, `data/results/demand_library_eval.json`, `data/results/baseline_6f91184_snapshot.json` & `docs/demand_coverage_report.md` — Tách riêng kết quả khái quát hóa ngoài tập chuẩn, độ phủ theo cấu tạo, snapshot đối chứng `6f91184` và danh sách tự kiểm định kỹ thuật nội bộ (có trừ điểm trung thực cho các hạn chế còn tồn tại).
 
 ## Run locally
 
-On Windows, the quickest option is to double-click `run.bat`. It opens the
-application in the browser and uses the fast local BM25 index by default.
-Set `HV_SEMANTIC=1` before starting only when the optional embedding model has
-already been installed or downloaded. Keep its terminal window open while
-using the project; press `Ctrl+C` there to stop it.
+On Windows, the quickest option is to double-click `run.bat` (or run `python manage.py serve --open`). Both automatically serve the compiled React 19 Voice Assistant UI (`artifacts/hocvu/dist/public`), enable `HV_SEMANTIC=1` when `intfloat/multilingual-e5-small` weights are cached locally (falling back instantly to local BM25 when offline), and generate a temporary local-only admin password if `HV_API_TOKEN` is not configured in `.env`. Keep its terminal window open while using the project; press `Ctrl+C` there to stop it.
 
 ```powershell
 python manage.py ingest
@@ -50,8 +89,8 @@ when you want to rebuild the search index.
 ### Reverse proxies and request limits
 
 The request limit (`HV_RATE_LIMIT_PER_MINUTE`, default 120) runs before
-authentication, including invalid Basic/token attempts. HTTP 429 includes
-`Retry-After`. Protected UI assets also count when browser login is enabled.
+authentication, including invalid Basic/token attempts (bucketing non-loopback IPv6 clients by `/64`). HTTP 429 includes
+`Retry-After`. Non-upload mutating endpoints enforce a global `256 KiB` body limit (HTTP `413`). Corpus upload/OCR locks are separated from the short search swap lock so `/api/ask` and `/api/health` remain responsive during large uploads. Protected UI assets also count when browser login is enabled.
 
 `HV_TRUSTED_PROXIES` is a comma-separated list of immediate/internal proxy IPs
 or CIDRs. Only loopback (`127.0.0.1,::1`) is trusted by default; an empty value
@@ -74,27 +113,28 @@ shared between workers or replicas. Expired client buckets are reclaimed;
 the bounded in-memory table rejects new clients at capacity instead of
 evicting active buckets and resetting their quotas.
 
-## AI-assisted answers and Live conversation
+## AI-assisted answers (2 modes: API & Local Qwen) and Live conversation
 
-The **AI** switch on the main page is off by default. When enabled, the
-system first retrieves grounded excerpts, then asks the configured LLM to make
-the answer more natural for speech. Citations still come from the local
-retrieval result. If no LLM key is configured or the request fails, HocVu AI
-keeps the extractive answer and labels it as a fallback.
-
-To enable the optional Gemini integration, place these variables in the local
-`.env` file (it is ignored by Git) or set them in the current PowerShell
-session before starting the server:
+The AI selector on the chat bar and `/settings` starts in **Trích xuất (tắt LLM)** by default. You can switch directly between **2 grounded LLM modes**:
+1. **Cách 1 — API (`llm_mode="api"` / `HV_LLM=api`):** Supports **Gemini** (`GEMINI_API_KEY`, `gemini-2.5-flash`), **OpenAI** (`OPENAI_API_KEY`, `gpt-4o-mini`), and any **OpenAI-compatible `/chat/completions` gateway** (`LLM_API_KEY` + `LLM_API_BASE_URL` + `LLM_API_MODEL`, e.g., Qwen DashScope, DeepSeek, Groq, OpenRouter).
+2. **Cách 2 — Local Qwen (`llm_mode="local_qwen"` / `HV_LLM=local_qwen`):** Runs a suitable local Qwen model with zero cloud transfer — automatically using **Ollama** (`qwen2.5:3b`) if running locally, or direct in-process Python **`transformers`** (`Qwen/Qwen2.5-1.5B-Instruct` by default, ideal for 8–32 GB CPU laptops or GPUs).
 
 ```powershell
-$env:HV_LLM = "gemini"
+# Kiểm tra trạng thái cả 2 chế độ LLM (API & Local Qwen)
+python manage.py llm-status
+
+# Cách 1 — Bật mặc định bằng API (Gemini, OpenAI hoặc cổng tương thích OpenAI)
+$env:HV_LLM = "api"
 $env:GEMINI_API_KEY = "your_api_key"
-# Optional: $env:GEMINI_MODEL = "gemini-3.8-flash"
+python manage.py serve
+
+# Cách 2 — Tải trước model Qwen phù hợp (Qwen2.5-1.5B-Instruct) và chạy cục bộ không cần API key
+python manage.py download-qwen
+$env:HV_LLM = "local_qwen"
 python manage.py serve
 ```
 
-OpenAI Responses remains available by setting `HV_LLM=openai` and
-`OPENAI_API_KEY` instead.
+In both modes, the system first retrieves grounded excerpts, verifies the rewrite against numbers, URLs and `[n]` citations via `verify_grounded_rewrite()`, and falls back safely to the extractive answer on error or violation.
 
 When the AI switch is on, the user's question and only the retrieved excerpts
 for that turn are sent to the configured LLM provider. Do not enable it for
@@ -180,7 +220,7 @@ On startup or returning to a tab, the UI also checks server status to detect
 deletions by API clients or missed notifications. Failed checks leave the
 current view intact; the server still rejects writes to a closed ID.
 
-DOCX works with the Python standard library. Install the dependencies before the first run:
+DOCX works with the Python standard library. **Python 3.12** is recommended for Docker and optional Replit App Storage (`replit-object-storage` is gated to `python_version < "3.13"`), while local SQLite/PostgreSQL modes are verified on **Python 3.14.8** (`psycopg` is imported lazily). Install the dependencies before the first run:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -274,23 +314,15 @@ Chạy lại lệnh rà soát để biết số tài liệu còn cần xác nh�
 
 ## Single-server hosting
 
-The existing Python server serves both the `ui/` pages and `/api/*` routes
-from the same origin. In Replit, use the **Start application** workflow:
+The Python server serves the compiled React SPA (`artifacts/hocvu/dist/public/`, falling back to `ui/` if absent) and `/api/*` routes from the same origin:
 
 ```sh
-python manage.py serve --host 0.0.0.0 --port 5000
+python manage.py serve --host 0.0.0.0 --port 8000
 ```
 
-There is no separate frontend deployment, frontend build step, or token-injecting
-proxy. Keep `HV_API_TOKEN` on the server; never copy it into browser JavaScript.
-The UI uses relative API URLs. Leave `HV_TRUSTED_ORIGINS` empty for this normal
-setup; existing authentication, rate limits and cross-site protections still apply.
+There is no separate frontend proxy or token-injecting middleware. Keep `HV_API_TOKEN` on the server; never copy it into browser JavaScript. The UI uses relative API URLs. Leave `HV_TRUSTED_ORIGINS` empty for same-origin hosting; existing authentication, rate limits and cross-site protections still apply.
 
-For Replit publishing, use the persistent storage backend described in
-[`docs/persistent-storage.md`](docs/persistent-storage.md): App Storage keeps
-originals and extracted text, PostgreSQL keeps metadata/history, and local
-indexes are rebuilt when missing. Local SQLite mode remains available for
-offline development, but is rejected inside a published app.
+For multi-instance or container deployments, use the persistent storage backend described in [`docs/persistent-storage.md`](docs/persistent-storage.md): object storage or a mounted volume keeps originals and extracted text, PostgreSQL keeps metadata/history, and local indexes are rebuilt when missing. Local SQLite WAL mode is the default for single-machine deployments.
 
 ## Research workflow
 

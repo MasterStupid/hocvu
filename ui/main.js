@@ -1,15 +1,28 @@
 (() => {
   'use strict';
 
+  const safeUUID = () => {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') crypto.getRandomValues(bytes);
+    else for (let i = 0; i < 16; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  };
+  const safeGetStorage = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  const safeSetStorage = (key, value) => { try { localStorage.setItem(key, value); } catch (_) { /* Private mode or quota full */ } };
+
   // A per-browser bearer capability, independent of shared document login.
   // Only its hash is stored server-side; never put it in URLs or exports.
-  const ownerKey = localStorage.getItem('hv_conversation_owner')
-    || (crypto.randomUUID() + crypto.randomUUID()).replaceAll('-', '');
-  localStorage.setItem('hv_conversation_owner', ownerKey);
+  const ownerKey = safeGetStorage('hv_conversation_owner')
+    || (safeUUID() + safeUUID()).replace(/-/g, '');
+  safeSetStorage('hv_conversation_owner', ownerKey);
   const state = {
-    sessionId: localStorage.getItem('hv_session_id') || crypto.randomUUID(),
-    theme: localStorage.getItem('hv_theme') || 'light',
-    aiEnabled: localStorage.getItem('hv_ai_enabled') === 'true',
+    sessionId: safeGetStorage('hv_session_id') || safeUUID(),
+    theme: safeGetStorage('hv_theme') || 'light',
+    aiEnabled: safeGetStorage('hv_ai_enabled') === 'true',
     ttsEnabled: false, liveEnabled: false, isLoading: false, isSpeaking: false,
     recognition: null, recognitionRunning: false, recognitionRequested: false, turn: 0, listenTimer: null, transcript: [], speechRetry: false, livePaused: false,
     ignoreRecognitionResults: false, listenAfter: 0, speechId: 0, audio: null, speechTimer: null,
@@ -17,7 +30,7 @@
     isDeleting: false, isRestoring: false, viewVersion: 0,
     conversations: [], listVersion: 0, evidenceOwner: null, sourcesOpen: false, sidebarCollapsed: false,
   };
-  localStorage.setItem('hv_session_id', state.sessionId);
+  safeSetStorage('hv_session_id', state.sessionId);
 
   const $ = (name) => document.querySelector(`[data-hv="${name}"]`);
   const dom = {
@@ -39,7 +52,7 @@
     statusDotTop: $('status-dot-top'), statusTextTop: $('status-text-top'),
     dbDocuments: $('db-documents'), dbRetrieval: $('db-retrieval'),
   };
-  const escapeHTML = (value) => { const box = document.createElement('div'); box.textContent = value || ''; return box.innerHTML; };
+  const escapeHTML = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const scrollBottom = () => { dom.thread.scrollTop = dom.thread.scrollHeight; };
   const api = async (url, options = {}) => {
     const response = await fetch(url, { ...options, cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-HocVu-Owner': ownerKey, ...(options.headers || {}) } });
@@ -303,7 +316,7 @@
     if (restore && !hasSavedEvidence(response)) {
       return `<section class="history-message"><p>${escapeHTML(response.answer).replace(/\n/g, '<br>')}</p><p class="history-hint">Lượt đã lưu · Chi tiết căn cứ không có trong bản lưu này.</p></section>`;
     }
-    const cites = (segment) => (segment.cites || []).map((cite) => `<button class="citation-chip" type="button" data-citation="${cite}" aria-label="Xem nguồn ${cite}">${cite}</button>`).join('');
+    const cites = (segment) => (segment.cites || []).map((cite) => { const ec = escapeHTML(cite); return `<button class="citation-chip" type="button" data-citation="${ec}" aria-label="Xem nguồn ${ec}">${ec}</button>`; }).join('');
     const sources = refs.length ? `<details class="card-sources" data-hv-sources><summary><svg aria-hidden="true"><use href="#icon-book"></use></svg><span>Nguồn tham khảo</span><b>${refs.length}</b><svg class="chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></summary><div class="source-grid">${refs.map((ref, index) => sourceCard(ref, index, `answer-${cardId}`)).join('')}</div></details>` : '';
     return `<section class="answer-card"><header class="answer-card-header"><div><span class="card-kicker">Phiếu kết quả tra cứu</span><h3>Kết luận</h3></div>${meter(card.grounding)}</header><div class="verdict-list">${segments.map((segment) => `<div class="verdict">${richText(segment.text, cites(segment))}</div>`).join('')}</div>${card.notes?.length ? `<section class="card-notes"><h4>Lưu ý</h4>${card.notes.map((note) => `<p><span>${noteIcon(note.icon)}</span>${escapeHTML(note.text)}</p>`).join('')}</section>` : ''}${sources}<footer class="message-footer"><span class="intent-badge">${restore ? 'Lượt đã lưu' : 'Nguồn đã đối chiếu'}</span><button class="copy-btn" type="button" aria-label="Sao chép kèm nguồn">Sao chép kèm nguồn</button></footer></section>`;
   }
@@ -376,7 +389,7 @@
         return;
       }
       if (error.code === 'session_unavailable') {
-        resetConversation(crypto.randomUUID());
+        resetConversation(safeUUID());
         setLiveStatus('Không có quyền truy cập hội thoại cũ. Đã mở hội thoại mới; bản lưu cũ không bị xóa.', 'error');
         return;
       }
@@ -443,7 +456,7 @@
   }
   function startNewConversation() {
     if (state.isDeleting) return;
-    resetConversation(crypto.randomUUID());
+    resetConversation(safeUUID());
   }
 
   const historyGroup = (value) => {
@@ -530,7 +543,7 @@
     } catch (error) {
       if (version !== state.viewVersion) return;
       if (error.code === 'session_unavailable') {
-        resetConversation(crypto.randomUUID());
+        resetConversation(safeUUID());
         setLiveStatus('Không có quyền truy cập hội thoại cũ. Đã mở hội thoại mới; bản lưu cũ không bị xóa.', 'error');
         void refreshConversations();
       } else {
@@ -545,7 +558,7 @@
     state.viewVersion++;
     state.sessionId = sessionId; state.isLoading = false; state.isRestoring = false; state.isDeleting = false;
     state.turn = 0; state.transcript = [];
-    localStorage.setItem('hv_session_id', state.sessionId);
+    safeSetStorage('hv_session_id', state.sessionId);
     dom.thread.querySelectorAll('.message:not(.welcome-message)').forEach((item) => item.remove());
     dom.input.value = ''; updateComposer();
     dom.welcome.hidden = false; updateEvidence([]); setLiveStatus('Hội thoại mới đã sẵn sàng');
@@ -558,7 +571,7 @@
     state.conversations = state.conversations.filter(item => item.session_id !== sessionId);
     renderConversations();
     if (sessionId !== state.sessionId) return;
-    resetConversation(crypto.randomUUID());
+    resetConversation(safeUUID());
     setLiveStatus('Hội thoại này đã bị xóa. Hội thoại mới đã sẵn sàng.');
   }
 
@@ -566,7 +579,7 @@
     // No questions, answers or credentials are shared; the nonce also makes a
     // repeated deletion observable. Other tabs keep their own active session.
     try {
-      localStorage.setItem('hv_deleted_session', JSON.stringify({ sessionId, nonce: crypto.randomUUID() }));
+      localStorage.setItem('hv_deleted_session', JSON.stringify({ sessionId, nonce: safeUUID() }));
     } catch (_) { /* Server tombstones and focus checks remain authoritative. */ }
   }
 
@@ -585,7 +598,7 @@
     const sessionId = state.sessionId, viewVersion = state.viewVersion;
     if (!window.confirm('Xóa vĩnh viễn toàn bộ lịch sử đã lưu của hội thoại hiện tại? Dữ liệu phiên này sẽ không thể khôi phục. Các hội thoại khác không bị xóa.')) return;
     // Allocate before deleting so success always has a fresh destination.
-    const nextSessionId = crypto.randomUUID();
+    const nextSessionId = safeUUID();
     state.isDeleting = true; stopLive(); updateComposer();
     setLiveStatus('Đang xóa lịch sử…', 'working');
     try {
@@ -659,7 +672,10 @@
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const link = document.createElement('a'); link.href = URL.createObjectURL(blob);
     link.download = `hocvu-ai-${new Date().toISOString().slice(0, 10)}.txt`;
-    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(link.href);
+    document.body.appendChild(link); link.click(); link.remove();
+    const blobUrl = link.href;
+    if (typeof navigator !== 'undefined' && navigator.userAgent) setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    else URL.revokeObjectURL(blobUrl);
     setLiveStatus('Đã tải tệp hội thoại về máy');
   }
   function restoreHistory(turns) {
@@ -691,8 +707,8 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') checkConversationStatus();
     });
-    dom.theme.addEventListener('click', () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = state.theme; localStorage.setItem('hv_theme', state.theme); });
-    dom.ai.addEventListener('click', () => { state.aiEnabled = !state.aiEnabled; localStorage.setItem('hv_ai_enabled', String(state.aiEnabled)); updateFeatureControls(); });
+    dom.theme.addEventListener('click', () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = state.theme; safeSetStorage('hv_theme', state.theme); });
+    dom.ai.addEventListener('click', () => { state.aiEnabled = !state.aiEnabled; safeSetStorage('hv_ai_enabled', String(state.aiEnabled)); updateFeatureControls(); });
     dom.newConversation.addEventListener('click', () => { closeMenus(); startNewConversation(); });
     dom.conversationRefresh.addEventListener('click', () => {
       void refreshConversations();

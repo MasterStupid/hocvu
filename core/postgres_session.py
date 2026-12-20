@@ -11,6 +11,7 @@ class PostgresSessionStore(SessionStore):
                 connection.execute("SELECT id, references_json, context_root FROM hv_turns LIMIT 0")
                 connection.execute("SELECT session_id FROM hv_closed_sessions LIMIT 0")
                 connection.execute("SELECT owner, updated_at FROM hv_session_owners LIMIT 0")
+                connection.execute("SELECT norm_key, runtime_hits FROM hv_runtime_authoring_queue LIMIT 0")
             except Exception:
                 raise StorageUnavailable(
                     "Thiếu bảng PostgreSQL. Áp dụng schema development và publish; không dùng SQLite thay thế."

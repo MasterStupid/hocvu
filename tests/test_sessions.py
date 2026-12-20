@@ -1,5 +1,6 @@
 """Persisted context must survive restarts and safely ignore legacy noise."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -15,7 +16,7 @@ class SessionStoreTests(unittest.TestCase):
         self.path = Path(directory.name) / "sessions.db"
 
     def legacy_database(self):
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute("""
                 CREATE TABLE turns (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -50,7 +51,7 @@ class SessionStoreTests(unittest.TestCase):
 
     def test_legacy_noise_does_not_hide_a_grounded_turn_outside_display_limit(self):
         self.legacy_database()
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             for _ in range(12):
                 for question, intent in (
                     ("Xin chào", "greeting"), ("Tự sát", "unsafe"),
@@ -71,7 +72,7 @@ class SessionStoreTests(unittest.TestCase):
 
     def test_legacy_raw_follow_up_recovers_its_earlier_root(self):
         self.legacy_database()
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute(
                 "INSERT INTO turns (session_id, question, answer, intent, article_id, rid) VALUES (?, ?, ?, ?, ?, ?)",
                 ("conversation", "Còn điều kiện nào khác?", "Quy định bảo lưu", "academic_rules", "Điều 5", "source"),

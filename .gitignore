@@ -1,67 +1,49 @@
-# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# compiled output
-dist
+# Compiled / temporary outputs (keep prebuilt React SPA dist/public tracked for out-of-the-box runs!)
 tmp
 out-tsc
 *.tsbuildinfo
-.expo
-.expo-shared
-.next
-.turbo
-.svelte-kit
-.nuxt
-.output
-.vercel
+**/.vite/
 
-# dependencies
-node_modules
-
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# IDE - VSCode
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-
-# misc
-/.sass-cache
-/connect.lock
-/coverage
-/libpeerconnection.log
-npm-debug.log
-yarn-error.log
-testem.log
-/typings
-
-# System Files
-.DS_Store
-Thumbs.db
-
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
-
-# Replit
-.cache/
-.local/
-.pythonlibs/
-__pycache__/
-*.py[cod]
-.env
-.pytest_cache/
+# Dependencies & virtualenvs
+node_modules/
 .venv/
 venv/
-data/
-attached_assets/
-**/.vite/
-/generated-artifacts/
-artifacts/hocvu/app/generated-artifacts/
+.pythonlibs/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & local runtime state
+.env
+.env.*
+!.env.example
+data/.local_admin_token
+data/backups/
+generated-artifacts/backups/
+.cache/
+.local/
+
+# Track reproducible datasets, prebuilt BM25 index, and raw experiment outputs; ignore runtime DB/models/MP3 cache
+data/sessions.db*
+data/server.json
+data/eval_result.*
+# Runtime index lock/backup files (keep data/index/index.json tracked)
+data/models/
+data/index/*.bak
+data/index/*.lock
+.local/
+.cache/
+
+data/audio/*.mp3
+data/raw/
+*.npz
+
+# OS / IDE / sync metadata
+.DS_Store
+Thumbs.db
+.tmp.driveupload/
+/.idea
+.vscode/*
+!.vscode/settings.json

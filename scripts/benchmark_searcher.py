@@ -13,6 +13,7 @@ from dataclasses import replace
 import importlib.util
 import json
 from pathlib import Path
+import platform
 from statistics import median
 import sys
 import time
@@ -107,9 +108,23 @@ def measure(searcher_type, config, chunks, rounds, iterations):
     }
 
 
+class UncachedHybridSearcher(HybridSearcher):
+    """Same algorithm as HybridSearcher, without caching ChunkFeatures across calls."""
+
+    @classmethod
+    def _chunk_features(cls, chunk):
+        if hasattr(chunk, "_retrieval_features"):
+            delattr(chunk, "_retrieval_features")
+        features = super()._chunk_features(chunk)
+        if hasattr(chunk, "_retrieval_features"):
+            delattr(chunk, "_retrieval_features")
+        return features
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline-source", type=Path)
+    parser.add_argument("--compare-uncached", action="store_true", help="so sánh trực tiếp chế độ không lưu đệm ChunkFeatures với chế độ có lưu đệm")
     parser.add_argument("--rounds", type=int, default=5)
     parser.add_argument("--iterations", type=int, default=5)
     args = parser.parse_args()
@@ -124,6 +139,11 @@ def main():
     report = {
         "corpus": "bundled demo", "chunks": len(chunks), "semantic": False,
         "rounds": args.rounds, "queries_per_round": len(TIMING_QUERIES) * args.iterations,
+        "environment": {
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "processor": platform.processor(),
+        },
     }
     baseline = None
     if args.baseline_source:
@@ -136,6 +156,9 @@ def main():
         if borrowed:
             report["baseline_borrowed_helpers"] = borrowed
         baseline, report["before"] = measure(module.HybridSearcher, config, chunks, args.rounds, args.iterations)
+    elif args.compare_uncached:
+        report["comparison_mode"] = "uncached_vs_cached_chunk_features"
+        baseline, report["before"] = measure(UncachedHybridSearcher, config, chunks, args.rounds, args.iterations)
     current, report["after"] = measure(HybridSearcher, config, chunks, args.rounds, args.iterations)
     if baseline is not None:
         if snapshot(current, queries) != snapshot(baseline, queries):

@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, EyeOff, KeyRound, Loader2, LockKeyhole } from 'lucide-react';
+import { Eye, EyeOff, KeyRound, Loader2, LockKeyhole, PanelLeftOpen } from 'lucide-react';
+import { useSidebar } from '@/components/app-shell';
 import { Seal } from '@/components/brand';
 import { ApiError, describeError } from '@/lib/api';
 import { useAdminAuth } from '@/lib/admin-auth';
 
 export function SignIn() {
   const { signIn } = useAdminAuth();
+  const sidebar = useSidebar();
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -37,7 +39,19 @@ export function SignIn() {
         <Seal size={56} className="relative" />
       </div>
 
-      <div className="flex items-center justify-center px-5 py-12">
+      <div className="relative flex items-center justify-center px-5 py-12">
+        {sidebar.collapsed && (
+          <button
+            type="button"
+            onClick={() => sidebar.setCollapsed(false)}
+            aria-label="Hiện thanh điều hướng"
+            title="Hiện thanh điều hướng (Ctrl+B)"
+            data-testid="button-expand-sidebar"
+            className="hidden md:inline-flex fixed top-4 left-4 z-30 btn btn-outline btn-icon btn-sm bg-paper/90 backdrop-blur shadow-sm"
+          >
+            <PanelLeftOpen className="w-4 h-4" />
+          </button>
+        )}
         <motion.form onSubmit={submit} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-sm">
           <div className="w-12 h-12 rounded-md bg-seal/10 text-seal grid place-items-center"><LockKeyhole className="w-5 h-5" /></div>
           <h1 className="font-serif text-4xl mt-5 font-medium">Đăng nhập quản trị</h1>
@@ -59,8 +73,8 @@ export function SignIn() {
           </button>
 
           <div className="mt-8 rounded-md border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground leading-relaxed">
-            <p className="font-medium text-foreground text-[.8rem] mb-1">Chưa có mật khẩu?</p>
-            Chủ dự án cần đặt biến <code className="font-mono text-foreground">HV_API_TOKEN</code> trong mục Secrets của Replit, sau đó khởi động lại ứng dụng. Giá trị đó chính là mật khẩu đăng nhập tại đây. Ứng dụng không có mật khẩu mặc định.
+            <p className="font-medium text-foreground text-[.8rem] mb-1">Mật khẩu quản trị</p>
+            Khi chạy mặc định chưa cấu hình khóa riêng, máy chủ sử dụng mật khẩu mặc định của hệ thống. Để đổi mật khẩu quản trị khi triển khai, đặt biến môi trường <code className="font-mono text-foreground">HV_API_TOKEN</code> trong tệp <code className="font-mono text-foreground">.env</code> rồi khởi động lại máy chủ.
           </div>
         </motion.form>
       </div>

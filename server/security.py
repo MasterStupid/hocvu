@@ -23,6 +23,15 @@ def parse_trusted_proxies(value: str) -> tuple:
     return tuple(networks)
 
 
+def is_trusted_peer(request, trusted_proxies: tuple) -> bool:
+    """Return True iff the immediate transport peer belongs to HV_TRUSTED_PROXIES."""
+    try:
+        peer = ipaddress.ip_address(request.client.host)
+    except (AttributeError, ValueError):
+        return False
+    return any(peer.version == network.version and peer in network for network in trusted_proxies)
+
+
 def client_address(request, trusted_proxies: tuple) -> str:
     """Walk XFF from the transport peer backwards; never trust a client header."""
     try:
@@ -47,6 +56,17 @@ def client_address(request, trusted_proxies: tuple) -> str:
     while len(chain) > 1 and trusted(chain[-1]):
         chain.pop()
     return str(chain[-1])
+
+
+def rate_limit_key(address: str) -> str:
+    """Group non-loopback IPv6 addresses by /64 prefix to prevent /128 rotation bypass."""
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    if ip.version == 6 and not ip.is_loopback:
+        return str(ipaddress.ip_network(f"{ip}/64", strict=False))
+    return str(ip)
 
 
 class SlidingWindowLimiter:

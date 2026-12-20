@@ -285,6 +285,33 @@ describe('Browser voice fallback', () => {
     expect(parts.join(' ')).toBe(long);
     expect(speechChunks('   ')).toEqual([]);
   });
+
+  it('falls back quickly to browser voice when fastTimeoutMs expires on slow server TTS', async () => {
+    vi.useFakeTimers();
+    const { synth } = installSynth();
+    vi.mocked(api.tts).mockImplementationOnce((_t, _v, _r, signal) => new Promise((_resolve, reject) => {
+      signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
+    }));
+    const { result } = renderHook(() => useSpeaker('vi-VN-HoaiMyNeural', '+0%'));
+    let pending!: Promise<void>;
+    act(() => { pending = result.current.speak('live-1', 'Xin chào sinh viên.', { fastTimeoutMs: 2200 }); });
+    await act(async () => {
+      vi.advanceTimersByTime(2200);
+      await pending;
+    });
+    expect(result.current.source).toBe('browser');
+    expect(result.current.phase).toBe('playing');
+    expect(synth.speak).toHaveBeenCalledTimes(1);
+
+    // Next fast-mode utterance during cooldown skips stalled server TTS immediately.
+    const ttsCallsBefore = vi.mocked(api.tts).mock.calls.length;
+    await act(async () => {
+      await result.current.speak('live-2', 'Câu tiếp theo.', { fastTimeoutMs: 2200 });
+    });
+    expect(vi.mocked(api.tts).mock.calls.length).toBe(ttsCallsBefore);
+    expect(result.current.source).toBe('browser');
+    expect(result.current.phase).toBe('playing');
+  });
 });
 
 describe('Voice composer integration', () => {
