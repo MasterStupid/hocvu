@@ -2,8 +2,16 @@ import { cn } from '@/lib/utils';
 import universityLogo from './university-logo.png';
 
 export function UniversityLogo({ className, size = 44 }: { className?: string; size?: number }) {
-  return <img src={universityLogo} alt="Logo Trường Đại học Hải Phòng" width={size} height={size}
-    className={cn('shrink-0 rounded-full bg-white object-contain p-0.5', className)} />;
+  return (
+    <img
+      src={universityLogo}
+      alt="Logo Trường Đại học Hải Phòng"
+      width={size}
+      height={size}
+      style={{ width: size, height: size }}
+      className={cn('shrink-0 rounded-full object-cover select-none', className)}
+    />
+  );
 }
 
 /** Square cinnabar seal, the mark stamped on official Vietnamese documents. */
@@ -20,7 +28,7 @@ export function Seal({ className, size = 36 }: { className?: string; size?: numb
 export function Wordmark({ invert = false }: { invert?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <UniversityLogo size={40} />
+      <UniversityLogo size={44} />
       <span className="leading-none min-w-0">
         <span className={cn('block font-serif text-[1.35rem] font-semibold tracking-tight', invert && 'text-sidebar-accent-foreground')}>HocVu</span>
         <span className={cn('block mt-1 text-[9px] font-semibold leading-[1.4] tracking-[.06em]', invert && 'text-sidebar-foreground/75')}>
