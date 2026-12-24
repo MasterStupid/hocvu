@@ -71,11 +71,6 @@ export function SignIn() {
           <button type="submit" className="btn btn-primary w-full mt-5 h-11" disabled={!password || busy} data-testid="button-sign-in">
             {busy ? <><Loader2 className="animate-spin" /> Đang xác minh…</> : 'Mở khu quản trị'}
           </button>
-
-          <div className="mt-8 rounded-md border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground leading-relaxed">
-            <p className="font-medium text-foreground text-[.8rem] mb-1">Mật khẩu quản trị</p>
-            Khi chạy mặc định chưa cấu hình khóa riêng, máy chủ sử dụng mật khẩu mặc định của hệ thống. Để đổi mật khẩu quản trị khi triển khai, đặt biến môi trường <code className="font-mono text-foreground">HV_API_TOKEN</code> trong tệp <code className="font-mono text-foreground">.env</code> rồi khởi động lại máy chủ.
-          </div>
         </motion.form>
       </div>
     </div>

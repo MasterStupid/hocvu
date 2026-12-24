@@ -303,8 +303,19 @@ def split_compound_questions(question: str) -> list[str]:
             if all(len(content_tokens(item)) >= 3 for item in built):
                 return built
 
-    # 3. Comma-separated interrogative clauses sharing an optional antecedent ("<Subject> thì <ask1>, <ask2>")
+    # 3. Conjoined two-part interrogative joined by " và " / " va "
+    # e.g. "Học phí bao nhiêu và hạn nộp học phí kỳ 1 khi nào?"
     if "," not in single:
+        va_match = re.match(r"^(.+?)\s+(?:và|va)\s+(.+)$", single, flags=re.IGNORECASE)
+        if va_match:
+            left_c, right_c = va_match.group(1).strip(), va_match.group(2).strip()
+            if (
+                _INTERROGATIVE_CLAUSE_RE.search(left_c)
+                and _INTERROGATIVE_CLAUSE_RE.search(right_c)
+                and len(content_tokens(left_c)) >= 2
+                and len(content_tokens(right_c)) >= 3
+            ):
+                return [f"{left_c}?", f"{right_c}?"]
         return []
     prefix = ""
     body = single

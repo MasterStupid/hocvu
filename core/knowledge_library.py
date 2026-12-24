@@ -24,7 +24,7 @@ import re
 from typing import Any
 from urllib.parse import urlsplit
 
-from .nlp import accent_key, accented_content_tokens, has_diacritics, normalize, strip_accents
+from .nlp import ACADEMIC_TOKEN_ALIASES, accent_key, accented_content_tokens, has_diacritics, normalize, strip_accents
 from .settings import ROOT
 
 logger = logging.getLogger("hocvu.knowledge")
@@ -454,7 +454,7 @@ class KnowledgeLibrary:
         if not raw_cased.isupper():
             for tok in re.findall(r"\b[A-ZĐ][A-Z0-9Đ]{2,}\b", raw_cased):
                 low_tok = tok.lower()
-                if low_tok not in {"pdf", "otp", "sms", "atm", "ubnd", "hpu", "dhhp", "đhhp"}:
+                if low_tok not in {"pdf", "otp", "sms", "atm", "ubnd", "hpu", "dhhp", "đhhp", "vbhn"}:
                     query_codes.add(low_tok)
 
         query_years = set(re.findall(r"\b(20\d{2})\b", raw_norm))
@@ -468,14 +468,28 @@ class KnowledgeLibrary:
 
             # Explicit year check (e.g., query asks specifically about 2024 on a 2026 notice)
             entry_blob = f"{entry.canonical_target} {' '.join(entry.match_questions)} {entry.answer}".lower()
+            entry_blob_ascii = strip_accents(entry_blob)
             if len(query_years) == 1:
                 yr = next(iter(query_years))
                 if yr not in entry_blob:
                     continue
 
-            # Uppercase credential code check
-            if query_codes and not all(re.search(rf"\b{re.escape(c)}\b", entry_blob) for c in query_codes):
-                continue
+            # Uppercase credential code check (also accept known academic abbreviation expansions)
+            if query_codes:
+                codes_ok = True
+                for c in query_codes:
+                    c_asc = strip_accents(c)
+                    exp = ACADEMIC_TOKEN_ALIASES.get(c_asc)
+                    exp_phrase = " ".join(exp) if exp else ""
+                    if not (
+                        re.search(rf"\b{re.escape(c)}\b", entry_blob)
+                        or re.search(rf"\b{re.escape(c_asc)}\b", entry_blob_ascii)
+                        or (exp_phrase and strip_accents(exp_phrase) in entry_blob_ascii)
+                    ):
+                        codes_ok = False
+                        break
+                if not codes_ok:
+                    continue
 
             # Every required anchor OR-group must match
             if not entry.required_anchor_groups:
@@ -809,7 +823,8 @@ class KnowledgeLibrary:
             "thi", "den", "hoac", "cung", "hay", "phai", "dang", "nen", "nao", "ma", "con",
             "bao", "nhieu", "may", "gi", "sao", "the", "sinh", "vien", "truong", "hoc", "hoi",
             "toi", "ban", "em", "minh", "nha", "nhe", "a", "o", "dau", "can", "lam", "ra", "bi",
-            "dhhp", "hpu", "hai", "phong", "dai",
+            "dhhp", "hpu", "hai", "phong", "dai", "muon", "xin", "bai", "thu", "tuc", "quy",
+            "dinh", "thong", "tin", "cach", "mat", "lau",
         })
         for it in payload.get("items") or []:
             if it.get("answer_origin") not in {"sample_draft", "expired_or_unverified"}:
@@ -877,25 +892,60 @@ class KnowledgeLibrary:
             "thi", "den", "hoac", "cung", "hay", "phai", "dang", "nen", "nao", "ma", "con",
             "bao", "nhieu", "may", "gi", "sao", "the", "sinh", "vien", "truong", "hoc", "hoi",
             "toi", "ban", "em", "minh", "nha", "nhe", "a", "o", "dau", "can", "lam", "ra", "bi",
-            "dhhp", "hpu", "hai", "phong", "dai",
+            "dhhp", "hpu", "hai", "phong", "dai", "muon", "xin", "bai", "thu", "tuc", "quy",
+            "dinh", "thong", "tin", "cach", "mat", "lau",
         })
         q_ascii = strip_accents(normalize(raw).lower())
         q_toks = frozenset(w for w in re.findall(r"[a-z0-9]{2,}", q_ascii) if w not in stop)
-        if len(q_toks) < 3:
+        if len(q_toks) < 2:
             return None
 
+        # High-specificity domain anchors: prevent cross-topic sample suggestions
+        # (e.g. "phúc khảo bài thi" must NEVER suggest "thi năng khiếu"; "học lại điểm F"
+        # must NEVER suggest "tiền học tiếng Anh" or "lệ phí xét tuyển").
+        domain_concepts = (
+            ("phuc khao", "phuc tra"),
+            ("nang khieu",),
+            ("xet tuyen", "tuyen sinh"),
+            ("tieng anh", "ielts", "toeic", "vstep"),
+            ("hoc bong", "hbkkht"),
+            ("ky tuc xa", "ktx"),
+            ("bao luu",),
+            ("chuyen nganh", "song nganh"),
+            ("hoc phi",),
+            ("bao hiem", "bhyt"),
+            ("tot nghiep", "khoa luan", "do an"),
+            ("hoc lai", "diem f", "cai thien diem"),
+        )
+        q_domains = {
+            idx for idx, phrases in enumerate(domain_concepts)
+            if any(re.search(rf"\b{re.escape(p)}\b", q_ascii) for p in phrases)
+        }
+
+        min_inter = 2 if len(q_toks) <= 3 else 3
         best_item: dict | None = None
         best_score = 0.0
         for it, cand_toks in tokenized:
             inter = len(q_toks & cand_toks)
-            if inter < 3:
+            if inter < min_inter:
+                continue
+            cand_ascii = strip_accents(normalize(str(it.get("question") or "")).lower())
+            c_domains = {
+                idx for idx, phrases in enumerate(domain_concepts)
+                if any(re.search(rf"\b{re.escape(p)}\b", cand_ascii) for p in phrases)
+            }
+            # If the student named a clear academic domain, the sample question must share it;
+            # and never suggest a specialized admission/talent-exam/language draft when not asked.
+            if q_domains and not (q_domains & c_domains):
+                continue
+            if (c_domains - q_domains) & {1, 2, 3, 4, 5, 6}:
                 continue
             q_cov = inter / len(q_toks)
             c_cov = inter / len(cand_toks)
-            if q_cov < 0.60:
+            if q_cov < 0.65:
                 continue
             f1 = (2.0 * q_cov * c_cov) / (q_cov + c_cov) if (q_cov + c_cov) > 0 else 0.0
-            if f1 < 0.48:
+            if f1 < 0.50:
                 continue
             # Slight tie-break in favor of real DHHP student demand entries
             bonus = 0.02 if it.get("provenance") == "dhhp_real" else 0.0

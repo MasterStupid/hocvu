@@ -47,6 +47,21 @@ ACADEMIC_TOKEN_ALIASES = {
     "hbkkht": ("học", "bổng", "khuyến", "khích", "học", "tập"),
     "clc": ("chất", "lượng", "cao"),
     "gdtx": ("giáo", "dục", "thường", "xuyên"),
+    "bhyt": ("bảo", "hiểm", "y", "tế"),
+    "ktx": ("ký", "túc", "xá"),
+    "cdr": ("chuẩn", "đầu", "ra"),
+    "sv": ("sinh", "viên"),
+    "tbc": ("trung", "bình", "chung"),
+    "gdqp": ("giáo", "dục", "quốc", "phòng"),
+    "gdtc": ("giáo", "dục", "thể", "chất"),
+    "nvqs": ("nghĩa", "vụ", "quân", "sự"),
+    "nckh": ("nghiên", "cứu", "khoa", "học"),
+    "cntt": ("công", "nghệ", "thông", "tin"),
+    "ctsv": ("công", "tác", "sinh", "viên"),
+    "qldt": ("quản", "lý", "đào", "tạo"),
+    "khtc": ("kế", "hoạch", "tài", "chính"),
+    "ktdb": ("khảo", "thí", "đảm", "bảo"),
+    "sv5t": ("sinh", "viên", "5", "tốt"),
 }
 
 # Vietnamese tone marks (NFD combining characters). Vowel-quality marks such as
@@ -83,7 +98,11 @@ def expand_academic_terms(text: str) -> str:
         )
     replacements = (
         (r"\bgpa\b", "điểm trung bình tích lũy"),
-        (r"\bđrl\b|\brl\b", "điểm rèn luyện"),
+        (r"\bđrl\b|\bdrl\b|\brl\b", "điểm rèn luyện"),
+        (r"\bbhyt\b", "bảo hiểm y tế"),
+        (r"\bktx\b", "ký túc xá"),
+        (r"\bcđr\b|\bcdr\b", "chuẩn đầu ra"),
+        (r"\bnvqs\b", "nghĩa vụ quân sự"),
         (r"\bra trường\b|\bra truong\b", "tốt nghiệp"),
         (r"\bmặc sai đồng phục\b|\bmac sai dong phuc\b|\bvi phạm đồng phục\b|\bvi pham dong phuc\b", "vi phạm trang phục"),
         (r"\bnghỉ học\b|\bnghỉ\b", "vắng mặt"),

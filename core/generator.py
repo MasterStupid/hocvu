@@ -74,6 +74,8 @@ class Generator:
         primary_rid = None
         seen = set()
         from .searcher import HybridSearcher
+        doc_codes = HybridSearcher.extract_doc_codes(question)
+        pure_doc_lookup = HybridSearcher._is_pure_doc_code_lookup(question, doc_codes)
         # Request framing must not make an unrelated clause count as new
         # subject evidence ("nhận" in payment instructions is not eligibility).
         topic = " ".join(
@@ -122,6 +124,7 @@ class Generator:
                     break
                 continue
             overlap = len(query_terms.intersection(content_tokens(hit.chunk.text)))
+            doc_code_hit = pure_doc_lookup and HybridSearcher._doc_code_matches_chunk(doc_codes, hit.chunk)
             # Additional passages must stay close to the primary passage's
             # topic and independently support the question, not merely repeat
             # a generic heading or borrow evidence from the first clause.
@@ -130,7 +133,7 @@ class Generator:
             # grounded passage even when it shares fewer literal Vietnamese
             # tokens with that passage.
             semantic_evidence = hit.vec >= self.config.semantic_floor
-            if overlap >= required_overlap or semantic_evidence:
+            if overlap >= required_overlap or semantic_evidence or doc_code_hit:
                 if not literal_support[id(hit)] and not (
                     not selected and semantic_evidence and not has_literal_primary and not explicit_focus
                 ):
@@ -138,6 +141,7 @@ class Generator:
                 supported_topic = topic_terms & HybridSearcher._supported_terms(topic, hit.chunk)
                 if (
                     selected
+                    and not doc_code_hit
                     and not any(item.chunk.aid == hit.chunk.aid for item in selected)
                     and not supported_topic - covered_topic
                 ):

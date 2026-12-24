@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import statistics
 import time
 import threading
@@ -15,10 +16,12 @@ from .official_corpus import OFFICIAL_STARTER_TOPICS, build_official_corpus
 from .documents import DocumentRepository
 from .document_overview import answer_overview, overview_card, overview_request
 from .generator import DECLINE_MSG, Generator
+from .gpa_calculator import try_calculate_gpa
 from .index_version import index_fingerprint
 from .knowledge_library import KnowledgeLibrary, _parse_iso_date, is_mock_regulation
 from .llm import GroundedLLM, LLMError, normalize_llm_mode
 from .models import Reference, Regulation, Response
+from .nlp import has_diacritics, normalize, strip_accents
 from .question_focus import question_focus
 from .regulation_queries import answer_metadata
 from .searcher import HybridSearcher, StaleIndexError
@@ -85,6 +88,76 @@ def build_index(
 def _fmt_vn_date(iso_date: str) -> str:
     parts = (iso_date or "").split("-")
     return "/".join(reversed(parts)) if len(parts) == 3 else iso_date
+
+
+_LLM_REFUSAL_LEAD_PATTERNS = (
+    r"\bchưa\s+tìm\s+(?:được|thấy)\s+(?:căn\s+cứ|thông\s+tin|quy\s+định)\b",
+    r"\bkhông\s+tìm\s+thấy\s+(?:căn\s+cứ|thông\s+tin|quy\s+định)\b",
+    r"\btài\s+liệu\s+(?:hiện\s+có|được\s+cung\s+cấp|trích\s+dẫn)\s+(?:không|chưa)\s+(?:có\s+thông\s+tin|đề\s+cập|chứa|quy\s+định)\b",
+    r"\b(?:nguồn|kho)\s+(?:hiện\s+có|dữ\s+liệu|văn\s+bản)\s+(?:không|chưa)\s+(?:có\s+thông\s+tin|đề\s+cập|đủ\s+căn\s+cứ)\b",
+    r"\bkhông\s+đủ\s+(?:căn\s+cứ|thông\s+tin)\s+(?:trong\s+tài\s+liệu\s+)?để\s+trả\s+lời\b",
+    r"\b(?:nằm\s+)?ngoài\s+phạm\s+vi\s+(?:quy\s+chế|tài\s+liệu|cơ\s+sở\s+tri\s+thức|hỗ\s+trợ)\b",
+    r"\bkhông\s+nằm\s+trong\s+phạm\s+vi\b",
+)
+
+
+def _is_llm_refusal(answer: str) -> bool:
+    """Detect when a grounded LLM rewrite itself abstains because the retrieved text does not answer the query."""
+    clean = normalize(answer or "").lower()
+    if not clean:
+        return True
+    lead = clean[:260]
+    if any(re.search(pat, lead) for pat in _LLM_REFUSAL_LEAD_PATTERNS):
+        return True
+    if len(clean) <= 320 and re.search(
+        r"\b(?:rất\s+tiếc|xin\s+lỗi)\b.*\b(?:không\s+có\s+thông\s+tin|chưa\s+có\s+thông\s+tin|không\s+đề\s+cập|chưa\s+đề\s+cập|không\s+hỗ\s+trợ)\b",
+        clean,
+    ):
+        return True
+    return False
+
+
+_VI_ASCII_SIGNAL_WORDS = frozenset({
+    "hoc", "phi", "sinh", "vien", "truong", "diem", "thi", "bao", "luu", "quy",
+    "dinh", "bhyt", "ktx", "cdr", "khong", "nhu", "nao", "khi", "dau", "dong",
+    "nop", "dang", "tinh", "muc", "xet", "duoc", "cua", "cho", "tai", "vao",
+    "chuan", "nganh", "khoa", "thoi", "gian", "giay", "bang", "lam", "sao",
+    "phuc", "khao", "hoan", "rut", "chuyen", "gui", "thong", "quyet", "nhap",
+    "tot", "nghiep", "bong", "ren", "luyen", "nhieu", "nhung",
+})
+_EN_QUERY_SIGNAL_WORDS = frozenset({
+    "what", "how", "when", "where", "who", "which", "why", "is", "are", "was",
+    "were", "do", "does", "did", "can", "could", "should", "would", "will", "the",
+    "for", "of", "in", "on", "at", "to", "from", "about", "with", "tell", "me",
+    "please", "tuition", "fee", "fees", "deadline", "scholarship", "exam", "exams",
+    "credit", "credits", "semester", "university", "student", "students", "dormitory",
+    "dorm", "insurance", "regulation", "regulations", "rule", "rules", "requirement",
+    "requirements", "graduation", "register", "registration", "grade", "grades",
+    "retake", "leave", "policy", "schedule", "calendar", "major", "course", "courses",
+    "office", "contact", "weather", "today", "calculate", "average", "english",
+})
+ENGLISH_ONLY_NOTICE = (
+    "HocVu AI hiện chỉ hỗ trợ tra cứu quy chế và thông báo học vụ bằng tiếng Việt. "
+    "Bạn vui lòng đặt câu hỏi bằng tiếng Việt (có dấu hoặc không dấu), ví dụ: "
+    "“Lịch thu học phí học kỳ 1 năm học 2026–2027 khi nào?” hoặc "
+    "“Chuẩn đầu ra Ngoại ngữ theo QĐ 2079 quy định thế nào?”.\n\n"
+    "HocVu AI currently supports Vietnamese academic regulation queries only. "
+    "Please ask your question in Vietnamese (with or without diacritics) so the assistant can cite verified Hai Phong University documents."
+)
+
+
+def _is_english_only_query(question: str) -> bool:
+    raw = (question or "").strip()
+    if not raw or has_diacritics(raw):
+        return False
+    words = re.findall(r"[a-z]{2,}", raw.lower())
+    if len(words) < 3:
+        return False
+    word_set = set(words)
+    if word_set & _VI_ASCII_SIGNAL_WORDS:
+        return False
+    en_hits = sum(1 for w in words if w in _EN_QUERY_SIGNAL_WORDS)
+    return en_hits >= 2 and (en_hits / len(words)) >= 0.40
 
 
 class HocVuEngine:
@@ -261,8 +334,17 @@ class HocVuEngine:
         tier_b_handled = False
         invalid_ref_date = today_date is None
 
+        english_only = _is_english_only_query(question) if (not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES) else False
+        gpa_result = (
+            try_calculate_gpa(question)
+            if (not invalid_ref_date and not english_only and question and intent == Intent.ACADEMIC_RULES)
+            else None
+        )
+
         if (
             not invalid_ref_date
+            and not english_only
+            and gpa_result is None
             and question
             and intent == Intent.ACADEMIC_RULES
             and tier_b_active
@@ -318,12 +400,27 @@ class HocVuEngine:
                 if should_use_ai:
                     t_llm = time.perf_counter()
                     try:
-                        answer = self.llm.rewrite(
+                        rewritten = self.llm.rewrite(
                             question, answer, references, hits=[],
                             mode=requested_llm_mode if llm_mode is not None else None,
                         )
                         ai_status = "on"
                         ai_provider = self.llm.last_provider
+                        if _is_llm_refusal(rewritten):
+                            answer = rewritten
+                            refused = True
+                            reason = "Insufficient grounded context"
+                            references = []
+                            grounding_layer = "none"
+                            confidence_tier = ""
+                            verified_date = ""
+                            review_deadline = ""
+                            valid_until = ""
+                            source_url = ""
+                            source_urls = []
+                            is_mock_grounding = False
+                        else:
+                            answer = rewritten
                     except LLMError as exc:
                         ai_status = "fallback"
                         ai_error = str(exc)
@@ -377,6 +474,40 @@ class HocVuEngine:
             answer, confidence = "Chào bạn! Tôi hỗ trợ tra cứu quy chế đào tạo. Bạn có thể hỏi về tín chỉ, đăng ký học phần, bảo lưu, tốt nghiệp hoặc học vụ.", 1.0
         elif intent == Intent.TOXIC:
             answer, refused, reason = "Tôi chỉ hỗ trợ các câu hỏi về quy chế đào tạo trong môi trường an toàn.", True, "Unsafe request"
+        elif english_only:
+            answer, refused, reason = ENGLISH_ONLY_NOTICE, True, "Unsupported language (Vietnamese only)"
+        elif gpa_result is not None:
+            answer = gpa_result.answer
+            confidence = 1.0
+            lexical_coverage = 1.0
+            grounding_layer = "calculator"
+            confidence_tier = "A"
+            verified_date = "2026-12-24"
+            review_deadline = "2027-12-31"
+            source_url = "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767"
+            source_urls = [source_url]
+            references = [
+                Reference(
+                    rid="TT-08-2021-BGDDT",
+                    reg_title="Thông tư số 08/2021/TT-BGDĐT ban hành Quy chế đào tạo trình độ đại học (Công cụ tính GPA xác định)",
+                    aid="Điều 10",
+                    art_heading="Đánh giá kết quả học tập theo tín chỉ (Thang điểm 10 & quy đổi thang điểm 4)",
+                    clause_ids=["1", "2"],
+                    excerpt=(
+                        "Điểm trung bình học kỳ và điểm trung bình tích lũy được tính theo trung bình cộng có trọng số số tín chỉ của các học phần "
+                        "(thang điểm 10 và quy đổi thang điểm 4: A = 4,0 từ 8,5; B = 3,0 từ 7,0; C = 2,0 từ 5,5; D = 1,0 từ 4,0; F = 0,0 dưới 4,0).\n"
+                        "Nguồn văn bản: https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767"
+                    ),
+                    confidence_tier="A",
+                    verified_date=verified_date,
+                    review_deadline=review_deadline,
+                    valid_from="2021-05-03",
+                    source_url=source_url,
+                    source_urls=source_urls,
+                    is_mock=False,
+                    grounding_layer="tier_b",
+                )
+            ]
         elif overview_request(question):
             t_ret = time.perf_counter()
             answer, references, hits, confidence = answer_overview(
@@ -538,7 +669,7 @@ class HocVuEngine:
                         question_for_gen = stripped_q
 
             if (not hits or confidence < floor or not specific_evidence) and not comparison and not dependent and not scenario:
-                # 2. Conservative compound decomposition: every factual sub-question must independently pass grounding.
+                # 2. Compound decomposition: evaluate each factual sub-question independently (Tier B + Tier A).
                 sub_qs = split_compound_questions(question)
                 if len(sub_qs) >= 2:
                     factual_subs = [sq for sq in sub_qs if not is_advisory_clause(sq)]
@@ -547,44 +678,95 @@ class HocVuEngine:
                         sub_answers, sub_refs, sub_hits_all = [], [], []
                         seen_ans, seen_ref, seen_hit = set(), set(), set()
                         sub_confs, sub_covs = [], []
-                        all_grounded = True
+                        ungrounded_subs: list[str] = []
                         any_sem = False
+                        any_tier_b_matched = False
                         for sq in factual_subs:
-                            sq_ret = expand_retrieval_query(sq)
-                            sq_hits = retrieve(sq_ret)
-                            sq_sem = any(h.vec != 0 for h in sq_hits)
-                            sq_cov = searcher.lexical_coverage(question_focus(sq_ret).topic, sq_hits)
-                            sq_conf = min(1.0, sq_hits[0].score) if sq_sem and sq_hits else sq_cov
-                            sq_floor = self.config.semantic_floor if sq_sem else self.config.lexical_coverage_floor
-                            sq_spec = searcher.has_specific_evidence(sq_ret, sq_hits)
-                            if sq_spec and not has_joint_grounded_hit(sq_ret, sq_hits, sq_sem, self.config.lexical_coverage_floor):
-                                sq_spec = False
-                            if not sq_hits or sq_conf < sq_floor or not sq_spec:
-                                all_grounded = False
-                                break
-                            sq_ans, sq_refs = self.generator.generate(sq, sq_hits, comparison=False)
-                            if not sq_refs:
-                                all_grounded = False
-                                break
-                            any_sem = any_sem or sq_sem
-                            sub_confs.append(sq_conf)
-                            sub_covs.append(sq_cov)
-                            for para in sq_ans.split("\n\n"):
-                                p_clean = para.strip()
-                                if p_clean and p_clean not in seen_ans:
-                                    seen_ans.add(p_clean)
-                                    sub_answers.append(p_clean)
-                            for ref in sq_refs:
-                                r_key = (ref.rid, ref.aid, tuple(ref.clause_ids))
-                                if r_key not in seen_ref:
-                                    seen_ref.add(r_key)
-                                    sub_refs.append(ref)
-                            for h in sq_hits[:4]:
-                                h_key = (h.chunk.rid, h.chunk.cid)
-                                if h_key not in seen_hit:
-                                    seen_hit.add(h_key)
-                                    sub_hits_all.append(h)
-                        if all_grounded and sub_refs:
+                            sq_matched = False
+                            if tier_b_active:
+                                sq_tb = self.knowledge.match_tier_b(sq, ref_date=today_str)
+                                if sq_tb.outcome == "matched" and sq_tb.entry is not None:
+                                    e_tb = sq_tb.entry
+                                    urls_tb = list(e_tb.source_urls or ([e_tb.source_url] if e_tb.source_url else []))
+                                    urls_j = "\n".join(f"- {u}" for u in urls_tb) if len(urls_tb) > 1 else e_tb.source_url
+                                    eff_end_tb = e_tb.valid_until or e_tb.review_deadline
+                                    ref_tb = Reference(
+                                        rid=e_tb.entry_id,
+                                        reg_title=e_tb.source_title,
+                                        aid=e_tb.statutory_clause or f"Thông báo chính thức (Mức {e_tb.confidence_tier})",
+                                        art_heading=(
+                                            f"Mức tin cậy {e_tb.confidence_tier} · Kiểm chứng {_fmt_vn_date(e_tb.verified_date)}"
+                                            f" · Hiệu lực/rà soát đến {_fmt_vn_date(eff_end_tb)}"
+                                        ),
+                                        clause_ids=[],
+                                        excerpt=f"{e_tb.answer}\nNguồn tra cứu chính thức:\n{urls_j}" if len(urls_tb) > 1 else f"{e_tb.answer}\nNguồn tra cứu chính thức: {e_tb.source_url}",
+                                        confidence_tier=e_tb.confidence_tier,
+                                        verified_date=e_tb.verified_date,
+                                        review_deadline=e_tb.review_deadline,
+                                        valid_from=e_tb.valid_from,
+                                        valid_until=e_tb.valid_until or "",
+                                        source_url=e_tb.source_url,
+                                        source_urls=urls_tb,
+                                        is_mock=False,
+                                        grounding_layer="tier_b",
+                                    )
+                                    r_key = (ref_tb.rid, ref_tb.aid, ())
+                                    if r_key not in seen_ref:
+                                        seen_ref.add(r_key)
+                                        sub_refs.append(ref_tb)
+                                    p_clean = e_tb.answer.strip()
+                                    if p_clean and p_clean not in seen_ans:
+                                        seen_ans.add(p_clean)
+                                        sub_answers.append(p_clean)
+                                    sub_confs.append(sq_tb.score)
+                                    sub_covs.append(sq_tb.score)
+                                    any_tier_b_matched = True
+                                    sq_matched = True
+                            if not sq_matched:
+                                sq_ret = expand_retrieval_query(sq)
+                                sq_hits = retrieve(sq_ret)
+                                sq_sem = any(h.vec != 0 for h in sq_hits)
+                                sq_cov = searcher.lexical_coverage(question_focus(sq_ret).topic, sq_hits)
+                                sq_conf = min(1.0, sq_hits[0].score) if sq_sem and sq_hits else sq_cov
+                                sq_floor = self.config.semantic_floor if sq_sem else self.config.lexical_coverage_floor
+                                sq_spec = searcher.has_specific_evidence(sq_ret, sq_hits)
+                                if sq_spec and not has_joint_grounded_hit(sq_ret, sq_hits, sq_sem, self.config.lexical_coverage_floor):
+                                    sq_spec = False
+                                if sq_hits and sq_conf >= sq_floor and sq_spec:
+                                    sq_ans, sq_refs = self.generator.generate(sq, sq_hits, comparison=False)
+                                    if sq_refs:
+                                        any_sem = any_sem or sq_sem
+                                        sub_confs.append(sq_conf)
+                                        sub_covs.append(sq_cov)
+                                        for para in sq_ans.split("\n\n"):
+                                            p_clean = para.strip()
+                                            if p_clean and p_clean not in seen_ans:
+                                                seen_ans.add(p_clean)
+                                                sub_answers.append(p_clean)
+                                        for ref in sq_refs:
+                                            r_key = (ref.rid, ref.aid, tuple(ref.clause_ids))
+                                            if r_key not in seen_ref:
+                                                seen_ref.add(r_key)
+                                                sub_refs.append(ref)
+                                        for h in sq_hits[:4]:
+                                            h_key = (h.chunk.rid, h.chunk.cid)
+                                            if h_key not in seen_hit:
+                                                seen_hit.add(h_key)
+                                                sub_hits_all.append(h)
+                                        sq_matched = True
+                            if not sq_matched:
+                                ungrounded_subs.append(sq)
+                        all_grounded = len(ungrounded_subs) == 0
+                        # Allow transparent partial answering ONLY for clean 2-part compound asks where
+                        # a verified Tier B official entry directly answers one part, explicitly flagging the missing part.
+                        allow_partial = len(factual_subs) == 2 and any_tier_b_matched
+                        if sub_refs and (all_grounded or allow_partial):
+                            if ungrounded_subs:
+                                missing_list = "; ".join(f"“{u}”" for u in ungrounded_subs)
+                                sub_answers.append(
+                                    f"**Lưu ý phần chưa đủ căn cứ văn bản gốc:** Hệ thống chưa có văn bản/biểu mức chính thức cho phần câu hỏi {missing_list}, "
+                                    "vì vậy chỉ trích dẫn phần nội dung đã có căn cứ ở trên và không suy đoán phần còn thiếu."
+                                )
                             hits = sub_hits_all
                             using_semantic = any_sem
                             lexical_coverage = min(sub_covs)
@@ -596,7 +778,7 @@ class HocVuEngine:
 
             retrieval_ms = (time.perf_counter() - t_ret) * 1000
             t_gen = time.perf_counter()
-            if not hits or confidence < floor or not specific_evidence:
+            if compound_answer_pair is None and (not hits or confidence < floor or not specific_evidence):
                 answer, refused, reason = DECLINE_MSG, True, "Insufficient grounded context"
             else:
                 if compound_answer_pair is not None:
@@ -612,12 +794,19 @@ class HocVuEngine:
                 if should_use_ai and not refused:
                     t_llm = time.perf_counter()
                     try:
-                        answer = self.llm.rewrite(
+                        rewritten = self.llm.rewrite(
                             question, answer, references, hits=hits,
                             mode=requested_llm_mode if llm_mode is not None else None,
                         )
                         ai_status = "on"
                         ai_provider = self.llm.last_provider
+                        if _is_llm_refusal(rewritten):
+                            answer = rewritten
+                            refused = True
+                            reason = "Insufficient grounded context"
+                            references = []
+                        else:
+                            answer = rewritten
                     except LLMError as exc:
                         ai_status = "fallback"
                         ai_error = str(exc)
@@ -635,18 +824,30 @@ class HocVuEngine:
                             answer = f"{answer}\n\n{FOLLOW_UP_COMPLETE_NOTE}"
             generation_ms = max(0.0, (time.perf_counter() - t_gen) * 1000 - llm_ms)
 
-        if references and not refused and grounding_layer != "tier_b":
+        if refused:
+            references = []
+            if grounding_layer != "expired_tier_b":
+                grounding_layer = "none"
+                confidence_tier = ""
+        elif references and grounding_layer not in {"tier_b", "calculator"}:
             grounding_layer = "tier_a"
             for ref in references:
+                if getattr(ref, "grounding_layer", "") == "tier_b":
+                    continue
                 mock_flag = is_mock_regulation(ref.rid)
                 ref.grounding_layer = "tier_a"
                 ref.is_mock = mock_flag
                 ref.confidence_tier = "MOCK" if mock_flag else "A"
             is_mock_grounding = any(bool(r.is_mock) for r in references)
-            confidence_tier = "MOCK" if is_mock_grounding else "A"
+            if is_mock_grounding:
+                confidence_tier = "MOCK"
+            elif all(getattr(r, "confidence_tier", "A") == "B" for r in references):
+                confidence_tier = "B"
+            else:
+                confidence_tier = "A"
 
         sample_reference: dict | None = None
-        if refused and not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES and not tier_b_handled:
+        if refused and not invalid_ref_date and not english_only and question and intent == Intent.ACADEMIC_RULES and not tier_b_handled:
             if tier_c_blocked:
                 reason = "Unverified community source (Tier C blocked)"
             else:
@@ -660,7 +861,7 @@ class HocVuEngine:
                     status="unverified_tier_c" if tier_c_blocked else "chua_co_du_lieu",
                     needed_document="Cần kiểm chứng bằng thông báo/quy chế chính thức của Trường ĐH Hải Phòng",
                 )
-        elif refused and not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES and not tier_c_blocked:
+        elif refused and not invalid_ref_date and not english_only and question and intent == Intent.ACADEMIC_RULES and not tier_c_blocked:
             sample_reference = self.knowledge.match_sample_qa_reference(question)
 
         open_ai_explanation: dict | None = None

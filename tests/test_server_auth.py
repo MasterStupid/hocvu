@@ -109,7 +109,7 @@ class BrowserAuthenticationTests(IsolatedServerEngineTests):
         headers = {"Origin": "http://test", "X-HocVu-Owner": "b" * 64}
         response = await self.client.post(
             "/api/ask", headers=headers,
-            json={"question": "Điều kiện bảo lưu kết quả học tập là gì?", "session_id": "public-chat"},
+            json={"question": "Thủ tục bảo lưu kết quả học tập như thế nào?", "session_id": "public-chat"},
         )
         self.assertEqual(response.status_code, 200, response.text)
         self.assertFalse(response.json()["refused"])
@@ -240,7 +240,7 @@ class BrowserAuthenticationTests(IsolatedServerEngineTests):
             "/api/ask",
             auth=("hocvu", "test-access-only"),
             headers={"Origin": "http://test", "X-HocVu-Owner": "a" * 64},
-            json={"question": "Điều kiện bảo lưu kết quả học tập là gì?"},
+            json={"question": "Thủ tục bảo lưu kết quả học tập như thế nào?"},
         )
         self.assertEqual(response.status_code, 200)
         result = response.json()

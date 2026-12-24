@@ -27,6 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from core.engine import HocVuEngine
 from core.knowledge_library import validate_iso_date_str
@@ -340,6 +341,30 @@ def conversation_owner(request: Request) -> str:
     if config.api_token and secrets.compare_digest(token.encode("utf-8"), config.api_token.encode("utf-8")):
         return LEGACY_API_OWNER
     raise HTTPException(status_code=401, detail="Cần khóa truy cập hội thoại của trình duyệt.")
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    if exc.status_code == 404 and request.method in {"GET", "HEAD"}:
+        path = request.url.path or "/"
+        protected_prefixes = ("/api/", "/assets/", "/core/", "/server/", "/data/", "/tests/", "/scripts/")
+        leaf = Path(path).name
+        if (
+            not path.startswith(protected_prefixes)
+            and path != "/api"
+            and "." not in leaf
+            and (UI / "index.html").is_file()
+        ):
+            return FileResponse(
+                UI / "index.html",
+                status_code=404,
+                headers={"Cache-Control": "no-store"},
+            )
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"detail": exc.detail},
+        headers=exc.headers,
+    )
 
 
 @app.exception_handler(SessionAccessError)

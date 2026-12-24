@@ -724,12 +724,14 @@ def build_tier_b_entries() -> list[dict]:
             "canonical_target": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
             "match_questions": [
                 "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+                "Bị điểm F có được thi lại hay phải học lại?",
+                "Trượt môn bị điểm F thì phải làm gì?",
             ],
             "required_anchor_groups": [
-                ["điểm f"],
-                ["học lại", "bắt buộc"],
+                ["điểm f", "học phần không đạt"],
+                ["học lại", "thi lại", "bắt buộc", "phải làm gì", "trượt môn", "rớt môn"],
             ],
-            "forbidden_terms": ["điểm d", "học phí"],
+            "forbidden_terms": ["điểm d", "học phí", "bao nhiêu tiền", "mất bao nhiêu", "học bổng"],
             "answer": (
                 "Căn cứ Điều 9 và Điều 10 Quy chế đào tạo trình độ đại học ban hành kèm theo Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo "
                 "(được Trường Đại học Hải Phòng triển khai tại Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 và các thông báo tổ chức học lại trên Cổng eHPUni https://sv.dhhp.edu.vn): "
@@ -1182,12 +1184,14 @@ def build_tier_b_entries() -> list[dict]:
                 "Xin thôi học, rút hồ sơ khi đang học dở thì thủ tục thế nào, bao lâu nhận lại được giấy tờ gốc đã nộp khi nhập học?",
                 "Đã nghỉ học từ nhiều năm trước, nay cần xin lại học bạ/giấy trúng tuyển thì có xin lại được không, lên khu nào và gặp ai?",
                 "Thủ tục xin nghỉ học tạm thời bảo lưu, tiếp tục học sau bảo lưu, thôi học hoặc mượn hồ sơ gốc trên OneGate làm như thế nào?",
+                "Thủ tục bảo lưu kết quả học tập như thế nào?",
+                "Xin bảo lưu cần thủ tục gì và nộp đơn ở đâu?",
             ],
             "required_anchor_groups": [
-                ["thôi học", "rút hồ sơ", "mượn học bạ", "giấy tờ gốc", "xin lại học bạ", "tiếp tục học", "ctsv01", "ctsv02", "ctsv03", "ctsv06"],
-                ["thủ tục", "làm như thế nào", "ở đâu", "khu nào", "gặp ai", "onegate", "đơn xin"],
+                ["thôi học", "rút hồ sơ", "mượn học bạ", "giấy tờ gốc", "xin lại học bạ", "tiếp tục học", "bảo lưu", "nghỉ học tạm thời", "ctsv01", "ctsv02", "ctsv03", "ctsv06"],
+                ["thủ tục", "làm như thế nào", "như thế nào", "thế nào", "ở đâu", "khu nào", "gặp ai", "onegate", "đơn xin", "nộp đơn"],
             ],
-            "forbidden_terms": ["tối đa", "bao nhiêu học kỳ", "buộc thôi học", "nợ môn"],
+            "forbidden_terms": ["tối đa", "bao nhiêu học kỳ", "bao lâu", "buộc thôi học", "nợ môn", "học phí", "điều kiện bảo lưu"],
             "answer": (
                 "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 04 thủ tục hồ sơ học tập/tình trạng học tập nộp trực tuyến gồm: "
                 "(1) **Đơn xin thôi học (`CTSV02`)**: https://onegate.dhhp.edu.vn/ticket/center/1029; "
@@ -1515,10 +1519,11 @@ def build_tier_b_entries() -> list[dict]:
             "match_questions": [
                 "Đã có thẻ bảo hiểm y tế ở địa phương thì khoản bảo hiểm y tế thu khi nhập học có được hoàn lại không?",
                 "Mức đóng bảo hiểm y tế bắt buộc sinh viên ĐH Hải Phòng năm 2027 là bao nhiêu, nộp ở đâu và miễn trừ thế nào?",
+                "Đóng bảo hiểm y tế sinh viên ở đâu và mức đóng BHYT bao nhiêu tiền?",
             ],
             "required_anchor_groups": [
                 ["bảo hiểm y tế", "bhyt"],
-                ["mức đóng", "bao nhiêu", "nộp ở đâu", "miễn", "địa phương", "khai báo", "onboard", "hoàn lại"],
+                ["mức đóng", "bao nhiêu", "nộp ở đâu", "đóng ở đâu", "ở đâu", "hạn đóng", "miễn", "địa phương", "khai báo", "onboard", "hoàn lại"],
             ],
             "forbidden_terms": ["đổi nơi đăng ký khám", "mất thẻ bảo hiểm", "bảo hiểm thân thể", "bảo hiểm tự nguyện"],
             "answer": (
@@ -1559,12 +1564,13 @@ def build_tier_b_entries() -> list[dict]:
                 "Nộp học phí online bị lỗi/không tạo được hoá đơn, đóng tiền quên ghi mã, chuyển khoản rồi mà hệ thống vẫn báo nợ học phí hoặc chưa cập nhật thì xử lý thế nào, bao lâu tiền được ghi nhận?",
                 "Thời hạn đóng học phí học kỳ I năm học 2026–2027 và phí hoạt động sinh viên 100.000đ nộp ở đâu?",
                 "Lịch thu học phí năm học 2026-2027 học kỳ 1, học kỳ 2 đợt 1 K24 và đợt 2 K25-K27 như thế nào?",
+                "Học phí năm 2026 đóng khi nào và nộp ở đâu?",
             ],
             "required_anchor_groups": [
                 ["học phí"],
-                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "lịch thu", "học kỳ 2", "học kỳ ii", "4382"],
+                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "hạn nộp", "đóng khi nào", "nộp khi nào", "lịch thu", "học kỳ 2", "học kỳ ii", "4382"],
             ],
-            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "thương mại điện tử", "bảo lưu", "vay vốn"],
+            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "học phí bao nhiêu", "bao nhiêu tiền", "thương mại điện tử", "bảo lưu", "vay vốn"],
             "answer": (
                 "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026) và Bảng lịch thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng: "
                 "(1) **Lịch thu học phí chính thức 03 đợt năm học 2026–2027:** "

@@ -78,6 +78,8 @@ def question_focus(question: str) -> QuestionFocus:
                 "mấy ngày", "mấy tuần", "mấy tháng", "mấy năm", "mấy học kỳ",
             ))
             topic = re.sub(r"^(?:đi|di)\s+", "", topic)
+        if "hoc phi" in q:
+            topic = without_phrases(topic, ("tài chính",))
         topic = re.sub(r"^(?:muốn|muon)\s+", "", topic)
         kind = "timing"
         # "When is a student warned?" / "When does warning apply?" asks for a
@@ -169,23 +171,29 @@ def facet_supported(kind: str, body_ascii: str) -> bool:
             r".*\b(?:danh gia|duyet|cham|quyet dinh|thuc hien)\b", body_ascii,
         ))
     if kind == "amount":
-        return bool(re.search(r"\d+(?:[.,]\d+)?\s*(?:%|(?:trieu\s+)?dong\b|vnd\b|vnd/thang\b)", body_ascii))
+        return bool(re.search(r"\d+(?:[.,]\d+)?\s*(?:%|(?:trieu\s+)?dong\b|vnd\b|vnd/thang\b)|\d+(?:[.,]\d+)+\s*d(?:/|\b)", body_ascii))
     if kind == "monetary_amount":
         return bool(re.search(
-            r"\d+(?:[.,]\d+)?\s*(?:(?:trieu|nghin|ngan|tram)\s*dong\b|dong\b|vnd\b)",
+            r"\d+(?:[.,]\d+)?\s*(?:(?:trieu|nghin|ngan|tram)\s*dong\b|dong\b|vnd\b)|\d+(?:[.,]\d+)+\s*d(?:/|\b)",
             body_ascii,
         ))
     return True
 
 
 def tuition_amount_supported(body_ascii: str) -> bool:
-    """Ensure a monetary figure is tied to tuition, not an unrelated stipend/scholarship."""
+    """Ensure a monetary figure is tied to tuition, not an unrelated stipend/scholarship/bonus/activity fee."""
     for match in re.finditer(
-        r"\d+(?:[.,]\d+)?\s*(?:(?:trieu|nghin|ngan|tram)\s*dong\b|dong\b|vnd\b)",
+        r"\d+(?:[.,]\d+)?\s*(?:(?:trieu|nghin|ngan|tram)\s*dong\b|dong\b|vnd\b)|\d+(?:[.,]\d+)+\s*d(?:/|\b)",
         body_ascii,
     ):
-        prefix = body_ascii[max(0, match.start() - 45):match.start()]
-        if not re.search(r"\b(?:tro cap|hoc bong|sinh hoat)\b", prefix):
+        prefix = body_ascii[max(0, match.start() - 65):match.start()]
+        window = body_ascii[max(0, match.start() - 65):min(len(body_ascii), match.end() + 45)]
+        if re.search(
+            r"\b(?:tro cap|hoc bong|sinh hoat|hoat dong sinh vien|phi hoat dong|le phi|ve gui xe|thuong|tuyen dung|bo sung kien thuc|di lai)\b",
+            prefix,
+        ):
+            continue
+        if re.search(r"\b(?:hoc phi|muc thu|don gia|tin chi)\b|/(?:tc|tin|thang|nam|hoc ky)\b", window):
             return True
     return False
 

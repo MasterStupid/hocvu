@@ -26,15 +26,45 @@ function HighlightedExcerpt({ excerpt, query }: { excerpt: string; query?: strin
     return [...new Set(words.filter((w) => w.length >= 2 && !HIGHLIGHT_STOP.has(w)))].slice(0, 12);
   }, [query]);
 
-  if (!terms.length) return <>{excerpt}</>;
-  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length);
-  const regex = new RegExp(`(${escaped.join('|')})`, 'giu');
-  const parts = excerpt.split(regex);
+  const highlightText = (segment: string, keyPrefix: string) => {
+    if (!terms.length) return <span key={keyPrefix}>{segment}</span>;
+    const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length);
+    const regex = new RegExp(`(${escaped.join('|')})`, 'giu');
+    const parts = segment.split(regex);
+    return (
+      <span key={keyPrefix}>
+        {parts.map((part, idx) =>
+          idx % 2 === 1 ? <mark key={idx} className="rag-highlight">{part}</mark> : <span key={idx}>{part}</span>,
+        )}
+      </span>
+    );
+  };
+
+  const urlChunks = excerpt.split(/(https?:\/\/[^\s<>()]+)/g);
   return (
     <>
-      {parts.map((part, idx) =>
-        idx % 2 === 1 ? <mark key={idx} className="rag-highlight">{part}</mark> : <span key={idx}>{part}</span>,
-      )}
+      {urlChunks.map((chunk, i) => {
+        if (/^https?:\/\//i.test(chunk)) {
+          let url = chunk;
+          let trailing = '';
+          while (url.length > 0 && /[.,;:!?'"”’)\]]$/.test(url)) {
+            trailing = url.slice(-1) + trailing;
+            url = url.slice(0, -1);
+          }
+          const href = safeHttpUrl(url);
+          if (href) {
+            return (
+              <span key={`u-${i}`}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="text-seal underline underline-offset-2 break-all hover:opacity-80">
+                  {url}
+                </a>
+                {trailing}
+              </span>
+            );
+          }
+        }
+        return highlightText(chunk, `t-${i}`);
+      })}
     </>
   );
 }

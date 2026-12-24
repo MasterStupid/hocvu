@@ -31,10 +31,10 @@ export default function InsightsPage() {
       step: '01',
       icon: Mic,
       title: 'Nhận dạng giọng nói (STT)',
-      tech: 'Web Speech API · vi-VN',
-      status: 'Hoạt động trên Chrome/Edge',
+      tech: 'Web Speech API + Gemini Audio (/api/stt)',
+      status: 'Hoạt động trên máy tính & di động (iOS/Android)',
       active: true,
-      detail: 'Chuyển giọng nói tiếng Việt theo thời gian thực, hỗ trợ chế độ Hội thoại Live rảnh tay, tự chuẩn hóa thuật ngữ học vụ (TOEIC, IELTS, GPA, ĐRL) và bộ lọc chống vọng âm loa.',
+      detail: 'Chuyển giọng nói tiếng Việt theo thời gian thực trên máy tính và tự động dự phòng sang nhận dạng máy chủ (/api/stt) có VAD trên trình duyệt di động, hỗ trợ chuẩn hóa thuật ngữ học vụ (TOEIC, IELTS, GPA, ĐRL, BHYT, CĐR).',
     },
     {
       step: '02',
@@ -120,11 +120,11 @@ export default function InsightsPage() {
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-jade" aria-hidden="true" />
-            <h2 id="eval-heading" className="kicker !text-foreground">Kết quả đánh giá tự động trên bộ kiểm thử quy chế</h2>
+            <h2 id="eval-heading" className="kicker !text-foreground">Kiểm thử hồi quy nội bộ trên bộ câu chuẩn (không đại diện toàn bộ câu hỏi ngoài kho)</h2>
           </div>
           {ev && (
             <span className="font-mono text-xs text-muted-foreground">
-              {ev.total} câu hỏi · {retrievalLabel(ev.retrieval_provider)} · Ngày gốc {ev.ref_date}
+              {ev.total} câu hồi quy · {retrievalLabel(ev.retrieval_provider)} · Ngày tham chiếu {ev.ref_date}
             </span>
           )}
         </div>
@@ -212,8 +212,13 @@ export default function InsightsPage() {
                       ))}
                     </ul>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-border text-xs text-muted-foreground">
-                    Thực nghiệm đầy đủ 4 nhóm A–D (bao gồm câu hỏi diễn đạt lại, hội thoại đa lượt và đối kháng) có thể tái lập bằng lệnh <code className="font-mono text-foreground">python run_exp.py</code>.
+                  <div className="mt-4 pt-3 border-t border-border text-xs text-muted-foreground space-y-1">
+                    <p>
+                      <strong className="text-foreground">Phạm vi con số:</strong> Bảng trên chỉ phản ánh bộ kiểm thử hồi quy nội bộ ({ev.total} câu có điều khoản mẫu); không đồng nghĩa tỷ lệ 100% trên câu hỏi tự nhiên, câu diễn đạt lại hoặc văn bản chưa có trong kho.
+                    </p>
+                    <p>
+                      Kiểm định mở rộng (câu không dấu, viết tắt BHYT/KTX/CĐR, tra số hiệu văn bản, câu hỏi gộp và thực nghiệm 4 nhóm A–D) được tách riêng trong <code className="font-mono text-foreground">tests/test_qa_report_regressions.py</code> và <code className="font-mono text-foreground">python run_exp.py</code>.
+                    </p>
                   </div>
                 </div>
               </div>

@@ -11,6 +11,7 @@ export function refusalLabel(reason?: string): string {
     'Expired notice validity': 'Thông báo/hướng dẫn của đợt này đã hết thời hạn áp dụng, hệ thống tự động hạ nhãn chờ cập nhật thông báo đợt mới.',
     'Unverified community source (Tier C blocked)': 'Chỉ có thông tin cộng đồng chưa kiểm chứng (Mức C), hệ thống không dùng để trả lời trực tiếp.',
     'Invalid reference date': 'Ngày tham chiếu không hợp lệ (định dạng chuẩn YYYY-MM-DD).',
+    'Unsupported language (Vietnamese only)': 'HocVu AI hiện chỉ hỗ trợ tra cứu bằng tiếng Việt (có dấu hoặc không dấu).',
   };
   return reason ? labels[reason] || 'Chưa thể xác minh câu trả lời từ nguồn quy chế hiện có.' : '';
 }
@@ -97,6 +98,9 @@ export function speechText(text: string): string {
     [viWord('CT\\s*-\\s*CTSV'), 'Công tác sinh viên'],
     [viWord('QLĐT'), 'Quản lý đào tạo'],
     [viWord('ĐHHP|HPU'), 'Đại học Hải Phòng'],
+    [viWord('BHYT'), 'bảo hiểm y tế'],
+    [viWord('KTX'), 'ký túc xá'],
+    [viWord('CĐR'), 'chuẩn đầu ra'],
     [viWord('HBKKHT'), 'học bổng khuyến khích học tập'],
     [viWord('ĐRL'), 'điểm rèn luyện'],
     [viWord('GPA'), 'điểm trung bình tích lũy'],

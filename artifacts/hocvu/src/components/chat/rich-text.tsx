@@ -1,10 +1,56 @@
 import type { ReactNode } from 'react';
+import { safeHttpUrl } from '@/lib/format';
 
-// Safe renderer: text nodes only; recognises lists, pipe tables and **bold**.
+// Safe renderer: text nodes + validated http(s) links; recognises lists, pipe tables, **bold**, `code`, and URLs.
+const INLINE_TOKEN_RE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>()]+)/g;
+
+function trimUrlTrailing(raw: string): { url: string; trailing: string } {
+  let url = raw;
+  let trailing = '';
+  while (url.length > 0 && /[.,;:!?'"”’)\]]$/.test(url)) {
+    trailing = url.slice(-1) + trailing;
+    url = url.slice(0, -1);
+  }
+  return { url, trailing };
+}
+
 function inline(text: string, key: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') ? <strong key={`${key}-${i}`}>{part.slice(2, -2)}</strong> : <span key={`${key}-${i}`}>{part}</span>,
-  );
+  return text.split(INLINE_TOKEN_RE).filter(Boolean).map((part, i) => {
+    const k = `${key}-${i}`;
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={k}>{inline(part.slice(2, -2), `${k}b`)}</strong>;
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return <code key={k} className="rounded bg-muted px-1 py-0.5 font-mono text-[.86em] text-foreground">{part.slice(1, -1)}</code>;
+    }
+    const mdLink = part.match(/^\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (mdLink) {
+      const href = safeHttpUrl(mdLink[2]);
+      if (href) {
+        return (
+          <a key={k} href={href} target="_blank" rel="noopener noreferrer" className="text-seal underline underline-offset-2 break-all hover:opacity-80">
+            {mdLink[1]}
+          </a>
+        );
+      }
+      return <span key={k}>{mdLink[1]}</span>;
+    }
+    if (/^https?:\/\//i.test(part)) {
+      const { url, trailing } = trimUrlTrailing(part);
+      const href = safeHttpUrl(url);
+      if (href) {
+        return (
+          <span key={k}>
+            <a href={href} target="_blank" rel="noopener noreferrer" className="text-seal underline underline-offset-2 break-all hover:opacity-80">
+              {url}
+            </a>
+            {trailing}
+          </span>
+        );
+      }
+    }
+    return <span key={k}>{part}</span>;
+  });
 }
 const cells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
 const isDivider = (line = '') => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(line);

@@ -48,7 +48,7 @@ class HybridSearcher:
         token_lists = [
             toks + _matched_reverse_aliases(toks)
             for chunk in chunks
-            for toks in [accented_content_tokens(f"{chunk.version} {chunk.reg_title} {chunk.art_heading} {self._clause_body(chunk)}")]
+            for toks in [accented_content_tokens(f"{chunk.rid} {chunk.version} {chunk.reg_title} {chunk.art_heading} {self._clause_body(chunk)}")]
         ]
         # Each indexed word is counted under two forms: unaccented, for a
         # query typed without diacritics, and accent-sensitive, so that a
@@ -156,6 +156,7 @@ class HybridSearcher:
             return []
         q_freq = Counter(self._query_form(token) for token in accented_content_tokens(query))
         normalized_query = " ".join(q_tokens)
+        doc_codes = self.extract_doc_codes(query)
         try:
             semantic_scores = self.semantic.similarities(query) if self.semantic and self.semantic.available else []
             if semantic_scores:
@@ -183,6 +184,12 @@ class HybridSearcher:
             bm25 += sum(self._idf.get(token, 0.0) * 2.0 for token in q_freq if token in features.heading_forms)
             if len(q_tokens) > 1 and normalized_query in features.normalized_text:
                 bm25 += 3.0
+            if doc_codes:
+                id_blob = f"{chunk.rid} {chunk.version}".lower()
+                if any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", id_blob) for code in doc_codes):
+                    bm25 += 8.0
+                elif any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", features.body_lower) for code in doc_codes):
+                    bm25 += 3.0
             candidates.append((index, chunk, bm25))
             lexical_scores.append(bm25)
 
@@ -312,6 +319,49 @@ class HybridSearcher:
     def _query_forms(cls, query: str) -> list[str]:
         return list(dict.fromkeys(cls._query_form(term) for term in accented_content_tokens(query)))
 
+    _DOC_CODE_PREFIX_RE = re.compile(
+        r"(?i)(?<!\w)(?:qđ|qd|quyết\s+định|quyet\s+dinh|tb|thông\s+báo|thong\s+bao|"
+        r"kh|kế\s+hoạch|ke\s+hoach|vbhn|văn\s+bản\s+hợp\s+nhất|van\s+ban\s+hop\s+nhat|"
+        r"tt|thông\s+tư|thong\s+tu|nđ|nd|nghị\s+định|nghi\s+dinh)\s*(?:số|so)?\s*[:#-]?\s*(\d{2,5})\b"
+    )
+    _DOC_CODE_SLASH_RE = re.compile(r"(?i)(?<!\w)(\d{2,5})/(?:qđ|qd|tb|kh|vbhn|tt|nđ|nd)[-\w]*")
+    _DOC_META_WORDS_ASCII = frozenset({
+        "qd", "quyet", "dinh", "tb", "thong", "bao", "kh", "ke", "hoach",
+        "vbhn", "van", "ban", "hop", "nhat", "tt", "tu", "nd", "nghi",
+        "noi", "dung", "nhung", "noi", "ve", "trong", "cua", "gom", "co",
+        "muc", "dieu", "khoan", "so", "hieu", "quy",
+    })
+
+    @classmethod
+    def extract_doc_codes(cls, text: str) -> set[str]:
+        norm = normalize(text or "")
+        codes = {m.group(1) for m in cls._DOC_CODE_PREFIX_RE.finditer(norm)}
+        codes.update(m.group(1) for m in cls._DOC_CODE_SLASH_RE.finditer(norm))
+        return codes
+
+    @classmethod
+    def _doc_code_matches_chunk(cls, doc_codes: set[str], chunk: Chunk, *, id_only: bool = False) -> bool:
+        if not doc_codes:
+            return False
+        hay = (
+            f"{chunk.rid} {chunk.version}".lower()
+            if id_only
+            else f"{chunk.rid} {chunk.version} {chunk.reg_title} {chunk.text}".lower()
+        )
+        return any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", hay) for code in doc_codes)
+
+    @classmethod
+    def _is_pure_doc_code_lookup(cls, query: str, doc_codes: set[str]) -> bool:
+        if not doc_codes:
+            return False
+        rem = [
+            term for term in accented_content_tokens(query)
+            if not cls._is_non_specific(term)
+            and strip_accents(term) not in cls._DOC_META_WORDS_ASCII
+            and term not in doc_codes
+        ]
+        return len(rem) == 0
+
     @classmethod
     def lexical_coverage(cls, query: str, hit: RankedChunk | list[RankedChunk]) -> float:
         """Fraction of meaningful query terms directly supported by a hit.
@@ -323,8 +373,14 @@ class HybridSearcher:
         query_forms = cls._query_forms(query)
         if not query_forms:
             return 0.0
+        doc_codes = cls.extract_doc_codes(query)
+        pure_doc = cls._is_pure_doc_code_lookup(query, doc_codes)
         def coverage(item):
+            if pure_doc and cls._doc_code_matches_chunk(doc_codes, item.chunk):
+                return 1.0
             supported = cls._supported_terms(query, item.chunk)
+            if doc_codes and cls._doc_code_matches_chunk(doc_codes, item.chunk):
+                supported = set(supported) | {f"s:{c}" for c in doc_codes}
             return sum(form in supported for form in query_forms) / len(query_forms)
         return max(map(coverage, hit), default=0.0) if isinstance(hit, list) else coverage(hit)
 
@@ -397,6 +453,8 @@ class HybridSearcher:
             if focus.kind == "amount" and focus.maximum and cls.has_specific_evidence(query, [hit])
         }
         comparable_amounts = focus.kind == "amount" and focus.maximum and len(units) == 1 and len(reward_sources) == 1
+        doc_codes = cls.extract_doc_codes(query)
+        asks_grad = bool(re.search(r"\b(?:thac\s+si|cao\s+hoc|sau\s+dai\s+hoc)\b", strip_accents(normalize(query)).lower()))
 
         def rank(hit: RankedChunk) -> float:
             base_rel = (hit.score / peak_score) if hit.score > 0 else (hit.bm25 / peak_bm25)
@@ -406,6 +464,10 @@ class HybridSearcher:
                 + (0.30 * cls.phrase_coverage(topic_query, hit))
                 + (0.30 * base_rel)
             )
+            if doc_codes and cls._doc_code_matches_chunk(doc_codes, hit.chunk, id_only=True):
+                value += 0.35
+            if not asks_grad and re.search(r"\b(?:thac\s+si|cao\s+hoc|sau\s+dai\s+hoc)\b", strip_accents(hit.chunk.reg_title).lower()):
+                value -= 0.25
             if asks_for_conditions:
                 evidence = cls._chunk_features(hit.chunk).body_lower
                 # "Từ" alone also occurs in funding/payment descriptions,
@@ -440,7 +502,7 @@ class HybridSearcher:
     _generic_institutional_words = (
         "đại", "học", "trường", "sinh", "viên", "quy", "định", "văn", "bản",
         "tổ", "chức", "có", "cơ", "sở", "số", "yêu", "cầu", "bộ", "làm", "vào", "ở",
-        "đào", "tạo", "thủ", "tục",
+        "đào", "tạo", "thủ", "tục", "hpu", "đhhp", "dhhp",
     )
     _conversational_words = ("em", "mình", "gặp", "xin", "ạ", "dạ", "muốn", "gồm")
     _non_specific_accented = frozenset(map(accent_key, _generic_institutional_words + _conversational_words))
@@ -529,6 +591,71 @@ class HybridSearcher:
         features = cls._chunk_features(hit.chunk)
         body_lower = features.body_lower
         body_ascii = features.body_ascii
+
+        # 0a. Explicit official document number reference (e.g. "QĐ 1063", "VBHN 5205"):
+        # a candidate chunk from an unrelated document that never cites that code cannot answer it.
+        doc_codes = cls.extract_doc_codes(original_query)
+        if doc_codes and not cls._doc_code_matches_chunk(doc_codes, hit.chunk):
+            return True
+
+        # 0b. High-risk intact domain concepts: must genuinely appear in the candidate passage,
+        # never matched via incidental shared words ("điểm" + "thi", "hải phòng", etc.).
+        evidence_ascii = f"{strip_accents(hit.chunk.art_heading).lower()} {body_ascii}"
+        for q_pat, b_pat in (
+            (r"\b(?:phuc\s+khao|phuc\s+tra)\b", r"\b(?:phuc\s+khao|phuc\s+tra)\b"),
+            (r"\bthoi\s+tiet\b", r"\bthoi\s+tiet\b"),
+            (r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru)\b", r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru)\b"),
+            (r"\bbao\s+luu\b", r"\b(?:bao\s+luu|nghi\s+hoc\s+tam\s+thoi)\b"),
+            (r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b", r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b"),
+            (r"\bgom\s+lop\b", r"\b(?:gom\s+lop|mo\s+lop)\b"),
+        ):
+            if re.search(q_pat, q_ascii) and not re.search(b_pat, evidence_ascii):
+                return True
+
+        # 0c. Anti-confusion guard: "học lại / điểm F / trượt môn" must NEVER fall into a scholarship
+        # or student-title exclusion clause ("không có học phần điểm F") when the student did not ask about scholarships.
+        title_heading_ascii = strip_accents(f"{hit.chunk.reg_title} {hit.chunk.art_heading}").lower()
+        if (
+            re.search(r"\b(?:hoc\s+lai|thi\s+lai|diem\s+f|rot\s+mon|truot\s+mon)\b", q_ascii)
+            and not re.search(r"\b(?:hoc\s+bong|hbkkht|danh\s+hieu|khen\s+thuong|sinh\s+vien\s+gioi|sinh\s+vien\s+xuat\s+sac)\b", q_ascii)
+        ):
+            if (
+                re.search(r"\b(?:hoc\s+bong|danh\s+hieu|khen\s+thuong)\b", title_heading_ascii)
+                and not re.search(r"\b(?:dang\s+ky\s+hoc\s+lai|phai\s+hoc\s+lai|hoc\s+phan\s+bat\s+buoc)\b", body_ascii)
+            ):
+                return True
+
+        # 0d. Anti-confusion guard: "bảo lưu / nghỉ học tạm thời" asks must NEVER be answered
+        # by an expulsion-review notice ("buộc thôi học") or by CĐR transfer for dual-degree ("song ngành").
+        if re.search(r"\b(?:bao\s+luu|nghi\s+hoc\s+tam\s+thoi)\b", q_ascii):
+            if (
+                not re.search(r"\b(?:buoc\s+thoi\s+hoc|xu\s+ly\s+thoi\s+hoc|canh\s+bao|het\s+thoi\s+han\s+bao\s+luu)\b", q_ascii)
+                and re.search(r"\b(?:xu\s+ly\s+thoi\s+hoc|buoc\s+thoi\s+hoc)\b", title_heading_ascii)
+                and not re.search(r"\b(?:thu\s+tuc\s+bao\s+luu|don\s+xin\s+nghi\s+hoc\s+tam\s+thoi|ctsv03)\b", body_ascii)
+            ):
+                return True
+            if (
+                not re.search(r"\b(?:chuan\s+dau\s+ra|cdr|chung\s+chi|song\s+nganh|hai\s+chuong\s+trinh|chuong\s+trinh\s+thu\s+hai)\b", q_ascii)
+                and re.search(r"\b(?:chuan\s+dau\s+ra|ngoai\s+ngu|tin\s+hoc)\b", title_heading_ascii)
+            ):
+                return True
+            if (
+                re.search(r"\b(?:mot\s+ky|1\s+ky|bao\s+nhieu\s+(?:ky|hoc\s+ky|nam)|toi\s+da|dieu\s+kien\s+bao\s+luu|co\s+duoc\s+khong)\b", q_ascii)
+                and not re.search(r"\b(?:toi\s+da|hoc\s+ky|thoi\s+gian\s+bao\s+luu|dieu\s+kien\s+bao\s+luu)\b", body_ascii)
+            ):
+                return True
+
+        # 0e. Anti-confusion guard: general KTX / ký túc xá queries must NOT be answered solely by the
+        # 1st-year CLC admission scholarship waiver when the student did not ask about CLC/ưu đãi đầu vào.
+        if (
+            re.search(r"\b(?:ky\s+tuc\s+xa|ktx)\b", q_ascii)
+            and not re.search(r"\b(?:chat\s+luong\s+cao|clc|hoc\s+bong|uu\s+dai|tan\s+sinh\s+vien)\b", q_ascii)
+        ):
+            if (
+                re.search(r"\b(?:chat\s+luong\s+cao|clc|tuyen\s+sinh)\b", title_heading_ascii)
+                and not re.search(r"\b(?:gia\s+phong|le\s+phi\s+ky\s+tuc\s+xa|noi\s+quy\s+ky\s+tuc\s+xa|dang\s+ky\s+o\s+ky\s+tuc\s+xa)\b", body_ascii)
+            ):
+                return True
 
         # 0. Explicit single-year scope: a regulation effective only in 2026 cannot answer an explicit 2024 query
         years = set(re.findall(r"\b(20\d{2})\b", raw_norm))
@@ -666,6 +793,19 @@ class HybridSearcher:
             "hpu": r"\b(?:hpu|đại\s+học\s+hải\s+phòng)\b",
             "dhhp": r"\b(?:đhhp|hpu|đại\s+học\s+hải\s+phòng)\b",
             "đhhp": r"\b(?:đhhp|hpu|đại\s+học\s+hải\s+phòng)\b",
+            "bhyt": r"\b(?:bhyt|bảo\s+hiểm\s+y\s+tế)\b",
+            "cdr": r"\b(?:cđr|cdr|chuẩn\s+đầu\s+ra)\b",
+            "cđr": r"\b(?:cđr|cdr|chuẩn\s+đầu\s+ra)\b",
+            "sv": r"\b(?:sv|sinh\s+viên)\b",
+            "tbc": r"\b(?:tbc|trung\s+bình\s+chung)\b",
+            "nvqs": r"\b(?:nvqs|nghĩa\s+vụ\s+quân\s+sự)\b",
+            "nckh": r"\b(?:nckh|nghiên\s+cứu\s+khoa\s+học)\b",
+            "ctsv": r"\b(?:ctsv|công\s+tác\s+sinh\s+viên)\b",
+            "qldt": r"\b(?:qldt|quản\s+lý\s+đào\s+tạo)\b",
+            "khtc": r"\b(?:khtc|kế\s+hoạch\s+[-–]\s+tài\s+chính|kế\s+hoạch\s+tài\s+chính)\b",
+            "ktdb": r"\b(?:ktdb|khảo\s+thí)\b",
+            "sv5t": r"\b(?:sv5t|sinh\s+viên\s+5\s+tốt)\b",
+            "vbhn": r"\b(?:vbhn|văn\s+bản\s+hợp\s+nhất)\b",
         }
         explicit_codes = set(re.findall(r"\b(?:hsk\d*|icdl|ic3|aptis|pte|jlpt|topik|toefl|sat|b2|c1|c2|gdtx|hsa|tsa|clc)\b", raw_norm))
         # Also detect any uppercase Latin credential/code token (e.g. ICDL, APTIS, PTE) in single-sentence queries.
@@ -674,7 +814,7 @@ class HybridSearcher:
         if not raw_cased.isupper() and not multi_question:
             for tok in re.findall(r"\b[A-ZĐ][A-Z0-9Đ]{2,}\b", raw_cased):
                 low_tok = tok.lower()
-                if low_tok not in {"pdf", "otp", "sms", "atm", "ubnd"}:
+                if low_tok not in {"pdf", "otp", "sms", "atm", "ubnd", "vbhn"}:
                     explicit_codes.add(low_tok)
         for code in explicit_codes:
             pat = acronym_synonyms.get(code, rf"\b{re.escape(code)}\b")
@@ -718,6 +858,18 @@ class HybridSearcher:
         requested = question_focus(query)
         original_query = query
         query = requested.topic or query
+
+        # Explicit official document number lookup ("QĐ 1063", "QĐ 1063 quy định những gì?", "VBHN 5205")
+        doc_codes = cls.extract_doc_codes(original_query)
+        if doc_codes and cls._is_pure_doc_code_lookup(original_query, doc_codes):
+            for hit in hits:
+                if cls._off_topic_guard_violated(original_query, hit):
+                    continue
+                if cls._doc_code_matches_chunk(doc_codes, hit.chunk):
+                    body = cls._chunk_features(hit.chunk).body_ascii
+                    if facet_supported(requested.kind, body):
+                        return True
+            return False
 
         # A standalone 1-word query (like "ngu", "quan", "anh", "thi", "an")
         # is almost always noise or an incomplete syllable in Vietnamese, NOT a
