@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { AlertTriangle, ArrowUp, CalendarDays, Cloud, Cpu, Mic, MicOff, Radio, Sparkles, Square, Volume2, VolumeX, Wand2, X } from 'lucide-react';
 import { useDictation } from '@/hooks/use-voice';
 import type { LlmMode, LlmModesStatus } from '@/lib/api';
+import type { SttMode } from '@/lib/prefs';
 import { normalizeSpeechTranscript } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -28,6 +29,8 @@ interface Props {
   /** Increment to request starting dictation (e.g. welcome CTA). */
   voiceRequest?: number;
   sttPostProcess?: boolean;
+  serverSttAvailable?: boolean;
+  sttMode?: SttMode;
   liveActive?: boolean;
   onToggleLive?: () => void;
   llmConfigured?: boolean;
@@ -44,6 +47,7 @@ export function Composer({
   useAi, onUseAi, llmMode, onLlmMode, llmModes, openAiExplain = false, onOpenAiExplain,
   autoSpeak = false, onToggleAutoSpeak,
   onVoiceStart, voiceRequest = 0, sttPostProcess = false,
+  serverSttAvailable = false, sttMode = 'auto',
   liveActive = false, onToggleLive, llmConfigured,
 }: Props) {
   const [dateOpen, setDateOpen] = useState(Boolean(refDate));
@@ -65,7 +69,7 @@ export function Composer({
     const cleaned = isFinal && postRef.current ? normalizeSpeechTranscript(text) : text;
     const prefix = base.current.trim();
     onChangeRef.current(((prefix ? `${prefix} ` : '') + cleaned).slice(0, MAX));
-  });
+  }, { serverSttAvailable, sttMode });
   const phase: MicPhase = dict.phase;
   const active = phase !== 'idle';
 

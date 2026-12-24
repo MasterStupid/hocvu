@@ -106,11 +106,14 @@ export default function ChatPage() {
     return { ok: true as const, speech: answerSpeech(res.answer) };
   }, []);
 
+  const serverSttAvailable = Boolean(health.data?.stt_available);
   const live = useLiveVoice({
     canSend: chat.canSend,
     sttPostProcess: prefs.sttPostProcess,
     echoGuard: prefs.echoGuard,
     speaker,
+    serverSttAvailable,
+    sttMode: prefs.sttMode,
     onTurn: handleLiveTurn,
   });
 
@@ -137,9 +140,10 @@ export default function ChatPage() {
   const autoRef = useRef(prefs.autoSpeak);
   autoRef.current = prefs.autoSpeak;
   const [voiceRequest, setVoiceRequest] = useState(0);
-  const micSupported = typeof window !== 'undefined' && !!((window as unknown as Record<string, unknown>).SpeechRecognition || (window as unknown as Record<string, unknown>).webkitSpeechRecognition);
+  const micSupported = live.supported;
   const toggleAuto = () => {
     const next = !prefs.autoSpeak;
+    if (next) speaker.unlock?.();
     if (!next) speaker.stop();
     prefs.set('autoSpeak', next);
   };
@@ -155,7 +159,9 @@ export default function ChatPage() {
       live.stopLive();
       setStageOpen(false);
     } else {
+      speaker.unlock?.();
       live.startLive();
+      if (live.isMobile) setStageOpen(true);
     }
   };
 
@@ -425,9 +431,12 @@ export default function ChatPage() {
               speaker={speaker}
               voice={prefs.voice}
               rate={prefs.rate}
+              sttMode={prefs.sttMode}
+              serverSttAvailable={serverSttAvailable}
               stageOpen={stageOpen}
               onVoice={(v) => prefs.set('voice', v)}
               onRate={(r) => prefs.set('rate', r)}
+              onSttMode={(m) => prefs.set('sttMode', m)}
               onExpand={() => setStageOpen(true)}
               onStopProcessing={stopGenerating}
             />
@@ -451,7 +460,7 @@ export default function ChatPage() {
             )}
             <Composer
               key={chat.sessionId}
-              onVoiceStart={() => { if (live.active) live.stopLive(); speaker.stop(); }}
+              onVoiceStart={() => { speaker.unlock?.(); if (live.active) live.stopLive(); speaker.stop(); }}
               voiceRequest={voiceRequest}
               value={draft} onChange={setDraft} onSubmit={() => void send(draft)}
               sending={chat.sending} onStop={stopGenerating}
@@ -465,6 +474,8 @@ export default function ChatPage() {
               autoSpeak={prefs.autoSpeak}
               onToggleAutoSpeak={toggleAuto}
               sttPostProcess={prefs.sttPostProcess}
+              serverSttAvailable={serverSttAvailable}
+              sttMode={prefs.sttMode}
               liveActive={live.active}
               onToggleLive={toggleLive}
               llmConfigured={health.data?.llm_configured}
@@ -512,8 +523,11 @@ export default function ChatPage() {
         latestAnswer={latestDone?.answer}
         voice={prefs.voice}
         rate={prefs.rate}
+        sttMode={prefs.sttMode}
+        serverSttAvailable={serverSttAvailable}
         onVoice={(v) => prefs.set('voice', v)}
         onRate={(r) => prefs.set('rate', r)}
+        onSttMode={(m) => prefs.set('sttMode', m)}
         onStopProcessing={stopGenerating}
       />
 

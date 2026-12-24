@@ -1,7 +1,8 @@
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isLikelySpeakerEcho, normalizeSpeechTranscript, speechText } from '@/lib/format';
-import { useLiveVoice, type SpeakerHandle } from '@/hooks/use-voice';
+import { dedupeSpeechParts, resolveSttEngine, useLiveVoice, type SpeakerHandle } from '@/hooks/use-voice';
+import { api } from '@/lib/api';
 import { AnswerCard } from '@/components/chat/answer-card';
 import type { Answer } from '@/hooks/use-chat';
 
@@ -275,5 +276,104 @@ describe('AnswerCard RAG trace, keyword highlights and grounded follow-ups', () 
 
     fireEvent.click(screen.getByTestId('button-grounded-followup-t1-0'));
     expect(onFollowUp).toHaveBeenCalledWith('Tân sinh viên chưa học xong kỳ 1 có được bảo lưu không?');
+  });
+});
+
+describe('Mobile Live Voice & Hybrid Server STT (Combo 1 + 2)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('deduplicates repeated Android Chrome incremental speech segments', () => {
+    expect(dedupeSpeechParts(['học phí', 'học phí học kỳ 1', 'học phí học kỳ 1 năm 2026'])).toBe('học phí học kỳ 1 năm 2026');
+    expect(dedupeSpeechParts(['xin chào', 'xin chào', 'cho em hỏi BHYT'])).toBe('xin chào cho em hỏi BHYT');
+  });
+
+  it('automatically selects Server STT when Web Speech API is missing (iOS/Firefox/Zalo)', () => {
+    vi.stubGlobal('SpeechRecognition', undefined);
+    vi.stubGlobal('webkitSpeechRecognition', undefined);
+    vi.stubGlobal('MediaRecorder', class FakeMR {});
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia: vi.fn() },
+    });
+    expect(resolveSttEngine('auto', true)).toBe('server');
+    expect(resolveSttEngine('auto', false)).toBe('none');
+  });
+
+  it('records via MediaRecorder, calls /api/stt, unlocks mobile speaker, and completes Live turn', async () => {
+    vi.stubGlobal('SpeechRecognition', undefined);
+    vi.stubGlobal('webkitSpeechRecognition', undefined);
+    const stopTrack = vi.fn();
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: vi.fn(async () => ({ getTracks: () => [{ stop: stopTrack }] })),
+      },
+    });
+    let latestMR: { state: string; ondataavailable: ((e: { data: Blob }) => void) | null; onstop: (() => void) | null; stop: () => void } | null = null;
+    class FakeMediaRecorder {
+      static isTypeSupported = () => true;
+      state = 'inactive';
+      mimeType = 'audio/mp4';
+      ondataavailable: ((e: { data: Blob }) => void) | null = null;
+      onstop: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      start() {
+        this.state = 'recording';
+        latestMR = this;
+      }
+      stop() {
+        this.state = 'inactive';
+        this.ondataavailable?.({ data: new Blob([new Uint8Array(512)], { type: 'audio/mp4' }) });
+        this.onstop?.();
+      }
+    }
+    vi.stubGlobal('MediaRecorder', FakeMediaRecorder);
+    const sttSpy = vi.spyOn(api, 'stt').mockResolvedValue({
+      status: 'ok',
+      text: 'Chuẩn đầu ra IELTS theo QĐ 2079 bao nhiêu?',
+      provider: 'gemini',
+      model: 'gemini-3.1-flash-lite',
+    });
+    const unlock = vi.fn();
+    const { speaker } = createMockSpeaker();
+    speaker.unlock = unlock;
+    const onTurn = vi.fn(async () => ({ ok: true as const, speech: 'Theo QĐ 2079, tiếng Anh bậc 3 tương đương IELTS 4.0 đến 4.5.' }));
+
+    const { result } = renderHook(() => useLiveVoice({
+      canSend: true,
+      sttPostProcess: true,
+      echoGuard: true,
+      speaker,
+      serverSttAvailable: true,
+      sttMode: 'server',
+      onTurn,
+    }));
+
+    expect(result.current.supported).toBe(true);
+    expect(result.current.activeEngine).toBe('server');
+
+    await act(async () => {
+      result.current.startLive();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(unlock).toHaveBeenCalledOnce();
+    expect(latestMR).not.toBeNull();
+
+    await act(async () => {
+      result.current.submitNow();
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(stopTrack).toHaveBeenCalled();
+    expect(sttSpy).toHaveBeenCalledOnce();
+    expect(onTurn).toHaveBeenCalledWith('Chuẩn đầu ra IELTS theo QĐ 2079 bao nhiêu?');
+    expect(speaker.speak).toHaveBeenCalledOnce();
+    expect(result.current.turnsCount).toBe(1);
   });
 });

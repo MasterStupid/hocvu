@@ -3,6 +3,7 @@ import type { LlmMode } from '@/lib/api';
 
 // Only non-sensitive presentation preferences are persisted here.
 export type ThemePref = 'light' | 'dark' | 'system';
+export type SttMode = 'auto' | 'server' | 'browser';
 export const VOICES = [
   { id: 'vi-VN-HoaiMyNeural', label: 'Hoài My', note: 'Giọng nữ, miền Bắc' },
   { id: 'vi-VN-NamMinhNeural', label: 'Nam Minh', note: 'Giọng nam, miền Bắc' },
@@ -21,6 +22,7 @@ interface Prefs {
   autoSpeak: boolean;
   sttPostProcess: boolean;
   echoGuard: boolean;
+  sttMode: SttMode;
 }
 interface PrefsCtx extends Prefs {
   resolvedTheme: 'light' | 'dark';
@@ -31,6 +33,7 @@ const KEYS: Record<keyof Prefs, string> = {
   theme: 'hv_theme', aiEnabled: 'hv_ai_enabled', llmMode: 'hv_llm_mode', openAiExplain: 'hv_open_ai_explain',
   voice: 'hv_voice', rate: 'hv_voice_rate',
   autoSpeak: 'hv_auto_speak', sttPostProcess: 'hv_stt_postprocess', echoGuard: 'hv_echo_guard',
+  sttMode: 'hv_stt_mode',
 };
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 
@@ -44,6 +47,8 @@ function load(): Prefs {
     rawMode === 'api' || rawMode === 'local_qwen' || rawMode === 'off'
       ? rawMode
       : (legacyAi ? 'api' : 'off');
+  const rawSttMode = read(KEYS.sttMode);
+  const sttMode: SttMode = rawSttMode === 'server' || rawSttMode === 'browser' ? rawSttMode : 'auto';
   return {
     theme: theme === 'dark' || theme === 'system' ? theme : 'light',
     aiEnabled: llmMode !== 'off',
@@ -54,6 +59,7 @@ function load(): Prefs {
     autoSpeak: read(KEYS.autoSpeak) === 'true',
     sttPostProcess: read(KEYS.sttPostProcess) !== 'false',
     echoGuard: read(KEYS.echoGuard) !== 'false',
+    sttMode,
   };
 }
 

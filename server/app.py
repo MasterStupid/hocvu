@@ -32,7 +32,14 @@ from core.engine import HocVuEngine
 from core.knowledge_library import validate_iso_date_str
 from core.session import LEGACY_API_OWNER, MAX_SESSION_ID_LENGTH, SessionAccessError, SessionClosedError, validate_session_id
 from core.documents import DocumentError, DocumentNotFoundError, DocumentRepository
-from core.settings import AUD, DATA, INDEX_JSON, SERVER_META, UI as _DEFAULT_UI, ROOT, ensure_dirs, load_config
+from core.settings import AUD, AppConfig, DATA, INDEX_JSON, SERVER_META, UI as _DEFAULT_UI, ROOT, ensure_dirs, load_config
+from core.stt import (
+    MAX_STT_AUDIO_BYTES,
+    STTError,
+    STTUnavailable,
+    stt_status,
+    transcribe_audio_bytes,
+)
 from core.persistent_db import StorageUnavailable
 from core.voice import (
     DEFAULT_RATE,
@@ -296,10 +303,12 @@ PUBLIC_CHAT_API = {
     ("GET", "/api/conversations"),
     ("GET", "/api/tts"),
     ("POST", "/api/tts"),
+    ("POST", "/api/stt"),
 }
 PUBLIC_CHAT_PAGES = {
     "/", "/index.html", "/main.js", "/theme.js", "/theme-init.js", "/styles.css",
     "/api-errors.js", "/favicon.ico", "/favicon.svg", "/robots.txt",
+    "/manifest.webmanifest", "/icon-512.png", "/icon-192.png",
     "/library", "/insights", "/documents", "/settings",
 }
 
@@ -500,6 +509,10 @@ async def rate_limit_and_auth_middleware(request: Request, call_next):
             body_cap = DocumentRepository.max_bytes + 1024 * 1024
             cap_status = 400
             err_detail = "Kích thước tệp vượt quá 25 MB."
+        elif path == "/api/stt":
+            body_cap = MAX_STT_AUDIO_BYTES + 256 * 1024
+            cap_status = 413
+            err_detail = "Đoạn ghi âm vượt quá giới hạn cho phép (8 MB)."
         else:
             body_cap = MAX_JSON_BODY_BYTES
             cap_status = 413
@@ -557,12 +570,16 @@ def health_check():
     llm_modes = llm_status_fn(probe_ollama=True) if callable(llm_status_fn) else None
     kb = getattr(eng, "knowledge", None)
     sample_qa_count = kb.sample_qa_count() if kb is not None and hasattr(kb, "sample_qa_count") else 0
+    active_cfg = eng_cfg if isinstance(eng_cfg, AppConfig) else config
+    stt_info = stt_status(active_cfg)
     return {
         "status": "ok",
         "documents": doc_count,
         "chunks": len(chunks) if chunks is not None else 0,
         "sample_qa_count": sample_qa_count,
         "voice": "edge-tts+browser",
+        "stt_available": bool(stt_info["available"]),
+        "stt_provider": stt_info["provider"],
         "retrieval": eng.searcher.provider,
         "semantic_error": _sanitize_public_semantic_error(eng.searcher.semantic_error),
         "llm_backend": getattr(eng_cfg, "llm_backend", config.llm_backend),
@@ -989,6 +1006,48 @@ async def tts_post(payload: TTSRequest):
     except Exception:
         logger.exception("Speech synthesis failed")
         raise HTTPException(status_code=500, detail="Lỗi tổng hợp giọng nói.") from None
+
+
+@app.post("/api/stt", summary="Nhận dạng giọng nói tiếng Việt trên máy chủ (hỗ trợ iOS, Android, mọi trình duyệt)")
+async def stt_transcribe(audio: UploadFile = File(...)):
+    chunks: list[bytes] = []
+    total = 0
+    try:
+        while True:
+            part = await audio.read(64 * 1024)
+            if not part:
+                break
+            total += len(part)
+            if total > MAX_STT_AUDIO_BYTES:
+                raise HTTPException(status_code=413, detail="Đoạn ghi âm vượt quá giới hạn 8 MB.")
+            chunks.append(part)
+    finally:
+        await audio.close()
+
+    audio_bytes = b"".join(chunks)
+    active_cfg = config
+    try:
+        eng = get_engine()
+        if isinstance(getattr(eng, "config", None), AppConfig):
+            active_cfg = eng.config
+    except Exception:
+        active_cfg = config
+
+    try:
+        return await run_in_threadpool(
+            transcribe_audio_bytes,
+            audio_bytes,
+            audio.content_type,
+            active_cfg,
+            filename=audio.filename,
+        )
+    except STTUnavailable as exc:
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
+    except STTError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception:
+        logger.exception("Speech transcription failed")
+        raise HTTPException(status_code=500, detail="Lỗi nhận dạng giọng nói.") from None
 
 
 @app.get("/api/audio/{filename}", summary="Phát file âm thanh đã lưu")

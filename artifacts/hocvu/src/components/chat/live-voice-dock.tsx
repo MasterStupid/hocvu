@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { ArrowUp, Maximize2, Mic, MicOff, Minimize2, Pause, Play, Radio, Square, Volume2, X } from 'lucide-react';
 import { useMicLevel, type LiveVoiceHandle, type LiveVoicePhase, type SpeakerHandle } from '@/hooks/use-voice';
 import { citeLabel, type Answer } from '@/hooks/use-chat';
-import { RATES, VOICES } from '@/lib/prefs';
+import { RATES, VOICES, type SttMode } from '@/lib/prefs';
 import { formatLatency } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -41,17 +41,25 @@ interface DockProps {
   speaker: SpeakerHandle;
   voice: string;
   rate: string;
+  sttMode?: SttMode;
+  serverSttAvailable?: boolean;
   stageOpen?: boolean;
   onVoice: (v: string) => void;
   onRate: (r: string) => void;
+  onSttMode?: (m: SttMode) => void;
   onExpand: () => void;
   onStopProcessing?: () => void;
 }
 
-export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, onVoice, onRate, onExpand, onStopProcessing }: DockProps) {
-  const micLevel = useMicLevel(!stageOpen && live.active && live.phase !== 'paused');
+export function LiveVoiceDock({
+  live, speaker, voice, rate, sttMode = 'auto', serverSttAvailable = false, stageOpen = false,
+  onVoice, onRate, onSttMode, onExpand, onStopProcessing,
+}: DockProps) {
+  const desktopMicLevel = useMicLevel(!stageOpen && live.active && live.activeEngine === 'browser' && live.phase !== 'paused');
+  const micLevel = live.activeEngine === 'server' ? live.micLevel : desktopMicLevel;
   if (!live.active || live.phase === 'off') return null;
   const meta = PHASE_META[live.phase];
+  const sttBadge = live.activeEngine === 'server' ? 'Server AI · Mọi máy' : meta.badge;
 
   return (
     <div
@@ -69,7 +77,7 @@ export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, o
         <div className="flex-1 min-w-[10rem]">
           <p className={cn('text-xs font-semibold leading-tight', meta.tone)} data-testid="text-live-phase">
             {meta.label}
-            <span className="ml-2 font-mono text-[.65rem] font-normal text-muted-foreground">{meta.badge}</span>
+            <span className="ml-2 font-mono text-[.65rem] font-normal text-muted-foreground">{sttBadge}</span>
           </p>
           <p className="text-[.72rem] text-muted-foreground truncate mt-0.5" data-testid="text-live-status">
             {live.interimText ? `“${live.interimText}”` : live.statusNote}
@@ -77,7 +85,7 @@ export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, o
         </div>
 
         <div className="flex items-center gap-1">
-          {live.phase === 'listening' && live.interimText && (
+          {live.phase === 'listening' && (live.interimText || live.activeEngine === 'server') && (
             <button type="button" className="btn btn-primary btn-sm !min-h-7 !px-2.5 text-xs" onClick={live.submitNow} data-testid="button-live-send-now">
               <ArrowUp className="w-3.5 h-3.5" /> Gửi ngay
             </button>
@@ -145,6 +153,22 @@ export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, o
             {RATES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
           </select>
         </label>
+        {onSttMode && serverSttAvailable && (
+          <label className="inline-flex items-center gap-1">
+            <span>Nghe:</span>
+            <select
+              aria-label="Chọn bộ nhận dạng giọng nói"
+              value={sttMode}
+              onChange={(e) => onSttMode(e.target.value as SttMode)}
+              className="bg-transparent text-foreground font-medium outline-none cursor-pointer"
+              data-testid="select-live-stt-mode"
+            >
+              <option value="auto">Tự động</option>
+              <option value="server">Server AI (Mọi máy / iOS)</option>
+              <option value="browser">Trình duyệt</option>
+            </select>
+          </label>
+        )}
         {speaker.phase === 'playing' && speaker.progress > 0 && (
           <div className="ml-auto flex items-center gap-2 min-w-[7rem]">
             <div className="h-1.5 flex-1 rounded-full bg-border overflow-hidden">
@@ -167,15 +191,20 @@ interface StageModalProps {
   latestAnswer?: Answer;
   voice: string;
   rate: string;
+  sttMode?: SttMode;
+  serverSttAvailable?: boolean;
   onVoice: (v: string) => void;
   onRate: (r: string) => void;
+  onSttMode?: (m: SttMode) => void;
   onStopProcessing?: () => void;
 }
 
 export function VoiceStageModal({
-  open, onClose, live, speaker, latestQuestion, latestAnswer, voice, rate, onVoice, onRate, onStopProcessing,
+  open, onClose, live, speaker, latestQuestion, latestAnswer, voice, rate,
+  sttMode = 'auto', serverSttAvailable = false, onVoice, onRate, onSttMode, onStopProcessing,
 }: StageModalProps) {
-  const micLevel = useMicLevel(open && live.active && live.phase !== 'paused');
+  const desktopMicLevel = useMicLevel(open && live.active && live.activeEngine === 'browser' && live.phase !== 'paused');
+  const micLevel = live.activeEngine === 'server' ? live.micLevel : desktopMicLevel;
 
   useEffect(() => {
     if (!open) return;
@@ -239,6 +268,7 @@ export function VoiceStageModal({
           onClick={() => {
             if (!live.active) live.startLive();
             else if (live.phase === 'speaking') live.bargeIn();
+            else if (live.phase === 'listening' && (live.interimText || live.activeEngine === 'server')) live.submitNow();
             else live.togglePause();
           }}
           style={{ transform: `scale(${orbScale})` }}
@@ -248,7 +278,15 @@ export function VoiceStageModal({
             live.phase === 'speaking' && 'is-speaking',
             live.phase === 'processing' && 'is-processing',
           )}
-          aria-label={live.phase === 'speaking' ? 'Ngắt lời và nói câu tiếp theo' : live.active ? 'Tạm dừng hoặc tiếp tục nghe' : 'Bắt đầu hội thoại Live'}
+          aria-label={
+            live.phase === 'speaking'
+              ? 'Ngắt lời và nói câu tiếp theo'
+              : live.phase === 'listening' && live.activeEngine === 'server'
+                ? 'Chạm để gửi câu hỏi ngay'
+                : live.active
+                  ? 'Tạm dừng hoặc tiếp tục nghe'
+                  : 'Bắt đầu hội thoại Live'
+          }
           data-testid="button-stage-orb"
         >
           {live.phase === 'paused' ? <MicOff className="w-11 h-11" /> : live.phase === 'speaking' ? <Volume2 className="w-11 h-11" /> : <Mic className="w-11 h-11" />}
@@ -312,10 +350,25 @@ export function VoiceStageModal({
               {RATES.map((r) => <option key={r.id} value={r.id} className="text-slate-900">{r.label}</option>)}
             </select>
           </label>
+          {onSttMode && serverSttAvailable && (
+            <label className="inline-flex items-center gap-1.5">
+              <span>Nhận dạng:</span>
+              <select
+                value={sttMode}
+                onChange={(e) => onSttMode(e.target.value as SttMode)}
+                className="rounded bg-white/10 border border-white/15 px-2 py-1 text-white outline-none"
+                data-testid="select-stage-stt-mode"
+              >
+                <option value="auto" className="text-slate-900">Tự động</option>
+                <option value="server" className="text-slate-900">Server AI (iOS/Mọi máy)</option>
+                <option value="browser" className="text-slate-900">Trình duyệt</option>
+              </select>
+            </label>
+          )}
           <span className="hidden sm:inline opacity-65">Phím tắt: Space ngắt/tạm dừng · Esc thu gọn</span>
         </div>
         <div className="flex items-center gap-2">
-          {live.phase === 'listening' && live.interimText && (
+          {live.phase === 'listening' && (live.interimText || live.activeEngine === 'server') && (
             <button type="button" onClick={live.submitNow} className="btn btn-sm btn-seal" data-testid="button-stage-send-now">
               <ArrowUp className="w-3.5 h-3.5" /> Gửi ngay
             </button>

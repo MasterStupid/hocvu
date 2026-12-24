@@ -174,6 +174,14 @@ export interface HistoryRow {
   [key: string]: unknown;
 }
 export interface Conversation { session_id: string; title: string; turn_count: number; updated_at: string | null }
+export interface SttResult {
+  status: string;
+  text: string;
+  provider?: string;
+  model?: string;
+  latency_ms?: number;
+}
+
 export interface HistoryStatus { session_id: string; closed: boolean }
 export interface Health {
   status: string;
@@ -181,6 +189,8 @@ export interface Health {
   chunks?: number;
   sample_qa_count?: number;
   voice?: string;
+  stt_available?: boolean;
+  stt_provider?: string | null;
   retrieval?: string;
   semantic_error?: string | null;
   llm_backend?: string;
@@ -547,6 +557,11 @@ export const api = {
   conversations: (owner: string, signal?: AbortSignal) => request<Conversation[]>('/api/conversations', { owner, signal }),
   tts: (text: string, voice: string, rate: string, signal?: AbortSignal) =>
     request<{ status: string; audio_url: string }>('/api/tts', { method: 'POST', json: { text, voice, rate }, signal, fallback: 'Không tạo được giọng đọc.' }),
+  stt: (audio: Blob, filename = 'speech.webm', signal?: AbortSignal) => {
+    const form = new FormData();
+    form.append('audio', audio, filename);
+    return request<SttResult>('/api/stt', { method: 'POST', form, signal, fallback: 'Không nhận dạng được giọng nói trên máy chủ.' });
+  },
 
   documents: (token: string, signal?: AbortSignal) => request<DocumentItem[]>('/api/documents', { token, signal }),
   documentText: (token: string, id: string, signal?: AbortSignal) => request<DocumentText>(`/api/documents/${enc(id)}/text`, { token, signal }),

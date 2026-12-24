@@ -7,7 +7,7 @@ import { useHealth } from '@/hooks/use-public';
 import { useSpeaker } from '@/hooks/use-voice';
 import { describeError, type LlmMode } from '@/lib/api';
 import { retrievalLabel } from '@/lib/format';
-import { RATES, VOICES, usePrefs, type ThemePref } from '@/lib/prefs';
+import { RATES, VOICES, usePrefs, type SttMode, type ThemePref } from '@/lib/prefs';
 import { cn } from '@/lib/utils';
 
 function Row({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
@@ -124,6 +124,18 @@ export default function SettingsPage() {
         <Row title="Tự đọc câu trả lời mới" hint="Trình duyệt có thể chặn tự phát âm thanh cho đến khi bạn tương tác với trang.">
           <Switch checked={p.autoSpeak} onCheckedChange={(v) => p.set('autoSpeak', v)} aria-label="Tự đọc câu trả lời" data-testid="switch-autospeak" />
         </Row>
+        <Row title="Bộ nhận dạng giọng nói (STT)" hint="Chế độ Tự động ưu tiên Server AI trên điện thoại (iOS/Android/Zalo) để không bị chặn micro và nhận chuẩn thuật ngữ ĐHHP.">
+          <Segmented
+            label="stt-mode"
+            value={p.sttMode}
+            onChange={(v) => p.set('sttMode', v as SttMode)}
+            options={[
+              { id: 'auto', label: 'Tự động' },
+              { id: 'server', label: 'Server AI (iOS/Mọi máy)' },
+              { id: 'browser', label: 'Trình duyệt' },
+            ]}
+          />
+        </Row>
         <Row title="Chuẩn hóa thuật ngữ học vụ từ giọng nói (STT)" hint="Tự chỉnh các từ hay nhận nhầm khi nói tiếng Việt (TOEIC, IELTS, GPA, ĐRL, tín chỉ, bảo lưu).">
           <Switch checked={p.sttPostProcess} onCheckedChange={(v) => p.set('sttPostProcess', v)} aria-label="Chuẩn hóa thuật ngữ STT" data-testid="switch-stt-postprocess" />
         </Row>
@@ -157,7 +169,7 @@ export default function SettingsPage() {
               ['AI diễn đạt', health.data.llm_modes
                 ? `API: ${health.data.llm_modes.modes.api.ready ? health.data.llm_modes.modes.api.model : 'chưa có key'} · Local Qwen: ${health.data.llm_modes.modes.local_qwen.ready ? health.data.llm_modes.modes.local_qwen.model : 'chưa tải'}`
                 : (health.data.llm_configured ? `${health.data.llm_backend || 'LLM'} · Sẵn sàng` : 'Trích xuất cục bộ (tắt LLM)')],
-              ['Giọng đọc', health.data.voice || 'Chưa rõ'],
+              ['Giọng đọc & STT', `${health.data.voice || 'edge-tts'} · STT Server: ${health.data.stt_available ? (health.data.stt_provider || 'sẵn sàng') : 'chưa cấu hình'}`],
               ['Nền tảng API', `${health.data.api_framework || 'FastAPI'}${health.data.api_version ? ` · ${health.data.api_version}` : ''}`],
             ].map(([k, v]) => (
               <div key={k} className="bg-paper px-4 py-3.5"><dt className="kicker">{k}</dt><dd className="mt-1 font-medium break-words" data-testid={`text-health-${k}`}>{v}</dd></div>

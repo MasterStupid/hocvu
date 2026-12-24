@@ -1,0 +1,26 @@
+{
+  "name": "HocVu AI — Trợ lý Học vụ Trường ĐH Hải Phòng",
+  "short_name": "HocVu AI",
+  "description": "Trợ lý hội thoại giọng nói (RAG + STT/TTS) tra cứu quy chế đào tạo Trường Đại học Hải Phòng có dẫn nguồn điều khoản cụ thể.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f9",
+  "theme_color": "#12213d",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
