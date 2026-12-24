@@ -272,7 +272,7 @@ export default function InsightsPage() {
                   <h3 className="font-serif text-lg font-medium">Cấu trúc văn bản Tầng A theo lĩnh vực</h3>
                   <p className="text-xs text-muted-foreground">
                     {corpus.total_documents} văn bản ({corpus.active_documents} hiệu lực, {corpus.expired_documents} bản cũ) · {corpus.total_articles} điều · {corpus.total_chunks} đoạn truy xuất
-                    {corpus.documents.some((d) => d.is_mock ?? d.kind === 'demo') ? ' · Gắn nhãn [MOCK] cho văn bản mô phỏng' : ''}
+                    {corpus.documents.some((d) => d.is_mock === true) ? ' · Gắn nhãn [MOCK] cho văn bản mô phỏng' : ' · 100% văn bản chính thức ĐHHP'}
                   </p>
                 </div>
                 <BookMarked className="w-5 h-5 text-seal shrink-0" aria-hidden="true" />

@@ -11,6 +11,7 @@ from pathlib import Path
 from .classifier import Classifier, Intent
 from .cards import best_suggestions, build_card, build_follow_ups, build_qa_index, build_suggestion_topics
 from .corpus import build_corpus, build_qa
+from .official_corpus import OFFICIAL_STARTER_TOPICS, build_official_corpus
 from .documents import DocumentRepository
 from .document_overview import answer_overview, overview_card, overview_request
 from .generator import DECLINE_MSG, Generator
@@ -62,7 +63,11 @@ def build_index(
         if document_entries is None:
             raise ValueError("An explicit uploaded corpus requires its manifest snapshot.")
         entries = DocumentRepository._ordered_entries(document_entries)
-    base_corpus = build_corpus(seed=config.seed) if getattr(config, "include_mock_corpus", True) else []
+    base_corpus: list[Regulation] = []
+    if getattr(config, "include_official_corpus", True):
+        base_corpus.extend(build_official_corpus())
+    if getattr(config, "include_mock_corpus", False):
+        base_corpus.extend(build_corpus(seed=config.seed))
     corpus = base_corpus + uploaded_regulations
     # Hash the exact snapshot used for chunks, including extraction upgrades.
     # Recovery supplies its confirmed, not-yet-published metadata snapshot.
@@ -105,10 +110,20 @@ class HocVuEngine:
         self._swap_lock = threading.Lock()
         self._eval_lock = threading.Lock()
         self._indexed_revision = getattr(self.documents, "revision", None)
-        self._builtin_corpus = build_corpus(seed=config.seed)
-        self._corpus_categories = {reg.rid: reg.category for reg in self._builtin_corpus}
-        self._suggestion_topics = build_suggestion_topics(config.seed)
-        self._qa_index = build_qa_index(config.seed)
+        self._builtin_corpus = (
+            (build_official_corpus() if getattr(config, "include_official_corpus", True) else [])
+            + (build_corpus(seed=config.seed) if getattr(config, "include_mock_corpus", False) else [])
+        )
+        self._corpus_categories = {
+            reg.rid: reg.category for reg in (build_official_corpus() + build_corpus(seed=config.seed))
+        }
+        has_mock_chunks = any(is_mock_regulation(c.rid) for c in searcher.chunks)
+        self._suggestion_topics = (
+            build_suggestion_topics(config.seed)
+            if (getattr(config, "include_mock_corpus", False) or has_mock_chunks)
+            else OFFICIAL_STARTER_TOPICS
+        )
+        self._qa_index = build_qa_index(config.seed) if has_mock_chunks else []
         self._eval_cache: tuple[tuple, dict] | None = None
         self._health_doc_cache: tuple[float, object, int, int] | None = None
 
@@ -824,10 +839,12 @@ class HocVuEngine:
         chunk_counts = {}
         for chunk in self.searcher.chunks:
             chunk_counts[chunk.rid] = chunk_counts.get(chunk.rid, 0) + 1
+            rid_is_mock = is_mock_regulation(chunk.rid)
             docs.setdefault(chunk.rid, {
                 "rid": chunk.rid, "title": chunk.reg_title, "version": chunk.version,
                 "valid_from": chunk.valid_from, "valid_until": chunk.valid_until,
-                "kind": "demo", "is_mock": is_mock_regulation(chunk.rid),
+                "kind": "demo" if rid_is_mock else "official",
+                "is_mock": rid_is_mock,
             })
         for rid, doc in docs.items():
             doc["chunk_count"] = chunk_counts.get(rid, 0)
@@ -958,8 +975,8 @@ class HocVuEngine:
                 "valid_from": valid_from,
                 "valid_until": valid_until,
                 "active": is_active,
-                "kind": "uploaded" if doc.get("kind") == "uploaded" else "demo",
-                "is_mock": bool(doc.get("is_mock", doc.get("kind") != "uploaded")),
+                "kind": "uploaded" if doc.get("kind") == "uploaded" else ("demo" if doc.get("is_mock") else "official"),
+                "is_mock": bool(doc.get("is_mock", False)),
                 "article_count": article_count,
                 "chunk_count": chunk_count,
             })

@@ -10,7 +10,7 @@ from .settings import AppConfig, DOCS
 
 # nlp.py supplies the sentence boundaries used by the splitter.
 INDEX_SOURCE_FILES = tuple(
-    Path(__file__).with_name(name) for name in ("corpus.py", "splitter.py", "nlp.py")
+    Path(__file__).with_name(name) for name in ("official_corpus.py", "corpus.py", "splitter.py", "nlp.py")
 )
 
 
@@ -29,9 +29,9 @@ def index_fingerprint(
         "seed": config.seed,
         "max_chunk_chars": config.max_chunk_chars,
         "overlap_sents": config.overlap_sents,
+        "include_official_corpus": bool(getattr(config, "include_official_corpus", True)),
+        "include_mock_corpus": bool(getattr(config, "include_mock_corpus", False)),
     }
-    if not getattr(config, "include_mock_corpus", True):
-        cfg_payload["include_mock_corpus"] = False
     digest.update(json.dumps(cfg_payload, sort_keys=True).encode("utf-8"))
     if document_entries is None:
         from .documents import DocumentRepository

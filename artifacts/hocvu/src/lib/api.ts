@@ -260,7 +260,7 @@ export interface DocumentItem {
   version?: string;
   valid_from?: string;
   valid_until?: string | null;
-  kind: 'demo' | 'uploaded' | string;
+  kind: 'official' | 'demo' | 'uploaded' | string;
   is_mock?: boolean;
   chunk_count?: number;
   id?: string;
@@ -337,7 +337,7 @@ export interface SampleQaItem {
   provenance: 'dhhp_real' | 'other_university_real' | 'synthetic' | string;
   frequency: number;
   question: string;
-  answer_origin: 'verified_tier_b' | 'tier_a_mock' | 'sample_draft' | 'expired_or_unverified' | string;
+  answer_origin: 'verified_tier_b' | 'tier_a_official' | 'tier_a_mock' | 'sample_draft' | 'expired_or_unverified' | string;
   confidence_tier: string;
   is_sample_draft: boolean;
   sample_answer: string;

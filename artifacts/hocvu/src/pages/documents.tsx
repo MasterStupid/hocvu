@@ -207,8 +207,8 @@ function Admin({ token }: { token: string }) {
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-medium leading-snug">{d.title}</p>
                           <span className={cn('text-[.65rem] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded',
-                            up ? 'bg-jade/12 text-jade' : 'bg-ochre/15 text-ochre font-semibold')}>
-                            {up ? (d.ocr ? 'Đã OCR và chuẩn hóa' : 'Đã chuẩn hóa') : '[MOCK] Dữ liệu mô phỏng'}
+                            up ? 'bg-jade/12 text-jade' : (d.is_mock ? 'bg-ochre/15 text-ochre font-semibold' : 'bg-primary/10 text-primary font-semibold'))}>
+                            {up ? (d.ocr ? 'Đã OCR và chuẩn hóa' : 'Đã chuẩn hóa') : (d.is_mock ? '[MOCK] Dữ liệu mô phỏng' : 'Chính thức ĐHHP')}
                           </span>
                           <span className="text-[.65rem] font-mono text-muted-foreground">{d.format || 'DATA'}</span>
                         </div>

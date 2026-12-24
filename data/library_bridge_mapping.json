@@ -266,7 +266,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-003"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (62515) & Phương thức xét tuyển 2026 (62511) ngày 26/03/2026 — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62515.html",
       "source_urls": [
@@ -343,7 +353,26 @@
       "tier_b_entry_ids": [
         "TB-HPU-005"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "5444/TB-ĐHHP",
+          "reg_title": "Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4), KIPOS và hoàn trả sách xét tốt nghiệp",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo Điểm trúng tuyển ĐHCQ năm 2026 ngày 09/08/2026 (75916) & Cổng tra cứu trúng tuyển (tuyensinh.dhhp.edu.vn/lookup) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
       "source_urls": [
@@ -599,7 +628,26 @@
       "tier_b_entry_ids": [
         "TB-HPU-042"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "3485/TB-ĐHHP",
+          "reg_title": "Thông báo thực hiện quy định mặc đồng phục đối với sinh viên từ năm học 2026–2027",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "3485/TB-ĐHHP",
+          "reg_title": "Thông báo thực hiện quy định mặc đồng phục đối với sinh viên từ năm học 2026–2027",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo số 3485/TB-ĐHHP (08/2026) về quy định mặc đồng phục sinh viên từ năm học 2026–2027 — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -837,7 +885,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-005"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo Điểm trúng tuyển ĐHCQ năm 2026 ngày 09/08/2026 (75916) & Cổng tra cứu trúng tuyển (tuyensinh.dhhp.edu.vn/lookup) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
       "source_urls": [
@@ -1031,18 +1089,30 @@
       "canonical_question": "Ngành xét tuyển bằng tổ hợp/khối nào (ví dụ Toán-Văn-Sử có xét được ngành Kế toán, Giáo dục Tiểu học thi khối nào)?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2026-07-02",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2742832692769987/",
@@ -1127,18 +1197,30 @@
       "canonical_question": "Trúng tuyển một ngành rồi muốn đổi sang ngành khác (điểm quy đổi học bạ đủ) có được không?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2026-08-19",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2797719790614610/",
@@ -1151,18 +1233,30 @@
       "canonical_question": "Trường có những ngành nào, các phương thức xét tuyển ra sao?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2026-03-21",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2108763066176956/",
@@ -1175,18 +1269,30 @@
       "canonical_question": "Xét tuyển phương thức 3.1 quy đổi sang phương thức 1 như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2026-06-15",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2735056453547611/",
@@ -1408,18 +1514,30 @@
       "canonical_question": "Chỉ tiêu xét tuyển ngành Máy tàu biển của trường là bao nhiêu?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2024-05-12",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2083945468658716/"
@@ -1454,18 +1572,30 @@
       "canonical_question": "Giấy khám sức khỏe trong hồ sơ nhập học là loại giấy khám nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "4372/TB-ĐHHP",
+          "reg_title": "Thông báo thu hút, tuyển nguồn nhân lực chất lượng cao (trợ giảng, giảng viên) & Học bổng sau ĐH",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo thu hút, tuyển nguồn nhân lực chất lượng cao (trợ giảng, giảng viên) & Học bổng sau ĐH (4372/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2019-08-13",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/850349918684950/"
@@ -1477,18 +1607,30 @@
       "canonical_question": "Giấy nhập học in sai điểm thi thì xử lý thế nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên (962/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2025-08-28",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2469494363437156/"
@@ -1569,18 +1711,30 @@
       "canonical_question": "Không ấn được xác nhận nhập học trên hệ thống của Bộ thì còn được nhập học không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên (962/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2025-09-05",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2476563402730252/"
@@ -1684,18 +1838,30 @@
       "canonical_question": "Ngành Ngôn ngữ Trung xét tuyển theo những hình thức nào, có chứng chỉ ngoại ngữ thì được ưu tiên gì không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2024-05-07",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2080614965658433/"
@@ -1776,18 +1942,30 @@
       "canonical_question": "Nhập học có phải nộp học phí trước mới nhận được sổ Đoàn và giấy nghĩa vụ quân sự không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2026-08-19",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2797481123971810/"
@@ -1960,18 +2138,30 @@
       "canonical_question": "Thông tin tuyển sinh năm nay của khoa/ngành Ngôn ngữ Anh như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2024-03-11",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2044463872606876/"
@@ -2052,18 +2242,30 @@
       "canonical_question": "Trường còn xét tuyển sớm không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2025-02-18",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2300281230358471/"
@@ -2075,18 +2277,30 @@
       "canonical_question": "Trường có chương trình đào tạo ngắn hạn tiếng Việt không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 6",
+          "clauses": [
+            "3"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2026-04-07",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2671118056608118/"
@@ -2269,18 +2483,30 @@
       "canonical_question": "Xét tuyển Giáo dục Mầm non ngoài Toán, Văn và năng khiếu còn phải thi môn tự chọn nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tổ chức thi năng khiếu tuyển sinh ĐHCQ hằng năm của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 63616)",
+      "needed_document": "",
       "last_seen": "2026-06-25",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2744820885904501/"
@@ -2644,18 +2870,30 @@
       "canonical_question": "Đối tượng tuyển sinh ghi trong thông tin xét tuyển của trường được hiểu như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2024-06-30",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2116919082028021/"
@@ -2928,18 +3166,30 @@
       "canonical_question": "Mã trường, mã ngành và địa chỉ trụ sở chính của trường là gì?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "5680/TB-ĐHHP",
+          "reg_title": "Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027 (5680/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -2970,18 +3220,39 @@
       "canonical_question": "Ngày nhập học trực tiếp có hiện trên hệ thống sau khi hoàn thành thủ tục nhập học trực tuyến không?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -3106,18 +3377,30 @@
       "canonical_question": "Trường là trường công lập hay tư thục?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -3127,18 +3410,30 @@
       "canonical_question": "Trường đào tạo bao nhiêu ngành, quy mô sinh viên và chỉ tiêu tuyển sinh từng ngành là bao nhiêu?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -3562,7 +3857,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-038"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo Ngưỡng BĐCL đầu vào, quy tắc quy đổi điểm & Chính sách học bổng chương trình CLC năm 2026 — Hội đồng Tuyển sinh ĐHHP",
       "source_url": "https://tuyensinh.dhhp.edu.vn/",
       "source_urls": [
@@ -3749,37 +4054,18 @@
       "canonical_question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
       "provenance": "dhhp_real",
       "frequency": 7,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 4",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        },
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 4",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng",
       "last_seen": "2026-10-27",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1203187753401163/",
@@ -4096,18 +4382,30 @@
       "canonical_question": "Ngành Công tác xã hội học những gì?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "ONEGATE-HPU-2026",
+          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "needed_document": "",
       "last_seen": "2024-06-04",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2099177633802166/",
@@ -4284,18 +4582,30 @@
       "canonical_question": "Học ngành Kiến trúc có được học vẽ từ đầu không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "needed_document": "",
       "last_seen": "2025-08-24",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2465674957152430/"
@@ -4514,18 +4824,30 @@
       "canonical_question": "Ngành Ngôn ngữ Trung Quốc có chương trình trao đổi sinh viên không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 6",
+          "clauses": [
+            "3"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "needed_document": "",
       "last_seen": "2024-05-30",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2096121770774419/"
@@ -4844,22 +5166,13 @@
       ],
       "tier_a_citations": [
         {
-          "rid": "QD-DTDC-HPU-2026",
-          "reg_title": "Quy định Đào tạo Đại cương",
-          "aid": "Điều 6",
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 1",
           "clauses": [
-            "2"
+            "4"
           ],
-          "is_mock": true
-        },
-        {
-          "rid": "QD-DTDC-HPU-2026",
-          "reg_title": "Quy định Đào tạo Đại cương",
-          "aid": "Điều 6",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
       "source_title": "Thông báo về việc đăng ký học cùng lúc hai chương trình học kỳ II, năm học 2026-2027 ngày 01/12/2026 (76223) & Điều 18 Thông tư 08/2021/TT-BGDĐT — Trường Đại học Hải Phòng",
@@ -4906,18 +5219,30 @@
       "canonical_question": "Đã có bằng đại học ngành khác thì có học được ngành Sư phạm Tiểu học không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "needed_document": "",
       "last_seen": "2026-12-12",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2925181034535151/"
@@ -4929,18 +5254,30 @@
       "canonical_question": "Chưa biết lập trình ở cấp 3 thì có theo học ngành Công nghệ thông tin được không?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 6",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -5302,28 +5639,18 @@
       "canonical_question": "Có chứng chỉ ngoại ngữ (IELTS/VSTEP...) thì đăng ký xét duyệt quy đổi/miễn thi đầu vào, miễn học phần và chuẩn đầu ra như thế nào, khi nào xét duyệt?",
       "provenance": "dhhp_real",
       "frequency": 10,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 2",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học (QD-CCDR-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
       "last_seen": "2026-08-28",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1188195204900418/",
@@ -5374,37 +5701,42 @@
       "canonical_question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
       "provenance": "dhhp_real",
       "frequency": 5,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
-      "tier_b_entry_ids": [],
+      "status": "grounded_tier_b",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
+      "tier_b_entry_ids": [
+        "TB-HPU-056"
+      ],
       "tier_a_citations": [
         {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 3",
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 6",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         },
         {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 2",
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 6",
           "clauses": [
             "2"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học (QD-CCDR-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Quyết định số 2079/QĐ-ĐHHP ngày 29/06/2022 ban hành Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học — Trường ĐH Hải Phòng",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/ticket/center/1025"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "needed_document": "",
       "last_seen": "2025-09-18",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1113280379058568/",
@@ -5472,37 +5804,39 @@
       "canonical_question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
       "provenance": "dhhp_real",
       "frequency": 3,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 1",
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 2",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         },
         {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 2",
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 6",
           "clauses": [
-            "2"
+            "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học (QD-CCDR-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "needed_document": "",
       "last_seen": "2026-08-17",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2788845374835385/",
@@ -5643,28 +5977,30 @@
       "canonical_question": "Kiểm tra thông tin chứng chỉ trên trang sinh viên thì xem ở mục nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 4",
+          "rid": "5444/TB-ĐHHP",
+          "reg_title": "Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4), KIPOS và hoàn trả sách xét tốt nghiệp",
+          "aid": "Mục 1",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học (QD-CCDR-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4), KIPOS và hoàn trả sách xét tốt nghiệp (5444/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "needed_document": "",
       "last_seen": "2026-07-22",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2770636526656270/"
@@ -5676,28 +6012,18 @@
       "canonical_question": "Kiểm tra tiếng Anh đầu vào không đạt thì có phải đóng thêm tiền học tiếng Anh không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 1",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học (QD-CCDR-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
       "last_seen": "2025-08-25",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2466906720362587/"
@@ -6065,18 +6391,39 @@
       "canonical_question": "Lệ phí thi chuẩn đầu ra đóng ở đâu, đã đóng tiền mà muốn hủy hoặc hoãn sang đợt thi khác thì có được chuyển lệ phí hay hoàn tiền không?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "ONEGATE-HPU-2026",
+          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -6136,18 +6483,30 @@
       "canonical_question": "Thi chuẩn đầu ra bị điểm thấp bất thường thì có được phúc khảo bài thi không, thủ tục phúc khảo và thời hạn nộp đơn như thế nào?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 7",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -6205,17 +6564,7 @@
       "tier_b_entry_ids": [
         "TB-HPU-015"
       ],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
+      "tier_a_citations": [],
       "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
       "source_urls": [
@@ -6321,28 +6670,30 @@
       "canonical_question": "Các học phần trong từng học kỳ sinh viên phải tự đăng ký phải không?",
       "provenance": "dhhp_real",
       "frequency": 3,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
+          "rid": "3216/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+          "aid": "Mục 1",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm (3216/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2026-08-28",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1401811543538782/",
@@ -6356,28 +6707,18 @@
       "canonical_question": "Muốn mở lớp Giáo dục thể chất theo nhu cầu thì gom bao nhiêu sinh viên, đăng ký mở lớp như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 3,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": "2026-09-28",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2826099624443293/",
@@ -6391,28 +6732,30 @@
       "canonical_question": "Muốn rút hoặc đổi học phần đã đăng ký (ví dụ ngoại ngữ 2) thì xin rút như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 3,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
+          "rid": "3216/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+          "aid": "Mục 1",
           "clauses": [
-            "2"
+            "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm (3216/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2025-10-09",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2459433647776561/",
@@ -6426,28 +6769,18 @@
       "canonical_question": "Xin chuyển lớp học phần (thời khóa biểu trùng lịch cá nhân, đổi lớp với bạn khác) làm như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 3,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": "2025-09-17",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2485464831840109/",
@@ -6493,22 +6826,13 @@
       ],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        },
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
+          "rid": "3216/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+          "aid": "Mục 2",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
       "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
@@ -6559,37 +6883,30 @@
       "canonical_question": "Đọc thời khóa biểu như thế nào để biết giờ học và phòng học?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        },
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
+          "rid": "1063/QĐ-ĐHHP",
+          "reg_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng",
+          "aid": "Mục 2",
           "clauses": [
             "2"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng (1063/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2026-09-05",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2814574145595841/",
@@ -6671,28 +6988,30 @@
       "canonical_question": "Mẫu đơn đăng ký học phần nộp cho phòng Đào tạo khi lớp học phần đăng ký bị lỗi lấy ở đâu?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
+          "rid": "3216/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+          "aid": "Mục 1",
           "clauses": [
-            "2"
+            "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm (3216/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2025-09-30",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2499267470459845/"
@@ -6773,28 +7092,18 @@
       "canonical_question": "Sinh viên năm nhất, học kỳ 2 đã được đăng kí học vượt chưa?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 2",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": "2026-12-13",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2925947501125171/"
@@ -6898,28 +7207,18 @@
       "canonical_question": "Đăng ký nhầm học phần không thuộc khóa của mình, hệ thống đã khóa rút và đã tính học phí thì lên phòng đào tạo có rút được không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": "2026-10-07",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2846828309037091/"
@@ -7017,37 +7316,18 @@
       "canonical_question": "Sinh viên năm nhất tự đăng ký học phần học kỳ đầu hay trường xếp thời khóa biểu sẵn?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        },
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 1",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": null,
       "source_links": []
     },
@@ -7099,37 +7379,18 @@
       "canonical_question": "Tổng số tín chỉ của cả khóa học là bao nhiêu, gồm tín chỉ bắt buộc và tự chọn như thế nào?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-TTTN-HPU-2026",
-          "reg_title": "Quy định Thực tập và Tốt nghiệp",
-          "aid": "Điều 5",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        },
-        {
-          "rid": "QD-DTDC-HPU-2026",
-          "reg_title": "Quy định Đào tạo Đại cương",
-          "aid": "Điều 1",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Thực tập và Tốt nghiệp (QD-TTTN-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": null,
       "source_links": []
     },
@@ -7160,28 +7421,30 @@
       "canonical_question": "Chưa học hoặc chưa qua học phần tiên quyết thì có đăng ký được học phần tiếp theo không, hệ thống có chặn đăng ký không?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 2",
+          "rid": "5961/TB-ĐHHP",
+          "reg_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205)",
+          "aid": "Mục 2",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205) (5961/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -7380,37 +7643,18 @@
       "canonical_question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
       "provenance": "dhhp_real",
       "frequency": 35,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        },
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": "2026-10-08",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1085809241805682/",
@@ -7462,17 +7706,7 @@
       "tier_b_entry_ids": [
         "TB-HPU-015"
       ],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
+      "tier_a_citations": [],
       "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
       "source_urls": [
@@ -7533,13 +7767,13 @@
       ],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
+          "rid": "3216/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+          "aid": "Mục 2",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
       "source_title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (Điều 9, Điều 10) & Thông báo học lại ngày 12/09/2026 của Trường Đại học Hải Phòng",
@@ -7783,18 +8017,39 @@
       "canonical_question": "Học lại một học phần có phải đóng học phí như học lần đầu không, học phí học lại và học cải thiện được tính và đóng như thế nào?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "4671/TB-ĐHHP",
+          "reg_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí (4671/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -7825,28 +8080,30 @@
       "canonical_question": "Học phần đã qua nhưng điểm thấp (điểm D) có được đăng ký học cải thiện không, hay chỉ học phần bị điểm F mới được học lại?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 3",
+          "rid": "3216/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+          "aid": "Mục 2",
           "clauses": [
             "1"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm (3216/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -7856,18 +8113,39 @@
       "canonical_question": "Một học phần được học lại tối đa bao nhiêu lần, học lại nhiều lần vẫn không đạt thì bị xử lý như thế nào?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "1779/KH-ĐHHP",
+          "reg_title": "Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "5961/TB-ĐHHP",
+          "reg_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026 (1779/KH-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -7877,6 +8155,48 @@
       "canonical_question": "Nợ bao nhiêu tín chỉ hoặc bao nhiêu học phần thì bị cảnh báo học vụ, cảnh báo học vụ ảnh hưởng như thế nào đến việc đăng ký học phần kỳ sau?",
       "provenance": "synthetic",
       "frequency": 0,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
+      "tier_b_entry_ids": [],
+      "tier_a_citations": [
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "3216/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
+      "valid_until": null,
+      "needed_document": "",
+      "last_seen": null,
+      "source_links": []
+    },
+    {
+      "question_id": "Q0309",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Đang nợ học phần thì có được đăng ký thực tập, làm khóa luận tốt nghiệp hoặc xét học bổng không?",
+      "provenance": "synthetic",
+      "frequency": 0,
       "status": "chua_co_du_lieu",
       "confidence_tier": null,
       "is_mock_grounding": false,
@@ -7889,37 +8209,6 @@
       "review_deadline": null,
       "valid_until": null,
       "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
-      "last_seen": null,
-      "source_links": []
-    },
-    {
-      "question_id": "Q0309",
-      "category": "Học lại, nợ môn & cải thiện điểm",
-      "canonical_question": "Đang nợ học phần thì có được đăng ký thực tập, làm khóa luận tốt nghiệp hoặc xét học bổng không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
-      "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-TTTN-HPU-2026",
-          "reg_title": "Quy định Thực tập và Tốt nghiệp",
-          "aid": "Điều 1",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Thực tập và Tốt nghiệp (QD-TTTN-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
-      "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "last_seen": null,
       "source_links": []
     },
@@ -8073,18 +8362,30 @@
       "canonical_question": "Đăng ký ký túc xá khi nhập học xong có được nhận phòng và ở luôn không, thủ tục nhận phòng như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 3,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên (962/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": "2019-08-17",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/848114638908478/",
@@ -8104,7 +8405,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-045"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "5444/TB-ĐHHP",
+          "reg_title": "Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4), KIPOS và hoàn trả sách xét tốt nghiệp",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
       "source_url": "https://lib.dhhp.edu.vn/",
       "source_urls": [
@@ -8197,18 +8508,30 @@
       "canonical_question": "Gửi xe máy qua Tết ở đâu?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "ONEGATE-HPU-2026",
+          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Nội quy quản lý phương tiện, nhà xe sinh viên (kèm Thông báo ngày 23/09/2026 bài đăng 75994) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2026-02-05",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2614806095572648/"
@@ -8243,18 +8566,39 @@
       "canonical_question": "Ký túc xá có mở cửa không, thời gian mở cửa thế nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "1063/QĐ-ĐHHP",
+          "reg_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "1063/QĐ-ĐHHP",
+          "reg_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng",
+          "aid": "Mục 1",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng (1063/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": "2020-02-21",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1005806886472585/"
@@ -8289,18 +8633,30 @@
       "canonical_question": "Phòng photo của trường nằm ở đâu?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "5680/TB-ĐHHP",
+          "reg_title": "Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027 (5680/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": "2024-09-25",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2185453045174624/"
@@ -8335,18 +8691,30 @@
       "canonical_question": "Shipper có được vào ký túc xá giao hàng không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": "2025-09-06",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2477184099334849/"
@@ -8496,18 +8864,30 @@
       "canonical_question": "Ở ký túc xá quên đăng ký gửi xe, đăng ký bổ sung có được không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Nội quy quản lý phương tiện, nhà xe sinh viên (kèm Thông báo ngày 23/09/2026 bài đăng 75994) của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2026-09-16",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2825121181207804/"
@@ -8540,18 +8920,30 @@
       "canonical_question": "Làm sao biết mình có trúng/được duyệt ở ký túc xá hay không?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -8561,18 +8953,30 @@
       "canonical_question": "Tân sinh viên có được nhận phòng ký túc xá ngay trong ngày nhập học không?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -8624,18 +9028,30 @@
       "canonical_question": "Đăng ký ở ký túc xá có ưu tiên cho sinh viên diện chính sách, hộ nghèo, vùng khó khăn không?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "4438/TB-ĐHHP",
+          "reg_title": "Thông báo chế độ Miễn, giảm học phí (NĐ 238/2025/NĐ-CP), Hỗ trợ chi phí học tập & Trợ cấp xã hội",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo chế độ Miễn, giảm học phí (NĐ 238/2025/NĐ-CP), Hỗ trợ chi phí học tập & Trợ cấp xã hội (4438/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -8813,18 +9229,30 @@
       "canonical_question": "Ở ký túc xá có được nấu ăn trong phòng không, những đồ điện nào được phép dùng và đồ nào bị cấm?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "1063/QĐ-ĐHHP",
+          "reg_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng (1063/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -8855,18 +9283,30 @@
       "canonical_question": "Nhập học trực tuyến xong lấy mã sinh viên, mật khẩu/tài khoản ở đâu, đăng nhập thế nào, có rồi phải làm gì tiếp?",
       "provenance": "dhhp_real",
       "frequency": 8,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "4671/TB-ĐHHP",
+          "reg_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí (4671/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
+      "needed_document": "",
       "last_seen": "2026-08-22",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2796375650749024/",
@@ -8922,7 +9362,26 @@
       "tier_b_entry_ids": [
         "TB-HPU-017"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "4671/TB-ĐHHP",
+          "reg_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "4671/TB-ĐHHP",
+          "reg_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Chức năng khôi phục lại mật khẩu của sinh viên — Cổng thông tin sinh viên eHPUni Trường Đại học Hải Phòng (sv.dhhp.edu.vn/help?repass=1)",
       "source_url": "https://sv.dhhp.edu.vn/help?repass=1",
       "source_urls": [
@@ -9033,7 +9492,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-047"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo số 962/TB-ĐHHP ngày 19/03/2026 về nộp bổ sung hồ sơ Nghĩa vụ quân sự nam sinh viên — Trường ĐH Hải Phòng",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -9108,7 +9577,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-041"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "24-QĐ/HSV",
+          "reg_title": "Tiêu chuẩn xét chọn Danh hiệu Sinh viên 5 tốt cấp Trường & Quy đổi, xác nhận ngày tình nguyện",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Tiêu chuẩn Sinh viên 5 tốt cấp Trường 2025–2026, QĐ 24-QĐ/HSV (14/12/2026), TB 12-TB/ĐTN & TB 32-TB/ĐTN — Đoàn TN – Hội SV ĐHHP",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -9152,18 +9631,39 @@
       "canonical_question": "Liên hệ phòng Khảo thí của trường bằng cách nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 7",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 7",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
+      "needed_document": "",
       "last_seen": "2021-03-19",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1303584080028196/"
@@ -9261,7 +9761,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-023"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "4438/TB-ĐHHP",
+          "reg_title": "Thông báo chế độ Miễn, giảm học phí (NĐ 238/2025/NĐ-CP), Hỗ trợ chi phí học tập & Trợ cấp xã hội",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Cổng dịch vụ công Một cửa điện tử OneGate ĐHHP (28 thủ tục CTSV/QLĐT/KHTC/GDQP/KTĐB) & Trung tâm SSC Phòng 101 A7",
       "source_url": "https://onegate.dhhp.edu.vn/ticket",
       "source_urls": [
@@ -9359,7 +9869,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-033"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "4671/TB-ĐHHP",
+          "reg_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 về cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ số miễn phí Office 365 — Trường Đại học Hải Phòng",
       "source_url": "https://onboard.dhhp.edu.vn/",
       "source_urls": [
@@ -9578,18 +10098,30 @@
       "canonical_question": "Cố vấn học tập của lớp/khóa là ai, sinh viên liên hệ cố vấn học tập để được hỗ trợ những việc gì?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "5961/TB-ĐHHP",
+          "reg_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205)",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205) (5961/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -9599,18 +10131,30 @@
       "canonical_question": "Mới trúng tuyển đầu vào có xin bảo lưu kết quả tuyển sinh/nghỉ học tạm thời được không, trường hợp nào được phép?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "5961/TB-ĐHHP",
+          "reg_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205) (5961/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -9668,7 +10212,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-024"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thủ tục OneGate CTSV05 (Xác nhận sinh viên) & CTSV08 (Xác nhận ưu đãi giáo dục) — Trường Đại học Hải Phòng",
       "source_url": "https://onegate.dhhp.edu.vn/ticket/center/1009",
       "source_urls": [
@@ -9784,18 +10338,30 @@
       "canonical_question": "Sinh viên ở trọ hoặc ở ký túc xá đăng ký tạm trú cần giấy xác nhận gì của trường, thủ tục làm ở đâu?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "ONEGATE-HPU-2026",
+          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -9837,7 +10403,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-045"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
       "source_url": "https://lib.dhhp.edu.vn/",
       "source_urls": [
@@ -9994,7 +10570,7 @@
         "TB-HPU-035"
       ],
       "tier_a_citations": [],
-      "source_title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
       "source_url": "https://sv.dhhp.edu.vn/",
       "source_urls": [
         "https://sv.dhhp.edu.vn/",
@@ -10002,7 +10578,7 @@
       ],
       "verified_date": "2026-12-24",
       "review_deadline": "2027-02-28",
-      "valid_until": "2027-02-28",
+      "valid_until": "2027-06-30",
       "needed_document": "",
       "last_seen": "2026-08-20",
       "source_links": [
@@ -10079,7 +10655,7 @@
         "TB-HPU-035"
       ],
       "tier_a_citations": [],
-      "source_title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
       "source_url": "https://sv.dhhp.edu.vn/",
       "source_urls": [
         "https://sv.dhhp.edu.vn/",
@@ -10087,7 +10663,7 @@
       ],
       "verified_date": "2026-12-24",
       "review_deadline": "2027-02-28",
-      "valid_until": "2027-02-28",
+      "valid_until": "2027-06-30",
       "needed_document": "",
       "last_seen": "2025-08-29",
       "source_links": [
@@ -10101,18 +10677,23 @@
       "canonical_question": "Học phí học kỳ 2 bắt đầu thu từ tháng mấy, hạn đóng trong bao nhiêu ngày?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_b",
+      "confidence_tier": "B",
       "is_mock_grounding": false,
-      "tier_b_entry_ids": [],
+      "tier_b_entry_ids": [
+        "TB-HPU-035"
+      ],
       "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
-      "valid_until": null,
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_url": "https://sv.dhhp.edu.vn/",
+      "source_urls": [
+        "https://sv.dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/ticket/center/1018"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-02-28",
+      "valid_until": "2027-06-30",
+      "needed_document": "",
       "last_seen": "2026-11-16",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2892188894501032/"
@@ -10325,8 +10906,27 @@
       "tier_b_entry_ids": [
         "TB-HPU-035"
       ],
-      "tier_a_citations": [],
-      "source_title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "tier_a_citations": [
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "2"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
       "source_url": "https://sv.dhhp.edu.vn/",
       "source_urls": [
         "https://sv.dhhp.edu.vn/",
@@ -10334,7 +10934,7 @@
       ],
       "verified_date": "2026-12-24",
       "review_deadline": "2027-02-28",
-      "valid_until": "2027-02-28",
+      "valid_until": "2027-06-30",
       "needed_document": "",
       "last_seen": null,
       "source_links": []
@@ -10345,18 +10945,30 @@
       "canonical_question": "Khoản tiền tạm thu khi nhập học gồm những khoản nào ngoài học phí?",
       "provenance": "other_university_real",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "4671/TB-ĐHHP",
+          "reg_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí (4671/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -10524,7 +11136,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-025"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "ONEGATE-HPU-2026",
+          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thủ tục OneGate CTSV07 — Đơn xin vay vốn tín dụng sinh viên (/ticket/center/1033) — Trường Đại học Hải Phòng",
       "source_url": "https://onegate.dhhp.edu.vn/ticket/center/1033",
       "source_urls": [
@@ -10550,7 +11172,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-036"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "4438/TB-ĐHHP",
+          "reg_title": "Thông báo chế độ Miễn, giảm học phí (NĐ 238/2025/NĐ-CP), Hỗ trợ chi phí học tập & Trợ cấp xã hội",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (Miễn giảm học phí NĐ 238/2025) & Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (HTCPHT, HTHT) — ĐHHP",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -10696,28 +11328,30 @@
       "canonical_question": "Thi học phần được mang tài liệu gì vào phòng thi?",
       "provenance": "dhhp_real",
       "frequency": 6,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 5",
+          "rid": "4382/TB-ĐHHP",
+          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "aid": "Mục 2",
           "clauses": [
             "2"
           ],
-          "is_mock": true
+          "is_mock": false
         }
       ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "source_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
+      "needed_document": "",
       "last_seen": "2026-11-29",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/1193838661002739/",
@@ -10807,28 +11441,18 @@
       "canonical_question": "Mất CCCD (chưa có thẻ sinh viên) thì đi thi dùng CCCD trên VNeID được không?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 5",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
+      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
       "last_seen": "2026-12-10",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2916355935417661/",
@@ -10865,39 +11489,6 @@
       "canonical_question": "Bảng quy đổi điểm thang 4 (GPA) xem ở đâu, quy đổi như thế nào?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
-      "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 5",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
-      "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
-      "last_seen": "2026-06-27",
-      "source_links": [
-        "https://facebook.com/groups/sinhvien.dhhp/permalink/2746980832355173/"
-      ]
-    },
-    {
-      "question_id": "Q0431",
-      "category": "Thi & phúc khảo",
-      "canonical_question": "Học phần Pháp luật đại cương thi theo hình thức trắc nghiệm phải không?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
       "status": "chua_co_du_lieu",
       "confidence_tier": null,
       "is_mock_grounding": false,
@@ -10910,6 +11501,41 @@
       "review_deadline": null,
       "valid_until": null,
       "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
+      "last_seen": "2026-06-27",
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2746980832355173/"
+      ]
+    },
+    {
+      "question_id": "Q0431",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Học phần Pháp luật đại cương thi theo hình thức trắc nghiệm phải không?",
+      "provenance": "dhhp_real",
+      "frequency": 1,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
+      "tier_b_entry_ids": [],
+      "tier_a_citations": [
+        {
+          "rid": "2079/QĐ-ĐHHP",
+          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+          "aid": "Điều 5",
+          "clauses": [
+            "3"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
+      "valid_until": null,
+      "needed_document": "",
       "last_seen": "2026-12-10",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2922982931421628/"
@@ -11354,18 +11980,30 @@
       "canonical_question": "Đến phòng thi muộn thì còn được vào thi không, muộn quá quy định bị xử lý thế nào và có được thi bổ sung không?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -11456,7 +12094,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-020"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Luật Nghĩa vụ quân sự số 78/2015/QH13 ngày 19/06/2015 (sửa đổi, bổ sung năm 2019), Điều 41 khoản 1 điểm g",
       "source_url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=70858",
       "source_urls": [
@@ -11532,7 +12180,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-047"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo số 962/TB-ĐHHP ngày 19/03/2026 về nộp bổ sung hồ sơ Nghĩa vụ quân sự nam sinh viên — Trường ĐH Hải Phòng",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -11604,18 +12262,30 @@
       "canonical_question": "Quá thời hạn nhận giấy hoãn nghĩa vụ quân sự thì hôm nào đến lấy được?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên (962/TB-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng",
+      "needed_document": "",
       "last_seen": "2026-09-22",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2831090517277537/"
@@ -11806,40 +12476,6 @@
       "canonical_question": "Đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) thì lấy bằng ở đâu, cần mang giấy tờ gì, có gửi bưu chính hoặc nhờ người lấy hộ được không?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
-      "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-CCDR-HPU-2026",
-          "reg_title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
-          "aid": "Điều 4",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học (QD-CCDR-HPU-2026)",
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
-      "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
-      "last_seen": "2026-11-04",
-      "source_links": [
-        "https://facebook.com/groups/sinhvien.dhhp/permalink/2697203167332940/",
-        "https://facebook.com/groups/sinhvien.dhhp/permalink/2877311362655452/"
-      ]
-    },
-    {
-      "question_id": "Q0471",
-      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
-      "canonical_question": "Bằng Sư phạm của trường có dạy được cấp 3 không hay chỉ dạy được cấp 2?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
       "status": "chua_co_du_lieu",
       "confidence_tier": null,
       "is_mock_grounding": false,
@@ -11852,6 +12488,42 @@
       "review_deadline": null,
       "valid_until": null,
       "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
+      "last_seen": "2026-11-04",
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2697203167332940/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2877311362655452/"
+      ]
+    },
+    {
+      "question_id": "Q0471",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Bằng Sư phạm của trường có dạy được cấp 3 không hay chỉ dạy được cấp 2?",
+      "provenance": "dhhp_real",
+      "frequency": 1,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
+      "is_mock_grounding": false,
+      "tier_b_entry_ids": [],
+      "tier_a_citations": [
+        {
+          "rid": "24-QĐ/HSV",
+          "reg_title": "Tiêu chuẩn xét chọn Danh hiệu Sinh viên 5 tốt cấp Trường & Quy đổi, xác nhận ngày tình nguyện",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Tiêu chuẩn xét chọn Danh hiệu Sinh viên 5 tốt cấp Trường & Quy đổi, xác nhận ngày tình nguyện (24-QĐ/HSV)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
+      "valid_until": null,
+      "needed_document": "",
       "last_seen": "2026-07-08",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2757676724618917/"
@@ -11886,28 +12558,18 @@
       "canonical_question": "Thời gian tối đa để ra trường (4 năm) tính từ khi nhập học hay từ đợt xét tốt nghiệp đầu tiên?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "reg_title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
-          "aid": "Điều 4",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành (QD-DKHP-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
       "last_seen": "2024-07-16",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2127746467611949/"
@@ -11919,28 +12581,18 @@
       "canonical_question": "Trượt/học lại quá 5% tổng số tín chỉ có bị hạ xếp loại bằng tốt nghiệp không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-TTTN-HPU-2026",
-          "reg_title": "Quy định Thực tập và Tốt nghiệp",
-          "aid": "Điều 5",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Thực tập và Tốt nghiệp (QD-TTTN-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
       "last_seen": "2026-01-08",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2590277504692174/"
@@ -11975,28 +12627,18 @@
       "canonical_question": "Điểm tốt nghiệp được tính như thế nào để xét xếp loại bằng (xuất sắc, giỏi, khá)?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-TTTN-HPU-2026",
-          "reg_title": "Quy định Thực tập và Tốt nghiệp",
-          "aid": "Điều 5",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Thực tập và Tốt nghiệp (QD-TTTN-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
       "last_seen": "2026-12-15",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2928853230834598/"
@@ -12035,7 +12677,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-055"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "962/TB-ĐHHP",
+          "reg_title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Công văn số 2013/ĐHHP-SSC ngày 07/05/2026 về triển khai thông tin việc làm cho sinh viên — Trung tâm SSC ĐHHP",
       "source_url": "https://onegate.dhhp.edu.vn/contact",
       "source_urls": [
@@ -12061,7 +12713,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-045"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "5444/TB-ĐHHP",
+          "reg_title": "Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4), KIPOS và hoàn trả sách xét tốt nghiệp",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
       "source_url": "https://lib.dhhp.edu.vn/",
       "source_urls": [
@@ -12276,28 +12938,18 @@
       "canonical_question": "Danh sách học bổng theo kỳ của khoa xem ở đâu?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "grounded_tier_a_mock",
-      "confidence_tier": "MOCK",
-      "is_mock_grounding": true,
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
+      "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "QD-HBHT-HPU-2026",
-          "reg_title": "Quy định Học bổng và Hỗ trợ tài chính",
-          "aid": "Điều 6",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": true
-        }
-      ],
-      "source_title": "[MOCK] Quy định Học bổng và Hỗ trợ tài chính (QD-HBHT-HPU-2026)",
+      "tier_a_citations": [],
+      "source_title": null,
       "source_url": null,
       "source_urls": [],
       "verified_date": null,
       "review_deadline": null,
       "valid_until": null,
-      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
+      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
       "last_seen": "2026-11-29",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2766116477108275/",
@@ -12383,7 +13035,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-037"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "1779/KH-ĐHHP",
+          "reg_title": "Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Kế hoạch 1779/KH-ĐHHP (08/05/2026), QĐ 2550/QĐ-ĐHHP, QĐ 3438/QĐ-ĐHHP, QĐ 5428/QĐ-ĐHHP & TB 1862/TB-ĐHHP (Unjung) — ĐHHP",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -12471,7 +13133,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-036"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "4438/TB-ĐHHP",
+          "reg_title": "Thông báo chế độ Miễn, giảm học phí (NĐ 238/2025/NĐ-CP), Hỗ trợ chi phí học tập & Trợ cấp xã hội",
+          "aid": "Mục 1",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (Miễn giảm học phí NĐ 238/2025) & Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (HTCPHT, HTHT) — ĐHHP",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -12572,7 +13244,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-039"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "1057/TB-ĐHHP",
+          "reg_title": "Hướng dẫn đánh giá Kết quả rèn luyện sinh viên (Quy trình 4 bước & Thang 100 điểm)",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Thông báo 1057/TB-ĐHHP (27/03/2026) & Thông báo 3977/TB-ĐHHP (09/2026) hướng dẫn đánh giá điểm rèn luyện theo QĐ 58/QĐ-ĐHHP — ĐHHP",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
@@ -12588,52 +13270,56 @@
   ],
   "coverage_summary": {
     "ref_date": "2026-12-16",
-    "measurement_note": "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có frequency = 0, tách biệt hoàn toàn. Tầng A hiện có 7 văn bản [MOCK], tách riêng khỏi Tầng B nguồn thật.",
+    "measurement_note": "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có frequency = 0, tách biệt hoàn toàn. Tầng A gồm 21 văn bản chính thức của Trường ĐH Hải Phòng (0 văn bản [MOCK]).",
     "total_canonical_questions": 500,
-    "tier_b_entries_total": 55,
-    "tier_a_regulations_total": 7,
+    "tier_b_entries_total": 56,
+    "tier_a_regulations_total": 21,
     "headline_dhhp_real": {
       "provenance": "dhhp_real",
       "questions_total": 314,
       "hpu_real_posts_total": 832,
-      "grounded_tier_b_real_questions": 59,
-      "grounded_tier_b_real_posts": 263,
-      "grounded_tier_a_mock_only_questions": 23,
-      "grounded_tier_a_mock_only_posts": 95,
-      "total_answered_two_tier_questions": 82,
-      "total_answered_two_tier_posts": 358,
+      "grounded_tier_b_real_questions": 61,
+      "grounded_tier_b_real_posts": 269,
+      "grounded_tier_a_real_questions": 37,
+      "grounded_tier_a_real_posts": 63,
+      "grounded_tier_a_mock_only_questions": 0,
+      "grounded_tier_a_mock_only_posts": 0,
+      "total_answered_two_tier_questions": 98,
+      "total_answered_two_tier_posts": 332,
       "expired_review_questions": 2,
       "expired_review_posts": 16,
       "unverified_tier_c_questions": 1,
       "unverified_tier_c_posts": 3,
-      "chua_co_du_lieu_questions": 229,
-      "chua_co_du_lieu_posts": 455,
-      "tier_b_real_question_rate": 0.1879,
-      "two_tier_question_rate": 0.2611,
-      "tier_b_real_post_rate": 0.3161,
-      "two_tier_post_rate": 0.4303
+      "chua_co_du_lieu_questions": 213,
+      "chua_co_du_lieu_posts": 481,
+      "tier_b_real_question_rate": 0.1943,
+      "two_tier_question_rate": 0.3121,
+      "tier_b_real_post_rate": 0.3233,
+      "two_tier_post_rate": 0.399
     },
     "by_provenance": {
       "dhhp_real": {
         "provenance": "dhhp_real",
         "questions_total": 314,
         "hpu_real_posts_total": 832,
-        "grounded_tier_b_real_questions": 59,
-        "grounded_tier_b_real_posts": 263,
-        "grounded_tier_a_mock_only_questions": 23,
-        "grounded_tier_a_mock_only_posts": 95,
-        "total_answered_two_tier_questions": 82,
-        "total_answered_two_tier_posts": 358,
+        "grounded_tier_b_real_questions": 61,
+        "grounded_tier_b_real_posts": 269,
+        "grounded_tier_a_real_questions": 37,
+        "grounded_tier_a_real_posts": 63,
+        "grounded_tier_a_mock_only_questions": 0,
+        "grounded_tier_a_mock_only_posts": 0,
+        "total_answered_two_tier_questions": 98,
+        "total_answered_two_tier_posts": 332,
         "expired_review_questions": 2,
         "expired_review_posts": 16,
         "unverified_tier_c_questions": 1,
         "unverified_tier_c_posts": 3,
-        "chua_co_du_lieu_questions": 229,
-        "chua_co_du_lieu_posts": 455,
-        "tier_b_real_question_rate": 0.1879,
-        "two_tier_question_rate": 0.2611,
-        "tier_b_real_post_rate": 0.3161,
-        "two_tier_post_rate": 0.4303
+        "chua_co_du_lieu_questions": 213,
+        "chua_co_du_lieu_posts": 481,
+        "tier_b_real_question_rate": 0.1943,
+        "two_tier_question_rate": 0.3121,
+        "tier_b_real_post_rate": 0.3233,
+        "two_tier_post_rate": 0.399
       },
       "other_university_real": {
         "provenance": "other_university_real",
@@ -12641,18 +13327,20 @@
         "hpu_real_posts_total": 0,
         "grounded_tier_b_real_questions": 11,
         "grounded_tier_b_real_posts": 0,
-        "grounded_tier_a_mock_only_questions": 2,
+        "grounded_tier_a_real_questions": 11,
+        "grounded_tier_a_real_posts": 0,
+        "grounded_tier_a_mock_only_questions": 0,
         "grounded_tier_a_mock_only_posts": 0,
-        "total_answered_two_tier_questions": 13,
+        "total_answered_two_tier_questions": 22,
         "total_answered_two_tier_posts": 0,
         "expired_review_questions": 0,
         "expired_review_posts": 0,
         "unverified_tier_c_questions": 0,
         "unverified_tier_c_posts": 0,
-        "chua_co_du_lieu_questions": 58,
+        "chua_co_du_lieu_questions": 49,
         "chua_co_du_lieu_posts": 0,
         "tier_b_real_question_rate": 0.1549,
-        "two_tier_question_rate": 0.1831,
+        "two_tier_question_rate": 0.3099,
         "tier_b_real_post_rate": null,
         "two_tier_post_rate": null
       },
@@ -12662,18 +13350,20 @@
         "hpu_real_posts_total": 0,
         "grounded_tier_b_real_questions": 24,
         "grounded_tier_b_real_posts": 0,
-        "grounded_tier_a_mock_only_questions": 3,
+        "grounded_tier_a_real_questions": 10,
+        "grounded_tier_a_real_posts": 0,
+        "grounded_tier_a_mock_only_questions": 0,
         "grounded_tier_a_mock_only_posts": 0,
-        "total_answered_two_tier_questions": 27,
+        "total_answered_two_tier_questions": 34,
         "total_answered_two_tier_posts": 0,
         "expired_review_questions": 0,
         "expired_review_posts": 0,
         "unverified_tier_c_questions": 0,
         "unverified_tier_c_posts": 0,
-        "chua_co_du_lieu_questions": 88,
+        "chua_co_du_lieu_questions": 81,
         "chua_co_du_lieu_posts": 0,
         "tier_b_real_question_rate": 0.2087,
-        "two_tier_question_rate": 0.2348,
+        "two_tier_question_rate": 0.2957,
         "tier_b_real_post_rate": null,
         "two_tier_post_rate": null
       }

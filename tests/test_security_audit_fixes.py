@@ -360,11 +360,26 @@ class CriticalAndBackendAuditFixesTests(unittest.TestCase):
         self.assertIn("20%", ans_text)
         self.assertNotIn("25%", ans_text)
 
-        # HV_INCLUDE_MOCK_CORPUS=0 builds a 0-document index when no real regulations are uploaded yet
-        cfg_no_mock = AppConfig(semantic_enabled=False, include_mock_corpus=False)
+        # Default production config disables mock regulations and loads official HPU documents only
+        cfg_default = AppConfig(semantic_enabled=False)
+        self.assertFalse(cfg_default.include_mock_corpus)
+        self.assertTrue(cfg_default.include_official_corpus)
+        with tempfile.TemporaryDirectory() as tmp:
+            stats_off, searcher_off = build_index(
+                cfg_default,
+                return_searcher=True,
+                index_path=Path(tmp) / "official_only_index.json",
+                uploaded_regulations=[],
+                document_entries=[],
+            )
+            self.assertGreaterEqual(stats_off["documents"], 21)
+            self.assertFalse(any(c.rid.startswith("QD-") for c in searcher_off.chunks))
+
+        # Disabling both official and mock built-in corpora builds a 0-document index when no uploads exist
+        cfg_empty = AppConfig(semantic_enabled=False, include_official_corpus=False, include_mock_corpus=False)
         with tempfile.TemporaryDirectory() as tmp:
             stats, searcher = build_index(
-                cfg_no_mock,
+                cfg_empty,
                 return_searcher=True,
                 index_path=Path(tmp) / "no_mock_index.json",
                 uploaded_regulations=[],

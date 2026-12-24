@@ -164,7 +164,8 @@ class AppConfig:
     rate_limit_per_minute: int = 120
 
     # ── Corpus & Misc ──────────────────────────
-    include_mock_corpus: bool = True
+    include_official_corpus: bool = True
+    include_mock_corpus: bool = False
     seed: int = 20262027
 
     extra: dict = field(default_factory=dict)
@@ -186,6 +187,7 @@ class AppConfig:
             "local_llm_engine": self.local_llm_engine,
             "local_qwen_model": self.local_qwen_model,
             "ollama_model": self.ollama_model,
+            "include_official_corpus": self.include_official_corpus,
             "include_mock_corpus": self.include_mock_corpus,
             "rate_limit_per_minute": self.rate_limit_per_minute,
         }
@@ -228,7 +230,8 @@ def load_config() -> AppConfig:
         gemini_model=_e("GEMINI_MODEL", "gemini-3.1-flash-lite"),
         api_token=DEFAULT_ADMIN_PASSWORD if os.environ.get("HV_API_TOKEN") is None else os.environ.get("HV_API_TOKEN", "").strip(),
         rate_limit_per_minute=_i("HV_RATE_LIMIT_PER_MINUTE", 120),
-        include_mock_corpus=_b("HV_INCLUDE_MOCK_CORPUS", True),
+        include_official_corpus=_b("HV_INCLUDE_OFFICIAL_CORPUS", True),
+        include_mock_corpus=_b("HV_INCLUDE_MOCK_CORPUS", False),
         seed=_i("HV_SEED", 20262027),
     )
     for name in ("top_k", "bm25_pool", "vec_pool", "embed_dim", "max_chunk_chars", "max_units", "max_history", "rate_limit_per_minute", "local_qwen_max_tokens"):

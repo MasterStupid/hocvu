@@ -60,14 +60,15 @@ class DemandKnowledgeLibraryTests(unittest.TestCase):
         self.assertTrue(all(q["frequency"] == 0 for q in synth))
         self.assertTrue(all("answer" not in q for q in questions))
 
-    def test_library_2_grounding_labels_mock_and_enforces_tier_b_framing(self):
+    def test_library_2_grounding_official_tier_a_zero_mock_and_tier_b_framing(self):
         raw2 = json.loads(LIBRARY_2_PATH.read_text(encoding="utf-8"))
         tier_a = raw2["tier_a_regulations"]
         tier_b = raw2["tier_b_compiled_answers"]
-        self.assertEqual(len(tier_a), 7)
-        self.assertTrue(all(reg["is_mock"] is True for reg in tier_a))
-        self.assertTrue(all("[MOCK]" in reg["issuer"] for reg in tier_a))
-        self.assertGreaterEqual(len(tier_b), 20)
+        self.assertGreaterEqual(len(tier_a), 21)
+        self.assertTrue(all(reg["is_mock"] is False for reg in tier_a))
+        self.assertTrue(all(reg.get("source_authenticity_label") == "OFFICIAL" for reg in tier_a))
+        self.assertIn("2079/QĐ-ĐHHP", {reg["rid"] for reg in tier_a})
+        self.assertGreaterEqual(len(tier_b), 56)
         distinct_valid_until = {e["valid_until"] for e in tier_b if e.get("valid_until")}
         self.assertGreaterEqual(len(distinct_valid_until), 6)
         self.assertIn("2026-09-15", distinct_valid_until)
@@ -312,6 +313,7 @@ class DemandKnowledgeApiTests(unittest.IsolatedAsyncioTestCase):
                     ("TB-HPU-033", "Cách lấy tài khoản email @hpuni.edu.vn và Office 365 200GB cho sinh viên?", "4671/TB-ĐHHP"),
                     ("TB-HPU-034", "Mức đóng BHYT bắt buộc năm 2027 cho sinh viên K24, K25, K26 là bao nhiêu và đóng qua đâu?", "683.100"),
                     ("TB-HPU-035", "Thời hạn đóng học phí học kỳ 1 năm học 2026-2027 và phí hoạt động sinh viên 100.000đ nộp ở đâu?", "4382/TB-ĐHHP"),
+                    ("TB-HPU-035", "Lịch thu học phí năm học 2026-2027 học kỳ 1, học kỳ 2 đợt 1 K24 và đợt 2 K25-K27 như thế nào?", "24/01/2027"),
                     ("TB-HPU-040", "Mức thưởng danh hiệu sinh viên Xuất sắc, Giỏi và tập thể lớp theo Quyết định 5606?", "5606/QĐ-ĐHHP"),
                     ("TB-HPU-042", "Quy định bắt buộc mặc đồng phục sinh viên Trường ĐH Hải Phòng từ năm học 2026-2027 thế nào?", "3485/TB-ĐHHP"),
                     ("TB-HPU-043", "Nội quy phòng học giảng đường Trường ĐH Hải Phòng gồm những quy định gì?", "1063/QĐ-ĐHHP"),
@@ -321,6 +323,7 @@ class DemandKnowledgeApiTests(unittest.IsolatedAsyncioTestCase):
                     ("TB-HPU-051", "Tuyển sinh Thạc sĩ đợt 2 năm 2026 gồm những ngành nào, lệ phí và điều kiện miễn ngoại ngữ?", "157"),
                     ("TB-HPU-053", "Chính sách thu hút nhân lực chất lượng cao trợ giảng giảng viên theo Thông báo 4372?", "4372/TB-ĐHHP"),
                     ("TB-HPU-055", "Sinh viên muốn tìm việc làm qua Trung tâm Dịch vụ và Hỗ trợ sinh viên SSC thì đăng ký thế nào?", "2013/ĐHHP-SSC"),
+                    ("TB-HPU-056", "Chuẩn đầu ra Ngoại ngữ, Tin học theo Quyết định 2079/QĐ-ĐHHP quy định thế nào và IELTS, TOEIC bao nhiêu thì đạt?", "2079/QĐ-ĐHHP"),
                 ]
                 for expected_id, q, expected_snippet in cases:
                     with self.subTest(entry=expected_id):

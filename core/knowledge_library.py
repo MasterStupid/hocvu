@@ -536,6 +536,8 @@ class KnowledgeLibrary:
                 "hpu_real_posts_total": 0,
                 "grounded_tier_b_real_questions": 0,
                 "grounded_tier_b_real_posts": 0,
+                "grounded_tier_a_real_questions": 0,
+                "grounded_tier_a_real_posts": 0,
                 "grounded_tier_a_mock_only_questions": 0,
                 "grounded_tier_a_mock_only_posts": 0,
                 "total_answered_two_tier_questions": 0,
@@ -580,8 +582,13 @@ class KnowledgeLibrary:
                 bucket["expired_review_questions"] += 1
                 bucket["expired_review_posts"] += freq
             elif ta_cites:
-                bucket["grounded_tier_a_mock_only_questions"] += 1
-                bucket["grounded_tier_a_mock_only_posts"] += freq
+                ta_is_mock = all(bool(c.get("is_mock", False)) for c in ta_cites)
+                if ta_is_mock:
+                    bucket["grounded_tier_a_mock_only_questions"] += 1
+                    bucket["grounded_tier_a_mock_only_posts"] += freq
+                else:
+                    bucket["grounded_tier_a_real_questions"] += 1
+                    bucket["grounded_tier_a_real_posts"] += freq
                 bucket["total_answered_two_tier_questions"] += 1
                 bucket["total_answered_two_tier_posts"] += freq
             elif tier_c_only:
@@ -606,14 +613,20 @@ class KnowledgeLibrary:
         dhhp_bucket = by_prov.get("dhhp_real", {})
         other_q = by_prov.get("other_university_real", {}).get("questions_total", 0)
         synth_q = by_prov.get("synthetic", {}).get("questions_total", 0)
+        tier_a_mock_count = sum(1 for r in self.tier_a_metadata if r.get("is_mock"))
+        tier_a_real_count = len(self.tier_a_metadata) - tier_a_mock_count
+        tier_a_note = (
+            f"Tầng A gồm {tier_a_real_count} văn bản chính thức của Trường ĐH Hải Phòng (0 văn bản [MOCK])."
+            if tier_a_mock_count == 0
+            else f"Tầng A hiện có {tier_a_real_count} văn bản chính thức và {tier_a_mock_count} văn bản [MOCK], tách riêng khỏi Tầng B nguồn thật."
+        )
         return {
             "ref_date": effective_ref,
             "measurement_note": (
                 f"Tần suất (hpu_real_posts_total = {dhhp_bucket.get('hpu_real_posts_total', 0)}) chỉ tính trên "
                 f"{dhhp_bucket.get('questions_total', 0)} câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). "
                 f"{other_q} câu hỏi trường khác (other_university_real) và {synth_q} câu tự sinh (synthetic) có "
-                f"frequency = 0, tách biệt hoàn toàn. Tầng A hiện có {len(self.tier_a_metadata)} văn bản [MOCK], "
-                "tách riêng khỏi Tầng B nguồn thật."
+                f"frequency = 0, tách biệt hoàn toàn. {tier_a_note}"
             ),
             "total_canonical_questions": len(self.demand_questions),
             "tier_b_entries_total": len(self.tier_b_entries),
@@ -679,6 +692,9 @@ class KnowledgeLibrary:
             if active_tb:
                 continue
             if status == "chua_co_du_lieu" and ta_cites:
+                ta_is_mock = all(bool(c.get("is_mock", False)) for c in ta_cites)
+                if not ta_is_mock:
+                    continue
                 if not include_mock_only:
                     continue
                 status = "grounded_tier_a_mock"

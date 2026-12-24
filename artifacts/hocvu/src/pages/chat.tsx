@@ -24,7 +24,7 @@ import { usePrefs } from '@/lib/prefs';
 import { downloadBlob, todayISO } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-const DISCLAIMER = 'Kho văn bản có thể gồm dữ liệu minh họa. Hãy đối chiếu bản gốc với phòng Đào tạo trước khi quyết định.';
+const DISCLAIMER = 'Trích dẫn từ kho văn bản chính thức Trường Đại học Hải Phòng. Hãy đối chiếu bản gốc có dấu đỏ trước khi quyết định.';
 
 const CONVERSATIONS_STORAGE_KEY = 'hv_conversations_open';
 

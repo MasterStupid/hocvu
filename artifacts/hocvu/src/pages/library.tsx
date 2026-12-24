@@ -18,6 +18,7 @@ type LibraryTab = 'regulations' | 'sample_qa';
 
 const ORIGIN_META: Record<string, { label: string; badgeClass: string }> = {
   verified_tier_b: { label: 'Chính thức Tầng B', badgeClass: 'bg-jade/12 text-jade' },
+  tier_a_official: { label: 'Văn bản chính thức Tầng A', badgeClass: 'bg-jade/12 text-jade' },
   tier_a_mock: { label: 'Quy chế [MOCK] Tầng A', badgeClass: 'bg-ochre/15 text-ochre' },
   sample_draft: { label: 'Câu trả lời mẫu · Chờ xác minh', badgeClass: 'bg-primary/10 text-primary' },
   expired_or_unverified: { label: 'Hết hạn / Chờ cập nhật', badgeClass: 'bg-seal/12 text-seal' },
@@ -97,7 +98,7 @@ export default function LibraryPage() {
   return (
     <div className="px-4 sm:px-8 lg:px-12 py-8 sm:py-12 max-w-5xl">
       <PageHeader kicker="Thư viện kiến thức công khai · 2 phần song song" title="Thư viện kiến thức">
-        Tra cứu song song giữa <strong>Văn bản quy định</strong> đang lập chỉ mục và <strong>Thư viện 500 câu hỏi &amp; câu trả lời mẫu</strong> (phân biệt rõ nguồn chính thức Tầng B, quy chế mô phỏng [MOCK] và câu trả lời mẫu tham khảo chờ xác minh).
+        Tra cứu song song giữa <strong>Văn bản quy định chính thức ĐHHP</strong> đang lập chỉ mục và <strong>Thư viện 500 câu hỏi &amp; câu trả lời mẫu</strong> (phân biệt rõ nguồn chính thức đã xác minh và câu trả lời mẫu tham khảo).
       </PageHeader>
 
       {/* Top stats bar */}
@@ -112,7 +113,7 @@ export default function LibraryPage() {
             k: 'Thư viện câu hỏi mẫu',
             v: String(qaTotal),
             hint: sampleQa.data
-              ? `${qaOrigins.verified_tier_b ?? 0} chính thức · ${qaOrigins.tier_a_mock ?? 0} [MOCK] · ${(qaOrigins.sample_draft ?? 0) + (qaOrigins.expired_or_unverified ?? 0)} mẫu`
+              ? `${(qaOrigins.verified_tier_b ?? 0) + (qaOrigins.tier_a_official ?? 0)} chính thức · ${(qaOrigins.sample_draft ?? 0) + (qaOrigins.expired_or_unverified ?? 0)} mẫu`
               : '12 chủ đề học vụ',
           },
           { k: 'Phương thức truy xuất', v: health.isSuccess ? retrievalLabel(health.data.retrieval) : '…' },
@@ -186,7 +187,7 @@ export default function LibraryPage() {
               <span className="font-mono text-xs text-muted-foreground">({qaTotal})</span>
             </p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Bộ 500 câu hỏi sinh viên kèm câu trả lời chính thức Tầng B, quy chế [MOCK] và câu trả lời mẫu tham khảo.
+              Bộ 500 câu hỏi sinh viên kèm câu trả lời chính thức (Tầng A &amp; Tầng B) và câu trả lời mẫu tham khảo.
             </p>
           </div>
         </button>
@@ -244,9 +245,13 @@ export default function LibraryPage() {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="font-semibold text-base sm:text-lg leading-snug">{d.title}</p>
-                        {(d.is_mock ?? meta?.is_mock ?? (meta ? meta.kind === 'demo' : false)) && (
+                        {(d.is_mock ?? meta?.is_mock ?? (meta ? meta.kind === 'demo' : false)) ? (
                           <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[.64rem] font-mono uppercase tracking-wider bg-ochre/15 text-ochre font-semibold">
                             [MOCK] Mô phỏng
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[.64rem] font-mono uppercase tracking-wider bg-primary/10 text-primary font-semibold">
+                            Chính thức ĐHHP
                           </span>
                         )}
                         {meta && (
@@ -315,7 +320,12 @@ export default function LibraryPage() {
               {[
                 { id: 'ALL', label: `Tất cả (${qaTotal})` },
                 { id: 'verified_tier_b', label: `Chính thức Tầng B (${qaOrigins.verified_tier_b ?? 0})` },
-                { id: 'tier_a_mock', label: `Quy chế [MOCK] (${qaOrigins.tier_a_mock ?? 0})` },
+                ...((qaOrigins.tier_a_official ?? 0) > 0
+                  ? [{ id: 'tier_a_official', label: `Văn bản Tầng A (${qaOrigins.tier_a_official ?? 0})` }]
+                  : []),
+                ...((qaOrigins.tier_a_mock ?? 0) > 0
+                  ? [{ id: 'tier_a_mock', label: `Quy chế [MOCK] (${qaOrigins.tier_a_mock ?? 0})` }]
+                  : []),
                 { id: 'sample_draft', label: `Câu trả lời mẫu (${qaOrigins.sample_draft ?? 0})` },
                 { id: 'expired_or_unverified', label: `Hết hạn / chờ cập nhật (${qaOrigins.expired_or_unverified ?? 0})` },
               ].map((opt) => (

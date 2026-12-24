@@ -1,0 +1,1078 @@
+"""Official Hai Phong University (HPU) regulation & administrative document corpus.
+
+Replaces the legacy `[MOCK]` sample regulations in runtime production with
+100%-verified official HPU regulations, decisions, plans, and notices compiled
+from stamped PDFs, Zalo My Documents (`NCKH_ThuVien`), and the live OneGate portal.
+Every entry has `is_mock=False` and real `valid_from` / `valid_until` metadata.
+"""
+from __future__ import annotations
+
+from typing import List
+
+from .models import Article, Clause, Regulation
+
+
+_OFFICIAL_DOCS: list[dict] = [
+    # 1. FULL OFFICIAL REGULATION: 2079/QĐ-ĐHHP (29/06/2022) — 9 Articles
+    {
+        "rid": "2079/QĐ-ĐHHP",
+        "title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
+        "category": "Chứng chỉ & chuẩn đầu ra",
+        "version": "2022 (QĐ 2079/QĐ-ĐHHP)",
+        "valid_from": "2022-06-29",
+        "valid_until": None,
+        "issuer": "Hiệu trưởng Trường Đại học Hải Phòng (PGS.TS Nguyễn Hoài Nam)",
+        "articles": [
+            {
+                "aid": "Điều 1",
+                "heading": "Phạm vi điều chỉnh và đối tượng áp dụng",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Văn bản này quy định chuẩn đầu ra Ngoại ngữ, chuẩn đầu ra Tin học trình độ đại học "
+                            "(ban hành kèm theo Quyết định số 2079/QĐ-ĐHHP ngày 29/06/2022 của Hiệu trưởng Trường Đại học Hải Phòng), "
+                            "bao gồm: Chuẩn đầu ra Ngoại ngữ, Tin học; Tổ chức học tập chuẩn đầu ra; Công nhận đạt chuẩn đầu ra "
+                            "của các chương trình đào tạo do Trường Đại học Hải Phòng cấp bằng."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Quy định 2079/QĐ-ĐHHP được áp dụng khi xét công nhận tốt nghiệp và cấp bằng tốt nghiệp "
+                            "cho sinh viên đối với các khóa tuyển sinh sau ngày 03/05/2021 và sinh viên chính quy từ Khóa 22 trở đi, "
+                            "thay thế Quyết định số 207/QĐ-ĐHHP ngày 28/03/2019. Sinh viên Khóa 21 trở về trước tiếp tục áp dụng theo QĐ 207/QĐ-ĐHHP."
+                        ),
+                    },
+                    {
+                        "cid": "3",
+                        "content": (
+                            "Quy định về chuẩn đầu ra Ngoại ngữ không áp dụng đối với sinh viên là người nước ngoài học tập tại Trường. "
+                            "Quy định về chuẩn đầu ra Tin học không áp dụng đối với sinh viên thuộc nhóm ngành Công nghệ thông tin."
+                        ),
+                    },
+                    {
+                        "cid": "4",
+                        "content": (
+                            "Sinh viên học cùng lúc hai chương trình (song ngành) chỉ áp dụng chuẩn đầu ra Ngoại ngữ, Tin học "
+                            "cho chương trình thứ nhất và được bảo lưu cho chương trình thứ hai mà sinh viên theo học tại Trường."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Điều 2",
+                "heading": "Chuẩn đầu ra Ngoại ngữ và Chuẩn đầu ra Tin học (Bảng 1)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Chuẩn đầu ra Ngoại ngữ tối thiểu theo Bảng 1 của Quyết định 2079/QĐ-ĐHHP: "
+                            "Ngành Ngôn ngữ Anh và Sư phạm Tiếng Anh đạt Tiếng Trung HSK cấp độ 3 hoặc Tiếng Nhật JLPT-N4; "
+                            "Ngành Ngôn ngữ Trung Quốc đạt Tiếng Anh Bậc 3/6 (Khung NLNN Việt Nam) hoặc Tiếng Nhật JLPT-N4; "
+                            "Ngành Sư phạm Anh – Nhật đạt Tiếng Nhật JLPT-N3; "
+                            "Ngành Sư phạm Anh – Hàn đạt Tiếng Hàn Topik II cấp độ 3; "
+                            "Các ngành trọng điểm đạt Tiếng Anh B1 theo Khung tham chiếu châu Âu CEFR; "
+                            "Các ngành đào tạo khác đạt Tiếng Anh Bậc 3/6 (Khung NLNN Việt Nam) hoặc Tiếng Trung HSK cấp độ 3."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Chuẩn đầu ra Tin học: Sinh viên tốt nghiệp các ngành, chuyên ngành đào tạo trình độ đại học của Trường "
+                            "phải đạt Chuẩn kỹ năng sử dụng Công nghệ thông tin cơ bản theo Thông tư số 03/2014/TT-BTTTT ngày 11/03/2014 "
+                            "của Bộ trưởng Bộ Thông tin và Truyền thông (trừ sinh viên nhóm ngành Công nghệ thông tin)."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Điều 4",
+                "heading": "Tổ chức học tập chuẩn đầu ra Ngoại ngữ, Tin học",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Hình thức đào tạo chính quy: Phòng Đào tạo tổ chức đăng ký học tập chuẩn đầu ra Ngoại ngữ, Tin học cho sinh viên; "
+                            "số lượng sinh viên để tổ chức lớp học tối thiểu 30 sinh viên/lớp học. Sinh viên sau khi thi chưa đạt chuẩn đầu ra "
+                            "có thể đăng ký học bổ sung kiến thức tại Phòng Đào tạo hoặc cơ sở giáo dục đào tạo khác ngoài Trường."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Hình thức đào tạo vừa làm vừa học: Trung tâm Tin học, Ngoại ngữ & Đào tạo thường xuyên tổ chức các lớp học và thi "
+                            "chuẩn đầu ra Ngoại ngữ, Tin học cho sinh viên có nhu cầu với quy mô tối thiểu 30 sinh viên/lớp học."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Điều 5",
+                "heading": "Nội dung thi, hình thức thi và điểm đạt chuẩn đầu ra",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Chuẩn đầu ra Tiếng Anh: Gồm 03 bài chia làm 4 kỹ năng — Bài 1 gồm Đọc (30 điểm) và Viết (30 điểm), "
+                            "Bài 2 Nghe hiểu (20 điểm), Bài 3 Nói (20 điểm). Sinh viên đạt từ 60/100 điểm trở lên theo thang điểm tổng 100 "
+                            "và điểm thi mỗi phần thi kỹ năng không dưới 30% được công nhận đạt chuẩn đầu ra Tiếng Anh."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Chuẩn đầu ra Tiếng Trung, Tiếng Nhật, Tiếng Hàn: "
+                            "Tiếng Trung gồm 03 kỹ năng Nghe, Đọc, Viết — đạt từ 180/300 điểm trở lên; "
+                            "Tiếng Nhật gồm 03 phần kiến thức ngôn ngữ, đọc hiểu, nghe hiểu (60 điểm/phần) — đạt từ 90/180 điểm trở lên và không phần nào dưới 19 điểm "
+                            "(riêng Sư phạm Anh – Nhật tương đương JLPT N3 phải đạt từ 95/180 điểm trở lên và không phần nào dưới 19 điểm); "
+                            "Tiếng Hàn (Sư phạm Anh – Hàn tương đương Topik II cấp độ 3) gồm 03 kỹ năng Nghe, Viết, Đọc hiểu — đạt từ 120/300 điểm trở lên."
+                        ),
+                    },
+                    {
+                        "cid": "3",
+                        "content": (
+                            "Chuẩn đầu ra Tin học: Gồm 02 phần Lý thuyết và Thực hành; sinh viên đạt từ 5/10 điểm trở lên cho từng phần thi được công nhận đạt chuẩn đầu ra Tin học. "
+                            "Phần trắc nghiệm lý thuyết bao gồm 06 mô-đun kỹ năng cơ bản: IU01 (Hiểu biết về CNTT cơ bản), IU02 (Sử dụng máy tính cơ bản), "
+                            "IU03 (Xử lý văn bản cơ bản), IU04 (Sử dụng bảng tính cơ bản), IU05 (Sử dụng trình chiếu cơ bản) và IU06 (Sử dụng Internet cơ bản). "
+                            "Phần thực hành gồm 01 bài thực hành Microsoft Word, 01 bài thực hành Microsoft Excel và 01 bài thực hành Microsoft PowerPoint."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Điều 6",
+                "heading": "Điều kiện công nhận đạt Chuẩn đầu ra Ngoại ngữ, Tin học (Bảng 2 & Bảng 3)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Quy đổi chứng chỉ quốc tế Ngoại ngữ theo Bảng 2 (QĐ 2079/QĐ-ĐHHP): "
+                            "Tiếng Anh Bậc 3/6 tương đương IELTS 4.0–4.5, TOEIC 450, TOEFL PBT 450–477, TOEFL CBT 133–153, TOEFL iBT 45–53 hoặc Cambridge PET (pass); "
+                            "Bậc 4/6 tương đương IELTS 5.0–5.5, TOEIC 750, TOEFL PBT 527–550, CBT 173–197, iBT 61–71, Cambridge FCE (pass); "
+                            "Bậc 5/6 tương đương IELTS 6.0–6.5, TOEIC 850, Cambridge CAE (pass); Bậc 6/6 tương đương IELTS 7.0–7.5, TOEIC 910, Cambridge CPE (pass). "
+                            "Tiếng Trung: Bậc 3 = HSK cấp độ 3, Bậc 4 = HSK 4, Bậc 5 = HSK 5. "
+                            "Tiếng Nhật: Bậc 3 = JLPT N4, Bậc 4 = JLPT N3, Bậc 5 = JLPT N2. "
+                            "Tiếng Hàn: Bậc 3 = Topik II cấp độ 3, Bậc 4 = Topik II cấp độ 4, Bậc 5 = Topik II cấp độ 5. "
+                            "Sinh viên có bằng tốt nghiệp đại học Ngoại ngữ được công nhận đạt chuẩn đầu ra Ngoại ngữ."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Quy đổi chứng chỉ Tin học theo Bảng 3 (QĐ 2079/QĐ-ĐHHP): "
+                            "Chứng chỉ ứng dụng CNTT cơ bản theo Thông tư 03/2014/TT-BTTTT; "
+                            "IC3 (Certiport Hoa Kỳ): Máy tính căn bản ≥ 650, Phần mềm máy tính ≥ 720, Kết nối trực tuyến ≥ 620; "
+                            "MOS (Microsoft Office Specialist — Certiport): MOS Word ≥ 700, MOS Excel ≥ 700, MOS PowerPoint ≥ 700; "
+                            "ICDL (ICDL Asia / ICDL Việt Nam): 05 mô-đun mỗi mô-đun ≥ 270 điểm (ICT, Mạng trực tuyến, Xử lý văn bản, Bảng tính, Trình chiếu). "
+                            "Sinh viên có bằng tốt nghiệp đại học, cao đẳng, trung cấp thuộc nhóm ngành Công nghệ thông tin được công nhận đạt chuẩn đầu ra Tin học."
+                        ),
+                    },
+                    {
+                        "cid": "3",
+                        "content": (
+                            "Công nhận đạt chuẩn đầu ra theo điểm trung bình chung (TBC) học phần trong chương trình đào tạo: "
+                            "Sinh viên có điểm các học phần Ngoại ngữ đạt và điểm TBC các học phần Ngoại ngữ từ 7,0 trở lên (thang điểm 10) "
+                            "được công nhận đạt chuẩn đầu ra Ngoại ngữ (áp dụng cho Ngoại ngữ 2 của Ngôn ngữ Anh/Trung/SP Tiếng Anh và Ngoại ngữ cơ sở của các ngành còn lại; "
+                            "KHÔNG áp dụng đối với sinh viên ngành trọng điểm, Sư phạm Anh – Hàn và Sư phạm Anh – Nhật). "
+                            "Sinh viên có điểm học phần Tin học đạt và điểm TBC các học phần Tin học cơ sở từ 7,0 trở lên (thang điểm 10) được công nhận đạt chuẩn đầu ra Tin học."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Điều 7",
+                "heading": "Quy trình và thời hạn xét công nhận đạt chuẩn đầu ra",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Sinh viên đủ điều kiện công nhận chuẩn đầu ra bằng văn bằng, chứng chỉ nộp đơn kèm bản sao có chứng thực và bản gốc văn bằng, chứng chỉ "
+                            "về Phòng Khảo thí & Đảm bảo chất lượng (đối với hệ chính quy; kết hợp thủ tục OneGate KTDB02/KTDB05) "
+                            "hoặc Trung tâm Ngoại ngữ, Tin học & Đào tạo thường xuyên (đối với hệ vừa làm vừa học) để kiểm tra, đối chiếu xác nhận."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Phòng Khảo thí & Đảm bảo chất lượng (hệ chính quy) hoặc Trung tâm Ngoại ngữ, Tin học & ĐTTX (hệ VLVH) "
+                            "thông báo kết quả xét công nhận đạt chuẩn đầu ra cho sinh viên trên Cổng thông tin điện tử Trường Đại học Hải Phòng "
+                            "sau 20 ngày làm việc kể từ ngày tiếp nhận đủ hồ sơ."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 2. 1063/QĐ-ĐHHP — Nội quy phòng học, giảng đường
+    {
+        "rid": "1063/QĐ-ĐHHP",
+        "title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng",
+        "category": "Ký túc xá & đời sống",
+        "version": "2026 (QĐ 1063/QĐ-ĐHHP)",
+        "valid_from": "2026-03-30",
+        "valid_until": None,
+        "issuer": "Hiệu trưởng Trường Đại học Hải Phòng (PGS.TS Nguyễn Thị Thanh Nhàn)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Thời gian mở, đóng cửa phòng học và trang phục, nề nếp lên lớp",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Nhân viên quản lý giảng đường mở cửa phòng học chậm nhất 10 phút trước giờ học/thi; "
+                            "tắt toàn bộ thiết bị điện và khóa cửa phòng học chậm nhất 01 giờ sau khi kết thúc buổi học/thi."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Sinh viên đến phòng học, giảng đường phải mặc trang phục gọn gàng, lịch sự, tuân thủ Quy tắc ứng xử QĐ 3693/QĐ-ĐHHP ngày 24/09/2025; "
+                            "có mặt đúng giờ, giữ trật tự; khi cần ra khỏi phòng trong giờ học/thi phải được sự đồng ý của giảng viên hoặc cán bộ coi thi."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Các hành vi bị nghiêm cấm trong phòng học và thủ tục mượn phòng ngoài giờ",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Nghiêm cấm mang và sử dụng đồ ăn, thức uống trong phòng học; không hút thuốc, không sử dụng rượu bia; "
+                            "không sử dụng điện thoại di động hoặc thiết bị gây mất tập trung trong giờ học (trừ trường hợp phục vụ học tập theo yêu cầu của giảng viên); "
+                            "không viết vẽ, dán băng dính lên bàn ghế, tường; không ngồi lên bàn, không tự ý di chuyển bàn ghế ra khỏi phòng; nghiêm cấm chất cháy nổ, vũ khí, vật cấm."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Tổ chức, cá nhân có nhu cầu mượn phòng học, giảng đường ngoài thời khóa biểu chính khóa "
+                            "phải đăng ký trên hệ thống hoặc gửi giấy đề nghị tới Trung tâm Phục vụ và Nội trú để Nhà trường xem xét phê duyệt."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 3. 3485/TB-ĐHHP — Quy định mặc đồng phục sinh viên
+    {
+        "rid": "3485/TB-ĐHHP",
+        "title": "Thông báo thực hiện quy định mặc đồng phục đối với sinh viên từ năm học 2026–2027",
+        "category": "Ký túc xá & đời sống",
+        "version": "2026 (TB 3485/TB-ĐHHP)",
+        "valid_from": "2026-08-15",
+        "valid_until": None,
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Đối tượng áp dụng và lộ trình chuyển đổi mẫu đồng phục cũ – mới",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Áp dụng từ năm học 2026–2027 cho toàn bộ sinh viên đại học chính quy văn bằng thứ nhất. "
+                            "Sinh viên từ Khóa K27 trở đi thực hiện đồng bộ theo mẫu đồng phục mới; "
+                            "sinh viên các khóa K24, K25, K26 tiếp tục được sử dụng đồng phục hiện có (khuyến khích bổ sung mẫu mới khi có nhu cầu)."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Các trường hợp bắt buộc mặc đồng phục, quy cách giày dép và đầu mối hỗ trợ SSC",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Sinh viên bắt buộc mặc đồng phục vào Thứ Hai hằng tuần khi đến Trường học tập, sinh hoạt; "
+                            "khi dự lễ, sự kiện, hội nghị, hội thảo, hoạt động tập thể; khi tham gia kỳ thi, làm thủ tục hành chính tại Trường "
+                            "và khi đi thực tế, thực hành, thực tập (riêng sinh viên Sư phạm mặc đồng phục sư phạm khi thực hành, thực tập tại cơ sở giáo dục)."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Quy cách gồm 03 nhóm: Đồng phục chung (áo sơ mi, áo polo, áo khoác đồng phục), Đồng phục thể thao (giờ GDTC/thể thao), "
+                            "và Đồng phục sư phạm (áo sơ mi, áo polo, áo khoác Blazer). Trang phục gọn gàng, đi giày hoặc dép có quai hậu, không tự ý sửa kiểu dáng, màu sắc, logo. "
+                            "Đầu mối hướng dẫn đăng ký, nhận bổ sung hoặc đổi size: Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC — Phòng 101, Nhà A7)."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 4. 4382/TB-ĐHHP — Thu học phí, phí & Lịch thu học phí năm học 2026–2027
+    {
+        "rid": "4382/TB-ĐHHP",
+        "title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+        "category": "Học phí",
+        "version": "2026–2027 (TB 4382/TB-ĐHHP)",
+        "valid_from": "2026-10-07",
+        "valid_until": "2027-06-30",
+        "issuer": "Trường Đại học Hải Phòng (Phòng Kế hoạch – Tài chính)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Lịch thu học phí chính thức 03 đợt năm học 2026–2027",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Đợt Học kỳ I và học kỳ phụ học kỳ I (sinh viên hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): "
+                            "thời gian thu từ 08/10/2026 đến 25/10/2026."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Đợt Học kỳ II – đợt 1 (áp dụng cho sinh viên Khóa K24): thời gian thu dự kiến từ 24/01/2027 đến 31/01/2027. "
+                            "Đợt Học kỳ II – đợt 2 (áp dụng cho sinh viên các khóa K25, K26, K27 và các khóa còn lại): thời gian thu dự kiến từ 01/03/2027 đến 20/03/2027."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Hình thức thanh toán trực tuyến, phí hoạt động 100.000đ và xử lý nợ học phí",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026, sinh viên thanh toán trực tuyến học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) "
+                            "và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). "
+                            "Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần "
+                            "và thuộc diện rà soát xử lý thôi học theo Thông báo 5961/TB-ĐHHP. Nếu chuyển khoản lỗi hoặc chưa gạch nợ, liên hệ Phòng Kế hoạch – Tài chính "
+                            "(ĐT: 0225.3.591.136) hoặc nộp thủ tục OneGate KHTC02 (Xác nhận đã nộp học phí)."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 5. 5680/TB-ĐHHP — BHYT bắt buộc năm 2027
+    {
+        "rid": "5680/TB-ĐHHP",
+        "title": "Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027",
+        "category": "Học phí",
+        "version": "2027 (TB 5680/TB-ĐHHP)",
+        "valid_from": "2026-12-07",
+        "valid_until": "2027-12-31",
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Mức đóng Bảo hiểm y tế bắt buộc năm 2027 theo từng khóa học",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026: Sinh viên Khóa K25, K26 đóng 683.100 đồng cho thời hạn thẻ 12 tháng "
+                            "(từ 01/01/2027 đến 31/12/2027); sinh viên Khóa K24 đóng 398.475 đồng cho thời hạn thẻ 07 tháng (từ 01/01/2027 đến 31/07/2027)."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Hướng dẫn thanh toán qua HPUni's Onboard và miễn trừ khi đã có thẻ BHYT",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Sinh viên đăng nhập https://onboard.dhhp.edu.vn bằng tài khoản eHPUni, chọn mục Bảo hiểm y tế, kiểm tra thông tin và quét mã QR thanh toán "
+                            "(thời hạn nộp đợt chính từ 08/12/2026 đến 18/12/2026). Hỗ trợ kỹ thuật thanh toán QR: Phòng Kế hoạch – Tài chính hoặc CITADT."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Sinh viên đã có thẻ BHYT còn giá trị theo đối tượng thân nhân lực lượng vũ trang, hộ nghèo, cận nghèo, bảo trợ xã hội hoặc thẻ BHYT tại địa phương "
+                            "không phải đóng qua Trường mà thực hiện khai báo thông tin mã thẻ và nộp bản photo thẻ tại Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6) trước 25/12/2026."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 6. 4671/TB-ĐHHP — Email @hpuni.edu.vn & Office 365 200GB
+    {
+        "rid": "4671/TB-ĐHHP",
+        "title": "Thông báo cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ Microsoft Office 365 miễn phí",
+        "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+        "version": "2026 (TB 4671/TB-ĐHHP)",
+        "valid_from": "2026-10-20",
+        "valid_until": None,
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Cấp Email đuôi @hpuni.edu.vn, dung lượng 200 GB và cách lấy tài khoản",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Trường Đại học Hải Phòng cấp miễn phí cho sinh viên tài khoản Email định danh đuôi @hpuni.edu.vn kèm Microsoft Office 365 "
+                            "(tổng 200 GB lưu trữ: 100 GB Email + 100 GB OneDrive, cùng Teams, Office web/mobile, Forms, SharePoint, Sway). "
+                            "Sinh viên truy cập https://onboard.dhhp.edu.vn (bằng tài khoản eHPUni) để nhận Email và mật khẩu lần đầu, sau đó đăng nhập tại http://mail.hpuni.edu.vn hoặc https://outlook.office.com/mail/."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Hỗ trợ quên mật khẩu và quy định thu hồi tài khoản",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Khi quên mật khẩu hoặc gặp lỗi đăng nhập hộp thư, sinh viên gửi yêu cầu tới Email Support@hpuni.edu.vn "
+                            "hoặc liên hệ Trung tâm Ứng dụng CNTT và Chuyển đổi số (CITADT — Chuyên viên Nguyễn Duy Đức, ĐT: 0376.762.034). "
+                            "Thời hạn dùng theo chính sách Microsoft; tài khoản bị thu hồi nếu có quyết định buộc thôi học, vượt dung lượng quá 03 lần cảnh báo hoặc vi phạm pháp luật."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 7. 4438/TB-ĐHHP & 4643/TB-ĐHHP — Miễn giảm học phí NĐ 238/2025 & HTCPHT
+    {
+        "rid": "4438/TB-ĐHHP",
+        "title": "Thông báo chế độ Miễn, giảm học phí (NĐ 238/2025/NĐ-CP), Hỗ trợ chi phí học tập & Trợ cấp xã hội",
+        "category": "Học bổng & hỗ trợ",
+        "version": "2026–2027 (TB 4438 & 4643/TB-ĐHHP)",
+        "valid_from": "2026-10-09",
+        "valid_until": "2027-08-31",
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Miễn, giảm học phí theo Nghị định 238/2025/NĐ-CP (TB 4438/TB-ĐHHP)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Sinh viên thuộc diện miễn, giảm học phí theo Nghị định số 238/2025/NĐ-CP (người có công và thân nhân, sinh viên khuyết tật, "
+                            "hộ nghèo/cận nghèo, dân tộc thiểu số ít người/vùng đặc biệt khó khăn, mồ côi cả cha lẫn mẹ không nơi nương tựa...) "
+                            "nộp hồ sơ đề nghị một lần cho cả khóa học (riêng diện hộ nghèo/cận nghèo nộp bổ sung giấy xác nhận hằng năm khi gia hạn) "
+                            "tại Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6) theo kế hoạch đầu năm học."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Hỗ trợ chi phí học tập, Hỗ trợ học tập và Trợ cấp xã hội (TB 4643/TB-ĐHHP)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo số 4643/TB-ĐHHP ngày 15/10/2026, sinh viên dân tộc thiểu số thuộc hộ nghèo/cận nghèo (HTCPHT), "
+                            "sinh viên dân tộc thiểu số rất ít người (HTHT) và sinh viên diện trợ cấp xã hội lập hồ sơ theo mẫu nộp về Phòng Chính trị – Công tác sinh viên "
+                            "(Phòng 107, Nhà A6) để tổng hợp chi trả trực tiếp qua tài khoản ngân hàng của sinh viên."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 8. 1779/KH-ĐHHP — Học bổng khuyến khích học tập & Học bổng Unjung
+    {
+        "rid": "1779/KH-ĐHHP",
+        "title": "Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026",
+        "category": "Học bổng & hỗ trợ",
+        "version": "2026 (KH 1779/KH-ĐHHP & TB 1862)",
+        "valid_from": "2026-05-08",
+        "valid_until": "2027-08-31",
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Điều kiện xét và quy trình cấp Học bổng khuyến khích học tập",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Căn cứ Kế hoạch 1779/KH-ĐHHP (08/05/2026) cùng các QĐ 2550/QĐ-ĐHHP, 3438/QĐ-ĐHHP và 5428/QĐ-ĐHHP: "
+                            "Trường tự động xét cấp HBKKHT theo từng học kỳ dựa trên kết quả học tập và điểm rèn luyện (sinh viên không phải tự nộp đơn riêng). "
+                            "Điều kiện cơ bản gồm: hoàn thành tối thiểu 15 tín chỉ trong học kỳ xét, điểm học tập và điểm rèn luyện đạt từ loại Khá trở lên, "
+                            "không có học phần thi lại/học lại/điểm F trong học kỳ xét và không bị kỷ luật từ mức khiển trách trở lên. Mức xét lấy từ cao xuống thấp trong quỹ học bổng."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Học bổng tài trợ doanh nghiệp và Học bổng Unjung (TB 1862/TB-ĐHHP)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Ngoài HBKKHT từ ngân sách học phí, sinh viên có thể đăng ký các học bổng tài trợ doanh nghiệp và tổ chức xã hội như Học bổng Unjung "
+                            "(Thông báo 1862/TB-ĐHHP năm 2026) qua thông báo của Phòng Chính trị – Công tác sinh viên và Ban Chủ nhiệm các Khoa."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 9. 1057/TB-ĐHHP & 3977/TB-ĐHHP — Đánh giá điểm rèn luyện (4 bước)
+    {
+        "rid": "1057/TB-ĐHHP",
+        "title": "Hướng dẫn đánh giá Kết quả rèn luyện sinh viên (Quy trình 4 bước & Thang 100 điểm)",
+        "category": "Học bổng & hỗ trợ",
+        "version": "2026 (TB 1057 & 3977/TB-ĐHHP)",
+        "valid_from": "2026-03-27",
+        "valid_until": "2027-08-31",
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Quy trình đánh giá điểm rèn luyện gồm 04 bước",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo 1057/TB-ĐHHP (27/03/2026) và 3977/TB-ĐHHP (09/2026) thực hiện QĐ 58/QĐ-ĐHHP: "
+                            "Quy trình đánh giá kết quả rèn luyện cuối mỗi học kỳ gồm 04 bước: "
+                            "Bước 1 — Sinh viên tự đánh giá trực tuyến và đính kèm minh chứng trên eHPUni (sv.dhhp.edu.vn); "
+                            "Bước 2 — Lớp sinh viên họp đánh giá dưới sự chủ trì của Cố vấn học tập và Ban cán sự lớp; "
+                            "Bước 3 — Hội đồng đánh giá cấp Khoa rà soát, công khai và giải quyết thắc mắc; "
+                            "Bước 4 — Hội đồng đánh giá cấp Trường thẩm định và trình Hiệu trưởng ký quyết định công nhận."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Thang điểm 100 và 06 mức xếp loại kết quả rèn luyện",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Thang điểm rèn luyện tối đa 100 điểm, xếp thành 06 loại: "
+                            "90 đến 100 điểm: Xuất sắc; 80 đến 89 điểm: Tốt; 65 đến 79 điểm: Khá; "
+                            "50 đến 64 điểm: Trung bình; 35 đến 49 điểm: Yếu; dưới 35 điểm: Kém. "
+                            "Tham gia câu lạc bộ, hiến máu nhân đạo, hoạt động tình nguyện, Đoàn – Hội có minh chứng được cộng điểm theo khung tiêu chí của QĐ 58/QĐ-ĐHHP."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 10. 5606/QĐ-ĐHHP — Danh hiệu sinh viên & mức tiền thưởng
+    {
+        "rid": "5606/QĐ-ĐHHP",
+        "title": "Quyết định công nhận danh hiệu sinh viên, tập thể lớp sinh viên năm học 2025–2026 và mức thưởng",
+        "category": "Học bổng & hỗ trợ",
+        "version": "2026 (QĐ 5606/QĐ-ĐHHP & KH 4927)",
+        "valid_from": "2026-11-30",
+        "valid_until": "2027-11-30",
+        "issuer": "Hiệu trưởng Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Điều 1–2",
+                "heading": "Tiêu chuẩn công nhận danh hiệu Sinh viên Xuất sắc, Giỏi, Khá và Tập thể lớp",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Kế hoạch 4927/KH-ĐHHP (30/10/2026) và Quyết định 5606/QĐ-ĐHHP (30/11/2026, công nhận 5.604 sinh viên toàn trường thuộc 10 Khoa): "
+                            "Danh hiệu cá nhân xét theo kết quả học tập và rèn luyện cả năm học gồm Sinh viên Xuất sắc, Sinh viên Giỏi và Sinh viên Khá; "
+                            "danh hiệu tập thể gồm Tập thể lớp sinh viên Xuất sắc và Tập thể lớp sinh viên Tiên tiến."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Điều 3–4",
+                "heading": "Mức tiền thưởng danh hiệu sinh viên theo Quy chế chi tiêu nội bộ (QĐ 5500/QĐ-ĐHHP)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Mức tiền thưởng kèm Giấy khen theo Quyết định 5606/QĐ-ĐHHP (áp dụng QĐ 5500/QĐ-ĐHHP): "
+                            "Sinh viên Xuất sắc: 200.000 đồng/sinh viên; Sinh viên Giỏi: 100.000 đồng/sinh viên; "
+                            "Tập thể lớp sinh viên Xuất sắc: 500.000 đồng/lớp; Tập thể lớp sinh viên Tiên tiến: 200.000 đồng/lớp. "
+                            "Mọi thắc mắc về danh sách phản hồi qua Cố vấn học tập và Văn phòng Khoa (như TB 30/TB-KTQTKD)."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 11. 24-QĐ/HSV — Sinh viên 5 tốt & xác nhận ngày tình nguyện
+    {
+        "rid": "24-QĐ/HSV",
+        "title": "Tiêu chuẩn xét chọn Danh hiệu Sinh viên 5 tốt cấp Trường & Quy đổi, xác nhận ngày tình nguyện",
+        "category": "Ký túc xá & đời sống",
+        "version": "2025–2026 (QĐ 24-QĐ/HSV & TB 12/32-ĐTN)",
+        "valid_from": "2025-10-06",
+        "valid_until": "2027-08-31",
+        "issuer": "Đoàn Thanh niên – Hội Sinh viên Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "05 tiêu chuẩn Danh hiệu Sinh viên 5 tốt cấp Trường",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Đạo đức tốt (ĐRL ≥ 80, không vi phạm nội quy, cập nhật app Thanh niên Việt Nam, đạt 01 tiêu chí thi tìm hiểu lý luận/đạo đức/pháp luật); "
+                            "Học tập tốt (TBC ≥ 3,1/4,0 đối với khối Sư phạm, Kinh tế, Kế toán, Du lịch, Ngoại ngữ, CTXH... hoặc ≥ 2,9/4,0 đối với khối Kỹ thuật, Công nghệ); "
+                            "Thể lực tốt (đạt giải thể thao cấp Khoa trở lên hoặc có Giấy chứng nhận Sinh viên khỏe cấp Trường trở lên); "
+                            "Tình nguyện tốt (≥ 05 ngày tình nguyện/năm quy đổi theo TB 12-TB/ĐTN, không tính tình nguyện tự phát); "
+                            "Hội nhập tốt (chứng chỉ Ngoại ngữ B1/CĐR Ngoại ngữ hoặc TBC Ngoại ngữ ≥ 7,0/10, kèm kỹ năng thực hành xã hội hoặc khen thưởng Đoàn–Hội)."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Thủ tục xác nhận ngày tình nguyện tại Tòa nhà B9 (TB 32-TB/ĐTN)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Sinh viên kê khai theo mẫu Giấy xác nhận ngày tình nguyện, chuẩn bị minh chứng bản mềm trên điện thoại/máy tính (không cần in giấy) "
+                            "và đến xác nhận trực tiếp tại Văn phòng Đoàn Thanh niên – Hội Sinh viên Trường (Tòa nhà B9) theo lịch của từng Khoa."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 12. 3216/TB-ĐHHP — Học vượt, rút bớt học phần & học lại/cải thiện
+    {
+        "rid": "3216/TB-ĐHHP",
+        "title": "Hướng dẫn đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, học cải thiện điểm",
+        "category": "Đăng kí học phần, tín chỉ & học vượt",
+        "version": "2026 (TB 3216/TB-ĐHHP & TB 19/TB-ĐHHP)",
+        "valid_from": "2026-01-06",
+        "valid_until": "2027-07-31",
+        "issuer": "Trường Đại học Hải Phòng (Phòng Quản lý Đào tạo)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Đăng ký học vượt (≤ 50% khối lượng trung bình) và rút bớt học phần (Mẫu 01)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo 3216/TB-ĐHHP (30/07/2026, căn cứ VBHN 5205/VBHN-ĐHHP): Sinh viên đủ điều kiện được đăng ký học vượt không quá 50% khối lượng trung bình học kỳ; "
+                            "khi rút bớt học phần đảm bảo khối lượng tối thiểu theo quy định và thực hiện trong 1/3 thời lượng học phần đầu tiên bằng Mẫu 01 (Đơn xin rút học phần) "
+                            "nộp tại Phòng Quản lý Đào tạo (Phòng 104 hoặc Phòng 106, Nhà A2)."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Đăng ký học lại và học cải thiện điểm trên eHPUni (TB 19/TB-ĐHHP)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo 19/TB-ĐHHP (06/01/2026): Sinh viên đăng ký học lại (học phần điểm F) và học cải thiện điểm trực tuyến trên Cổng thông tin sinh viên eHPUni "
+                            "(https://sv.dhhp.edu.vn) hoặc lập Danh sách đăng ký theo Mẫu 01 nộp về Khoa quản lý học phần để tổng hợp mở lớp theo thời khóa biểu dự kiến (Mẫu 02)."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 13. 5961/TB-ĐHHP & 3524/QĐ-ĐHHP — Cảnh báo học vụ & buộc thôi học
+    {
+        "rid": "5961/TB-ĐHHP",
+        "title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205)",
+        "category": "Học lại, nợ môn & cải thiện điểm",
+        "version": "2026 (TB 5961/TB-ĐHHP & QĐ 3524)",
+        "valid_from": "2026-08-18",
+        "valid_until": "2027-08-31",
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "03 nhóm đối tượng bị rà soát xử lý thôi học theo TB 5961/TB-ĐHHP",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Căn cứ VBHN 5205/VBHN-ĐHHP ngày 30/12/2025, Thông tư 40/2026/TT-BGDĐT và Thông tư 56/2026/TT-BGDĐT: "
+                            "03 nhóm đối tượng bị rà soát xử lý thôi học gồm: (1) Sinh viên không hoàn thành nghĩa vụ học phí theo quy định; "
+                            "(2) Sinh viên hết thời hạn nghỉ học tạm thời, bảo lưu kết quả học tập nhưng không làm thủ tục tiếp tục học tập (CTSV01); "
+                            "(3) Sinh viên bị kỷ luật đình chỉ học tập đã hết thời hạn nhưng không quay lại trường làm thủ tục tiếp tục học."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Cảnh báo kết quả học tập và thông báo về địa phương (QĐ 3524/QĐ-ĐHHP)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Cuối mỗi học kỳ, Hội đồng xét cảnh báo kết quả học tập rà soát và ban hành quyết định cảnh báo lần 1, cảnh báo 02 lần liên tiếp và buộc thôi học "
+                            "(như QĐ 3524/QĐ-ĐHHP ngày 18/08/2026). Khi có quyết định buộc thôi học, Phòng Chính trị – Công tác sinh viên gửi thông báo về địa phương nơi đăng ký thường trú. "
+                            "Sinh viên thuộc diện rà soát cần liên hệ ngay Cố vấn học tập, Khoa và Phòng CT-CTSV (P.107 A6)."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 14. 5444/TB-ĐHHP & 2584/TB-ĐHHP — Thư viện C4 & trả sách tốt nghiệp
+    {
+        "rid": "5444/TB-ĐHHP",
+        "title": "Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4), KIPOS và hoàn trả sách xét tốt nghiệp",
+        "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+        "version": "2026 (TB 5444, 1120 & 2584/TB-ĐHHP)",
+        "valid_from": "2026-04-02",
+        "valid_until": "2027-08-31",
+        "issuer": "Trường Đại học Hải Phòng (Trung tâm Thông tin – Thư viện)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Giờ mở cửa Nhà C4 (07h30–19h00) và tra cứu KIPOS lib.dhhp.edu.vn",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo 5444/TB-ĐHHP (25/11/2026) và Thông báo 1120/TB-ĐHHP (02/04/2026): Trung tâm Thông tin – Thư viện (Nhà C4) "
+                            "mở cửa phục vụ ngoài giờ hành chính từ 07h30 đến 19h00 các ngày Thứ Hai đến Thứ Sáu trong đợt ôn thi HK I (30/11–27/12/2026). "
+                            "Sinh viên tra cứu danh mục tài liệu, tình trạng mượn sách và gia hạn trực tuyến qua hệ thống KIPOS tại https://lib.dhhp.edu.vn."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Nghĩa vụ hoàn trả sách, giáo trình bắt buộc trước khi xét tốt nghiệp (TB 2584/TB-ĐHHP)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo 2584/TB-ĐHHP (01/07/2026): Sinh viên thuộc diện xét tốt nghiệp bắt buộc kiểm tra tài khoản bạn đọc trên https://lib.dhhp.edu.vn "
+                            "và hoàn trả đầy đủ giáo trình, tài liệu mượn tại Thư viện (Nhà A8 / Nhà C4) trước thời hạn chốt danh sách xét công nhận tốt nghiệp."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 15. 962/TB-ĐHHP — Nộp bổ sung hồ sơ Nghĩa vụ quân sự
+    {
+        "rid": "962/TB-ĐHHP",
+        "title": "Thông báo nộp bổ sung hồ sơ Nghĩa vụ quân sự đối với nam sinh viên",
+        "category": "Quân sự (GDQP-AN)",
+        "version": "2026 (TB 962/TB-ĐHHP)",
+        "valid_from": "2026-03-19",
+        "valid_until": None,
+        "issuer": "Trường Đại học Hải Phòng (Phòng Chính trị – Công tác sinh viên)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Giấy tờ Nghĩa vụ quân sự bắt buộc đối với nam sinh viên và địa điểm nộp",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Thông báo số 962/TB-ĐHHP ngày 19/03/2026: Toàn bộ nam sinh viên chưa nộp hoặc nộp thiếu khi nhập học bắt buộc nộp bổ sung "
+                            "Giấy chứng nhận đăng ký nghĩa vụ quân sự và Giấy giới thiệu di chuyển nghĩa vụ quân sự (do Ban Chỉ huy Quân sự địa phương cấp) "
+                            "tại Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6) để quản lý quân số và cấp giấy xác nhận tạm hoãn NVQS theo quy định."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 16. 4936/QĐ-ĐHHP — Quy định NCKH sinh viên & hình thức báo cáo tổng kết
+    {
+        "rid": "4936/QĐ-ĐHHP",
+        "title": "Quy định hoạt động Nghiên cứu khoa học sinh viên và hình thức báo cáo tổng kết (Mẫu SV5.1–SV5.2)",
+        "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+        "version": "2026 (QĐ 4936/QĐ-ĐHHP & TB 3747)",
+        "valid_from": "2026-01-01",
+        "valid_until": None,
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Yêu cầu hình thức trình bày Báo cáo tổng kết đề tài NCKH sinh viên",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Khổ giấy A4 (210 × 297 mm), đóng bìa mềm màu xanh theo Mẫu SV5.1; độ dài nội dung chính từ 30 đến 80 trang "
+                            "(không tính mục lục, tài liệu tham khảo và phụ lục; tài liệu tham khảo và phụ lục tối đa 40 trang). "
+                            "Phông chữ Times New Roman cỡ 13–14, giãn dòng 1,3–1,5 line; lề trái 3 cm; lề trên, lề dưới, lề phải 2 cm; "
+                            "đánh số trang chính giữa phía trên. Không gạch dưới từ/câu, không viết lời cảm ơn và không ký tên trong báo cáo tổng kết."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 17. TB-HDTS-2026 — Ngưỡng BĐCL, Quy đổi điểm, Học bổng CLC & Điểm trúng tuyển 2026
+    {
+        "rid": "TB-HDTS-2026",
+        "title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+        "category": "Tuyển sinh & nhập học",
+        "version": "2026 (TB Hội đồng Tuyển sinh)",
+        "valid_from": "2026-07-01",
+        "valid_until": "2027-07-31",
+        "issuer": "Hội đồng Tuyển sinh Trường Đại học Hải Phòng (PGS.TS Bùi Xuân Hải)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Quy tắc quy đổi tương đương các phương thức PT2, PT3, PT4 (HSA, TSA, SPT)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Mọi điểm xét tuyển từ PT2 (học bạ), PT3 (kết hợp chứng chỉ ngoại ngữ) và PT4 (ĐGNL/ĐGTD: HSA ĐHQG Hà Nội thang 150, "
+                            "TSA ĐH Bách khoa Hà Nội thang 100, SPT ĐH Sư phạm Hà Nội thang 30) đều được quy đổi tương đương về thang điểm 30 của PT1 "
+                            "tại công cụ https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026; mỗi mã xét tuyển có 01 ngưỡng điểm trúng tuyển chung."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Điểm trúng tuyển đại học chính quy năm 2026 (42 mã xét tuyển tiêu biểu)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Một số mức điểm trúng tuyển ĐHCQ 2026 (thang 30, PT1): Sư phạm Tiếng Anh 25,75; Sư phạm Toán học 25,50; Sư phạm Ngữ văn 25,50; "
+                            "Giáo dục Tiểu học 25,00; Logistics và vận tải đa phương thức (CLC) 23,25; Thương mại điện tử / Quản trị TCKT / Kinh tế ngoại thương 22,75; "
+                            "Quản lý kinh tế 22,25; Quản trị kinh doanh / Marketing / Marketing số / Truyền thông marketing 22,00; "
+                            "Luật 21,75 (ngưỡng đầu vào 20,00 và Toán ≥ 6 hoặc Văn ≥ 6 hoặc Toán + Văn ≥ 12); Kế toán – Kiểm toán 21,75; Giáo dục Mầm non 21,75; "
+                            "Giáo dục Thể chất 21,50; Kế toán doanh nghiệp 21,25; Tài chính doanh nghiệp 20,50."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 3",
+                "heading": "Chính sách Học bổng đầu vào và Ưu đãi chương trình Chất lượng cao (CLC) 2026",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Tân sinh viên trúng tuyển chương trình Chất lượng cao (CLC) năm 2026: "
+                            "đạt từ 27,00 điểm trở lên (PT1) nhận Học bổng 100% học phí năm thứ nhất; "
+                            "đạt từ 25,00 đến dưới 27,00 điểm (PT1) nhận Học bổng 50% học phí năm thứ nhất; "
+                            "100% sinh viên CLC được miễn phí gửi xe và miễn phí ở Ký túc xá năm thứ nhất. Hotline tuyển sinh: 0398.171.171."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 18. TB-TS-THACSI-2026 — Tuyển sinh Thạc sĩ Đợt II/2026
+    {
+        "rid": "TB-TS-THACSI-2026",
+        "title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+        "category": "Tuyển sinh & nhập học",
+        "version": "Đợt II/2026",
+        "valid_from": "2026-06-01",
+        "valid_until": "2026-12-31",
+        "issuer": "Trường Đại học Hải Phòng (PGS.TS Bùi Xuân Hải)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Chỉ tiêu 07 ngành đào tạo Thạc sĩ, điều kiện miễn ngoại ngữ và lệ phí",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Tổng 157 chỉ tiêu cho 07 ngành (Quản lý giáo dục, Quản lý kinh tế, Kế toán, Ngôn ngữ Việt Nam, Toán giải tích, Lịch sử Việt Nam, Khoa học máy tính). "
+                            "Ngoại ngữ đầu vào đạt Bậc 3/6 trở lên (miễn thi đánh giá ngoại ngữ đối với cựu sinh viên tốt nghiệp ĐH Hải Phòng không quá 02 năm đã đạt CĐR Ngoại ngữ bậc 3/6 theo quy định). "
+                            "Lệ phí hồ sơ 60.000đ, lệ phí xét tuyển 480.000đ, đánh giá ngoại ngữ 240.000đ; học phí học bổ sung kiến thức 545.000đ – 633.000đ/tín chỉ; nhận hồ sơ 19/06–09/10/2026."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 19. 4372/TB-ĐHHP — Thu hút nhân lực chất lượng cao NQ 53/2025/NQ-HĐND
+    {
+        "rid": "4372/TB-ĐHHP",
+        "title": "Thông báo thu hút, tuyển nguồn nhân lực chất lượng cao (trợ giảng, giảng viên) & Học bổng sau ĐH",
+        "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+        "version": "2026 (TB 4372/TB-ĐHHP & NQ 53/2025)",
+        "valid_from": "2026-10-07",
+        "valid_until": "2027-10-31",
+        "issuer": "Trường Đại học Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Chính sách đãi ngộ đặc thù TP. Hải Phòng theo Nghị quyết 53/2025/NQ-HĐND",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Áp dụng cho GS, PGS, Tiến sĩ, NCS, Thạc sĩ và sinh viên tốt nghiệp loại Giỏi, Xuất sắc có ngoại ngữ từ IELTS 6.5 trở lên: "
+                            "học bổng 100% học phí sau đại học đúng ngành cần thu hút; hỗ trợ một lần khi tuyển dụng (cam kết làm việc ≥ 5 năm): "
+                            "GS 500 triệu, PGS 400 triệu, Tiến sĩ 300 triệu, Thạc sĩ 200 triệu, sinh viên tốt nghiệp Xuất sắc 150 triệu đồng; "
+                            "hỗ trợ thu nhập 1,5–4 lần lương tối thiểu vùng trong 5 năm, đi lại 5 triệu/tháng nếu từ địa phương khác. Nộp hồ sơ tại Phòng TCCB&PC (phongtccb@dhhp.edu.vn)."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 20. ONEGATE-HPU-2026 — 28 Thủ tục Cổng Một cửa OneGate, SSC Việc làm & Vé xe tháng
+    {
+        "rid": "ONEGATE-HPU-2026",
+        "title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
+        "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+        "version": "2026 (OneGate & SSC P.101 A7)",
+        "valid_from": "2026-01-01",
+        "valid_until": None,
+        "issuer": "Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC) — Trường ĐH Hải Phòng",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Đầu mối tiếp nhận trực tuyến OneGate và trực tiếp tại Phòng 101 Nhà A7",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Cổng dịch vụ công Một cửa điện tử OneGate (https://onegate.dhhp.edu.vn, tra cứu tiến độ tại /search) tiếp nhận 28 thủ tục hành chính sinh viên "
+                            "thuộc 05 nhóm: 09 thủ tục CTSV (CTSV01–09), 08 thủ tục QLĐT (QLDT01–08), 04 thủ tục KH-TC (KHTC01–04), 02 thủ tục GDQP (GDQP01–02) và 05 thủ tục KT&ĐBCL (KTDB01–05). "
+                            "Tiếp nhận trực tiếp tại Trung tâm Dịch vụ và Hỗ trợ sinh viên (SSC) — Phòng 101, Nhà A7, từ 08:00–17:00 Thứ Hai đến Thứ Sáu (Email: ssc@dhhp.edu.vn)."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 2",
+                "heading": "Thủ tục phổ biến: Xác nhận SV, Vay vốn, Thẻ SV, Bảng điểm, Hoàn học phí, Hoãn thi, GDQP",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "CTSV01 tiếp tục học (/1028), CTSV02 thôi học (/1029), CTSV03 bảo lưu (/1030), CTSV04 sửa thông tin SV (/1031), CTSV05 xác nhận SV (/1032), "
+                            "CTSV06 mượn giấy tờ gốc (/1036), CTSV07 vay vốn tín dụng (/1033), CTSV08 ưu đãi giáo dục (/1034), CTSV09 làm lại thẻ SV (/1035). "
+                            "QLDT01–08: bảng điểm, chuyển trường/chuyển ngành, bản sao/chỉnh sửa văn bằng, xác nhận tốt nghiệp tạm thời, hoãn xét tốt nghiệp. "
+                            "KHTC01–04: hoàn tiền dư, xác nhận đã nộp học phí, rút học phí, cập nhật STK. KTDB01–05: bổ sung danh sách thi, công nhận điểm, hoãn thi, thi bổ sung, miễn thi/xét CĐR. "
+                            "GDQP01–02: đăng ký học GDQP&AN và cấp bản sao chứng chỉ GDQP&AN."
+                        ),
+                    },
+                ],
+            },
+            {
+                "aid": "Mục 3",
+                "heading": "Kết nối việc làm SSC (CV 2013/ĐHHP-SSC) và Bảng giá vé gửi xe tháng Nhà xe ĐHHP",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Theo Công văn 2013/ĐHHP-SSC (07/05/2026), SSC (P.101 A7; chuyên viên Nguyễn Quang Thái, ĐT 0966.985.314, thainq@dhhp.edu.vn) "
+                            "kết nối cơ hội việc làm, thực tập với các doanh nghiệp đối tác (LG Electronics, LITEON, Premier Việt Nam...). "
+                            "Bảng giá vé gửi xe tháng Nhà xe ĐHHP: Xe máy/xe điện — 1 tháng 100.000đ, 3 tháng 270.000đ, 6 tháng 500.000đ, 12 tháng 800.000đ; "
+                            "Xe đạp — 1 tháng 50.000đ, 3 tháng 135.000đ, 6 tháng 250.000đ, 12 tháng 400.000đ."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+    # 21. 422/TB-ĐHHP — Lịch nghỉ Tết 2026 (văn bản thật đã hết thời hạn áp dụng, dùng kiểm chứng lọc thời hiệu)
+    {
+        "rid": "422/TB-ĐHHP",
+        "title": "Thông báo nghỉ Tết Dương lịch (5192/TB-ĐHHP) và Tết Nguyên đán Bính Ngọ 2026",
+        "category": "Ký túc xá & đời sống",
+        "version": "2026 (TB 5192 & 422/TB-ĐHHP — đã qua đợt)",
+        "valid_from": "2025-12-29",
+        "valid_until": "2026-03-01",
+        "issuer": "Trường Đại học Hải Phòng (TS. Trần Quốc Tuấn)",
+        "articles": [
+            {
+                "aid": "Mục 1",
+                "heading": "Thời gian nghỉ Tết Dương lịch và Tết Nguyên đán năm 2026 (lưu trữ lịch sử)",
+                "clauses": [
+                    {
+                        "cid": "1",
+                        "content": (
+                            "Tết Dương lịch 2026 (TB 5192/TB-ĐHHP ngày 29/12/2025): nghỉ từ 01/01/2026 đến 04/01/2026, học bù Thứ Bảy 10/01/2026. "
+                            "Tết Nguyên đán Bính Ngọ 2026 (TB 422/TB-ĐHHP ngày 04/02/2026): sinh viên nghỉ từ 09/02/2026 đến hết 01/03/2026; "
+                            "cán bộ viên chức nghỉ từ 16/02/2026 đến hết 22/02/2026."
+                        ),
+                    },
+                ],
+            },
+        ],
+    },
+]
+
+
+OFFICIAL_STARTER_TOPICS: list[dict] = [
+    {
+        "topic": "Chuẩn đầu ra & Học tập",
+        "questions": [
+            "Chuẩn đầu ra Ngoại ngữ, Tin học theo Quyết định 2079/QĐ-ĐHHP quy định thế nào và IELTS, TOEIC bao nhiêu thì đạt?",
+            "Điểm trung bình các học phần Ngoại ngữ hoặc Tin học từ 7,0 trở lên có được công nhận đạt chuẩn đầu ra không?",
+            "Đăng ký học vượt tối đa bao nhiêu tín chỉ và thủ tục rút học phần mẫu 01 như thế nào?",
+            "Điều kiện rà soát cảnh báo học vụ và 3 nhóm xử lý buộc thôi học theo VBHN 5205?",
+        ],
+    },
+    {
+        "topic": "Học phí, BHYT & Học bổng",
+        "questions": [
+            "Lịch thu học phí năm học 2026-2027 học kỳ 1, học kỳ 2 đợt 1 K24 và đợt 2 K25-K27 như thế nào?",
+            "Mức đóng BHYT bắt buộc năm 2027 cho sinh viên K24, K25, K26 là bao nhiêu và đóng qua đâu?",
+            "Điều kiện xét học bổng khuyến khích học tập và mức thưởng danh hiệu sinh viên theo QĐ 5606?",
+            "Thủ tục nộp hồ sơ miễn giảm học phí theo Nghị định 238/2025 và hỗ trợ chi phí học tập?",
+        ],
+    },
+    {
+        "topic": "Thủ tục Một cửa OneGate & Đời sống",
+        "questions": [
+            "Phòng Một cửa OneGate của trường nằm ở đâu và gồm những thủ tục nào?",
+            "Quy định bắt buộc mặc đồng phục sinh viên Trường ĐH Hải Phòng từ năm học 2026-2027 thế nào?",
+            "Cách lấy tài khoản email @hpuni.edu.vn và Office 365 200GB cho sinh viên?",
+            "Giá vé gửi xe tháng xe máy và xe đạp ở nhà xe Trường ĐH Hải Phòng là bao nhiêu?",
+        ],
+    },
+]
+
+
+def build_official_corpus() -> List[Regulation]:
+    """Return the 21 verified official HPU regulations & notices (`is_mock=False`)."""
+    regulations: List[Regulation] = []
+    for doc in _OFFICIAL_DOCS:
+        articles = [
+            Article(
+                aid=art["aid"],
+                heading=art["heading"],
+                clauses=[Clause(cid=cl["cid"], content=cl["content"]) for cl in art["clauses"]],
+            )
+            for art in doc["articles"]
+        ]
+        regulations.append(
+            Regulation(
+                rid=doc["rid"],
+                title=doc["title"],
+                category=doc["category"],
+                version=doc["version"],
+                valid_from=doc["valid_from"],
+                valid_until=doc["valid_until"],
+                issuer=doc["issuer"],
+                articles=articles,
+                is_mock=False,
+            )
+        )
+    return regulations

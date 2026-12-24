@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.corpus import build_corpus
+from core.official_corpus import build_official_corpus
 
 L1_PATH = ROOT / "data" / "library_1_demand.json"
 L2_PATH = ROOT / "data" / "library_2_grounding.json"
@@ -373,9 +373,9 @@ CATEGORY_DEFAULTS: dict[str, tuple[str, str, list[str]]] = {
 
 
 def _build_tier_a_excerpt_map() -> dict[tuple[str, str], tuple[str, str, str]]:
-    """Map (rid, aid) -> (reg_title, art_heading, full_article_text) from bundled corpus."""
+    """Map (rid, aid) -> (reg_title, art_heading, full_article_text) from official corpus."""
     out: dict[tuple[str, str], tuple[str, str, str]] = {}
-    for reg in build_corpus():
+    for reg in build_official_corpus():
         for art in reg.articles:
             clauses_txt = "\n".join(f"• Khoản {c.cid}: {c.content}" for c in art.clauses)
             out[(reg.rid, art.aid)] = (reg.title, art.heading, clauses_txt)
@@ -412,6 +412,7 @@ def build_sample_qa_library() -> dict:
     items: list[dict] = []
     origin_counts = {
         "verified_tier_b": 0,
+        "tier_a_official": 0,
         "tier_a_mock": 0,
         "expired_or_unverified": 0,
         "sample_draft": 0,
@@ -451,6 +452,34 @@ def build_sample_qa_library() -> dict:
                 "verified_date": entry.get("verified_date", ""),
                 "valid_until": entry.get("valid_until") or "",
                 "citations": [],
+                "needed_document": "",
+            })
+        elif status == "grounded_tier_a" and bm.get("tier_a_citations"):
+            origin_counts["tier_a_official"] += 1
+            cites = bm["tier_a_citations"]
+            parts: list[str] = []
+            for c in cites[:2]:
+                rid, aid = c["rid"], c["aid"]
+                if (rid, aid) in tier_a_map:
+                    reg_title, art_heading, clauses_txt = tier_a_map[(rid, aid)]
+                    parts.append(f"Theo {reg_title} ({rid}) — {aid} ({art_heading}):\n{clauses_txt}")
+            sample_ans = "\n\n".join(parts) if parts else f"Theo văn bản chính thức {', '.join(c['rid'] + ' ' + c['aid'] for c in cites)}."
+            items.append({
+                "question_id": qid,
+                "category": category,
+                "provenance": provenance,
+                "frequency": freq,
+                "question": q_text,
+                "answer_origin": "tier_a_official",
+                "confidence_tier": "A",
+                "is_sample_draft": False,
+                "sample_answer": sample_ans,
+                "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
+                "source_title": f"{cites[0]['rid']} · {cites[0]['aid']}",
+                "source_urls": ["https://dhhp.edu.vn/"],
+                "verified_date": "2026-12-24",
+                "valid_until": "",
+                "citations": cites,
                 "needed_document": "",
             })
         elif status == "grounded_tier_a_mock" and bm.get("tier_a_citations"):
@@ -544,7 +573,7 @@ def build_sample_qa_library() -> dict:
         "library_name": "Thư viện Câu hỏi & Câu trả lời mẫu (500 câu song song với Văn bản quy định)",
         "description": (
             "Thư viện song song bổ sung vào Thư viện kiến thức (/library): hợp nhất toàn bộ 500 câu hỏi "
-            "từ Thư viện 1 kèm câu trả lời chính thức (Tầng B), quy chế mô phỏng (Tầng A [MOCK]) và câu "
+            "từ Thư viện 1 kèm câu trả lời từ văn bản chính thức ĐHHP (Tầng A & Tầng B) và câu "
             "trả lời mẫu tham khảo có gắn nhãn chờ đối chiếu văn bản gốc."
         ),
         "grounding_policy": (

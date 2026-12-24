@@ -130,12 +130,13 @@ class IndexFreshnessTests(unittest.TestCase):
 
     def test_rebuild_serves_updated_wording_and_citations(self):
         HocVuEngine.load_or_build(self.config, self.index)
-        corpus = build_corpus()
+        from core.official_corpus import build_official_corpus
+        corpus = build_official_corpus()
         clause = corpus[0].articles[0].clauses[0]
         clause.content = "Nội dung quy định đã cập nhật cho sinh viên."
         corpus[0].articles[0].heading = "Phạm vi áp dụng đã cập nhật"
         self.sources[0].write_bytes(self.sources[0].read_bytes() + b"\n# New corpus\n")
-        with patch("core.engine.build_corpus", return_value=corpus):
+        with patch("core.engine.build_official_corpus", return_value=corpus):
             engine = HocVuEngine.load_or_build(self.config, self.index)
         chunk = next(chunk for chunk in engine.searcher.chunks if clause.content in chunk.text)
         self.assertEqual(chunk.rid, corpus[0].rid)
@@ -154,8 +155,9 @@ class IndexFreshnessTests(unittest.TestCase):
             HocVuEngine.load_or_build(changed, self.index)
         build.assert_called_once()
         expected = HybridSearcher(changed)
+        from core.official_corpus import build_official_corpus
         from core.splitter import split_regulation
-        expected.build([chunk for regulation in build_corpus(changed.seed)
+        expected.build([chunk for regulation in build_official_corpus()
                         for chunk in split_regulation(regulation, 120, 0)])
         self.assertEqual(refreshed.searcher.chunks, expected.chunks)
 

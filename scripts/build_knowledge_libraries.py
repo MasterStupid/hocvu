@@ -1558,36 +1558,41 @@ def build_tier_b_entries() -> list[dict]:
                 "Học phí có được đóng muộn hơn hạn thông báo không, đóng muộn bị xử lý như thế nào?",
                 "Nộp học phí online bị lỗi/không tạo được hoá đơn, đóng tiền quên ghi mã, chuyển khoản rồi mà hệ thống vẫn báo nợ học phí hoặc chưa cập nhật thì xử lý thế nào, bao lâu tiền được ghi nhận?",
                 "Thời hạn đóng học phí học kỳ I năm học 2026–2027 và phí hoạt động sinh viên 100.000đ nộp ở đâu?",
+                "Lịch thu học phí năm học 2026-2027 học kỳ 1, học kỳ 2 đợt 1 K24 và đợt 2 K25-K27 như thế nào?",
             ],
             "required_anchor_groups": [
                 ["học phí"],
-                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "4382"],
+                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "lịch thu", "học kỳ 2", "học kỳ ii", "4382"],
             ],
-            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "thương mại điện tử", "học kỳ 2", "bảo lưu", "vay vốn"],
+            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "thương mại điện tử", "bảo lưu", "vay vốn"],
             "answer": (
-                "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 của Trường Đại học Hải Phòng về việc thu học phí, phí Học kỳ I năm học 2026–2027 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026): "
-                "(1) **Hình thức nộp bắt buộc:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn "
+                "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026) và Bảng lịch thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng: "
+                "(1) **Lịch thu học phí chính thức 03 đợt năm học 2026–2027:** "
+                "• **Học kỳ I và học kỳ phụ học kỳ I** (SV hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): **08/10/2026 – 25/10/2026**; "
+                "• **Học kỳ II – đợt 1** (SV Khóa K24): dự kiến **24/01/2027 – 31/01/2027**; "
+                "• **Học kỳ II – đợt 2** (SV các khóa K25, K26, K27 và các khóa còn lại): dự kiến **01/03/2027 – 20/03/2027**. "
+                "(2) **Hình thức nộp bắt buộc & phí hoạt động:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn "
                 "(áp dụng chung cho học phí chính khóa, học lại, học cải thiện điểm, học chương trình 2; kèm mức thu **phí hỗ trợ hoạt động sinh viên là 100.000đ/Học kỳ/Sinh viên**). "
-                "(2) **Hạn nộp và hệ quả khi đóng muộn/nợ học phí:** Thời hạn thu HK I năm học 2026–2027 từ 08/10/2026 đến hết 25/10/2026. "
-                "Thông báo nêu rõ: **sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** "
-                "(đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026, sinh viên không hoàn thành nghĩa vụ học phí theo quy định thuộc diện bị rà soát xử lý thôi học). "
-                "(3) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ được ghi nhận hoàn thành khi hệ thống báo **“Thanh toán thành công”**. "
-                "Nếu đã trừ tiền nhưng hệ thống chưa cập nhật hoặc phát sinh sai sót, sinh viên giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** "
+                "(3) **Hệ quả khi đóng muộn/nợ học phí:** Sau thời gian thu học phí, **sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** "
+                "(đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026 thuộc diện bị rà soát xử lý thôi học). "
+                "(4) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ hoàn thành khi hệ thống báo **“Thanh toán thành công”**. "
+                "Nếu đã trừ tiền nhưng hệ thống chưa cập nhật, giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** "
                 "hoặc nộp phiếu xác nhận đã nộp học phí (`KHTC02`: https://onegate.dhhp.edu.vn/ticket/center/1018)."
             ),
             "confidence_tier": "B",
-            "source_title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+            "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
             "source_url": "https://sv.dhhp.edu.vn/",
             "source_urls": [
                 "https://sv.dhhp.edu.vn/",
                 "https://onegate.dhhp.edu.vn/ticket/center/1018",
             ],
             "sources": [
-                {"title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (bản chính thức ký ThS. Đặng Thị Ngọc Dung, 2/2 trang)", "url": "https://sv.dhhp.edu.vn/", "published_date": "2026-10-07"},
+                {"title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (ký ThS. Đặng Thị Ngọc Dung, 2/2 trang)", "url": "https://sv.dhhp.edu.vn/", "published_date": "2026-10-07"},
+                {"title": "Bảng thời gian thu học phí năm học 2026–2027 (HK I, HK II đợt 1 K24, HK II đợt 2 K25–K27)", "url": "https://sv.dhhp.edu.vn/", "published_date": "2026-10-07"},
             ],
             "source_published_date": "2026-10-07",
             "valid_from": "2026-10-07",
-            "valid_until": "2027-02-28",
+            "valid_until": "2027-06-30",
             "verified_date": "2026-12-24",
             "review_deadline": "2027-02-28",
             "is_mock": False,
@@ -2476,6 +2481,60 @@ def build_tier_b_entries() -> list[dict]:
             "statutory_clause": "",
             "notes": "",
         },
+        {
+            "entry_id": "TB-HPU-056",
+            "category": "Chứng chỉ & chuẩn đầu ra",
+            "canonical_target": "Chuẩn đầu ra Ngoại ngữ, Tin học theo Quyết định 2079/QĐ-ĐHHP quy định thế nào và quy đổi IELTS, TOEIC, HSK, JLPT, MOS, IC3, ICDL hay TBC ≥ 7,0 ra sao?",
+            "match_questions": [
+                "Chuẩn đầu ra Ngoại ngữ, Tin học theo Quyết định 2079/QĐ-ĐHHP quy định thế nào và IELTS, TOEIC bao nhiêu thì đạt?",
+                "Điểm trung bình các học phần Ngoại ngữ hoặc Tin học từ 7,0 trở lên có được công nhận đạt chuẩn đầu ra không?",
+                "Quy đổi chứng chỉ IELTS, TOEIC, TOEFL, HSK, JLPT, Topik, IC3, MOS, ICDL để công nhận chuẩn đầu ra của Trường Đại học Hải Phòng như thế nào?",
+                "Sinh viên ngành Công nghệ thông tin hoặc học cùng lúc hai chương trình có được miễn chuẩn đầu ra Tin học, Ngoại ngữ không?",
+                "Điểm đạt thi chuẩn đầu ra tiếng Anh, tiếng Trung, tiếng Nhật, tiếng Hàn, Tin học và thời gian trả kết quả xét công nhận là bao lâu?",
+            ],
+            "required_anchor_groups": [
+                ["2079", "chuẩn đầu ra", "chứng chỉ quốc tế", "tbc các học phần ngoại ngữ", "tin học cơ bản", "ielts", "toeic", "mos", "ic3", "icdl"],
+                ["quy định", "quy đổi", "bao nhiêu", "7,0", "7.0", "miễn", "điểm đạt", "bảng 1", "bảng 2", "bảng 3", "20 ngày", "công nhận", "đạt chuẩn"],
+            ],
+            "forbidden_terms": ["xét tuyển", "tuyển sinh", "học bạ", "thi ở đâu", "ôn thi", "lịch thi", "đề cương", "giá", "lệ phí", "mấy năm"],
+            "answer": (
+                "Theo Quyết định số 2079/QĐ-ĐHHP ngày 29/06/2022 của Hiệu trưởng Trường Đại học Hải Phòng (ký PGS.TS Nguyễn Hoài Nam, áp dụng từ Khóa 22 trở đi, thay thế QĐ 207/QĐ-ĐHHP ngày 28/03/2019): "
+                "(1) **Mức tối thiểu theo ngành (Điều 2 — Bảng 1):** "
+                "• Ngôn ngữ Anh / Sư phạm Tiếng Anh: Tiếng Trung **HSK 3** hoặc Tiếng Nhật **JLPT-N4**; "
+                "• Ngôn ngữ Trung Quốc: Tiếng Anh **Bậc 3/6** hoặc **JLPT-N4**; "
+                "• Sư phạm Anh–Nhật: **JLPT-N3**; Sư phạm Anh–Hàn: **Topik II cấp độ 3**; "
+                "• Các ngành trọng điểm: Tiếng Anh **B1 (CEFR)**; Các ngành đào tạo khác: Tiếng Anh **Bậc 3/6** hoặc **HSK 3**; "
+                "• **Tin học:** Chuẩn kỹ năng sử dụng CNTT cơ bản theo Thông tư 03/2014/TT-BTTTT (**miễn** cho SV nhóm ngành CNTT; SV học **2 chương trình** chỉ áp dụng CĐR cho CT1 và bảo lưu sang CT2; SV nước ngoài không áp dụng CĐR Ngoại ngữ). "
+                "(2) **Điểm đạt kỳ thi CĐR tại Trường (Điều 5):** "
+                "• Tiếng Anh (3 bài/4 kỹ năng: Đọc 30 + Viết 30 + Nghe 20 + Nói 20): tổng **≥ 60/100 điểm** và **không kỹ năng nào dưới 30%**; "
+                "• Tiếng Trung: **≥ 180/300**; Tiếng Nhật: **≥ 90/180** (không phần nào dưới 19đ; riêng SP Anh–Nhật N3 **≥ 95/180**); Tiếng Hàn: **≥ 120/300**; "
+                "• Tin học (Lý thuyết 6 mô-đun IU01–IU06 + Thực hành Word/Excel/PowerPoint): **≥ 5/10 điểm cho từng phần**. "
+                "(3) **Quy đổi chứng chỉ quốc tế (Điều 6 — Bảng 2 & Bảng 3):** "
+                "• Tiếng Anh Bậc 3: **IELTS 4.0–4.5**, **TOEIC 450**, TOEFL PBT 450–477 / CBT 133–153 / iBT 45–53, Cambridge **PET (pass)** (Bậc 4: IELTS 5.0–5.5 / TOEIC 750; Bậc 5: IELTS 6.0–6.5 / TOEIC 850; Bậc 6: IELTS 7.0–7.5 / TOEIC 910); "
+                "• Tin học: **IC3** (650 / 720 / 620), **MOS** (Word/Excel/PowerPoint mỗi môn **≥ 700**), **ICDL** (5 mô-đun mỗi mô-đun **≥ 270**), hoặc có bằng ĐH/CĐ/TC nhóm ngành CNTT (Ngoại ngữ: có bằng ĐH Ngoại ngữ). "
+                "(4) **Công nhận theo điểm học phần (Khoản 3 Điều 6):** SV có điểm các học phần Ngoại ngữ đạt và **TBC ≥ 7,0/10** được công nhận đạt CĐR Ngoại ngữ (**không áp dụng** cho ngành trọng điểm, SP Anh–Hàn, SP Anh–Nhật); tương tự, SV đạt các học phần Tin học cơ sở với **TBC ≥ 7,0/10** được công nhận đạt CĐR Tin học. "
+                "(5) **Quy trình & thời hạn (Điều 7):** Nộp đơn + bản sao chứng thực + bản gốc về **Phòng Khảo thí & ĐBCL** (chính quy) hoặc **Trung tâm NN-TH&ĐTTX** (VLVH); kết quả công bố sau **20 ngày làm việc** trên cổng thông tin Trường."
+            ),
+            "confidence_tier": "A",
+            "source_title": "Quyết định số 2079/QĐ-ĐHHP ngày 29/06/2022 ban hành Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học — Trường ĐH Hải Phòng",
+            "source_url": "https://dhhp.edu.vn/",
+            "source_urls": [
+                "https://dhhp.edu.vn/",
+                "https://onegate.dhhp.edu.vn/ticket/center/1025",
+            ],
+            "sources": [
+                {"title": "Quyết định số 2079/QĐ-ĐHHP ngày 29/06/2022 (toàn văn dấu đỏ 8/8 trang, ký Hiệu trưởng PGS.TS Nguyễn Hoài Nam)", "url": "https://dhhp.edu.vn/", "published_date": "2022-06-29"},
+            ],
+            "source_published_date": "2022-06-29",
+            "valid_from": "2022-06-29",
+            "valid_until": None,
+            "verified_date": "2026-12-24",
+            "review_deadline": "2027-08-31",
+            "is_mock": False,
+            "status": "verified",
+            "statutory_clause": "Điều 1–9 (Bảng 1–3)",
+            "notes": "Văn bản pháp quy chính thức thay thế QĐ 207/QĐ-ĐHHP ngày 28/03/2019, áp dụng từ Khóa 22 trở đi.",
+        },
     ]
 
 
@@ -2617,7 +2676,7 @@ def main() -> None:
     }
     OUT_LIB1.write_text(json.dumps(library_1_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 2. Build Library 2 — Grounding Library (Tier A Regulations [MOCK] + Tier B Compiled Official Q&A)
+    # 2. Build Library 2 — Grounding Library (Tier A Official Regulations + Tier B Compiled Official Q&A)
     tmp_dir = Path(tempfile.mkdtemp(prefix="hocvu-libbuild-"))
     os.environ.update({
         "HV_DATA_DIR": str(tmp_dir),
@@ -2625,15 +2684,15 @@ def main() -> None:
         "HV_LLM": "local",
         "HV_SEMANTIC": "0",
     })
-    from core.corpus import build_corpus
+    from core.official_corpus import build_official_corpus
     from core.engine import HocVuEngine
     from core.knowledge_library import KnowledgeLibrary
     from core.searcher import HybridSearcher
     from core.settings import AppConfig
     from core.splitter import split_regulation
 
-    config = AppConfig(semantic_enabled=False)
-    corpus = build_corpus(seed=config.seed)
+    config = AppConfig(semantic_enabled=False, include_official_corpus=True, include_mock_corpus=False)
+    corpus = build_official_corpus()
     tier_a_regulations = []
     for reg in corpus:
         active = reg.valid_until is None or reg.valid_until >= VERIFIED_DATE
@@ -2647,25 +2706,20 @@ def main() -> None:
             "valid_from": reg.valid_from,
             "valid_until": reg.valid_until,
             "status": "active" if active else "expired",
-            "is_mock": True,
-            "source_authenticity_label": "MOCK",
-            "mock_disclaimer": (
-                "Văn bản quy chế mô phỏng [MOCK] tự biên soạn để kiểm thử kiến trúc RAG theo Điều/Khoản — "
-                "không phải quy chế pháp lý thật của Trường ĐH Hải Phòng; chờ thay thế bằng văn bản chính thức."
-            ),
+            "is_mock": False,
+            "source_authenticity_label": "OFFICIAL",
             "articles": [art.to_dict() for art in reg.articles],
         })
 
     tier_b_entries = build_tier_b_entries()
     library_2_payload = {
         "schema_version": "1.0",
-        "library_name": "Thư viện 2 — Căn cứ trả lời (Grounding Library: Tầng A Quy định + Tầng B Câu hỏi thực tế đã biên soạn)",
+        "library_name": "Thư viện 2 — Căn cứ trả lời (Grounding Library: Tầng A Văn bản chính thức ĐHHP + Tầng B Câu hỏi thực tế đã kiểm chứng)",
         "generated_date": VERIFIED_DATE,
         "confidence_tiers_definition": {
-            "A": "Văn bản pháp quy / quy chế chính thức có Điều, Khoản cụ thể.",
+            "A": "Văn bản pháp quy / quy định / thông báo chính thức có Điều, Mục cụ thể của Trường Đại học Hải Phòng.",
             "B": "Thông báo, đề án, hướng dẫn chính thức công khai của Trường Đại học Hải Phòng (trình bày rõ 'Theo thông báo X ngày Y...').",
             "C": "Câu trả lời cộng đồng chưa kiểm chứng chính thức — Engine chặn không dùng để trả lời trực tiếp.",
-            "MOCK": "Văn bản quy chế mô phỏng [MOCK] ở Tầng A phục vụ kiểm thử kiến trúc, luôn gắn nhãn [MOCK] ở mọi nơi xuất hiện.",
         },
         "tier_a_regulations": tier_a_regulations,
         "tier_b_compiled_answers": tier_b_entries,
@@ -2706,7 +2760,7 @@ def main() -> None:
                 "reg_title": ref.reg_title,
                 "aid": ref.aid,
                 "clauses": list(ref.clause_ids),
-                "is_mock": True,
+                "is_mock": bool(getattr(ref, "is_mock", False)),
             }
             for ref in (ta_resp.references if not ta_resp.refused else [])
         ]
@@ -2747,16 +2801,21 @@ def main() -> None:
             src_title = tb_res.entry.source_title
             needed_doc = infer_needed_document(cat, q_text, is_mock_only=False)
         elif ta_cites:
-            status = "grounded_tier_a_mock"
-            conf_tier = "MOCK"
-            is_mock_grounding = True
-            verified_d = None
-            review_dl = None
+            ta_is_mock = all(bool(c.get("is_mock", False)) for c in ta_cites)
+            status = "grounded_tier_a_mock" if ta_is_mock else "grounded_tier_a"
+            conf_tier = "MOCK" if ta_is_mock else "A"
+            is_mock_grounding = ta_is_mock
+            verified_d = None if ta_is_mock else "2026-12-24"
+            review_dl = None if ta_is_mock else "2027-08-31"
             valid_u = None
-            src_url = None
-            src_urls = []
-            src_title = f"[MOCK] {ta_cites[0]['reg_title']} ({ta_cites[0]['rid']})"
-            needed_doc = infer_needed_document(cat, q_text, is_mock_only=True)
+            src_url = None if ta_is_mock else "https://dhhp.edu.vn/"
+            src_urls = [] if ta_is_mock else ["https://dhhp.edu.vn/"]
+            src_title = (
+                f"[MOCK] {ta_cites[0]['reg_title']} ({ta_cites[0]['rid']})"
+                if ta_is_mock
+                else f"{ta_cites[0]['reg_title']} ({ta_cites[0]['rid']})"
+            )
+            needed_doc = infer_needed_document(cat, q_text, is_mock_only=True) if ta_is_mock else ""
         else:
             status = "chua_co_du_lieu"
             conf_tier = None
