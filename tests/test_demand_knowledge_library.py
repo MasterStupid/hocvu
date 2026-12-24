@@ -292,6 +292,55 @@ class DemandKnowledgeApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Xin chào", exp["text"])
         self.assertIn("không thay thế", exp["disclaimer"].lower())
 
+    def test_expanded_official_hpu_tier_b_entries_and_expiry_gate(self):
+        """Verify Dec 2026 official HPU corpus expansion (OneGate 28 + Zalo/Downloads official notices)."""
+        kl = KnowledgeLibrary()
+        self.assertGreaterEqual(len(kl.tier_b_entries), 55)
+        cfg = AppConfig(semantic_enabled=False)
+        corpus = build_corpus(seed=cfg.seed)
+        chunks = [c for r in corpus for c in split_regulation(r, cfg.max_chunk_chars, cfg.overlap_sents)]
+        searcher = HybridSearcher(cfg)
+        searcher.build(chunks)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch("core.engine.SESSION_DB", root / "s.db"), patch("core.engine.DOCS", root / "docs"):
+                eng = HocVuEngine(cfg, searcher)
+                cases = [
+                    ("TB-HPU-023", "Phòng Một cửa của trường nằm ở đâu?", "101"),
+                    ("TB-HPU-025", "Xin giấy xác nhận vay vốn sinh viên nộp trên OneGate thế nào?", "onegate.dhhp.edu.vn/ticket/center/1033"),
+                    ("TB-HPU-026", "Bị mất thẻ sinh viên muốn cấp lại thẻ sinh viên thì nộp thủ tục ở đâu?", "1035"),
+                    ("TB-HPU-033", "Cách lấy tài khoản email @hpuni.edu.vn và Office 365 200GB cho sinh viên?", "4671/TB-ĐHHP"),
+                    ("TB-HPU-034", "Mức đóng BHYT bắt buộc năm 2027 cho sinh viên K24, K25, K26 là bao nhiêu và đóng qua đâu?", "683.100"),
+                    ("TB-HPU-035", "Thời hạn đóng học phí học kỳ 1 năm học 2026-2027 và phí hoạt động sinh viên 100.000đ nộp ở đâu?", "4382/TB-ĐHHP"),
+                    ("TB-HPU-040", "Mức thưởng danh hiệu sinh viên Xuất sắc, Giỏi và tập thể lớp theo Quyết định 5606?", "5606/QĐ-ĐHHP"),
+                    ("TB-HPU-042", "Quy định bắt buộc mặc đồng phục sinh viên Trường ĐH Hải Phòng từ năm học 2026-2027 thế nào?", "3485/TB-ĐHHP"),
+                    ("TB-HPU-043", "Nội quy phòng học giảng đường Trường ĐH Hải Phòng gồm những quy định gì?", "1063/QĐ-ĐHHP"),
+                    ("TB-HPU-044", "Giá vé gửi xe tháng xe máy và xe đạp ở nhà xe Trường ĐH Hải Phòng là bao nhiêu?", "100.000"),
+                    ("TB-HPU-045", "Thư viện Nhà C4 mở cửa ngoài giờ đến mấy giờ và có phải trả sách trước khi xét tốt nghiệp không?", "5444/TB-ĐHHP"),
+                    ("TB-HPU-050", "Điểm trúng tuyển đại học chính quy năm 2026 ngành Luật và quy đổi điểm HSA TSA SPT?", "21,75"),
+                    ("TB-HPU-051", "Tuyển sinh Thạc sĩ đợt 2 năm 2026 gồm những ngành nào, lệ phí và điều kiện miễn ngoại ngữ?", "157"),
+                    ("TB-HPU-053", "Chính sách thu hút nhân lực chất lượng cao trợ giảng giảng viên theo Thông báo 4372?", "4372/TB-ĐHHP"),
+                    ("TB-HPU-055", "Sinh viên muốn tìm việc làm qua Trung tâm Dịch vụ và Hỗ trợ sinh viên SSC thì đăng ký thế nào?", "2013/ĐHHP-SSC"),
+                ]
+                for expected_id, q, expected_snippet in cases:
+                    with self.subTest(entry=expected_id):
+                        resp = eng.ask(q, session_id="expanded-tier-b", ref_date="2026-12-24", use_ai=False, record_session=False)
+                        self.assertFalse(resp.refused, f"{expected_id} refused: {resp.answer}")
+                        self.assertEqual(resp.references[0].rid, expected_id)
+                        self.assertIn(expected_snippet, resp.answer)
+
+                # Expired 2026 Tet holiday notice (valid_until=2026-03-01) must fail-closed on 2026-12-24
+                expired_resp = eng.ask(
+                    "Lịch nghỉ Tết Nguyên đán Bính Ngọ 2026 của sinh viên Trường ĐH Hải Phòng từ ngày nào?",
+                    session_id="expanded-tier-b-exp",
+                    ref_date="2026-12-24",
+                    use_ai=False,
+                    record_session=False,
+                )
+                self.assertTrue(expired_resp.refused)
+                self.assertIn("hết thời hạn", expired_resp.answer.lower())
+                self.assertIn("qua_han_ra_soat", expired_resp.answer.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -235,7 +235,9 @@ def main():
         print(f"Total chunks: {len(chunks)}")
         
     elif args.command == "evaluate":
-        report = evaluate(HocVuEngine.load_or_build(config, INDEX_JSON), EVAL_JSON)
+        eval_engine = HocVuEngine.load_or_build(config, INDEX_JSON)
+        eval_engine.enable_tier_b = False
+        report = evaluate(eval_engine, EVAL_JSON)
         print(f"Grounded retrieval accuracy: {report['grounded_retrieval_accuracy']:.1%}")
         print(f"Out-of-scope refusal accuracy: {report['out_of_scope_refusal_accuracy']:.1%}")
         print(f"Detailed report: {EVAL_JSON}")

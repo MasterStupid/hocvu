@@ -318,16 +318,16 @@ class NumericConditionTests(unittest.TestCase):
                         self.assertTrue(response.refused, response.answer)
                         self.assertEqual(response.references, [])
                 # Related percentage, allowance, scholarship, and non-price "gia" questions stay answered.
-                for question, expected_rid in (
-                    ("Trường trích bao nhiêu phần trăm học phí cho quỹ học bổng?", "QD-HBHT-HPU-2026"),
-                    ("Sinh viên hộ nghèo được hỗ trợ sinh hoạt phí bao nhiêu?", "QD-HBHT-HPU-2026"),
-                    ("Trị giá học bổng doanh nghiệp là bao nhiêu?", "QD-HBHT-HPU-2026"),
-                    ("Quy trình đánh giá điểm rèn luyện gồm mấy bước?", "QD-RLSV-HPU-2026"),
+                for question, expected_rids in (
+                    ("Trường trích bao nhiêu phần trăm học phí cho quỹ học bổng?", {"QD-HBHT-HPU-2026"}),
+                    ("Sinh viên hộ nghèo được hỗ trợ sinh hoạt phí bao nhiêu?", {"QD-HBHT-HPU-2026"}),
+                    ("Trị giá học bổng doanh nghiệp là bao nhiêu?", {"QD-HBHT-HPU-2026"}),
+                    ("Quy trình đánh giá điểm rèn luyện gồm mấy bước?", {"QD-RLSV-HPU-2026", "TB-HPU-039"}),
                 ):
                     with self.subTest(supported=question):
                         response = engine.ask(question, "tuition-supported", ref_date="2026-10-20", record_session=False)
                         self.assertFalse(response.refused, question)
-                        self.assertEqual(response.references[0].rid, expected_rid)
+                        self.assertIn(response.references[0].rid, expected_rids)
 
                 tuition_reg = Regulation(
                     "QD-HP-HPU-2026", "Quy định mức thu học phí", "Tài chính", "2026", "2026-01-01", None, "HPU",

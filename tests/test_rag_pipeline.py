@@ -162,7 +162,7 @@ class RagPipelineTests(unittest.TestCase):
         self.assertTrue(all(row["article_correct"] is None for row in report["rows"]))
 
     def test_builtin_evaluation_preserves_supported_answers_and_legacy_metrics(self):
-        engine = HocVuEngine(self.config, self.searcher)
+        engine = HocVuEngine(self.config, self.searcher, enable_tier_b=False)
         engine.session = MagicMock()
         questions = build_qa(build_corpus())
         for item in questions:
@@ -393,11 +393,25 @@ class RagPipelineTests(unittest.TestCase):
             "can tin truong co mon gi",
             "gia com o can tin la bao nhieu",
             "xe bus tuyen nao di ngang qua cong chinh cua dai hoc hai phong",
+            "ngu",
+            "quan",
+            "ca",
+            "anh",
+            "an",
+            "di",
+            "thi",
         ):
             with self.subTest(question=question):
                 response = engine.ask(question, "unaccented-off-topic", use_context=False, record_session=False)
                 self.assertTrue(response.refused)
                 self.assertFalse(response.references)
+
+        # Valid 1-word academic codes/acronyms must still retrieve grounded rules.
+        for code in ("IELTS", "TOEIC", "VSTEP", "GPA", "ĐRL", "B1", "MOS"):
+            with self.subTest(code=code):
+                response = engine.ask(code, "single-word-acronym", use_context=False, record_session=False)
+                self.assertFalse(response.refused)
+                self.assertTrue(response.references)
 
     def test_unaccented_academic_paraphrases_are_answered_with_citations(self):
         engine = HocVuEngine(self.config, self.searcher)

@@ -11,7 +11,7 @@ from pathlib import Path
 from .models import Chunk, RankedChunk
 from .index_storage import atomic_write, index_write_lock
 from .index_version import index_fingerprint
-from .nlp import accent_key, accented_content_tokens, content_tokens, has_diacritics, normalize, strip_accents
+from .nlp import ACADEMIC_TOKEN_ALIASES, accent_key, accented_content_tokens, content_tokens, has_diacritics, normalize, strip_accents
 from .retrieval_features import ChunkFeatures, _matched_reverse_aliases, chunk_features
 from .question_focus import causal_consequence, causal_focus, facet_supported, question_focus, reward_amount, tuition_amount_supported
 from .semantic import SemanticEncoder
@@ -288,8 +288,14 @@ class HybridSearcher:
                 in_phrase.update((left, right))
         raw_sequence = [cls._query_form(word) for word in cls._raw_words(query)]
         if len(set(raw_sequence)) == 1:
-            # A one-word question has no neighbour to disambiguate with.
-            in_phrase |= supported
+            # A one-word unaccented token has no neighbour to disambiguate with.
+            # Anchor it only when the clause literally contains that unaccented
+            # word (e.g. "wifi", "IELTS", "TOEIC") or when the query itself kept
+            # diacritics — never via accent-stripping collisions ("ngu"->"ngữ",
+            # "quan"->"quản", "ca"->"cá", "di"->"đi").
+            for form in supported:
+                if form.startswith("a:") or f"a:{form[2:]}" in words:
+                    in_phrase.add(form)
         else:
             # Adjacency is checked both on content words (so a stopword
             # between them does not matter) and on the raw wording (so a
@@ -712,6 +718,29 @@ class HybridSearcher:
         requested = question_focus(query)
         original_query = query
         query = requested.topic or query
+
+        # A standalone 1-word query (like "ngu", "quan", "anh", "thi", "an")
+        # is almost always noise or an incomplete syllable in Vietnamese, NOT a
+        # complete regulation lookup — unless it is a recognized academic alias
+        # (GPA, ĐRL, HBKKHT...) or matches an uppercase/alphanumeric code in a
+        # candidate clause (IELTS, TOEIC, VSTEP, MOS, B1, CCCD, VNeID...).
+        raw_orig = cls._raw_words(original_query)
+        if len(raw_orig) == 1:
+            lone_ascii = strip_accents(raw_orig[0])
+            if lone_ascii not in ACADEMIC_TOKEN_ALIASES:
+                has_code = any(
+                    any(
+                        tok.lower() == lone_ascii and (
+                            sum(c.isupper() for c in tok) >= 2
+                            or (any(c.isalpha() for c in tok) and any(c.isdigit() for c in tok))
+                        )
+                        for tok in re.findall(r"[A-Za-z0-9]+", cls._evidence_text(h.chunk))
+                    )
+                    for h in hits
+                )
+                if not has_code:
+                    return False
+
         groups = []
         focus = cls._question_focus(query)
         descriptive = bool(focus) and not cls._yes_no_focus(query)

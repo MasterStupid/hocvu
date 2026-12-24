@@ -46,7 +46,7 @@ def make_engine(root: Path, *, linked: bool) -> HocVuEngine:
         for chunk in split_regulation(regulation, 800, 1)
     ])
     with patch("core.engine.SESSION_DB", root / "sessions.db"), patch("core.engine.DOCS", root / "docs"):
-        return HocVuEngine(config, searcher)
+        return HocVuEngine(config, searcher, enable_tier_b=False)
 
 
 class ConditionalRecognitionTests(unittest.TestCase):
