@@ -62,11 +62,11 @@ _VIETNAMESE_STT_PROMPT = (
     "(ví dụ: ĐHHP, eHPUni, OneGate, SSC, BHYT, VSTEP, TOEIC, IELTS, MOS, IC3, ICDL, GDQP, "
     "HBKKHT, ĐRL, GPA, K24, K25, K26, K27, VBHN 5205, 2079/QĐ-ĐHHP, 4382/TB-ĐHHP, 5680/TB-ĐHHP). "
     "CHỈ trả về đúng nội dung lời nói, không thêm lời giải thích, không đặt trong dấu ngoặc kép. "
-    "Nếu tệp âm thanh chỉ có tiếng ồn, tiếng thở hoặc im lặng không có lời nói rõ ràng, chỉ trả về chuỗi rỗng."
+    "Nếu tệp âm thanh chỉ có tiếng ồn, tiếng thở hoặc im lặng không có lời nói rõ ràng, chỉ trả về ĐÚNG chuỗi [EMPTY]."
 )
 
 _SILENCE_PLACEHOLDER_RE = re.compile(
-    r"^(?:\[.*\]|\(.*\)|không có lời nói.*|im lặng.*|chỉ có tiếng ồn.*|no speech.*|silence.*)$",
+    r"^(?:\[.*\]|\(.*\)|empty|không có lời nói.*|im lặng.*|chỉ có tiếng ồn.*|no speech.*|silence.*|i'm not sure what you mean\.?)$",
     re.IGNORECASE,
 )
 
@@ -158,7 +158,7 @@ def _call_gemini_audio(
     config: AppConfig,
 ) -> tuple[str, str]:
     primary_model = (config.gemini_model or "gemini-3.1-flash-lite").strip()
-    candidates = [primary_model]
+    candidates = [primary_model, primary_model]
     if "2.5-flash" not in primary_model.lower():
         candidates.append("gemini-2.5-flash")
 
