@@ -2328,16 +2328,25 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "2079/QĐ-ĐHHP",
-          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
-          "aid": "Điều 6",
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.1",
           "clauses": [
-            "3"
+            "4"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.1",
+          "clauses": [
+            "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -2431,18 +2440,30 @@
       "canonical_question": "Trường có đào tạo từ xa không?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.4",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "needed_document": "",
       "last_seen": "2026-08-08",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2787021061684483/"
@@ -4473,30 +4494,18 @@
       "canonical_question": "Ngành Công tác xã hội học những gì?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "grounded_tier_a",
-      "confidence_tier": "A",
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [
-        {
-          "rid": "ONEGATE-HPU-2026",
-          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
-          "aid": "Mục 6",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": false
-        }
-      ],
-      "source_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026)",
-      "source_url": "https://dhhp.edu.vn/",
-      "source_urls": [
-        "https://dhhp.edu.vn/"
-      ],
-      "verified_date": "2026-12-24",
-      "review_deadline": "2027-08-31",
+      "tier_a_citations": [],
+      "source_title": null,
+      "source_url": null,
+      "source_urls": [],
+      "verified_date": null,
+      "review_deadline": null,
       "valid_until": null,
-      "needed_document": "",
+      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
       "last_seen": "2024-06-04",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2099177633802166/",
@@ -4921,16 +4930,25 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "2079/QĐ-ĐHHP",
-          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
-          "aid": "Điều 6",
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.1",
           "clauses": [
-            "3"
+            "4"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.1",
+          "clauses": [
+            "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP)",
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -5048,16 +5066,16 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "1779/KH-ĐHHP",
-          "reg_title": "Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026",
-          "aid": "Mục 1",
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.2",
           "clauses": [
-            "2"
+            "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026 (1779/KH-ĐHHP)",
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -5269,11 +5287,11 @@
       ],
       "tier_a_citations": [
         {
-          "rid": "2079/QĐ-ĐHHP",
-          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
-          "aid": "Điều 1",
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.3",
           "clauses": [
-            "4"
+            "1"
           ],
           "is_mock": false
         }
@@ -5328,16 +5346,16 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "TB-HDTS-2026",
-          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
-          "aid": "Mục 2",
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.1",
           "clauses": [
             "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026 (TB-HDTS-2026)",
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -6647,7 +6665,7 @@
         "TB-HPU-015"
       ],
       "tier_a_citations": [],
-      "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 6008/TB-ĐHHP (21/12/2026 — Học lại/cải thiện HK II 2026–2027, Mẫu 01/02), TB 75979 (12/09/2026) & Cổng eHPUni — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
       "source_urls": [
         "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
@@ -6655,9 +6673,9 @@
         "https://dhhp.edu.vn/category/details/8",
         "https://sv.dhhp.edu.vn"
       ],
-      "verified_date": "2026-12-16",
-      "review_deadline": "2027-01-31",
-      "valid_until": "2027-01-31",
+      "verified_date": "2026-12-25",
+      "review_deadline": "2027-07-31",
+      "valid_until": "2027-07-31",
       "needed_document": "",
       "last_seen": "2026-09-02",
       "source_links": [
@@ -6926,7 +6944,7 @@
           "is_mock": false
         }
       ],
-      "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 6008/TB-ĐHHP (21/12/2026 — Học lại/cải thiện HK II 2026–2027, Mẫu 01/02), TB 75979 (12/09/2026) & Cổng eHPUni — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
       "source_urls": [
         "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
@@ -6934,9 +6952,9 @@
         "https://dhhp.edu.vn/category/details/8",
         "https://sv.dhhp.edu.vn"
       ],
-      "verified_date": "2026-12-16",
-      "review_deadline": "2027-01-31",
-      "valid_until": "2027-01-31",
+      "verified_date": "2026-12-25",
+      "review_deadline": "2027-07-31",
+      "valid_until": "2027-07-31",
       "needed_document": "",
       "last_seen": "2026-08-27",
       "source_links": [
@@ -7277,16 +7295,16 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "5961/TB-ĐHHP",
-          "reg_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (dẫn chiếu VBHN 5205)",
-          "aid": "Mục 2",
+          "rid": "3465/TB-ĐHHP",
+          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+          "aid": "Mục 1",
           "clauses": [
             "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (dẫn chiếu VBHN 5205) (5961/TB-ĐHHP)",
+      "source_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -7802,16 +7820,16 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "3216/TB-ĐHHP",
-          "reg_title": "Thông báo Thời khóa biểu HK I 2026–2027, đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, cải thiện điểm",
-          "aid": "Mục 2",
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.1",
           "clauses": [
-            "2"
+            "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Thông báo Thời khóa biểu HK I 2026–2027, đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, cải thiện điểm (3216/TB-ĐHHP)",
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -7914,7 +7932,7 @@
         "TB-HPU-015"
       ],
       "tier_a_citations": [],
-      "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 6008/TB-ĐHHP (21/12/2026 — Học lại/cải thiện HK II 2026–2027, Mẫu 01/02), TB 75979 (12/09/2026) & Cổng eHPUni — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
       "source_urls": [
         "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
@@ -7922,9 +7940,9 @@
         "https://dhhp.edu.vn/category/details/8",
         "https://sv.dhhp.edu.vn"
       ],
-      "verified_date": "2026-12-16",
-      "review_deadline": "2027-01-31",
-      "valid_until": "2027-01-31",
+      "verified_date": "2026-12-25",
+      "review_deadline": "2027-07-31",
+      "valid_until": "2027-07-31",
       "needed_document": "",
       "last_seen": "2026-03-04",
       "source_links": [
@@ -8272,17 +8290,8 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "4382/TB-ĐHHP",
-          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
-          "aid": "Mục 2",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "4382/TB-ĐHHP",
-          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
+          "rid": "3465/TB-ĐHHP",
+          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
           "aid": "Mục 2",
           "clauses": [
             "1"
@@ -8290,7 +8299,7 @@
           "is_mock": false
         }
       ],
-      "source_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP)",
+      "source_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -9559,7 +9568,17 @@
       "tier_b_entry_ids": [
         "TB-HPU-018"
       ],
-      "tier_a_citations": [],
+      "tier_a_citations": [
+        {
+          "rid": "3465/TB-ĐHHP",
+          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
       "source_title": "Trang giới thiệu Phòng Quản lý đào tạo (38801) & Thông báo học vụ (75979 ngày 12/09/2026, 76223 ngày 01/12/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/phong-dao-tao-38801.html",
       "source_urls": [
@@ -10251,16 +10270,16 @@
       "tier_b_entry_ids": [],
       "tier_a_citations": [
         {
-          "rid": "2563/TB-ĐHHP",
-          "reg_title": "Thông báo rà soát, cập nhật thông tin sinh viên trên eHPUni, thông tin in bằng và dữ liệu HEMIS (TB 2563, 4063 & 4608)",
-          "aid": "Mục 1",
+          "rid": "3465/TB-ĐHHP",
+          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+          "aid": "Mục 3",
           "clauses": [
-            "2"
+            "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Thông báo rà soát, cập nhật thông tin sinh viên trên eHPUni, thông tin in bằng và dữ liệu HEMIS (TB 2563, 4063 & 4608) (2563/TB-ĐHHP)",
+      "source_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP)",
       "source_url": "https://dhhp.edu.vn/",
       "source_urls": [
         "https://dhhp.edu.vn/"
@@ -10713,15 +10732,15 @@
         "TB-HPU-035"
       ],
       "tier_a_citations": [],
-      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Quyết định 3457/QĐ-ĐHHP (13/08/2026 — Mức thu học phí 2026–2027), TB 3465/TB-ĐHHP (14/08/2026) & TB 4382/TB-ĐHHP (07/10/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://sv.dhhp.edu.vn/",
       "source_urls": [
         "https://sv.dhhp.edu.vn/",
         "https://onegate.dhhp.edu.vn/ticket/center/1018"
       ],
-      "verified_date": "2026-12-24",
-      "review_deadline": "2027-02-28",
-      "valid_until": "2027-06-30",
+      "verified_date": "2026-12-25",
+      "review_deadline": "2027-08-31",
+      "valid_until": "2027-08-31",
       "needed_document": "",
       "last_seen": "2026-08-20",
       "source_links": [
@@ -10767,18 +10786,39 @@
       "canonical_question": "Học phí một tín chỉ ngành/chương trình chất lượng cao là bao nhiêu? Học chương trình cao có phải thi đầu vào tiếng Anh không?",
       "provenance": "dhhp_real",
       "frequency": 2,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "TB-HDTS-2026",
+          "reg_title": "Thông báo Ngưỡng BĐCL đầu vào, Quy đổi điểm (HSA/TSA/SPT), Học bổng CLC và Điểm trúng tuyển ĐHCQ 2026",
+          "aid": "Mục 3",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "needed_document": "",
       "last_seen": "2026-07-11",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2466020833784509/",
@@ -10798,15 +10838,15 @@
         "TB-HPU-035"
       ],
       "tier_a_citations": [],
-      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Quyết định 3457/QĐ-ĐHHP (13/08/2026 — Mức thu học phí 2026–2027), TB 3465/TB-ĐHHP (14/08/2026) & TB 4382/TB-ĐHHP (07/10/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://sv.dhhp.edu.vn/",
       "source_urls": [
         "https://sv.dhhp.edu.vn/",
         "https://onegate.dhhp.edu.vn/ticket/center/1018"
       ],
-      "verified_date": "2026-12-24",
-      "review_deadline": "2027-02-28",
-      "valid_until": "2027-06-30",
+      "verified_date": "2026-12-25",
+      "review_deadline": "2027-08-31",
+      "valid_until": "2027-08-31",
       "needed_document": "",
       "last_seen": "2025-08-29",
       "source_links": [
@@ -10820,23 +10860,18 @@
       "canonical_question": "Học phí học kỳ 2 bắt đầu thu từ tháng mấy, hạn đóng trong bao nhiêu ngày?",
       "provenance": "dhhp_real",
       "frequency": 1,
-      "status": "grounded_tier_b",
-      "confidence_tier": "B",
+      "status": "chua_co_du_lieu",
+      "confidence_tier": null,
       "is_mock_grounding": false,
-      "tier_b_entry_ids": [
-        "TB-HPU-035"
-      ],
+      "tier_b_entry_ids": [],
       "tier_a_citations": [],
-      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
-      "source_url": "https://sv.dhhp.edu.vn/",
-      "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://onegate.dhhp.edu.vn/ticket/center/1018"
-      ],
-      "verified_date": "2026-12-24",
-      "review_deadline": "2027-02-28",
-      "valid_until": "2027-06-30",
-      "needed_document": "",
+      "source_title": null,
+      "source_url": null,
+      "source_urls": [],
+      "verified_date": null,
+      "review_deadline": null,
+      "valid_until": null,
+      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
       "last_seen": "2026-11-16",
       "source_links": [
         "https://facebook.com/groups/sinhvien.dhhp/permalink/2892188894501032/"
@@ -11051,33 +11086,24 @@
       ],
       "tier_a_citations": [
         {
-          "rid": "4382/TB-ĐHHP",
-          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
-          "aid": "Mục 2",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "4382/TB-ĐHHP",
-          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
-          "aid": "Mục 2",
+          "rid": "3465/TB-ĐHHP",
+          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+          "aid": "Mục 3",
           "clauses": [
             "1"
           ],
           "is_mock": false
         }
       ],
-      "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Quyết định 3457/QĐ-ĐHHP (13/08/2026 — Mức thu học phí 2026–2027), TB 3465/TB-ĐHHP (14/08/2026) & TB 4382/TB-ĐHHP (07/10/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://sv.dhhp.edu.vn/",
       "source_urls": [
         "https://sv.dhhp.edu.vn/",
         "https://onegate.dhhp.edu.vn/ticket/center/1018"
       ],
-      "verified_date": "2026-12-24",
-      "review_deadline": "2027-02-28",
-      "valid_until": "2027-06-30",
+      "verified_date": "2026-12-25",
+      "review_deadline": "2027-08-31",
+      "valid_until": "2027-08-31",
       "needed_document": "",
       "last_seen": null,
       "source_links": []
@@ -11231,18 +11257,39 @@
       "canonical_question": "Học lại hoặc học cải thiện một học phần thì học phí tính như thế nào, có khác mức học phí học lần đầu không?",
       "provenance": "synthetic",
       "frequency": 0,
-      "status": "chua_co_du_lieu",
-      "confidence_tier": null,
+      "status": "grounded_tier_a",
+      "confidence_tier": "A",
       "is_mock_grounding": false,
       "tier_b_entry_ids": [],
-      "tier_a_citations": [],
-      "source_title": null,
-      "source_url": null,
-      "source_urls": [],
-      "verified_date": null,
-      "review_deadline": null,
+      "tier_a_citations": [
+        {
+          "rid": "3457/QĐ-ĐHHP",
+          "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+          "aid": "Mục 1.1",
+          "clauses": [
+            "5"
+          ],
+          "is_mock": false
+        },
+        {
+          "rid": "3465/TB-ĐHHP",
+          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "source_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP)",
+      "source_url": "https://dhhp.edu.vn/",
+      "source_urls": [
+        "https://dhhp.edu.vn/"
+      ],
+      "verified_date": "2026-12-24",
+      "review_deadline": "2027-08-31",
       "valid_until": null,
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "needed_document": "",
       "last_seen": null,
       "source_links": []
     },
@@ -13113,18 +13160,18 @@
         {
           "rid": "3216/TB-ĐHHP",
           "reg_title": "Thông báo Thời khóa biểu HK I 2026–2027, đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, cải thiện điểm",
-          "aid": "Mục 2",
+          "aid": "Mục 1",
           "clauses": [
-            "2"
+            "1"
           ],
           "is_mock": false
         },
         {
           "rid": "3216/TB-ĐHHP",
           "reg_title": "Thông báo Thời khóa biểu HK I 2026–2027, đăng ký học vượt, rút bớt học phần (Mẫu 01) và học lại, cải thiện điểm",
-          "aid": "Mục 1",
+          "aid": "Mục 2",
           "clauses": [
-            "1"
+            "2"
           ],
           "is_mock": false
         }
@@ -13458,18 +13505,18 @@
   ],
   "coverage_summary": {
     "ref_date": "2026-12-16",
-    "measurement_note": "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có frequency = 0, tách biệt hoàn toàn. Tầng A gồm 23 văn bản chính thức của Trường ĐH Hải Phòng (0 văn bản [MOCK]).",
+    "measurement_note": "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có frequency = 0, tách biệt hoàn toàn. Tầng A gồm 26 văn bản chính thức của Trường ĐH Hải Phòng (0 văn bản [MOCK]).",
     "total_canonical_questions": 500,
     "tier_b_entries_total": 56,
-    "tier_a_regulations_total": 23,
+    "tier_a_regulations_total": 26,
     "headline_dhhp_real": {
       "provenance": "dhhp_real",
       "questions_total": 314,
       "hpu_real_posts_total": 832,
-      "grounded_tier_b_real_questions": 61,
-      "grounded_tier_b_real_posts": 269,
-      "grounded_tier_a_real_questions": 46,
-      "grounded_tier_a_real_posts": 89,
+      "grounded_tier_b_real_questions": 60,
+      "grounded_tier_b_real_posts": 268,
+      "grounded_tier_a_real_questions": 47,
+      "grounded_tier_a_real_posts": 90,
       "grounded_tier_a_mock_only_questions": 0,
       "grounded_tier_a_mock_only_posts": 0,
       "total_answered_two_tier_questions": 107,
@@ -13480,9 +13527,9 @@
       "unverified_tier_c_posts": 3,
       "chua_co_du_lieu_questions": 204,
       "chua_co_du_lieu_posts": 455,
-      "tier_b_real_question_rate": 0.1943,
+      "tier_b_real_question_rate": 0.1911,
       "two_tier_question_rate": 0.3408,
-      "tier_b_real_post_rate": 0.3233,
+      "tier_b_real_post_rate": 0.3221,
       "two_tier_post_rate": 0.4303
     },
     "by_provenance": {
@@ -13490,10 +13537,10 @@
         "provenance": "dhhp_real",
         "questions_total": 314,
         "hpu_real_posts_total": 832,
-        "grounded_tier_b_real_questions": 61,
-        "grounded_tier_b_real_posts": 269,
-        "grounded_tier_a_real_questions": 46,
-        "grounded_tier_a_real_posts": 89,
+        "grounded_tier_b_real_questions": 60,
+        "grounded_tier_b_real_posts": 268,
+        "grounded_tier_a_real_questions": 47,
+        "grounded_tier_a_real_posts": 90,
         "grounded_tier_a_mock_only_questions": 0,
         "grounded_tier_a_mock_only_posts": 0,
         "total_answered_two_tier_questions": 107,
@@ -13504,9 +13551,9 @@
         "unverified_tier_c_posts": 3,
         "chua_co_du_lieu_questions": 204,
         "chua_co_du_lieu_posts": 455,
-        "tier_b_real_question_rate": 0.1943,
+        "tier_b_real_question_rate": 0.1911,
         "two_tier_question_rate": 0.3408,
-        "tier_b_real_post_rate": 0.3233,
+        "tier_b_real_post_rate": 0.3221,
         "two_tier_post_rate": 0.4303
       },
       "other_university_real": {
@@ -13538,20 +13585,20 @@
         "hpu_real_posts_total": 0,
         "grounded_tier_b_real_questions": 26,
         "grounded_tier_b_real_posts": 0,
-        "grounded_tier_a_real_questions": 10,
+        "grounded_tier_a_real_questions": 11,
         "grounded_tier_a_real_posts": 0,
         "grounded_tier_a_mock_only_questions": 0,
         "grounded_tier_a_mock_only_posts": 0,
-        "total_answered_two_tier_questions": 36,
+        "total_answered_two_tier_questions": 37,
         "total_answered_two_tier_posts": 0,
         "expired_review_questions": 0,
         "expired_review_posts": 0,
         "unverified_tier_c_questions": 0,
         "unverified_tier_c_posts": 0,
-        "chua_co_du_lieu_questions": 79,
+        "chua_co_du_lieu_questions": 78,
         "chua_co_du_lieu_posts": 0,
         "tier_b_real_question_rate": 0.2261,
-        "two_tier_question_rate": 0.313,
+        "two_tier_question_rate": 0.3217,
         "tier_b_real_post_rate": null,
         "two_tier_post_rate": null
       }

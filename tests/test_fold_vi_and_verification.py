@@ -180,6 +180,8 @@ class VerificationSuiteTests(unittest.TestCase):
         self.assertIn("08/10/2026", resp.answer)
         self.assertIn("4382/TB-ĐHHP", resp.answer)
         self.assertIn("3457", resp.answer)
+        self.assertIn("697.000", resp.answer)
+        self.assertIn("19/07/2027", resp.answer)
         self.assertEqual(resp.metadata.get("confidence_tier"), "B")
 
     # ── A2: Two-turn follow-up on score conversion -> priority points >= 22.5 ─
@@ -340,6 +342,63 @@ class VerificationSuiteTests(unittest.TestCase):
         self.assertFalse(r5205.refused)
         notes_joined = " ".join(n["text"] for n in (r5205.card or {}).get("notes", []))
         self.assertIn("dẫn chiếu VBHN 5205", notes_joined)
+
+    # ── New official documents (2026-12-25): QĐ 3457, TB 3465, TB 6008 ───────
+    def test_new_docs_qd3457_tb3465_tb6008_accented_and_unaccented(self):
+        for q, expected_rid in (
+            ("QĐ 3457", "3457/QĐ-ĐHHP"),
+            ("QĐ3457", "3457/QĐ-ĐHHP"),
+            ("qd-3457", "3457/QĐ-ĐHHP"),
+            ("TB 3465", "3465/TB-ĐHHP"),
+            ("TB3465", "3465/TB-ĐHHP"),
+            ("TB 6008", "6008/TB-ĐHHP"),
+            ("TB6008", "6008/TB-ĐHHP"),
+        ):
+            with self.subTest(doc_code=q):
+                r = self.ask(q)
+                self.assertFalse(r.refused, f"Failed doc code lookup {q}")
+                self.assertEqual(r.references[0].rid, expected_rid)
+                self.assertEqual(r.metadata.get("confidence_tier"), "A")
+
+        # QĐ 3457 specific rates (accented & unaccented)
+        for q, expected_token in (
+            ("Học phí 1 tín chỉ ngành Công nghệ thông tin là bao nhiêu?", "697.000"),
+            ("hoc phi 1 tin chi nganh cntt la bao nhieu", "697.000"),
+            ("Học phí ngành Thương mại điện tử bao nhiêu tiền một tín chỉ?", "600.000"),
+            ("Học phí chương trình chất lượng cao Thiết kế game và vi mạch bán dẫn là bao nhiêu?", "1.045.000"),
+            ("Học phí chương trình đào tạo thứ 2 bao nhiêu một tín chỉ?", "589.000"),
+            ("Học phí đào tạo sau đại học thạc sĩ tiến sĩ là bao nhiêu?", "4.992.500"),
+            ("Học phí học phần Giáo dục Quốc phòng là bao nhiêu?", "2.178.000"),
+        ):
+            with self.subTest(qd3457=q):
+                r = self.ask(q)
+                self.assertFalse(r.refused, f"Expected grounded answer for: {q}")
+                self.assertEqual(r.references[0].rid, "3457/QĐ-ĐHHP")
+                self.assertEqual(r.metadata.get("confidence_tier"), "A")
+                self.assertIn(expected_token, r.answer)
+
+        # TB 3465 <5 student retake multiplier (accented & unaccented)
+        for q in (
+            "Lớp học lại dưới 5 sinh viên học phí tính thế nào?",
+            "lop hoc lai duoi 5 sinh vien hoc phi tinh the nao",
+        ):
+            with self.subTest(tb3465=q):
+                r = self.ask(q)
+                self.assertFalse(r.refused, f"Expected grounded answer for: {q}")
+                self.assertIn("3465/TB-ĐHHP", r.references[0].rid)
+                self.assertIn("1,5", r.answer)
+                self.assertIn("1,2", r.answer)
+
+        # TB 6008 HK II 2026-2027 retake registration for K24 & earlier (accented & unaccented)
+        for q in (
+            "Đăng ký học lại học cải thiện điểm học kỳ 2 năm học 2026-2027 cho khóa 24 khi nào?",
+            "dang ky hoc lai hoc cai thien diem hoc ky 2 nam hoc 2026-2027 cho khoa 24 khi nao",
+        ):
+            with self.subTest(tb6008=q):
+                r = self.ask(q)
+                self.assertFalse(r.refused, f"Expected grounded answer for: {q}")
+                self.assertIn("18/01/2027", r.answer)
+                self.assertIn("31/01/2027", r.answer)
 
 
 if __name__ == "__main__":

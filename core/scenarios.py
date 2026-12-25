@@ -116,10 +116,20 @@ def is_historical_query(question: str, *, ref_year: int | None = None) -> bool:
     return any(2000 <= int(yr) < active_year for yr in scoped_years)
 
 
+def _distinct_compared_years(q_ascii: str) -> set[str]:
+    """Extract distinct years while treating an academic-year span (e.g. '2026-2027') as one year."""
+    collapsed = re.sub(
+        r"\b(20\d{2})\s*[-–/]\s*(20\d{2})\b",
+        lambda m: m.group(1) if int(m.group(2)) == int(m.group(1)) + 1 else m.group(0),
+        q_ascii,
+    )
+    return set(re.findall(r"\b20\d{2}\b", collapsed))
+
+
 def is_comparison_query(question: str) -> bool:
     q = strip_accents(normalize(question)).lower()
-    years = re.findall(r"\b20\d{2}\b", q)
-    return len(set(years)) >= 2 or any(phrase in q for phrase in (
+    years = _distinct_compared_years(q)
+    return len(years) >= 2 or any(phrase in q for phrase in (
         "so sanh", "khac gi", "khac nhau", "doi chieu", "khac biet",
         "giua cac phien ban", "giua hai phien ban", "qua cac phien ban",
     )) or bool(re.search(
@@ -134,7 +144,7 @@ def is_version_comparison_query(question: str) -> bool:
         return False
     q = strip_accents(normalize(question)).lower()
     return (
-        len(set(re.findall(r"\b20\d{2}\b", q))) >= 2
+        len(_distinct_compared_years(q)) >= 2
         or bool(re.search(r"\bphien ban\b", q))
         or bool(re.search(r"\b(?:quy dinh|van ban|ban) (?:cu|moi)\b", q))
     )

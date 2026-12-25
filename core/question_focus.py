@@ -121,6 +121,7 @@ def question_focus(question: str) -> QuestionFocus:
         )
     ):
         phrases = (
+            "mất bao nhiêu tiền", "mất bao nhiêu",
             "là bao nhiêu tiền", "bao nhiêu tiền", "là bao nhiêu", "bao nhiêu",
             "mấy", "tiền", "mức", "một", "mỗi",
         )
@@ -193,7 +194,7 @@ def tuition_amount_supported(body_ascii: str) -> bool:
             prefix,
         ):
             continue
-        if re.search(r"\b(?:hoc phi|muc thu|don gia|tin chi)\b|/(?:tc|tin|thang|nam|hoc ky)\b", window):
+        if re.search(r"\b(?:hoc phi|muc thu|don gia|tin chi)\b|/(?:tc|tin|thang|nam|hoc ky|khoa(?:\s+hoc)?)\b", window):
             return True
     return False
 
@@ -203,11 +204,30 @@ def reward_amount(body_ascii: str) -> tuple[str, Decimal] | None:
     return (match[2], Decimal(match[1].replace(",", "."))) if match else None
 
 
+_VI_NON_CAUSAL_FOLLOWERS = frozenset({"pham", "mach", "tinh", "du", "tri", "sinh", "rut"})
+
+
+def _is_causal_vi(word: str, index: int, forms: list[str], text_has_accents: bool) -> bool:
+    if word == "vì":
+        return True
+    if word == "vi":
+        if text_has_accents:
+            return False
+        if index and forms[index - 1] == "don":
+            return False
+        if index + 1 < len(forms) and forms[index + 1] in _VI_NON_CAUSAL_FOLLOWERS:
+            return False
+        return True
+    return False
+
+
 def _causal_parts(question: str) -> tuple[str, str]:
-    words = re.findall(r"\w+", normalize(question).lower())
+    norm = normalize(question)
+    text_has_accents = has_diacritics(norm)
+    words = re.findall(r"\w+", norm.lower())
     forms = [strip_accents(word) for word in words]
     for index, word in enumerate(forms):
-        if words[index] in {"vì", "vi", "do"} and index and forms[index - 1] != "don":
+        if (words[index] == "do" or _is_causal_vi(words[index], index, forms, text_has_accents)) and index and forms[index - 1] != "don":
             return " ".join(words[:index]), without_phrases(" ".join(words[index + 1:]), (
                 "trong trường hợp nào", "trường hợp nào", "thì sao", "không",
             ))
@@ -225,12 +245,16 @@ def causal_consequence(question: str) -> str:
 
 def condition_fragments(body: str) -> tuple[str, ...]:
     fragments = []
+    body_has_accents = has_diacritics(body)
     for sentence in re.split(r"(?<!\d)[.;](?!\d)|\n", body):
         words = re.findall(r"\w+|>=|<=", sentence.lower())
         forms = [strip_accents(word) for word in words]
         for index, word in enumerate(forms):
             if words[index] in {"bị", "bi", "được", "duoc"} and index:
                 fragments.append(" ".join(words[:index]))
-            if words[index] in {"nếu", "neu", "khi", "vì", "vi", "do"} and (not index or forms[index - 1] != "don"):
+            if (
+                words[index] in {"nếu", "neu", "khi", "do"}
+                or _is_causal_vi(words[index], index, forms, body_has_accents)
+            ) and (not index or forms[index - 1] != "don"):
                 fragments.append(" ".join(words[index + 1:]))
     return tuple(fragment for fragment in fragments if fragment)

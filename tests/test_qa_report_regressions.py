@@ -62,11 +62,17 @@ class QAReportEngineRegressionsTests(unittest.TestCase):
                 self.assertNotIn("5606/QĐ-ĐHHP", rids)
                 self.assertIn("TB-HPU-016", rids)
 
-        # Fee-specific retake ask has no per-credit fee table -> must refuse cleanly without unrelated sample
+        # Retake per-credit tuition is now grounded in QĐ 3457/QĐ-ĐHHP + TB 3465/TB-ĐHHP
         fee_resp = self.ask("Học lại điểm F mất bao nhiêu tiền?")
-        self.assertTrue(fee_resp.refused)
-        self.assertEqual(fee_resp.references, [])
-        self.assertIsNone((fee_resp.card or {}).get("sample_reference"))
+        self.assertFalse(fee_resp.refused)
+        self.assertTrue(any(r.rid in {"3457/QĐ-ĐHHP", "3465/TB-ĐHHP"} for r in fee_resp.references))
+        self.assertIn("697.000", fee_resp.answer)
+
+        # Genuinely ungrounded fee ask (remarking fee) must still refuse cleanly without unrelated sample
+        missing_fee_resp = self.ask("Phúc khảo bài thi mất bao nhiêu tiền?")
+        self.assertTrue(missing_fee_resp.refused)
+        self.assertEqual(missing_fee_resp.references, [])
+        self.assertIsNone((missing_fee_resp.card or {}).get("sample_reference"))
 
     def test_p0_remarking_never_matches_qd2079_or_talent_exam_sample(self):
         for q in (
@@ -164,10 +170,17 @@ class QAReportEngineRegressionsTests(unittest.TestCase):
 
     # ── P1 #6: Compound query with grounded + ungrounded parts ───────────────
     def test_p1_compound_tuition_and_deadline_answers_grounded_part_honestly(self):
-        resp = self.ask("Học phí bao nhiêu và hạn nộp học phí kỳ 1 khi nào?")
-        self.assertFalse(resp.refused)
-        self.assertIn("08/10/2026", resp.answer)
-        self.assertIn("chưa đủ căn cứ", resp.answer.lower())
+        # Now that QĐ 3457 is in the corpus, BOTH tuition rates and semester-1 deadline are grounded
+        both_resp = self.ask("Học phí bao nhiêu và hạn nộp học phí kỳ 1 khi nào?")
+        self.assertFalse(both_resp.refused)
+        self.assertIn("08/10/2026", both_resp.answer)
+        self.assertTrue(any(tok in both_resp.answer for tok in ("600.000", "697.000", "1.876.000", "2.178.000")))
+
+        # A compound ask combining a genuinely missing fee (KTX) + grounded deadline still flags the missing part honestly
+        partial_resp = self.ask("Lệ phí ký túc xá bao nhiêu và hạn nộp học phí kỳ 1 khi nào?")
+        self.assertFalse(partial_resp.refused)
+        self.assertIn("08/10/2026", partial_resp.answer)
+        self.assertIn("chưa đủ căn cứ", partial_resp.answer.lower())
 
     # ── P1 #7: Every starter suggestion displayed in UI must be answerable ───
     def test_p1_all_starter_suggestions_return_grounded_answers(self):
@@ -179,12 +192,12 @@ class QAReportEngineRegressionsTests(unittest.TestCase):
                     resp = self.ask(q)
                     self.assertFalse(resp.refused, f"Starter suggestion refused: {q}")
                     self.assertTrue(resp.references, f"Starter suggestion missing references: {q}")
-        self.assertGreaterEqual(total, 12)
+        self.assertGreaterEqual(total, 13)
 
-    # ── P1 #8: Expanded official corpus depth (>= 23 docs, >= 95 chunks) ─────
+    # ── P1 #8: Expanded official corpus depth (>= 26 docs, >= 100 chunks) ────
     def test_p1_official_corpus_depth_expanded_with_zero_mock(self):
-        self.assertGreaterEqual(len(self.corpus), 23)
-        self.assertGreaterEqual(len(self.chunks), 90)
+        self.assertGreaterEqual(len(self.corpus), 26)
+        self.assertGreaterEqual(len(self.chunks), 100)
         self.assertTrue(all(not reg.is_mock for reg in self.corpus))
 
     # ── P2 #9: Deterministic GPA calculator works in strict Extractive mode ──

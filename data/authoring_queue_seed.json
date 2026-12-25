@@ -1,9 +1,9 @@
 {
   "ref_date": "2026-12-16",
-  "total_queue_items": 334,
+  "total_queue_items": 333,
   "offset": 0,
   "limit": null,
-  "returned_items": 334,
+  "returned_items": 333,
   "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
   "dhhp_real_ungrounded_questions": 207,
   "dhhp_real_ungrounded_posts": 474,
@@ -13,7 +13,7 @@
   "dhhp_real_expired_or_tier_c_posts": 19,
   "dhhp_real_mock_only_questions": 0,
   "dhhp_real_mock_only_posts": 0,
-  "non_dhhp_zero_freq_questions": 127,
+  "non_dhhp_zero_freq_questions": 126,
   "runtime_live_questions": 0,
   "items": [
     {
@@ -689,6 +689,18 @@
       "last_asked_at": "2026-08-12"
     },
     {
+      "question_id": "Q0162",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "question": "Ngành Công tác xã hội học những gì?",
+      "provenance": "dhhp_real",
+      "frequency": 2,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "source_links_count": 2,
+      "last_asked_at": "2024-06-04"
+    },
+    {
       "question_id": "Q0163",
       "category": "Ngành, chuyển ngành & song ngành",
       "question": "Ngành Quản trị kinh doanh của trường học như thế nào, có nên học chuyên ngành Marketing không?",
@@ -783,18 +795,6 @@
       "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
       "source_links_count": 2,
       "last_asked_at": "2026-08-20"
-    },
-    {
-      "question_id": "Q0397",
-      "category": "Học phí",
-      "question": "Học phí một tín chỉ ngành/chương trình chất lượng cao là bao nhiêu? Học chương trình cao có phải thi đầu vào tiếng Anh không?",
-      "provenance": "dhhp_real",
-      "frequency": 2,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 2,
-      "last_asked_at": "2026-07-11"
     },
     {
       "question_id": "Q0426",
@@ -1179,18 +1179,6 @@
       "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
       "source_links_count": 1,
       "last_asked_at": "2026-06-01"
-    },
-    {
-      "question_id": "Q0080",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Trường có đào tạo từ xa không?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
-      "source_links_count": 1,
-      "last_asked_at": "2026-08-08"
     },
     {
       "question_id": "Q0081",
@@ -2211,6 +2199,18 @@
       "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
       "source_links_count": 1,
       "last_asked_at": "2025-09-05"
+    },
+    {
+      "question_id": "Q0399",
+      "category": "Học phí",
+      "question": "Học phí học kỳ 2 bắt đầu thu từ tháng mấy, hạn đóng trong bao nhiêu ngày?",
+      "provenance": "dhhp_real",
+      "frequency": 1,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "source_links_count": 1,
+      "last_asked_at": "2026-11-16"
     },
     {
       "question_id": "Q0400",
@@ -3752,18 +3752,6 @@
       "question_id": "Q0414",
       "category": "Học phí",
       "question": "Gia đình khó khăn chưa đóng đủ học phí một lần thì có xin gia hạn hoặc đóng thành nhiều đợt trong kỳ được không, thủ tục và hạn cuối thế nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0415",
-      "category": "Học phí",
-      "question": "Học lại hoặc học cải thiện một học phần thì học phí tính như thế nào, có khác mức học phí học lần đầu không?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,

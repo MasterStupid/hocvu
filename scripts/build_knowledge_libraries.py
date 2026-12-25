@@ -686,16 +686,20 @@ def build_tier_b_entries() -> list[dict]:
             "forbidden_terms": ["phòng học", "bao nhiêu người", "gom sinh viên", "học phí", "phụ thu", "bóng rổ", "có nên"],
             "answer": (
                 "Theo Thông báo tổ chức học lại, học cải thiện điểm Học kỳ I năm học 2026–2027 ngày 12/09/2026 (bài đăng 75979), "
-                "Thông báo Thời khóa biểu và kế hoạch đăng ký học bổ sung học kỳ phụ ngày 24/06/2026 (bài đăng 73769, căn cứ Thông báo số 1748/TB-ĐHHP ngày 14/05/2026) "
-                "và chuyên mục Thời khóa biểu của Trường Đại học Hải Phòng: "
+                "Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 về tổ chức học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 (cho SV ĐHCQ từ K24 trở về trước), "
+                "Thông báo Thời khóa biểu học kỳ phụ ngày 24/06/2026 (bài đăng 73769) và chuyên mục Thời khóa biểu của Trường Đại học Hải Phòng: "
                 "(1) Xem lịch học sau khi đăng ký học phần: sinh viên đăng nhập Cổng thông tin sinh viên eHPUni tại địa chỉ https://sv.dhhp.edu.vn để kiểm tra thời khóa biểu cá nhân, "
                 "đồng thời theo dõi văn bản Thời khóa biểu chính thức từng khóa/đợt học do Phòng Quản lý đào tạo ban hành tại chuyên mục Đào tạo - Khảo thí → Thời khóa biểu (https://dhhp.edu.vn/category/details/8). "
-                "(2) Về đợt đăng ký học lại, học cải thiện điểm và học kỳ phụ: Phòng Quản lý đào tạo mở cổng đăng ký trực tuyến trên https://sv.dhhp.edu.vn theo thông báo kế hoạch từng học kỳ chính và học kỳ phụ "
-                "(quy trình gồm: Khoa chuyên môn tổng hợp nhu cầu học phần → Phòng Quản lý đào tạo mở lớp và lập thời khóa biểu dự kiến → Sinh viên đăng ký trực tuyến trên Cổng eHPUni đúng khung ngày thông báo, "
-                "ví dụ đợt học kỳ phụ 2025–2026 đăng ký trên eHPUni từ 08/06/2026 đến 21/06/2026 và bổ sung ngày 24/06/2026; đợt học lại/cải thiện HK I 2026–2027 cho SV từ K24 trở về trước đăng ký trên eHPUni từ 23/09/2026 đến 30/09/2026)."
+                "(2) Quy trình & lịch đăng ký học lại, học cải thiện điểm mới nhất — **Học kỳ II năm học 2026–2027 (TB 6008/TB-ĐHHP, áp dụng SV ĐHCQ từ K24 trở về trước còn trong thời gian đào tạo)**: "
+                "• Trước **10/01/2027**: Khoa chuyên môn tổng hợp nhu cầu theo **Mẫu 01** và lập thời khóa biểu dự kiến theo **Mẫu 02**; "
+                "• Trước **17/01/2027**: Phòng QLĐT tạo lớp học phần và lập thời khóa biểu; "
+                "• **Từ 18/01/2027 đến 31/01/2027**: Sinh viên đăng ký trực tiếp trên Cổng eHPUni (https://sv.dhhp.edu.vn); "
+                "• Trước **26/02/2027**: Ban hành thời khóa biểu chính thức; "
+                "• **01/03/2027 – 13/06/2027**: Tổ chức học tập (các ngày trong tuần, kể cả Thứ 7 và Chủ nhật theo Mẫu 02); "
+                "• **14/06/2027 – 04/07/2027**: Phòng KT&ĐBCL tổ chức thi (liên hệ Phòng QLĐT — chuyên viên Vũ Thị Lan Phương, ĐT: 0978.419.099)."
             ),
             "confidence_tier": "B",
-            "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
+            "source_title": "Thông báo số 6008/TB-ĐHHP (21/12/2026 — Học lại/cải thiện HK II 2026–2027, Mẫu 01/02), TB 75979 (12/09/2026) & Cổng eHPUni — Trường Đại học Hải Phòng",
             "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
             "source_urls": [
                 "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
@@ -704,16 +708,16 @@ def build_tier_b_entries() -> list[dict]:
                 "https://sv.dhhp.edu.vn",
             ],
             "sources": [
+                {"title": "Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 tổ chức học lại, cải thiện điểm HK II 2026–2027 (ký PGS.TS Nguyễn Thị Hiên, kèm Mẫu 01 & Mẫu 02)", "url": "https://sv.dhhp.edu.vn", "published_date": "2026-12-21"},
                 {"title": "Thông báo tổ chức học lại, học cải thiện điểm HK I năm học 2026-2027 ngày 12/09/2026 (bài đăng 75979)", "url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html", "published_date": "2026-09-12"},
                 {"title": "Thông báo Thời khóa biểu và kế hoạch đăng ký học bổ sung học kỳ phụ ngày 24/06/2026 (bài đăng 73769)", "url": "https://dhhp.edu.vn/post/p-73769.html", "published_date": "2026-06-24"},
                 {"title": "Chuyên mục Đào tạo - Khảo thí → Thời khóa biểu — Cổng ĐHHP", "url": "https://dhhp.edu.vn/category/details/8", "published_date": "2026-09-05"},
-                {"title": "Cổng thông tin sinh viên trực tuyến eHPUni — ĐHHP", "url": "https://sv.dhhp.edu.vn", "published_date": "2026-09-12"},
             ],
-            "source_published_date": "2026-09-12",
+            "source_published_date": "2026-12-21",
             "valid_from": "2026-06-24",
-            "valid_until": "2027-01-31",
-            "verified_date": VERIFIED_DATE,
-            "review_deadline": "2027-01-31",
+            "valid_until": "2027-07-31",
+            "verified_date": "2026-12-25",
+            "review_deadline": "2027-07-31",
             "is_mock": False,
             "status": "verified",
             "statutory_clause": "",
@@ -1574,41 +1578,46 @@ def build_tier_b_entries() -> list[dict]:
             ],
             "required_anchor_groups": [
                 ["học phí"],
-                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "hạn nộp", "đóng khi nào", "nộp khi nào", "lịch thu", "học kỳ 2", "học kỳ ii", "4382", "2026", "2027"],
+                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "hạn nộp", "đóng khi nào", "nộp khi nào", "lịch thu", "học kỳ 2", "học kỳ ii", "kỳ phụ", "hè 2027", "4382", "3465", "3457", "2026", "2027"],
             ],
-            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "1 tín chỉ", "một tín chỉ", "học phí bao nhiêu", "bao nhiêu tiền", "thương mại điện tử", "bảo lưu", "vay vốn"],
+            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "1 tín chỉ", "một tín chỉ", "học phí bao nhiêu", "bao nhiêu tiền", "thương mại điện tử", "bảo lưu", "vay vốn", "dưới 5 sinh viên", "giáo dục quốc phòng", "gdqp", "thạc sĩ", "tiến sĩ", "chương trình thứ 2"],
             "answer": (
-                "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026) và Bảng lịch thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng "
-                "(lưu ý: kho văn bản hiện tại chưa lưu biểu mức đơn giá học phí theo từng tín chỉ/ngành kèm Quyết định số 3457/QĐ-ĐHHP; "
-                "Thông báo số 4382/TB-ĐHHP quy định lịch thu 03 đợt năm học 2026–2027, phí hỗ trợ hoạt động sinh viên, hình thức nộp trực tuyến và kênh đối soát Phòng Kế hoạch – Tài chính như sau): "
-                "(1) **Lịch thu học phí chính thức 03 đợt năm học 2026–2027:** "
-                "• **Học kỳ I và học kỳ phụ học kỳ I** (SV hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): **08/10/2026 – 25/10/2026**; "
-                "• **Học kỳ II – đợt 1** (SV Khóa K24): dự kiến **24/01/2027 – 31/01/2027**; "
-                "• **Học kỳ II – đợt 2** (SV các khóa K25, K26, K27 và các khóa còn lại): dự kiến **01/03/2027 – 20/03/2027**. "
-                "(2) **Hình thức nộp bắt buộc & phí hoạt động:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn "
-                "(áp dụng chung cho học phí chính khóa, học lại, học cải thiện điểm, học chương trình 2; kèm mức thu **phí hỗ trợ hoạt động sinh viên là 100.000đ/Học kỳ/Sinh viên**). "
-                "(3) **Hệ quả khi đóng muộn/nợ học phí:** Sau thời gian thu học phí, **sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** "
-                "(đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026 thuộc diện bị rà soát xử lý thôi học). "
-                "(4) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ hoàn thành khi hệ thống báo **“Thanh toán thành công”**. "
-                "Nếu đã trừ tiền nhưng hệ thống chưa cập nhật, giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** "
-                "hoặc nộp phiếu xác nhận đã nộp học phí (`KHTC02`: https://onegate.dhhp.edu.vn/ticket/center/1018)."
+                "Theo Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 (Phụ lục Mức thu học phí năm học 2026–2027), Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 và Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 của Trường Đại học Hải Phòng: "
+                "(1) **Mức thu học phí năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP — tháng / tín chỉ):** "
+                "• **Chương trình chuẩn ĐH:** Khối I Sư phạm **2.045.000đ/tháng — 654.000đ/tín chỉ** *(chỉ thu đối với SV sư phạm chính quy không hưởng NĐ 116/2020)*; "
+                "Khối III Kinh doanh/Pháp luật (QTKD, TCNH, Marketing, TMĐT, Kế toán, Luật) **1.876.000đ/tháng — 600.000đ/tín chỉ**; "
+                "Khối V **2.178.000đ/tháng** (tín chỉ CNTT **697.000đ/tín chỉ**, Kỹ thuật/Kiến trúc **653.000đ/tín chỉ**); "
+                "Khối VII Nhân văn/Du lịch **1.997.000đ/tháng — 639.000đ/tín chỉ** *(đơn giá tín chỉ áp dụng cho học lại, cải thiện điểm, ngoài khung)*. "
+                "• **Chất lượng cao (CLC):** Khối III **2.814.000đ/tháng — 900.000đ/tín chỉ**; Khối V **3.267.000đ/tháng** (Thiết kế game **1.045.000đ/TC**, Vi mạch bán dẫn **980.000đ/TC**); Khối VII Logistic **2.995.500đ/tháng — 958.000đ/tín chỉ**. "
+                "• **Chương trình thứ 2 (tín chỉ):** Khối I **589.000đ**; Khối III chuẩn **540.000đ** / CLC **810.000đ**; Khối V CNTT **627.000đ** / CLC **940.000đ**, Kỹ thuật **588.000đ** / CLC **882.000đ**; Khối VII **575.000đ** / CLC **862.000đ**. "
+                "• **VB2 / VLVH / Từ xa / SV nước ngoài:** hệ số ≤ **1,5** mức chuẩn. **Sau ĐH/tháng:** Thạc sĩ Khối I **3.067.500đ**, III **2.814.000đ**, V **3.267.000đ**, VII **2.995.500đ**; Tiến sĩ Khối VII **4.992.500đ**. **GDQP-AN:** ĐH 186 tiết **2.178.000đ/khóa**. "
+                "(2) **Lịch thu học phí 05 đợt năm học 2026–2027 (TB 3465 & 4382/TB-ĐHHP):** "
+                "• **HK I & kỳ phụ HK I** (K24, K25, K26 và K27 theo kế hoạch nhập học): **08/10/2026 – 25/10/2026**; "
+                "• **HK II – đợt 1** (K24): **24/01/2027 – 31/01/2027**; "
+                "• **HK II – đợt 2** (K25, K26, K27 và các khóa còn lại): **01/03/2027 – 20/03/2027**; "
+                "• **Học kỳ phụ HK II**: **12/04/2027 – 25/04/2027**; **Học kỳ phụ (Hè 2027)**: **19/07/2027 – 01/08/2027**. "
+                "(3) **Lớp học lại / cải thiện / kỳ phụ dưới 05 sinh viên (TB 3465/TB-ĐHHP):** 1 SV nhân **3**, 2 SV nhân **2**, 3 SV nhân **1,5**, 4 SV nhân **1,2** lần đơn giá tín chỉ. "
+                "(4) **Hình thức nộp, phí hoạt động & xử lý nợ (TB 4382 & 3465/TB-ĐHHP):** Thanh toán **trực tuyến** trên Cổng eHPUni tại https://sv.dhhp.edu.vn (kèm **phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/SV**). "
+                "Giao dịch hoàn thành khi báo **“Thanh toán thành công”**; nợ học phí quá hạn sẽ **không có tên trong danh sách thi kết thúc học phần** (và thuộc diện rà soát thôi học theo TB 5961/TB-ĐHHP). "
+                "Lỗi giao dịch/chưa gạch nợ liên hệ **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** hoặc nộp OneGate `KHTC02` (https://onegate.dhhp.edu.vn/ticket/center/1018)."
             ),
             "confidence_tier": "B",
-            "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+            "source_title": "Quyết định 3457/QĐ-ĐHHP (13/08/2026 — Mức thu học phí 2026–2027), TB 3465/TB-ĐHHP (14/08/2026) & TB 4382/TB-ĐHHP (07/10/2026) — Trường Đại học Hải Phòng",
             "source_url": "https://sv.dhhp.edu.vn/",
             "source_urls": [
                 "https://sv.dhhp.edu.vn/",
                 "https://onegate.dhhp.edu.vn/ticket/center/1018",
             ],
             "sources": [
+                {"title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 — Phụ lục Mức thu học phí năm học 2026–2027 (3/3 trang đóng dấu đỏ)", "url": "https://sv.dhhp.edu.vn/", "published_date": "2026-08-13"},
+                {"title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 — Thời gian thu học phí 05 đợt 2026–2027 & hệ số lớp dưới 5 SV (2/2 trang ký ThS. Đặng Thị Ngọc Dung)", "url": "https://sv.dhhp.edu.vn/", "published_date": "2026-08-14"},
                 {"title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (ký ThS. Đặng Thị Ngọc Dung, 2/2 trang)", "url": "https://sv.dhhp.edu.vn/", "published_date": "2026-10-07"},
-                {"title": "Bảng thời gian thu học phí năm học 2026–2027 (HK I, HK II đợt 1 K24, HK II đợt 2 K25–K27)", "url": "https://sv.dhhp.edu.vn/", "published_date": "2026-10-07"},
             ],
-            "source_published_date": "2026-10-07",
-            "valid_from": "2026-10-07",
-            "valid_until": "2027-06-30",
-            "verified_date": "2026-12-24",
-            "review_deadline": "2027-02-28",
+            "source_published_date": "2026-08-13",
+            "valid_from": "2026-08-13",
+            "valid_until": "2027-08-31",
+            "verified_date": "2026-12-25",
+            "review_deadline": "2027-08-31",
             "is_mock": False,
             "status": "verified",
             "statutory_clause": "",
