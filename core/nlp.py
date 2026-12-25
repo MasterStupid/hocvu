@@ -27,6 +27,41 @@ def strip_accents(text: str) -> str:
     return text
 
 
+_FOLD_LETTER_DIGIT_RE = re.compile(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])")
+_FOLD_CODE_JOIN_RE = re.compile(r"\b([a-z]{2,6})\s+(\d{1,5})\b")
+
+
+def fold_vi(text: str) -> str:
+    """Canonical symmetric Vietnamese folder shared by indexing and querying.
+
+    1. Map đ/Đ -> d explicitly (Unicode NFD does not decompose đ).
+    2. Normalize Unicode NFD and strip all combining diacritical marks (U+0300-U+036F).
+    3. Lowercase, strip punctuation while retaining ASCII letters and digits.
+    4. Split letter-digit boundaries so QĐ1063, QĐ-1063, QĐ 1063 all fold to 'qd 1063'
+       (likewise VBHN5205 -> 'vbhn 5205', CTSV03 -> 'ctsv 03').
+    5. Collapse whitespace.
+    """
+    if not text:
+        return ""
+    s = text.replace("đ", "d").replace("Đ", "d")
+    s = unicodedata.normalize("NFD", s)
+    s = re.sub(r"[\u0300-\u036f]", "", s)
+    s = s.lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    s = _FOLD_LETTER_DIGIT_RE.sub(" ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def fold_vi_tokens(text: str) -> List[str]:
+    """Tokenize via fold_vi, keeping both split ('ctsv', '03') and joined ('ctsv03') code forms."""
+    folded = fold_vi(text)
+    if not folded:
+        return []
+    base = folded.split()
+    joined = [f"{m.group(1)}{m.group(2)}" for m in _FOLD_CODE_JOIN_RE.finditer(folded)]
+    return base + joined
+
+
 # ``tokenize`` removes Vietnamese diacritics, so stopwords must be normalized
 # the same way. Keeping the human-readable source list above avoids a fragile,
 # hand-maintained second list of unaccented words.

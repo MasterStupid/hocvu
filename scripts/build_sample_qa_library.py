@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.nlp import fold_vi
 from core.official_corpus import build_official_corpus
 
 L1_PATH = ROOT / "data" / "library_1_demand.json"
@@ -564,6 +565,15 @@ def build_sample_qa_library() -> dict:
                 "citations": [],
                 "needed_document": needed_doc,
             })
+
+    # Attach symmetric folded_question and folded_text fields to every item (internal search only)
+    for it in items:
+        it["folded_question"] = fold_vi(it.get("question", ""))
+        it["folded_text"] = fold_vi(
+            f"{it.get('question_id', '')} {it.get('question', '')} "
+            f"{it.get('sample_answer', '')} {it.get('category', '')} "
+            f"{it.get('office_contact', '')} {it.get('needed_document', '')}"
+        )
 
     # Sort primarily by frequency descending (most asked real HPU questions first), then question_id
     items.sort(key=lambda x: (-x["frequency"], x["question_id"]))

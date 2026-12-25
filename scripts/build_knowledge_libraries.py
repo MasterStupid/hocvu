@@ -40,10 +40,11 @@ def build_tier_b_entries() -> list[dict]:
                 "Điểm quy đổi học bạ cao hơn điểm chuẩn thì có đỗ không, điểm ưu tiên khu vực được cộng như thế nào?",
                 "Điểm học bạ quy đổi như thế nào, xem bảng/link quy đổi ở đâu, điểm hiển thị đã gồm điểm cộng/ưu tiên chưa?",
                 "Điểm trên giấy báo trúng tuyển cao hơn điểm thi THPT, điểm trúng tuyển được tính như thế nào?",
+                "Điểm ưu tiên khu vực khi tổng điểm từ 22,5 trở lên được tính như thế nào?",
             ],
             "required_anchor_groups": [
                 ["quy đổi", "điểm ưu tiên", "ưu tiên khu vực", "điểm trúng tuyển được tính"],
-                ["học bạ", "điểm chuẩn", "khu vực", "thang điểm 30"],
+                ["học bạ", "điểm chuẩn", "khu vực", "thang điểm 30", "22,5", "22.5", "22,50", "tổng điểm"],
             ],
             "forbidden_terms": ["ngành logistics", "năm trước", "chứng chỉ ngoại ngữ", "ielts", "vstep"],
             "answer": (
@@ -726,17 +727,22 @@ def build_tier_b_entries() -> list[dict]:
                 "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
                 "Bị điểm F có được thi lại hay phải học lại?",
                 "Trượt môn bị điểm F thì phải làm gì?",
+                "Học lại môn bị điểm F thực hiện thế nào và ảnh hưởng điểm trung bình tích lũy (GPA) ra sao?",
             ],
             "required_anchor_groups": [
                 ["điểm f", "học phần không đạt"],
-                ["học lại", "thi lại", "bắt buộc", "phải làm gì", "trượt môn", "rớt môn"],
+                ["học lại", "thi lại", "bắt buộc", "phải làm gì", "trượt môn", "rớt môn", "gpa", "điểm trung bình", "tích lũy"],
             ],
             "forbidden_terms": ["điểm d", "học phí", "bao nhiêu tiền", "mất bao nhiêu", "học bổng"],
             "answer": (
                 "Căn cứ Điều 9 và Điều 10 Quy chế đào tạo trình độ đại học ban hành kèm theo Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo "
                 "(được Trường Đại học Hải Phòng triển khai tại Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 và các thông báo tổ chức học lại trên Cổng eHPUni https://sv.dhhp.edu.vn): "
-                "Học phần bị điểm F là học phần không đạt và không được tính tích lũy tín chỉ. Sinh viên BẮT BUỘC phải đăng ký học lại đối với học phần bắt buộc bị điểm F "
-                "cho đến khi đạt điểm tích lũy theo quy định; đối với học phần tự chọn bị điểm F, sinh viên phải đăng ký học lại học phần đó hoặc đổi sang học một học phần tự chọn khác tương đương theo quy định của chương trình đào tạo."
+                "(1) **Nghĩa vụ học lại:** Học phần bị điểm F (tương đương 0,0 trên thang điểm 4) là học phần không đạt và **không được tính vào số tín chỉ tích lũy**. "
+                "Sinh viên BẮT BUỘC phải đăng ký học lại đối với học phần bắt buộc bị điểm F cho đến khi đạt điểm tích lũy theo quy định; "
+                "đối với học phần tự chọn bị điểm F, sinh viên phải đăng ký học lại học phần đó hoặc đổi sang học một học phần tự chọn khác tương đương theo quy định của chương trình đào tạo. "
+                "(2) **Ảnh hưởng đến điểm trung bình (GPA):** Trong học kỳ phát sinh điểm F, mức 0,0 làm giảm điểm trung bình học kỳ; "
+                "khi sinh viên học lại và đạt học phần đó, **điểm cao nhất** trong các lần đánh giá được chọn để tính vào điểm trung bình tích lũy (GPA) theo Điều 10 Thông tư 08/2021/TT-BGDĐT "
+                "(chi tiết triển khai nội bộ theo từng khóa tại Trường ĐH Hải Phòng đối chiếu thêm Văn bản hợp nhất số 5205/VBHN-ĐHHP)."
             ),
             "confidence_tier": "A",
             "source_title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (Điều 9, Điều 10) & Thông báo học lại ngày 12/09/2026 của Trường Đại học Hải Phòng",
@@ -1568,11 +1574,13 @@ def build_tier_b_entries() -> list[dict]:
             ],
             "required_anchor_groups": [
                 ["học phí"],
-                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "hạn nộp", "đóng khi nào", "nộp khi nào", "lịch thu", "học kỳ 2", "học kỳ ii", "4382"],
+                ["trực tiếp", "online", "trực tuyến", "đóng muộn", "bị lỗi", "báo nợ", "chưa cập nhật", "phí hỗ trợ hoạt động", "phí hoạt động", "thời hạn đóng", "hạn đóng", "hạn nộp", "đóng khi nào", "nộp khi nào", "lịch thu", "học kỳ 2", "học kỳ ii", "4382", "2026", "2027"],
             ],
-            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "học phí bao nhiêu", "bao nhiêu tiền", "thương mại điện tử", "bảo lưu", "vay vốn"],
+            "forbidden_terms": ["tân sinh viên", "nhập học trực tuyến", "mỗi tín chỉ", "1 tín chỉ", "một tín chỉ", "học phí bao nhiêu", "bao nhiêu tiền", "thương mại điện tử", "bảo lưu", "vay vốn"],
             "answer": (
-                "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026) và Bảng lịch thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng: "
+                "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026) và Bảng lịch thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng "
+                "(lưu ý: kho văn bản hiện tại chưa lưu biểu mức đơn giá học phí theo từng tín chỉ/ngành kèm Quyết định số 3457/QĐ-ĐHHP; "
+                "Thông báo số 4382/TB-ĐHHP quy định lịch thu 03 đợt năm học 2026–2027, phí hỗ trợ hoạt động sinh viên, hình thức nộp trực tuyến và kênh đối soát Phòng Kế hoạch – Tài chính như sau): "
                 "(1) **Lịch thu học phí chính thức 03 đợt năm học 2026–2027:** "
                 "• **Học kỳ I và học kỳ phụ học kỳ I** (SV hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): **08/10/2026 – 25/10/2026**; "
                 "• **Học kỳ II – đợt 1** (SV Khóa K24): dự kiến **24/01/2027 – 31/01/2027**; "
@@ -2499,8 +2507,8 @@ def build_tier_b_entries() -> list[dict]:
                 "Điểm đạt thi chuẩn đầu ra tiếng Anh, tiếng Trung, tiếng Nhật, tiếng Hàn, Tin học và thời gian trả kết quả xét công nhận là bao lâu?",
             ],
             "required_anchor_groups": [
-                ["2079", "chuẩn đầu ra", "chứng chỉ quốc tế", "tbc các học phần ngoại ngữ", "tin học cơ bản", "ielts", "toeic", "mos", "ic3", "icdl"],
-                ["quy định", "quy đổi", "bao nhiêu", "7,0", "7.0", "miễn", "điểm đạt", "bảng 1", "bảng 2", "bảng 3", "20 ngày", "công nhận", "đạt chuẩn"],
+                ["2079", "chuẩn đầu ra", "cdr", "cđr", "chứng chỉ quốc tế", "tbc các học phần ngoại ngữ", "tin học cơ bản", "ielts", "toeic", "mos", "ic3", "icdl"],
+                ["quy định", "quy đổi", "bao nhiêu", "7,0", "7.0", "miễn", "điểm đạt", "bảng 1", "bảng 2", "bảng 3", "20 ngày", "công nhận", "đạt chuẩn", "cntt", "công nghệ thông tin", "ngoại ngữ", "tin học"],
             ],
             "forbidden_terms": ["xét tuyển", "tuyển sinh", "học bạ", "thi ở đâu", "ôn thi", "lịch thi", "đề cương", "giá", "lệ phí", "mấy năm"],
             "answer": (
@@ -2717,7 +2725,16 @@ def main() -> None:
             "articles": [art.to_dict() for art in reg.articles],
         })
 
+    from core.nlp import fold_vi
     tier_b_entries = build_tier_b_entries()
+    for ent in tier_b_entries:
+        canonical_q = ent.get("canonical_target", "")
+        match_qs = list(ent.get("match_questions") or [])
+        ent["folded_questions"] = [fold_vi(q) for q in [canonical_q, *match_qs] if q]
+        ent["folded_text"] = fold_vi(
+            f"{ent.get('entry_id', '')} {canonical_q} {' '.join(match_qs)} "
+            f"{ent.get('source_title', '')} {ent.get('statutory_clause', '')} {ent.get('answer', '')}"
+        )
     library_2_payload = {
         "schema_version": "1.0",
         "library_name": "Thư viện 2 — Căn cứ trả lời (Grounding Library: Tầng A Văn bản chính thức ĐHHP + Tầng B Câu hỏi thực tế đã kiểm chứng)",

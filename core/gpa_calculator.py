@@ -25,10 +25,11 @@ _SCORE_THEN_CREDITS_RE = re.compile(
 )
 
 # Pattern B: credits followed by score:
-#   "3 tín chỉ được 8.5", "3 tc: 8,5 điểm", "(3 tín chỉ) 8.5"
+#   "3 tín chỉ được 8.5", "3 tc: 8,5 điểm", "(3 tín chỉ) 8.5", "3TC×8,0"
 _CREDITS_THEN_SCORE_RE = re.compile(
-    rf"{_NUM}\s*(?:tin\s*chi|tc|tin)\b[\s:,\-–)]*(?:diem|duoc|dat|:|-)?\s*{_NUM}\b"
+    rf"{_NUM}\s*(?:tin\s*chi|tc|tin)\b[\s:,\-–)x×*]*(?:diem|duoc|dat|:|-)?\s*{_NUM}\b"
 )
+_COURSE_ORDINAL_RE = re.compile(r"\b(?:mon(?:\s+thu)?|hoc\s+phan|hp)\s*\d+\b")
 
 
 @dataclass(frozen=True)
@@ -74,25 +75,38 @@ def _score10_to_4_and_letter(score: Decimal) -> tuple[Decimal, str]:
 
 
 def _extract_courses(q_ascii: str) -> list[CourseScore]:
-    pairs: list[tuple[Decimal, Decimal]] = []
+    cleaned = _COURSE_ORDINAL_RE.sub(" ", q_ascii)
 
-    for m in _SCORE_THEN_CREDITS_RE.finditer(q_ascii):
-        score_s = m.group(1)
-        cred_s = m.group(2) or m.group(3)
-        if not score_s or not cred_s:
-            continue
-        score = _to_dec(score_s)
-        cred = _to_dec(cred_s)
-        if Decimal("0") <= score <= Decimal("10") and Decimal("0") < cred <= Decimal("30"):
-            pairs.append((score, cred))
-
-    if len(pairs) < 2:
-        pairs = []
-        for m in _CREDITS_THEN_SCORE_RE.finditer(q_ascii):
-            cred = _to_dec(m.group(1))
-            score = _to_dec(m.group(2))
+    def _collect_stc(text: str) -> list[tuple[Decimal, Decimal]]:
+        out: list[tuple[Decimal, Decimal]] = []
+        for m in _SCORE_THEN_CREDITS_RE.finditer(text):
+            score_s = m.group(1)
+            cred_s = m.group(2) or m.group(3)
+            if not score_s or not cred_s:
+                continue
+            score, cred = _to_dec(score_s), _to_dec(cred_s)
             if Decimal("0") <= score <= Decimal("10") and Decimal("0") < cred <= Decimal("30"):
-                pairs.append((score, cred))
+                out.append((score, cred))
+        return out
+
+    def _collect_cts(text: str) -> list[tuple[Decimal, Decimal]]:
+        out: list[tuple[Decimal, Decimal]] = []
+        for m in _CREDITS_THEN_SCORE_RE.finditer(text):
+            cred, score = _to_dec(m.group(1)), _to_dec(m.group(2))
+            if Decimal("0") <= score <= Decimal("10") and Decimal("0") < cred <= Decimal("30"):
+                out.append((score, cred))
+        return out
+
+    stc = _collect_stc(cleaned)
+    cts = _collect_cts(cleaned)
+    # Detect whether the prompt puts credits before score (e.g. "3 tín chỉ được 8.0", "3TC×8,0")
+    first_num = re.search(rf"{_NUM}\s*(?:(tin\s*chi|tc|tin)\b)?", cleaned)
+    credits_first = bool(first_num and first_num.group(2))
+
+    if len(cts) > len(stc) or (credits_first and len(cts) >= 2 and len(cts) >= len(stc)):
+        pairs = cts
+    else:
+        pairs = stc if len(stc) >= 2 else cts
 
     return [CourseScore(index=i + 1, score=s, credits=c) for i, (s, c) in enumerate(pairs)]
 
@@ -104,7 +118,7 @@ def try_calculate_gpa(question: str) -> GpaResult | None:
     q_ascii = strip_accents(normalize(question).lower())
     if not _GPA_TRIGGER_RE.search(q_ascii):
         return None
-    if not re.search(r"\b(?:tin\s*chi|tc|tin|he\s*so)\b", q_ascii):
+    if not re.search(r"(?:\d\s*tc\b|\b(?:tin\s*chi|tc|tin|he\s*so)\b)", q_ascii):
         return None
 
     courses = _extract_courses(q_ascii)

@@ -102,6 +102,12 @@ class Chunk:
     clause_ids: list[str]
     text: str
     seq: int = 0        # thứ tự trong article
+    folded_text: str = ""  # internal folded text for symmetric diacritic-free retrieval (never displayed)
+
+    def __post_init__(self) -> None:
+        if not self.folded_text:
+            from .nlp import fold_vi
+            self.folded_text = fold_vi(f"{self.rid} {self.version} {self.reg_title} {self.art_heading} {self.text}")
 
     @property
     def cite_label(self) -> str:

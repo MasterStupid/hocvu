@@ -135,6 +135,17 @@ def build_notes(references: list[Reference], hits: list[RankedChunk]) -> list[di
     """Extract compact, source-derived context for the answer card."""
     notes: list[dict] = []
     seen: set[tuple[str, str]] = set()
+    seen_texts: set[str] = set()
+
+    def _add_note(icon: str, text: str, key: tuple[str, str]) -> None:
+        cleaned = (text or "").strip()
+        norm_text = " ".join(cleaned.lower().split())
+        if not cleaned or key in seen or norm_text in seen_texts:
+            return
+        notes.append({"icon": icon, "text": cleaned})
+        seen.add(key)
+        seen_texts.add(norm_text)
+
     for ref in references:
         if getattr(ref, "grounding_layer", "") == "tier_b":
             tier = getattr(ref, "confidence_tier", "B")
@@ -143,43 +154,32 @@ def build_notes(references: list[Reference], hits: list[RankedChunk]) -> list[di
                 if tier == "A"
                 else f"Mức tin cậy {tier} — Thông báo/hướng dẫn chính thức của Trường"
             )
-            if ("tier", tier_desc) not in seen:
-                notes.append({"icon": "document", "text": tier_desc})
-                seen.add(("tier", tier_desc))
+            _add_note("document", tier_desc, ("tier", tier_desc))
             v_date = getattr(ref, "verified_date", "")
             r_dl = getattr(ref, "review_deadline", "")
-            if v_date and ("verified", v_date) not in seen:
+            if v_date:
                 dl_txt = f" · Hạn rà soát: {_display_date(r_dl)}" if r_dl else ""
-                notes.append({"icon": "calendar", "text": f"Kiểm chứng nguồn ngày {_display_date(v_date)}{dl_txt}"})
-                seen.add(("verified", v_date))
-        elif getattr(ref, "is_mock", False) and ("mock_warn", "mock") not in seen:
-            notes.append({
-                "icon": "scope",
-                "text": "Nguồn quy chế mô phỏng [MOCK] phục vụ kiểm thử kiến trúc điều khoản — chờ thay thế bằng văn bản chính thức của Trường ĐH Hải Phòng.",
-            })
-            seen.add(("mock_warn", "mock"))
+                _add_note("calendar", f"Kiểm chứng nguồn ngày {_display_date(v_date)}{dl_txt}", ("verified", v_date))
+        elif getattr(ref, "is_mock", False):
+            _add_note(
+                "scope",
+                "Nguồn quy chế mô phỏng [MOCK] phục vụ kiểm thử kiến trúc điều khoản — chờ thay thế bằng văn bản chính thức của Trường ĐH Hải Phòng.",
+                ("mock_warn", "mock"),
+            )
     for chunk in _source_chunks(references, hits):
         if not chunk:
             continue
-        if chunk.valid_from and ("effective", chunk.valid_from) not in seen:
-            notes.append({"icon": "calendar", "text": f"Hiệu lực từ {_display_date(chunk.valid_from)}"})
-            seen.add(("effective", chunk.valid_from))
-        if chunk.version and ("version", chunk.version) not in seen:
-            notes.append({"icon": "document", "text": f"Phiên bản: {chunk.version}"})
-            seen.add(("version", chunk.version))
+        if chunk.valid_from:
+            _add_note("calendar", f"Hiệu lực từ {_display_date(chunk.valid_from)}", ("effective", chunk.valid_from))
+        if chunk.version:
+            _add_note("document", f"Phiên bản: {chunk.version}", ("version", chunk.version))
         for sentence in re.split(r"(?<=[.!?])\s+", chunk.text):
             if "áp dụng cho" in sentence.lower():
-                key = ("scope", sentence)
-                if key not in seen:
-                    notes.append({"icon": "scope", "text": sentence.strip()})
-                    seen.add(key)
+                _add_note("scope", sentence.strip(), ("scope", sentence))
                 break
         for sentence in re.split(r"(?<=[.!?])\s+", chunk.text):
             if "thay thế" in sentence.lower():
-                key = ("replacement", sentence)
-                if key not in seen:
-                    notes.append({"icon": "replace", "text": sentence.strip()})
-                    seen.add(key)
+                _add_note("replace", sentence.strip(), ("replacement", sentence))
                 break
     return notes[:5]
 

@@ -24,7 +24,7 @@ import re
 from typing import Any
 from urllib.parse import urlsplit
 
-from .nlp import ACADEMIC_TOKEN_ALIASES, accent_key, accented_content_tokens, has_diacritics, normalize, strip_accents
+from .nlp import ACADEMIC_TOKEN_ALIASES, accent_key, accented_content_tokens, fold_vi, fold_vi_tokens, has_diacritics, normalize, strip_accents
 from .settings import ROOT
 
 logger = logging.getLogger("hocvu.knowledge")
@@ -222,6 +222,8 @@ class TierBCompiledEntry:
     status: str = "verified"      # "verified" | "qua_han_ra_soat" | "qua_han_hieu_luc" | "unverified_community"
     statutory_clause: str = ""
     notes: str = ""
+    folded_text: str = ""         # internal symmetric folded text (never displayed)
+    folded_questions: list[str] = field(default_factory=list)
 
     def effective_expiry_date(self) -> str:
         """Return the earliest applicable expiry/review cutoff date (ISO YYYY-MM-DD)."""
@@ -280,11 +282,21 @@ class TierBCompiledEntry:
                 dedup_urls.append(clean_u)
         if not primary_url and dedup_urls:
             primary_url = dedup_urls[0]
+        match_qs = list(d.get("match_questions") or [])
+        canonical = d["canonical_target"]
+        folded_qs = list(d.get("folded_questions") or [])
+        if not folded_qs:
+            folded_qs = [fold_vi(q) for q in [canonical, *match_qs] if q]
+        folded_txt = str(d.get("folded_text") or "")
+        if not folded_txt:
+            folded_txt = fold_vi(
+                f"{d['entry_id']} {canonical} {' '.join(match_qs)} {d['source_title']} {d.get('statutory_clause', '')} {d['answer']}"
+            )
         return cls(
             entry_id=d["entry_id"],
             category=d["category"],
-            canonical_target=d["canonical_target"],
-            match_questions=list(d.get("match_questions") or []),
+            canonical_target=canonical,
+            match_questions=match_qs,
             required_anchor_groups=[list(g) for g in (d.get("required_anchor_groups") or [])],
             forbidden_terms=list(d.get("forbidden_terms") or []),
             answer=d["answer"],
@@ -302,6 +314,8 @@ class TierBCompiledEntry:
             status=d.get("status", "verified"),
             statutory_clause=d.get("statutory_clause", ""),
             notes=d.get("notes", ""),
+            folded_text=folded_txt,
+            folded_questions=folded_qs,
         )
 
 
@@ -333,9 +347,14 @@ class KnowledgeLibrary:
 
         self._demand_by_exact_acc: dict[str, DemandQuestion] = {}
         self._demand_by_exact_asc: dict[str, DemandQuestion] = {}
+        self._tier_b_by_id: dict[str, TierBCompiledEntry] = {}
         self._tier_b_exact_acc: dict[str, TierBCompiledEntry] = {}
         self._tier_b_exact_asc: dict[str, TierBCompiledEntry] = {}
+        self._tier_b_exact_folded: dict[str, TierBCompiledEntry] = {}
         self._load()
+
+    def get_tier_b_entry(self, entry_id: str) -> TierBCompiledEntry | None:
+        return self._tier_b_by_id.get((entry_id or "").strip())
 
     def _load(self) -> None:
         if self.library_1_path.is_file():
@@ -354,10 +373,14 @@ class KnowledgeLibrary:
             for item in raw2.get("tier_b_compiled_answers", []):
                 entry = TierBCompiledEntry.from_dict(item)
                 self.tier_b_entries.append(entry)
+                self._tier_b_by_id[entry.entry_id] = entry
                 for q_text in [entry.canonical_target, *entry.match_questions]:
                     if q_text:
                         self._tier_b_exact_acc.setdefault(_norm_question_key(q_text, keep_accents=True), entry)
                         self._tier_b_exact_asc.setdefault(_norm_question_key(q_text, keep_accents=False), entry)
+                for fq in entry.folded_questions:
+                    if fq:
+                        self._tier_b_exact_folded.setdefault(fq, entry)
         else:
             logger.warning(
                 "Grounding library file missing: %s — Tier B official verified answers are unavailable!",
@@ -380,12 +403,22 @@ class KnowledgeLibrary:
         return None
 
     @staticmethod
-    def _phrase_present(query_norm: str, query_ascii: str, query_has_accents: bool, phrase: str) -> bool:
+    def _phrase_present(
+        query_norm: str,
+        query_ascii: str,
+        query_has_accents: bool,
+        phrase: str,
+        query_folded: str = "",
+    ) -> bool:
         p_norm = normalize(phrase).lower().strip()
         if not p_norm:
             return False
         if query_has_accents and has_diacritics(p_norm):
             return bool(re.search(rf"\b{re.escape(p_norm)}\b", query_norm))
+        p_folded = fold_vi(p_norm)
+        q_fold = query_folded or fold_vi(query_norm)
+        if p_folded and re.search(rf"(?<!\w){re.escape(p_folded)}(?!\w)", q_fold):
+            return True
         p_asc = strip_accents(p_norm)
         return bool(re.search(rf"\b{re.escape(p_asc)}\b", query_ascii))
 
@@ -429,6 +462,7 @@ class KnowledgeLibrary:
         raw_norm = raw_cased.lower()
         q_has_acc = has_diacritics(raw_norm)
         q_ascii = strip_accents(raw_norm)
+        q_folded = fold_vi(raw_cased)
 
         # 1. Exact canonical/variant match (disabled in paraphrase generalization tests via allow_exact=False)
         if allow_exact:
@@ -436,6 +470,13 @@ class KnowledgeLibrary:
             if key_acc in self._tier_b_exact_acc:
                 return self._evaluate_entry_lifecycle(
                     self._tier_b_exact_acc[key_acc], ref_date, score=1.0, matched_exact=True,
+                )
+            if q_folded and q_folded in self._tier_b_exact_folded:
+                return self._evaluate_entry_lifecycle(
+                    self._tier_b_exact_folded[q_folded],
+                    ref_date,
+                    score=0.99 if q_has_acc else 0.98,
+                    matched_exact=True,
                 )
             if not q_has_acc:
                 key_asc = _norm_question_key(raw_cased, keep_accents=False)
@@ -463,15 +504,15 @@ class KnowledgeLibrary:
 
         for entry in self.tier_b_entries:
             # Forbidden term check
-            if any(self._phrase_present(raw_norm, q_ascii, q_has_acc, ft) for ft in entry.forbidden_terms):
+            if any(self._phrase_present(raw_norm, q_ascii, q_has_acc, ft, q_folded) for ft in entry.forbidden_terms):
                 continue
 
             # Explicit year check (e.g., query asks specifically about 2024 on a 2026 notice)
             entry_blob = f"{entry.canonical_target} {' '.join(entry.match_questions)} {entry.answer}".lower()
-            entry_blob_ascii = strip_accents(entry_blob)
+            entry_folded = entry.folded_text or fold_vi(entry_blob)
             if len(query_years) == 1:
                 yr = next(iter(query_years))
-                if yr not in entry_blob:
+                if yr not in entry_folded:
                     continue
 
             # Uppercase credential code check (also accept known academic abbreviation expansions)
@@ -479,12 +520,13 @@ class KnowledgeLibrary:
                 codes_ok = True
                 for c in query_codes:
                     c_asc = strip_accents(c)
+                    c_folded = fold_vi(c)
                     exp = ACADEMIC_TOKEN_ALIASES.get(c_asc)
-                    exp_phrase = " ".join(exp) if exp else ""
+                    exp_folded = fold_vi(" ".join(exp)) if exp else ""
                     if not (
                         re.search(rf"\b{re.escape(c)}\b", entry_blob)
-                        or re.search(rf"\b{re.escape(c_asc)}\b", entry_blob_ascii)
-                        or (exp_phrase and strip_accents(exp_phrase) in entry_blob_ascii)
+                        or (c_folded and re.search(rf"(?<!\w){re.escape(c_folded)}(?!\w)", entry_folded))
+                        or (exp_folded and exp_folded in entry_folded)
                     ):
                         codes_ok = False
                         break
@@ -496,7 +538,7 @@ class KnowledgeLibrary:
                 continue
             anchors_ok = True
             for group in entry.required_anchor_groups:
-                if not any(self._phrase_present(raw_norm, q_ascii, q_has_acc, phrase) for phrase in group):
+                if not any(self._phrase_present(raw_norm, q_ascii, q_has_acc, phrase, q_folded) for phrase in group):
                     anchors_ok = False
                     break
             if not anchors_ok:
@@ -521,6 +563,9 @@ class KnowledgeLibrary:
                     ans_blended = 0.65 * (0.90 * q_cov_ans) + 0.35 * max(v_cov, q_cov_var)
                     if ans_blended > cand_score:
                         cand_score = ans_blended
+                if cand_score > 0 and q_has_acc:
+                    # Small tie-break bonus for exact accented match
+                    cand_score = min(0.97, cand_score + 0.01)
                 if cand_score > variant_peak:
                     variant_peak = cand_score
 
@@ -833,9 +878,11 @@ class KnowledgeLibrary:
             if not q_text or not str(it.get("sample_answer") or "").strip():
                 continue
             by_acc.setdefault(_norm_question_key(q_text, keep_accents=True), it)
+            fq = str(it.get("folded_question") or "") or fold_vi(q_text)
+            if fq:
+                by_asc.setdefault(fq, it)
             by_asc.setdefault(_norm_question_key(q_text, keep_accents=False), it)
-            q_ascii = strip_accents(normalize(q_text).lower())
-            toks = frozenset(w for w in re.findall(r"[a-z0-9]{2,}", q_ascii) if w not in stop)
+            toks = frozenset(w for w in fold_vi_tokens(fq) if len(w) >= 2 and w not in stop)
             if len(toks) >= 2:
                 tokenized.append((it, toks))
         result = (by_acc, by_asc, tokenized)
@@ -880,9 +927,10 @@ class KnowledgeLibrary:
         key_acc = _norm_question_key(raw, keep_accents=True)
         if key_acc in by_acc:
             return self._format_sample_reference(by_acc[key_acc])
+        q_folded = fold_vi(raw)
+        if q_folded in by_asc:
+            return self._format_sample_reference(by_asc[q_folded])
         key_asc = _norm_question_key(raw, keep_accents=False)
-        if not has_diacritics(raw) and key_asc in by_asc:
-            return self._format_sample_reference(by_asc[key_asc])
         if key_asc in by_asc:
             return self._format_sample_reference(by_asc[key_asc])
 
@@ -895,8 +943,8 @@ class KnowledgeLibrary:
             "dhhp", "hpu", "hai", "phong", "dai", "muon", "xin", "bai", "thu", "tuc", "quy",
             "dinh", "thong", "tin", "cach", "mat", "lau",
         })
-        q_ascii = strip_accents(normalize(raw).lower())
-        q_toks = frozenset(w for w in re.findall(r"[a-z0-9]{2,}", q_ascii) if w not in stop)
+        q_ascii = q_folded
+        q_toks = frozenset(w for w in fold_vi_tokens(q_folded) if len(w) >= 2 and w not in stop)
         if len(q_toks) < 2:
             return None
 
@@ -968,7 +1016,7 @@ class KnowledgeLibrary:
         """Browse and filter the 500-question parallel Knowledge QA Library (read-only public view)."""
         payload = self._load_sample_qa_payload()
         all_items: list[dict] = list(payload.get("items") or [])
-        q_norm = strip_accents(normalize(query or "").lower()).strip()
+        q_folded = fold_vi(query or "")
         cat_f = (category or "ALL").strip()
         prov_f = (provenance or "ALL").strip()
         orig_f = (origin or "ALL").strip()
@@ -981,16 +1029,16 @@ class KnowledgeLibrary:
                 continue
             if orig_f and orig_f != "ALL" and it.get("answer_origin") != orig_f:
                 continue
-            if q_norm:
-                hay = strip_accents(
-                    normalize(
-                        f"{it.get('question_id', '')} {it.get('question', '')} "
-                        f"{it.get('sample_answer', '')} {it.get('category', '')} "
-                        f"{it.get('office_contact', '')} {it.get('needed_document', '')}"
-                    ).lower()
+            if q_folded:
+                hay = str(it.get("folded_text") or "") or fold_vi(
+                    f"{it.get('question_id', '')} {it.get('question', '')} "
+                    f"{it.get('sample_answer', '')} {it.get('category', '')} "
+                    f"{it.get('office_contact', '')} {it.get('needed_document', '')}"
                 )
-                if q_norm not in hay:
-                    continue
+                if q_folded not in hay:
+                    hay_words = set(hay.split())
+                    if not all(tok in hay_words or tok in hay for tok in q_folded.split()):
+                        continue
             filtered.append(it)
 
         safe_size = max(1, min(int(page_size), 100))
@@ -998,7 +1046,11 @@ class KnowledgeLibrary:
         total_pages = max(1, (total_filtered + safe_size - 1) // safe_size)
         safe_page = max(1, min(int(page), total_pages))
         start = (safe_page - 1) * safe_size
-        page_items = filtered[start: start + safe_size]
+        # Never expose internal folded_* index fields in public display payloads.
+        page_items = [
+            {k: v for k, v in it.items() if k not in {"folded_text", "folded_question"}}
+            for it in filtered[start: start + safe_size]
+        ]
 
         return {
             "library_name": payload.get("library_name", "Thư viện 500 câu hỏi & câu trả lời mẫu"),

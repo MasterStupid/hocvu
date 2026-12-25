@@ -2,7 +2,7 @@ from typing import Iterator, List
 import hashlib
 import json
 from .models import Regulation, Chunk
-from .nlp import sentences
+from .nlp import fold_vi, sentences
 
 def _gen_chunk_id(rid: str, aid: str, content: str, seq: int) -> str:
     identity = json.dumps([rid, aid, content, seq], ensure_ascii=False, separators=(",", ":"))
@@ -67,5 +67,6 @@ def split_regulation(reg: Regulation, max_chars: int, overlap_sents: int) -> Lis
                     clause_ids=[clause.cid],
                     text=text,
                     seq=seq,
+                    folded_text=fold_vi(f"{reg.rid} {reg.version} {reg.title} {article.heading} {text}"),
                 ))
     return chunks

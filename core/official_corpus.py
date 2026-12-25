@@ -858,9 +858,9 @@ _OFFICIAL_DOCS: list[dict] = [
     # 13. 5961/TB-ĐHHP & 3524/QĐ-ĐHHP — Cảnh báo học vụ & buộc thôi học (quy trình 7 bước)
     {
         "rid": "5961/TB-ĐHHP",
-        "title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205)",
+        "title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (dẫn chiếu VBHN 5205)",
         "category": "Học lại, nợ môn & cải thiện điểm",
-        "version": "2026 (TB 5961/TB-ĐHHP & QĐ 3524)",
+        "version": "TB 5961/TB-ĐHHP & QĐ 3524/QĐ-ĐHHP (dẫn chiếu VBHN 5205)",
         "valid_from": "2026-08-18",
         "valid_until": "2027-08-31",
         "issuer": "Trường Đại học Hải Phòng",

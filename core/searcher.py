@@ -11,7 +11,18 @@ from pathlib import Path
 from .models import Chunk, RankedChunk
 from .index_storage import atomic_write, index_write_lock
 from .index_version import index_fingerprint
-from .nlp import ACADEMIC_TOKEN_ALIASES, accent_key, accented_content_tokens, content_tokens, has_diacritics, normalize, strip_accents
+from .nlp import (
+    ACADEMIC_TOKEN_ALIASES,
+    NORMALIZED_VI_STOPWORDS,
+    accent_key,
+    accented_content_tokens,
+    content_tokens,
+    fold_vi,
+    fold_vi_tokens,
+    has_diacritics,
+    normalize,
+    strip_accents,
+)
 from .retrieval_features import ChunkFeatures, _matched_reverse_aliases, chunk_features
 from .question_focus import causal_consequence, causal_focus, facet_supported, question_focus, reward_amount, tuition_amount_supported
 from .semantic import SemanticEncoder
@@ -31,11 +42,31 @@ class HybridSearcher:
         self.chunks: list[Chunk] = []
         self._freqs: list[Counter] = []
         self._lengths: list[int] = []
+        self._folded_freqs: list[Counter] = []
+        self._folded_lengths: list[int] = []
+        self._folded_heading_sets: list[frozenset[str]] = []
         self._features: list[ChunkFeatures] = []
         self._idf: dict[str, float] = {}
+        self._folded_idf: dict[str, float] = {}
         self._avg_len = 0.0
+        self._folded_avg_len = 0.0
         self.semantic: SemanticEncoder | None = None
         self.semantic_error = ""
+
+    @staticmethod
+    def _folded_index_tokens(text: str) -> list[str]:
+        """Symmetric folded tokens built strictly from fold_vi/fold_vi_tokens + academic aliases."""
+        raw = [tok for tok in fold_vi_tokens(text) if tok not in NORMALIZED_VI_STOPWORDS]
+        expanded: list[str] = []
+        for tok in raw:
+            expanded.append(tok)
+            alias = ACADEMIC_TOKEN_ALIASES.get(tok)
+            if alias:
+                expanded.extend(fold_vi(" ".join(alias)).split())
+        rev = _matched_reverse_aliases(raw)
+        if rev:
+            expanded.extend(rev)
+        return expanded
 
     @property
     def provider(self) -> str:
@@ -43,6 +74,28 @@ class HybridSearcher:
 
     def build(self, chunks: list[Chunk]) -> None:
         self.chunks = chunks
+        # Backfill folded_text on every chunk so legacy/in-memory chunks always
+        # participate identically in the symmetric fold_vi retrieval channel.
+        for chunk in chunks:
+            if not chunk.folded_text:
+                chunk.folded_text = fold_vi(
+                    f"{chunk.rid} {chunk.version} {chunk.reg_title} {chunk.art_heading} {self._clause_body(chunk)}"
+                )
+        # Symmetric folded BM25 channel (identical fold_vi for index & query).
+        folded_token_lists = [self._folded_index_tokens(chunk.folded_text) for chunk in chunks]
+        self._folded_freqs = [Counter(tokens) for tokens in folded_token_lists]
+        self._folded_lengths = [len(tokens) for tokens in folded_token_lists]
+        self._folded_avg_len = sum(self._folded_lengths) / max(1, len(self._folded_lengths))
+        folded_df = Counter(token for freq in self._folded_freqs for token in freq)
+        total = len(self.chunks)
+        self._folded_idf = {
+            token: math.log(1 + (total - count + 0.5) / (count + 0.5))
+            for token, count in folded_df.items()
+        }
+        self._folded_heading_sets = [
+            frozenset(self._folded_index_tokens(f"{chunk.version} {chunk.reg_title} {chunk.art_heading}"))
+            for chunk in chunks
+        ]
         # The splitter prepends the heading to every clause; index it once so
         # heading words are not counted twice on top of the heading boost.
         token_lists = [
@@ -50,15 +103,12 @@ class HybridSearcher:
             for chunk in chunks
             for toks in [accented_content_tokens(f"{chunk.rid} {chunk.version} {chunk.reg_title} {chunk.art_heading} {self._clause_body(chunk)}")]
         ]
-        # Each indexed word is counted under two forms: unaccented, for a
-        # query typed without diacritics, and accent-sensitive, so that a
-        # query typed with diacritics is not credited with (or diluted by)
-        # different words that merely share an unaccented spelling.
+        # Accent-sensitive index used as a tie-breaking / ranking bonus when
+        # the student typed diacritics, so accented queries never regress.
         self._freqs = [Counter(self._index_forms(tokens)) for tokens in token_lists]
         self._lengths = [len(tokens) for tokens in token_lists]
         self._avg_len = sum(map(len, token_lists)) / max(1, len(token_lists))
         df = Counter(token for freq in self._freqs for token in freq)
-        total = len(self.chunks)
         self._idf = {token: math.log(1 + (total - count + 0.5) / (count + 0.5)) for token, count in df.items()}
         # Build/load prepares every document once, even with semantics disabled.
         # Features live on chunks too, so Generator's classmethod calls reuse
@@ -152,8 +202,12 @@ class HybridSearcher:
         if not self.chunks:
             return []
         q_tokens = content_tokens(query)
-        if not q_tokens:
+        q_folded = fold_vi(query)
+        q_folded_tokens = self._folded_index_tokens(q_folded)
+        if not q_tokens and not q_folded_tokens:
             return []
+        q_has_acc = has_diacritics(query)
+        q_folded_freq = Counter(q_folded_tokens)
         q_freq = Counter(self._query_form(token) for token in accented_content_tokens(query))
         normalized_query = " ".join(q_tokens)
         doc_codes = self.extract_doc_codes(query)
@@ -171,24 +225,54 @@ class HybridSearcher:
         lexical_scores: list[float] = []
         candidates = []
         k1, b = 1.5, 0.75
+        folded_word_count = len(q_folded.split())
         for index, (chunk, freq) in enumerate(zip(self.chunks, self._freqs)):
             if not self._is_valid(chunk, ref_date, include_expired):
                 continue
-            length = self._lengths[index]
-            bm25 = 0.0
-            for token, q_count in q_freq.items():
-                term_freq = freq.get(token, 0)
-                if term_freq:
-                    bm25 += self._idf.get(token, 0.0) * (term_freq * (k1 + 1) / (term_freq + k1 * (1 - b + b * length / max(1, self._avg_len))) * min(q_count, 2))
+            # 1. Primary symmetric folded BM25 channel (same fold_vi on index & query)
+            f_freq = self._folded_freqs[index]
+            f_len = self._folded_lengths[index]
+            folded_bm25 = 0.0
+            for token, q_count in q_folded_freq.items():
+                tf = f_freq.get(token, 0)
+                if tf:
+                    folded_bm25 += self._folded_idf.get(token, 0.0) * (
+                        tf * (k1 + 1) / (tf + k1 * (1 - b + b * f_len / max(1, self._folded_avg_len))) * min(q_count, 2)
+                    )
+            folded_heading = self._folded_heading_sets[index]
+            folded_bm25 += sum(self._folded_idf.get(token, 0.0) * 2.0 for token in q_folded_freq if token in folded_heading)
+            if folded_word_count > 1 and q_folded in chunk.folded_text:
+                folded_bm25 += 3.0
+
+            # 2. Exact-accent ranking bonus when the student typed diacritics
             features = self._features[index]
-            bm25 += sum(self._idf.get(token, 0.0) * 2.0 for token in q_freq if token in features.heading_forms)
-            if len(q_tokens) > 1 and normalized_query in features.normalized_text:
-                bm25 += 3.0
+            accent_bonus = 0.0
+            if q_has_acc:
+                length = self._lengths[index]
+                accent_bm25 = 0.0
+                for token, q_count in q_freq.items():
+                    if not token.startswith("a:"):
+                        continue
+                    term_freq = freq.get(token, 0)
+                    if term_freq:
+                        accent_bm25 += self._idf.get(token, 0.0) * (
+                            term_freq * (k1 + 1) / (term_freq + k1 * (1 - b + b * length / max(1, self._avg_len))) * min(q_count, 2)
+                        )
+                accent_bm25 += sum(
+                    self._idf.get(token, 0.0) * 2.0
+                    for token in q_freq
+                    if token.startswith("a:") and token in features.heading_forms
+                )
+                if len(q_tokens) > 1 and normalized_query in features.normalized_text:
+                    accent_bm25 += 1.0
+                accent_bonus = 0.20 * accent_bm25
+
+            bm25 = folded_bm25 + accent_bonus
             if doc_codes:
-                id_blob = f"{chunk.rid} {chunk.version}".lower()
-                if any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", id_blob) for code in doc_codes):
+                id_folded = fold_vi(f"{chunk.rid} {chunk.version}")
+                if any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", id_folded) for code in doc_codes):
                     bm25 += 8.0
-                elif any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", features.body_lower) for code in doc_codes):
+                elif any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", chunk.folded_text) for code in doc_codes):
                     bm25 += 3.0
             candidates.append((index, chunk, bm25))
             lexical_scores.append(bm25)
@@ -319,23 +403,23 @@ class HybridSearcher:
     def _query_forms(cls, query: str) -> list[str]:
         return list(dict.fromkeys(cls._query_form(term) for term in accented_content_tokens(query)))
 
-    _DOC_CODE_PREFIX_RE = re.compile(
-        r"(?i)(?<!\w)(?:qđ|qd|quyết\s+định|quyet\s+dinh|tb|thông\s+báo|thong\s+bao|"
-        r"kh|kế\s+hoạch|ke\s+hoach|vbhn|văn\s+bản\s+hợp\s+nhất|van\s+ban\s+hop\s+nhat|"
-        r"tt|thông\s+tư|thong\s+tu|nđ|nd|nghị\s+định|nghi\s+dinh)\s*(?:số|so)?\s*[:#-]?\s*(\d{2,5})\b"
+    _DOC_CODE_PREFIX_FOLDED_RE = re.compile(
+        r"\b(?:qd|quyet\s+dinh|tb|thong\s+bao|kh|ke\s+hoach|vbhn|van\s+ban\s+hop\s+nhat|"
+        r"tt|thong\s+tu|nd|nghi\s+dinh)\s+(?:so\s+)?(\d{2,5})\b"
     )
     _DOC_CODE_SLASH_RE = re.compile(r"(?i)(?<!\w)(\d{2,5})/(?:qđ|qd|tb|kh|vbhn|tt|nđ|nd)[-\w]*")
     _DOC_META_WORDS_ASCII = frozenset({
         "qd", "quyet", "dinh", "tb", "thong", "bao", "kh", "ke", "hoach",
         "vbhn", "van", "ban", "hop", "nhat", "tt", "tu", "nd", "nghi",
-        "noi", "dung", "nhung", "noi", "ve", "trong", "cua", "gom", "co",
+        "noi", "dung", "nhung", "ve", "trong", "cua", "gom", "co",
         "muc", "dieu", "khoan", "so", "hieu", "quy",
     })
 
     @classmethod
     def extract_doc_codes(cls, text: str) -> set[str]:
         norm = normalize(text or "")
-        codes = {m.group(1) for m in cls._DOC_CODE_PREFIX_RE.finditer(norm)}
+        folded = fold_vi(norm)
+        codes = {m.group(1) for m in cls._DOC_CODE_PREFIX_FOLDED_RE.finditer(folded)}
         codes.update(m.group(1) for m in cls._DOC_CODE_SLASH_RE.finditer(norm))
         return codes
 
@@ -343,11 +427,10 @@ class HybridSearcher:
     def _doc_code_matches_chunk(cls, doc_codes: set[str], chunk: Chunk, *, id_only: bool = False) -> bool:
         if not doc_codes:
             return False
-        hay = (
-            f"{chunk.rid} {chunk.version}".lower()
-            if id_only
-            else f"{chunk.rid} {chunk.version} {chunk.reg_title} {chunk.text}".lower()
-        )
+        if id_only:
+            hay = fold_vi(f"{chunk.rid} {chunk.version}")
+        else:
+            hay = chunk.folded_text or fold_vi(f"{chunk.rid} {chunk.version} {chunk.reg_title} {chunk.text}")
         return any(re.search(rf"(?<!\d){re.escape(code)}(?!\d)", hay) for code in doc_codes)
 
     @classmethod
@@ -355,9 +438,10 @@ class HybridSearcher:
         if not doc_codes:
             return False
         rem = [
-            term for term in accented_content_tokens(query)
-            if not cls._is_non_specific(term)
-            and strip_accents(term) not in cls._DOC_META_WORDS_ASCII
+            term for term in fold_vi(query).split()
+            if term not in NORMALIZED_VI_STOPWORDS
+            and not cls._is_non_specific(term)
+            and term not in cls._DOC_META_WORDS_ASCII
             and term not in doc_codes
         ]
         return len(rem) == 0
@@ -599,15 +683,18 @@ class HybridSearcher:
             return True
 
         # 0b. High-risk intact domain concepts: must genuinely appear in the candidate passage,
-        # never matched via incidental shared words ("điểm" + "thi", "hải phòng", etc.).
+        # never matched via incidental shared words ("điểm" + "thi", "hải phòng", "nội trú", etc.).
         evidence_ascii = f"{strip_accents(hit.chunk.art_heading).lower()} {body_ascii}"
         for q_pat, b_pat in (
             (r"\b(?:phuc\s+khao|phuc\s+tra)\b", r"\b(?:phuc\s+khao|phuc\s+tra)\b"),
             (r"\bthoi\s+tiet\b", r"\bthoi\s+tiet\b"),
-            (r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru)\b", r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru)\b"),
+            (r"\b(?:ky\s+tuc\s+xa|ktx)\b", r"\b(?:ky\s+tuc\s+xa|ktx)\b"),
+            (r"\bnoi\s+tru\b", r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru)\b"),
             (r"\bbao\s+luu\b", r"\b(?:bao\s+luu|nghi\s+hoc\s+tam\s+thoi)\b"),
             (r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b", r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b"),
             (r"\bgom\s+lop\b", r"\b(?:gom\s+lop|mo\s+lop)\b"),
+            (r"\bdiem\s+uu\s+tien\b", r"\bdiem\s+uu\s+tien\b"),
+            (r"\b(?:quan\s+an|nha\s+hang|tra\s+sua|ca\s+phe)\b", r"\b(?:quan\s+an|nha\s+hang|tra\s+sua|ca\s+phe)\b"),
         ):
             if re.search(q_pat, q_ascii) and not re.search(b_pat, evidence_ascii):
                 return True
@@ -722,10 +809,13 @@ class HybridSearcher:
 
         # 5. Financial / fee answer-dimension check: a question explicitly asking about tuition/fees/refunds
         # cannot be answered by a non-financial clause that mentions no fee/monetary policy at all.
-        if re.search(r"\b(?:học\s+phí|lệ\s+phí|phụ\s+thu|hoàn\s+tiền|hoàn\s+lại\s+tiền|miễn\s+đóng\s+tiền)\b", raw_norm):
+        if re.search(r"\b(?:học\s+phí|lệ\s+phí|phụ\s+thu|hoàn\s+tiền|hoàn\s+lại\s+tiền|miễn\s+đóng\s+tiền)\b", raw_norm) or (
+            not has_diacritics(raw_norm)
+            and re.search(r"\b(?:hoc\s+phi|le\s+phi|phu\s+thu|hoan\s+tien|hoan\s+lai\s+tien|mien\s+dong\s+tien)\b", q_ascii)
+        ):
             if not re.search(
-                r"\b(?:học\s+phí|lệ\s+phí|phụ\s+phí|phụ\s+thu|kinh\s+phí|tiền|đồng|vnđ|miễn|giảm|hoàn)\b",
-                body_lower,
+                r"\b(?:hoc\s+phi|le\s+phi|phu\s+phi|phu\s+thu|kinh\s+phi|tien|dong|vnd|mien|giam|hoan)\b",
+                body_ascii,
             ):
                 return True
 
@@ -897,8 +987,13 @@ class HybridSearcher:
         focus = cls._question_focus(query)
         descriptive = bool(focus) and not cls._yes_no_focus(query)
         for text, minimum in ((query, 0.5), (focus, 0.0)):
+            # Exclude ONLY the intact city-name bigram "Hải Phòng" / "hai phong"
+            # from specific topic evidence so institutional mentions of "Đại học Hải Phòng"
+            # cannot anchor out-of-scope unaccented queries, while preserving standalone
+            # "phòng" (e.g. "phòng tuyển sinh", "phòng đào tạo").
+            spec_text = re.sub(r"(?i)\b(?:hải|hai)\s+(?:phòng|phong)\b", " ", normalize(text))
             ordered_specific = list(dict.fromkeys(
-                cls._query_form(term) for term in accented_content_tokens(text) if not cls._is_non_specific(term)
+                cls._query_form(term) for term in accented_content_tokens(spec_text) if not cls._is_non_specific(term)
             ))
             specific = set(ordered_specific)
             if text == query and not specific:

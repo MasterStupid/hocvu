@@ -628,9 +628,9 @@
     },
     {
       "rid": "5961/TB-ĐHHP",
-      "title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (VBHN 5205)",
+      "title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (dẫn chiếu VBHN 5205)",
       "category": "Học lại, nợ môn & cải thiện điểm",
-      "version": "2026 (TB 5961/TB-ĐHHP & QĐ 3524)",
+      "version": "TB 5961/TB-ĐHHP & QĐ 3524/QĐ-ĐHHP (dẫn chiếu VBHN 5205)",
       "issuer": "Trường Đại học Hải Phòng",
       "issued_date": "2026-08-18",
       "valid_from": "2026-08-18",
@@ -1060,7 +1060,8 @@
       "match_questions": [
         "Điểm quy đổi học bạ cao hơn điểm chuẩn thì có đỗ không, điểm ưu tiên khu vực được cộng như thế nào?",
         "Điểm học bạ quy đổi như thế nào, xem bảng/link quy đổi ở đâu, điểm hiển thị đã gồm điểm cộng/ưu tiên chưa?",
-        "Điểm trên giấy báo trúng tuyển cao hơn điểm thi THPT, điểm trúng tuyển được tính như thế nào?"
+        "Điểm trên giấy báo trúng tuyển cao hơn điểm thi THPT, điểm trúng tuyển được tính như thế nào?",
+        "Điểm ưu tiên khu vực khi tổng điểm từ 22,5 trở lên được tính như thế nào?"
       ],
       "required_anchor_groups": [
         [
@@ -1073,7 +1074,11 @@
           "học bạ",
           "điểm chuẩn",
           "khu vực",
-          "thang điểm 30"
+          "thang điểm 30",
+          "22,5",
+          "22.5",
+          "22,50",
+          "tổng điểm"
         ]
       ],
       "forbidden_terms": [
@@ -1117,7 +1122,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": "Đối chiếu đồng thời với https://dhhp.edu.vn/post/tin-tuyen-sinh-62517.html và https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026."
+      "notes": "Đối chiếu đồng thời với https://dhhp.edu.vn/post/tin-tuyen-sinh-62517.html và https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026.",
+      "folded_questions": [
+        "diem quy doi hoc ba cao hon diem chuan thi co do khong diem uu tien khu vuc duoc cong nhu the nao",
+        "diem quy doi hoc ba cao hon diem chuan thi co do khong diem uu tien khu vuc duoc cong nhu the nao",
+        "diem hoc ba quy doi nhu the nao xem bang link quy doi o dau diem hien thi da gom diem cong uu tien chua",
+        "diem tren giay bao trung tuyen cao hon diem thi thpt diem trung tuyen duoc tinh nhu the nao",
+        "diem uu tien khu vuc khi tong diem tu 22 5 tro len duoc tinh nhu the nao"
+      ],
+      "folded_text": "tb hpu 001 diem quy doi hoc ba cao hon diem chuan thi co do khong diem uu tien khu vuc duoc cong nhu the nao diem quy doi hoc ba cao hon diem chuan thi co do khong diem uu tien khu vuc duoc cong nhu the nao diem hoc ba quy doi nhu the nao xem bang link quy doi o dau diem hien thi da gom diem cong uu tien chua diem tren giay bao trung tuyen cao hon diem thi thpt diem trung tuyen duoc tinh nhu the nao diem uu tien khu vuc khi tong diem tu 22 5 tro len duoc tinh nhu the nao quy tac quy doi diem tuong duong 62517 quy dinh diem uu tien khu vuc doi tuong va diem cong 62516 ngay 26 03 2026 cong cu quy doi 2026 truong dai hoc hai phong theo quy tac quy doi do lech diem nguong dau vao va diem trung tuyen giua cac phuong thuc tuyen sinh nam 2026 va quy dinh diem uu tien khu vuc doi tuong va diem cong dang ngay 26 03 2026 tren cong thong tin truong dai hoc hai phong 1 diem xet tuyen cua phuong thuc hoc ba pt 2 xet ket hop chung chi ngoai ngu pt 3 va danh gia nang luc tu duy pt 4 deu duoc quy doi tuong duong ve thang diem 30 cua phuong thuc diem thi tot nghiep thpt pt 1 theo cong thuc noi suy tuyen tinh bach phan vi tren tung to hop thi sinh tra cuu diem quy doi goc tai cong cu chinh thuc https tuyensinh dhhp edu vn tool conversion score 2026 luu y diem nhap va hien thi tren cong cu quy doi la diem goc chua bao gom diem uu tien neu tong diem sau quy doi cong voi diem uu tien diem cong hop le dat tu muc diem chuan trung tuyen quy ve pt 1 tro len va thoa man dieu kien so tuyen thu tu nguyen vong tren he thong cua bo gd dt thi thi sinh trung tuyen vi vay diem trung tuyen ghi nhan la tong diem da cong diem uu tien diem thuong hop le 2 muc diem uu tien khu vuc thang diem 30 cho 03 mon khong nhan he so chi ap dung trong nam tot nghiep thpt va 01 nam ke tiep kv 1 cong 0 75 diem kv 2 nt cong 0 50 diem kv 2 cong 0 25 diem kv 3 la 0 diem nhom doi tuong ut 1 cong 2 00 diem ut 2 cong 1 00 diem doi voi thi sinh dat tong diem tu 22 50 tro len diem uu tien giam dan theo cong thuc diem uu tien 30 tong diem dat duoc 7 50 muc diem uu tien quy dinh lam tron den hang phan tram"
     },
     {
       "entry_id": "TB-HPU-002",
@@ -1180,7 +1193,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "xet tuyen hoc ba truong co xet khong thu tuc cac buoc dang ky va thoi gian nop ho so nhu the nao",
+        "xet tuyen hoc ba truong co xet khong thu tuc cac buoc dang ky va thoi gian nop ho so nhu the nao",
+        "dang ky xet tuyen xet hoc ba can lam tren web truong web cua bo hay ca hai co can nop ho so giay hoc ba ban cung ve truong khong",
+        "chua co giay chung nhan tot nghiep tam thoi thi co dang ky xet tuyen hoc ba duoc khong",
+        "diem thi tren nguong dam bao chat luong dau vao thi co duoc xet hoc ba khong"
+      ],
+      "folded_text": "tb hpu 002 xet tuyen hoc ba truong co xet khong thu tuc cac buoc dang ky va thoi gian nop ho so nhu the nao xet tuyen hoc ba truong co xet khong thu tuc cac buoc dang ky va thoi gian nop ho so nhu the nao dang ky xet tuyen xet hoc ba can lam tren web truong web cua bo hay ca hai co can nop ho so giay hoc ba ban cung ve truong khong chua co giay chung nhan tot nghiep tam thoi thi co dang ky xet tuyen hoc ba duoc khong diem thi tren nguong dam bao chat luong dau vao thi co duoc xet hoc ba khong doi tuong dieu kien va phuong thuc xet tuyen dai hoc chinh quy nam 2026 62511 thong bao so 3650 tb dhhp ngay 26 08 2026 truong dai hoc hai phong theo thong tin doi tuong dieu kien va phuong thuc xet tuyen dai hoc chinh quy nam 2026 bai dang 62511 va thong bao so 3650 tb dhhp ngay 26 08 2026 cua truong dai hoc hai phong 1 truong dai hoc hai phong co xet tuyen ket qua hoc tap thpt hoc ba phuong thuc 2 pt 2 su dung diem trung binh chung ket qua hoc tap ca nam cua cac lop 10 11 12 theo to hop mon ap dung cho cac nganh ngoai nhom dao tao giao vien tru giao duc the chat ngon ngu anh ngon ngu trung quoc va dong phuong hoc doi voi thi sinh tot nghiep tu nam 2026 dieu kien du tuyen chung la phai duoc cong nhan tot nghiep thpt tai thoi diem xet tuyen truoc khi cong bo ket qua chinh thuc va co tong diem 03 mon ky thi tot nghiep thpt theo to hop hoac toan ngu van va 01 mon khac dat toi thieu 15 00 30 diem rieng nganh luat theo pt 2 yeu cau hoc luc ca nam lop 12 xep loai tot gioi tro len va tong 3 mon thi thpt 18 00 diem 2 ve kenh dang ky va ho so thi sinh thuc hien ke khai dang ky tren he thong tuyen sinh truc tuyen cua truong https dkxt dhhp edu vn theo lich mo cong cua truong va bat buoc dang ky nguyen vong xet tuyen tren he thong ho tro tuyen sinh chung cua bo gd dt https thisinh thitotnghiepthpt edu vn theo ke hoach chung cua bo khi chua co bang giay chung nhan tot nghiep tam thoi luc so tuyen truc tuyen thi sinh ke khai diem hoc ba truoc va hoan thien minh chung tot nghiep truoc thoi diem xet tuyen chinh thuc trong dot nhan ho so truc tiep tai truong hoac hau kiem khi nhap hoc ho so pt 2 gom phieu dang ky xet tuyen theo mau ban sao chung thuc cccd ban sao chung thuc hoc ba thpt ban sao chung thuc bang tot nghiep thpt hoac giay chung nhan tot nghiep tam thoi va giay to uu tien neu co le phi xet tuyen pt 2 la 50 000 dong ho so"
     },
     {
       "entry_id": "TB-HPU-003",
@@ -1229,7 +1250,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "nganh nao co khong xet tuyen bang hoc ba vi du su pham tieng anh giao duc tieu hoc cong nghe thong tin",
+        "nganh nao co khong xet tuyen bang hoc ba vi du su pham tieng anh giao duc tieu hoc cong nghe thong tin"
+      ],
+      "folded_text": "tb hpu 003 nganh nao co khong xet tuyen bang hoc ba vi du su pham tieng anh giao duc tieu hoc cong nghe thong tin nganh nao co khong xet tuyen bang hoc ba vi du su pham tieng anh giao duc tieu hoc cong nghe thong tin nganh chuyen nganh chuong trinh tuyen sinh dai hoc chinh quy nam 2026 62515 phuong thuc xet tuyen 2026 62511 ngay 26 03 2026 truong dai hoc hai phong theo thong bao nganh chuyen nganh chuong trinh tuyen sinh dai hoc chinh quy nam 2026 bai dang 62515 ngay 26 03 2026 va muc 2 2 thong tin phuong thuc xet tuyen nam 2026 bai dang 62511 cua truong dai hoc hai phong 1 cac nganh khong xet tuyen bang hoc ba thpt khong ap dung pt 2 va pt 3 2 gom cac nganh dao tao giao vien su pham nhu su pham tieng anh giao duc tieu hoc giao duc mam non su pham toan hoc su pham ngu van tru nganh giao duc the chat nganh ngon ngu anh nganh ngon ngu trung quoc va nganh dong phuong hoc nhat ban hoc 2 cac nganh co xet tuyen bang hoc ba thpt ap dung pt 2 gom nganh cong nghe thong tin gom ca tri tue nhan tao khoa hoc du lieu thiet ke game multimedia clc kinh te logistics va van tai da phuong thuc quan tri kinh doanh marketing thuong mai dien tu tai chinh ngan hang ke toan luat van hoc tam ly hoc giao duc cong tac xa hoi quan tri dich vu du lich va lu hanh cong nghe ky thuat xay dung cong nghe che tao may cong nghe ky thuat co dien tu cong nghe ky thuat dien dien tu kien truc va nganh giao duc the chat"
     },
     {
       "entry_id": "TB-HPU-004",
@@ -1275,7 +1301,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": "Thông báo theo đợt có thời hạn nộp hồ sơ đến hết 17h00 ngày 15/09/2026 (valid_until=2026-09-15): còn hiệu lực khi tra cứu trong khoảng 26/08–15/09/2026, tự động hạ nhãn xuống qua_han_ra_soat sau ngày 15/09/2026 (kể cả tại ngày 16/12/2026)."
+      "notes": "Thông báo theo đợt có thời hạn nộp hồ sơ đến hết 17h00 ngày 15/09/2026 (valid_until=2026-09-15): còn hiệu lực khi tra cứu trong khoảng 26/08–15/09/2026, tự động hạ nhãn xuống qua_han_ra_soat sau ngày 15/09/2026 (kể cả tại ngày 16/12/2026).",
+      "folded_questions": [
+        "dot xet tuyen bo sung dot 2 khi nao con tuyen nganh nao dang ky can ho so gi",
+        "dot xet tuyen bo sung dot 2 khi nao con tuyen nganh nao dang ky can ho so gi"
+      ],
+      "folded_text": "tb hpu 004 dot xet tuyen bo sung dot 2 khi nao con tuyen nganh nao dang ky can ho so gi dot xet tuyen bo sung dot 2 khi nao con tuyen nganh nao dang ky can ho so gi thong bao so 3650 tb dhhp ngay 26 08 2026 ve viec xet tuyen bo sung dai hoc chinh quy nam 2026 het han nhan ho so 15 09 2026 truong dai hoc hai phong theo thong bao so 3650 tb dhhp ngay 26 08 2026 cua hieu truong truong dai hoc hai phong ve viec xet tuyen bo sung dai hoc chinh quy nam 2026 1 thoi gian nhan dang ky xet tuyen bo sung thi sinh nop truc tiep tai truong tu ngay 27 08 2026 den 17 h 00 ngay 15 09 2026 trong gio hanh chinh cac ngay trong tuan tru ngay le thu bay va chu nhat tai phong khao thi va dam bao chat luong nha c 2 so 171 phan dang luu phuong phu lien hai phong 2 cac nganh con chi tieu xet bo sung nam 2026 tong 62 chi tieu quan tri kinh doanh chuong trinh kinh doanh so va doi moi sang tao chat luong cao ma 734010120 17 chi tieu xet pt 1 pt 2 pt 3 pt 4 muc diem nhan ho so pt 1 la 22 00 diem to hop a 00 a 01 c 01 c 03 c 04 d 01 dong phuong hoc chuyen nganh nhat ban hoc ma 731060801 45 chi tieu xet pt 1 va pt 3 1 muc diem nhan ho so pt 1 la 17 00 diem to hop c 00 d 01 d 04 d 06 dd 2 3 ho so dang ky voi pt 1 gom phieu dang ky xet tuyen theo mau va ban sao chung thuc cccd voi pt 2 hoc ba nop them ban sao chung thuc hoc ba thpt ban sao chung thuc bang tot nghiep thpt hoac tuong duong va giay to uu tien neu co voi pt 3 nop phieu dang ky quy doi chung chi ngoai ngu ban sao chung thuc cccd va ban sao chung chi ngoai ngu le phi xet tuyen la 50 000 dong ho so pt 1 pt 2 pt 4 va 100 000 dong ho so doi voi xet diem cong hoac quy doi chung chi ngoai ngu"
     },
     {
       "entry_id": "TB-HPU-005",
@@ -1332,7 +1363,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "da co ket qua trung tuyen chua tra cuu o dau",
+        "da co ket qua trung tuyen chua tra cuu o dau",
+        "ket qua xet tuyen hoc ba xem o dau da co chua",
+        "truong co cong bo danh sach trung tuyen khong hay chi cong bo diem chuan"
+      ],
+      "folded_text": "tb hpu 005 da co ket qua trung tuyen chua tra cuu o dau da co ket qua trung tuyen chua tra cuu o dau ket qua xet tuyen hoc ba xem o dau da co chua truong co cong bo danh sach trung tuyen khong hay chi cong bo diem chuan thong bao diem trung tuyen dhcq nam 2026 ngay 09 08 2026 75916 cong tra cuu trung tuyen tuyensinh dhhp edu vn lookup truong dai hoc hai phong theo thong bao diem trung tuyen dai hoc chinh quy nam 2026 ngay 09 08 2026 bai dang 75916 va cong tra cuu trung tuyen chinh thuc cua truong dai hoc hai phong truong cong bo bang diem chuan trung tuyen tren cong thong tin https dhhp edu vn post tin tuyen sinh 75916 html dong thoi mo cong tra cuu ket qua trung tuyen ca nhan cho tat ca cac phuong thuc da loc ao chung bao gom xet hoc ba tu ngay 15 08 2026 tai dia chi https tuyensinh dhhp edu vn lookup thi sinh nhap day du 12 chu so can cuoc cong dan cccd hoac so bao danh vao o tim kiem tren trang https tuyensinh dhhp edu vn lookup de kiem tra ket qua trung tuyen cua minh dong thoi dang nhap he thong tuyen sinh chung cua bo gd dt https thisinh thitotnghiepthpt edu vn de doi chieu va thuc hien xac nhan nhap hoc truc tuyen theo quy dinh"
     },
     {
       "entry_id": "TB-HPU-006",
@@ -1389,7 +1427,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "khong dang ky duoc nguyen vong xet tuyen tren he thong loi thanh toan otp quen mat khau khong co phuong thuc thi xu ly the nao co nop ho so truc tiep tai truong duoc khong",
+        "khong dang ky duoc nguyen vong xet tuyen tren he thong loi thanh toan otp quen mat khau khong co phuong thuc thi xu ly the nao co nop ho so truc tiep tai truong duoc khong"
+      ],
+      "folded_text": "tb hpu 006 khong dang ky duoc nguyen vong xet tuyen tren he thong loi thanh toan otp quen mat khau khong co phuong thuc thi xu ly the nao co nop ho so truc tiep tai truong duoc khong khong dang ky duoc nguyen vong xet tuyen tren he thong loi thanh toan otp quen mat khau khong co phuong thuc thi xu ly the nao co nop ho so truc tiep tai truong duoc khong thong tin phuong thuc dang ky xet tuyen 2026 62511 thong bao so 3650 tb dhhp 75949 kenh ho tro cong tuyen sinh truong dai hoc hai phong theo huong dan ho tro thi sinh tren cong thong tin tuyen sinh https tuyensinh dhhp edu vn va thong bao so 3650 tb dhhp ngay 26 08 2026 cua truong dai hoc hai phong 1 khi gap su co ky thuat tren he thong dang ky xet tuyen cua truong https dkxt dhhp edu vn hoac vuong mac khi dang ky nguyen vong thanh toan le phi otp thi sinh lien he truc tiep bo phan thuong truc tuyen sinh cua truong qua hotline 0398 171 171 0773 171 171 hoac email tuyensinh dhhp edu vn de duoc kiem tra va ho tro xu ly 2 ve viec nop ho so truc tiep tai truong trong dot xet tuyen chung dot 1 thi sinh bat buoc phai dang ky nguyen vong thanh cong tren he thong tuyen sinh chung cua bo gd dt https thisinh thitotnghiepthpt edu vn theo quy che cua bo con trong cac dot truong thong bao thu ho so truc tiep nhu dot xet tuyen bo sung theo thong bao 3650 tb dhhp tu 27 08 2026 den 15 09 2026 thi sinh duoc nop ho so truc tiep trong gio hanh chinh thu hai den thu sau tai phong khao thi va dam bao chat luong nha c 2 so 171 phan dang luu phuong phu lien hai phong"
     },
     {
       "entry_id": "TB-HPU-007",
@@ -1444,7 +1487,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "diem xet tuyen cac nganh ngoai ngu ngon ngu anh ngon ngu trung su pham anh duoc tinh nhu the nao mon ngoai ngu co nhan doi khong",
+        "diem xet tuyen cac nganh ngoai ngu ngon ngu anh ngon ngu trung su pham anh duoc tinh nhu the nao mon ngoai ngu co nhan doi khong"
+      ],
+      "folded_text": "tb hpu 007 diem xet tuyen cac nganh ngoai ngu ngon ngu anh ngon ngu trung su pham anh duoc tinh nhu the nao mon ngoai ngu co nhan doi khong diem xet tuyen cac nganh ngoai ngu ngon ngu anh ngon ngu trung su pham anh duoc tinh nhu the nao mon ngoai ngu co nhan doi khong thong bao nguong bao dam chat luong dau vao nam 2026 73811 ngay 10 07 2026 quy tac xet tuyen 62516 62517 truong dai hoc hai phong theo quy dinh diem uu tien khu vuc doi tuong bai dang 62516 quy tac nguong dau vao bai dang 62517 ngay 26 03 2026 va thong bao nguong bao dam chat luong dau vao ngay 10 07 2026 bai dang 73811 cua truong dai hoc hai phong diem xet tuyen cac nganh ngon ngu anh ngon ngu trung quoc va su pham tieng anh duoc tinh theo tong diem 03 mon trong to hop xet tuyen theo thang diem 30 doi voi tung mon khong nhan he so khong nhan doi diem mon ngoai ngu cong voi diem uu tien khu vuc doi tuong va diem cong hop le tong diem xet tuyen khong vuot qua 30 diem luu y dieu kien mon ngoai ngu doi voi nganh su pham tieng anh va nganh ngon ngu anh diem mon ngoai ngu trong to hop xet tuyen phai dat tu 6 0 diem tro len nguong bao dam chat luong dau vao pt 1 nam 2026 cua nganh ngon ngu anh va ngon ngu trung quoc la 17 50 diem nhom nganh dao tao giao vien la 20 00 diem"
     },
     {
       "entry_id": "TB-HPU-008",
@@ -1505,7 +1553,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "tan sinh vien bao gio khai giang va bat dau di hoc ngay nhap hoc thuong vao khoang nao",
+        "tan sinh vien bao gio khai giang va bat dau di hoc ngay nhap hoc thuong vao khoang nao"
+      ],
+      "folded_text": "tb hpu 008 tan sinh vien bao gio khai giang va bat dau di hoc ngay nhap hoc thuong vao khoang nao tan sinh vien bao gio khai giang va bat dau di hoc ngay nhap hoc thuong vao khoang nao thong bao nhap hoc k 27 75926 ngay 17 08 2026 tuan sinh hoat cong dan 75951 ngay 26 08 2026 le khai giang tkb hk i k 27 75970 75971 ngay 05 09 2026 truong dai hoc hai phong theo chuoi thong bao nhap hoc khoa 27 ngay 17 08 2026 bai dang 75926 thong bao tuan sinh hoat cong dan dau khoa ngay 26 08 2026 bai dang 75951 le khai giang nam hoc 2026 2027 ngay 05 09 2026 bai dang 75971 va thoi khoa bieu hoc ky i k 27 ngay 05 09 2026 bai dang 75970 cua truong dai hoc hai phong hang nam tan sinh vien lam thu tuc nhap hoc vao nua cuoi thang 8 ngay sau khi cong bo diem chuan dot 1 nam 2026 huong dan nhap hoc k 27 ban hanh ngay 17 08 2026 don tan sinh vien nhap hoc truc tiep trong khoang ngay 23 25 08 2026 ngay sau nhap hoc tan sinh vien bat dau hoc tuan sinh hoat cong dan sinh vien dau khoa tu cuoi thang 8 nam 2026 bat dau sang 26 08 2026 du le khai giang nam hoc moi va buoc vao lich hoc chinh thuc hoc ky i vao dau thang 9 nam hoc 2026 2027 khai giang va ban hanh thoi khoa bieu chinh thuc k 27 vao ngay 05 09 2026"
     },
     {
       "entry_id": "TB-HPU-009",
@@ -1555,7 +1608,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "nganh ngon ngu anh su pham co nhan thi sinh ngoai tinh khong o tinh khac dang ky thi nang khieu tai truong duoc khong",
+        "nganh ngon ngu anh su pham co nhan thi sinh ngoai tinh khong o tinh khac dang ky thi nang khieu tai truong duoc khong",
+        "dang ky xet tuyen tren he thong cua bo bi bao truong khong nhan ho khau cu tru o tinh khac thi hieu va xu ly nhu the nao",
+        "vung tuyen sinh cua truong gom nhung tinh thanh nao thi sinh ngoai vung co dang ky duoc khong"
+      ],
+      "folded_text": "tb hpu 009 nganh ngon ngu anh su pham co nhan thi sinh ngoai tinh khong o tinh khac dang ky thi nang khieu tai truong duoc khong nganh ngon ngu anh su pham co nhan thi sinh ngoai tinh khong o tinh khac dang ky thi nang khieu tai truong duoc khong dang ky xet tuyen tren he thong cua bo bi bao truong khong nhan ho khau cu tru o tinh khac thi hieu va xu ly nhu the nao vung tuyen sinh cua truong gom nhung tinh thanh nao thi sinh ngoai vung co dang ky duoc khong muc 1 1 1 2 thong tin doi tuong dieu kien va phuong thuc xet tuyen dai hoc chinh quy nam 2026 62511 truong dai hoc hai phong theo muc 1 1 va muc 1 2 thong tin doi tuong dieu kien va phuong thuc xet tuyen dai hoc chinh quy nam 2026 bai dang 62511 ngay 26 03 2026 cua truong dai hoc hai phong 1 truong dai hoc hai phong tuyen sinh toan quoc doi voi cac nganh ngoai su pham thi sinh ngoai tinh duoc dang ky binh thuong vao nganh ngon ngu anh ngon ngu trung quoc cong nghe thong tin kinh te kien truc ke ca du thi nang khieu nganh ngoai su pham nhu kien truc v 01 va tat ca cac nganh khong thuoc nhom dao tao giao vien 2 rieng doi voi cac nganh dao tao giao vien su pham gom ca giao duc mam non giao duc tieu hoc giao duc the chat su pham tieng anh su pham toan su pham ngu van truong chi xet tuyen thi sinh co ho khau thuong tru tai hai phong duoc dang ky truoc thoi diem bo gd dt mo he thong dang ky xet tuyen dai hoc va chi xet o cac nguyen vong co thu tu tu 01 den 05 do do thi sinh co ho khau tinh khac khi dang ky nganh su pham cua truong tren he thong bo gd dt se nhan canh bao khong thoa dieu kien vung ho khau va can chuyen nguyen vong sang nganh ngoai su pham tuyen toan quoc nhu ngon ngu anh hoac co so dao tao khac"
     },
     {
       "entry_id": "TB-HPU-010",
@@ -1612,7 +1672,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "quy doi chung chi ngoai ngu ielts khi xet tuyen dang ky o dau co can nop them gi khong",
+        "quy doi chung chi ngoai ngu ielts khi xet tuyen dang ky o dau co can nop them gi khong"
+      ],
+      "folded_text": "tb hpu 010 quy doi chung chi ngoai ngu ielts khi xet tuyen dang ky o dau co can nop them gi khong quy doi chung chi ngoai ngu ielts khi xet tuyen dang ky o dau co can nop them gi khong thong bao viec quy doi chung chi ngoai ngu trong xet tuyen dhcq nam 2026 73819 ngay 13 07 2026 thong tin xet tuyen 2026 62511 thong bao 3650 tb dhhp truong dai hoc hai phong theo muc 2 3 thong tin phuong thuc xet tuyen nam 2026 bai dang 62511 thong bao viec quy doi chung chi ngoai ngu trong xet tuyen ngay 13 07 2026 bai dang 73819 va thong bao so 3650 tb dhhp ngay 26 08 2026 cua truong dai hoc hai phong thi sinh su dung chung chi ngoai ngu quoc te tieng anh ielts toefl ibt toeic tieng trung hsk tieng nhat jlpt cap tu ngay 01 06 2024 den khi ket thuc dang ky pt 3 thuc hien dang ky xet quy doi tren he thong tuyen sinh truc tuyen cua truong tai https dkxt dhhp edu vn hoac nop truc tiep tai phong khao thi va dam bao chat luong nha c 2 trong dot nhan truc tiep ho so can nop gom phieu dang ky quy doi chung chi ngoai ngu theo mau ban sao chung thuc cccd va ban sao chung chi ngoai ngu le phi xet quy doi 100 000 dong ho so neu co nhieu chung chi cung mot ngoai ngu chi chon 01 chung chi co diem quy doi cao nhat bang quy doi sang thang diem 10 thay the mon ngoai ngu trong to hop xet tuyen nam 2026 ielts 5 0 toeic 700 775 hsk 3 jlpt n 4 8 0 diem ielts 5 5 toeic 780 805 8 5 diem ielts 6 0 toeic 810 840 hsk 4 jlpt n 3 9 0 diem ielts 6 5 toeic 845 875 9 5 diem ielts 7 0 9 0 toeic 880 990 hsk 5 6 jlpt n 1 n 2 10 0 diem"
     },
     {
       "entry_id": "TB-HPU-011",
@@ -1672,7 +1737,16 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "Điều 8, Điều 17, Điều 18 Thông tư 08/2022/TT-BGDĐT",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "xep nguyen vong xet tuyen hoc ba theo thu tu nao",
+        "xep nguyen vong xet tuyen hoc ba theo thu tu nao",
+        "xet hoc ba vao nhieu nganh cung luc thi co duoc chon mot trong cac nganh do de hoc khong",
+        "da dang ky phuong thuc xet hoc ba muon chuyen sang xet diem thi thpt co duoc khong",
+        "dang ky xet tuyen bang diem thi ma truot thi co duoc xet tiep bang hoc ba khong",
+        "thi sinh duoc dang ky toi da bao nhieu nguyen vong vao truong"
+      ],
+      "folded_text": "tb hpu 011 xep nguyen vong xet tuyen hoc ba theo thu tu nao xep nguyen vong xet tuyen hoc ba theo thu tu nao xet hoc ba vao nhieu nganh cung luc thi co duoc chon mot trong cac nganh do de hoc khong da dang ky phuong thuc xet hoc ba muon chuyen sang xet diem thi thpt co duoc khong dang ky xet tuyen bang diem thi ma truot thi co duoc xet tiep bang hoc ba khong thi sinh duoc dang ky toi da bao nhieu nguyen vong vao truong thong tu 08 2022 tt bgddt sua doi boi thong tu 06 2025 tt bgddt cua bo gd dt thong tin xet tuyen dhcq nam 2026 62511 truong dai hoc hai phong dieu 8 dieu 17 dieu 18 thong tu 08 2022 tt bgddt can cu quy che tuyen sinh dai hoc cua bo giao duc va dao tao thong tu so 08 2022 tt bgddt sua doi bo sung boi thong tu so 06 2025 tt bgddt dieu 8 dieu 17 dieu 18 ket hop muc 1 1 va muc 2 thong tin xet tuyen nam 2026 cua truong dai hoc hai phong bai dang 62511 ngay 26 03 2026 1 thi sinh duoc dang ky khong gioi han so luong nguyen vong vao nhieu nganh khac nhau tren he thong tuyen sinh chung cua bo gd dt rieng cac nganh dao tao giao vien tai truong dai hoc hai phong chi xet tuyen thi sinh dang ky o cac nguyen vong co thu tu tu 01 den 05 2 cac nguyen vong phai duoc xep theo thu tu uu tien giam dan tu tren xuong duoi nguyen vong 1 la nguyen vong uu tien cao nhat he thong loc ao chung chi cong nhan thi sinh trung tuyen vao 01 nguyen vong co thu tu uu tien cao nhat trong so cac nguyen vong du dieu kien do thi sinh khong chon lai nganh thap hon sau khi da do nguyen vong cao hon 3 truong dai hoc hai phong xet dong thoi cac phuong thuc tuyen sinh pt 1 diem thi thpt pt 2 hoc ba pt 3 chung chi ngoai ngu ket hop pt 4 dgnl dgtd pt 5 xet tuyen thang va quy doi diem tuong duong ve cung thang diem pt 1 vi vay thi sinh dap ung dieu kien cua phuong thuc nao da dang ky hop le deu duoc he thong xet toi uu theo quy che loc ao chung"
     },
     {
       "entry_id": "TB-HPU-012",
@@ -1726,7 +1800,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "truong co cho hoc song nganh khong nen doi nganh hay hoc song nganh thi tot hon khi hoc khong tot",
+        "truong co cho hoc song nganh khong nen doi nganh hay hoc song nganh thi tot hon khi hoc khong tot",
+        "dieu kien de dang ky hoc cung luc hai chuong trinh song nganh la gi"
+      ],
+      "folded_text": "tb hpu 012 truong co cho hoc song nganh khong nen doi nganh hay hoc song nganh thi tot hon khi hoc khong tot truong co cho hoc song nganh khong nen doi nganh hay hoc song nganh thi tot hon khi hoc khong tot dieu kien de dang ky hoc cung luc hai chuong trinh song nganh la gi thong bao ve viec dang ky hoc cung luc hai chuong trinh hoc ky ii nam hoc 2026 2027 ngay 01 12 2026 76223 dieu 18 thong tu 08 2021 tt bgddt truong dai hoc hai phong theo thong bao ve viec dang ky hoc cung luc hai chuong trinh hoc ky ii nam hoc 2026 2027 dang ngay 01 12 2026 can cu van ban hop nhat so 5205 vbhn dhhp ngay 30 12 2025 ve quy che dao tao trinh do dai hoc cua truong dai hoc hai phong 1 truong dai hoc hai phong co to chuc cho sinh vien dai hoc chinh quy dang ky hoc cung luc hai chuong trinh song nganh duoc cap hai van bang khi tot nghiep 2 dieu kien dang ky tai thoi diem dang ky sinh vien da duoc xep trinh do nam thu hai cua chuong trinh thu nhat va phai dap ung 01 trong 02 dieu kien hoc luc a diem trung binh tich luy xep loai kha tro len va dap ung nguong bao dam chat luong cua chuong trinh thu hai trong nam tuyen sinh hoac b diem trung binh tich luy xep loai trung binh va dap ung dieu kien trung tuyen cua chuong trinh thu hai trong nam tuyen sinh luu y theo dieu 18 thong tu 08 2021 tt bgddt neu dang thuoc dien canh bao hoc tap hoac diem trung binh tich luy chuong trinh thu nhat duoi trung binh thi khong du dieu kien theo hoc chuong trinh thu hai nha truong khong dua ra loi khuyen chu quan giua doi nganh va hoc song nganh 3 quy trinh dang ky va hoc phi buoc 1 dang ky truc tuyen tren cong ehpuni https sv dhhp edu vn dang ky hoc phan dang ky hoc ct 2 buoc 2 nop ho so giay don dang ky minh chung ket qua thi thpt ban photo hoc ba thpt tai phong quan ly dao tao phong 104 nha a 2 muc thu hoc phi cua chuong trinh thu hai tinh theo tong so tin chi dang ky va bang 90 muc hoc phi theo tin chi cua chuong trinh thu hai"
     },
     {
       "entry_id": "TB-HPU-013",
@@ -1786,7 +1866,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "gan truong co lop trung tam luyen thi chung chi ngoai ngu tin hoc vstep mos toeic tieng trung tieng han nao khong",
+        "gan truong co lop trung tam luyen thi chung chi ngoai ngu tin hoc vstep mos toeic tieng trung tieng han nao khong",
+        "muon thi chuan dau ra tieng anh cua truong thi on thi o dau"
+      ],
+      "folded_text": "tb hpu 013 gan truong co lop trung tam luyen thi chung chi ngoai ngu tin hoc vstep mos toeic tieng trung tieng han nao khong gan truong co lop trung tam luyen thi chung chi ngoai ngu tin hoc vstep mos toeic tieng trung tieng han nao khong muon thi chuan dau ra tieng anh cua truong thi on thi o dau gioi thieu trung tam ngoai ngu tin hoc va dao tao boi duong qd 5790 qd dhhp ngay 28 10 2024 bai dang 38811 thong bao so 4622 tb dhhp truong dai hoc hai phong theo trang thong tin chinh thuc ve trung tam ngoai ngu tin hoc va dao tao boi duong thanh lap theo quyet dinh so 5790 qd dhhp ngay 28 10 2024 bai dang 38811 va thong bao so 4622 tb dhhp ngay 16 10 2026 cua truong dai hoc hai phong truc thuoc truong dai hoc hai phong co don vi dao tao boi duong chinh thuc la trung tam ngoai ngu tin hoc va dao tao boi duong hoat dong tai tru so chinh cua truong so 171 phan dang luu phuong phu lien thanh pho hai phong trung tam duoc truong giao nhiem vu to chuc on tap thi chuan dau ra ngoai ngu tin hoc cho sinh vien boi duong luyen thi cac chung chi ngoai ngu tieng anh tieng trung tieng han tieng nhat tieng duc va boi duong sat hach chung chi tin hoc doi voi cac lop on tap chuan dau ra ngoai ngu tin hoc theo dot cua truong sinh vien dang ky truc tuyen chinh thuc tai cong https exam dhhp edu vn nha truong khong gioi thieu hay xac nhan chat luong cac trung tam tu nhan tu phat ben ngoai truong"
     },
     {
       "entry_id": "TB-HPU-014",
@@ -1846,7 +1932,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "hien tai co dang ky thi chuan dau ra duoc khong dang ky nhu the nao",
+        "hien tai co dang ky thi chuan dau ra duoc khong dang ky nhu the nao",
+        "khi nao co dot hoc tieng anh chuan dau ra",
+        "sinh vien khoa cu con thieu chuan dau ra tieng anh thi thoi han toi da de hoan thien la khi nao",
+        "de cuong on tap thi chuan dau ra tin hoc gom nhung gi"
+      ],
+      "folded_text": "tb hpu 014 hien tai co dang ky thi chuan dau ra duoc khong dang ky nhu the nao hien tai co dang ky thi chuan dau ra duoc khong dang ky nhu the nao khi nao co dot hoc tieng anh chuan dau ra sinh vien khoa cu con thieu chuan dau ra tieng anh thi thoi han toi da de hoan thien la khi nao de cuong on tap thi chuan dau ra tin hoc gom nhung gi thong bao so 4622 tb dhhp ngay 16 10 2026 ve viec to chuc on tap va thi chuan dau ra ngoai ngu tin hoc dot 2 nam hoc 2026 2027 truong dai hoc hai phong theo thong bao so 4622 tb dhhp ngay 16 10 2026 cua truong dai hoc hai phong ve viec to chuc on tap va thi chuan dau ra ngoai ngu tin hoc cho sinh vien dai hoc he chinh quy dot 2 nam hoc 2026 2027 1 doi tuong va thoi han toi da hoan thien ap dung cho sinh vien dai hoc he chinh quy con trong thoi gian dao tao toi da cua khoa hoc nhung chua dat chuan dau ra ngoai ngu tin hoc 2 cac dot mo lop va cach dang ky truong to chuc theo tung dot trong nam hoc vi du nam hoc 2026 2027 dot 1 thong bao ngay 08 08 2026 thi ngay 19 20 10 2026 dot 2 mo dang ky tu 19 10 2026 den 29 11 2026 hoc on tu 30 11 2026 den 03 01 2027 thi du kien ngay 09 01 2027 tai phong lab nha c 4 171 phan dang luu sinh vien dang ky truc tuyen tai https exam dhhp edu vn muc chuan dau ra theo 3 buoc nhan dang ki quet ma qr nop kinh phi chup man hinh giao dich tai len he thong le phi chi thi ngoai ngu 250 000 d tin hoc 150 000 d vua on vua thi ngoai ngu 950 000 d 60 tiet tin hoc 400 000 d 30 tiet 3 cau truc va noi dung on thi tai lieu on tap va thi thu cung cap truc tuyen tren https exam dhhp edu vn de thi chuan dau ra tin hoc phu luc ii gom 2 phan tren may tinh tong 20 diem dat khi tong 10 va moi phan 5 phan 1 trac nghiem 20 cau 25 phut 10 diem hieu biet cntt co ban su dung may tinh he dieu hanh tieng viet internet co ban va phan 2 thuc hanh 75 phut 10 diem microsoft word 25 phut 3 d microsoft excel 25 phut 4 d microsoft powerpoint 25 phut 3 d bai thi chuan dau ra ngoai ngu phu luc i gom 4 ky nang nghe 20 d doc 30 d viet 30 d noi van dap 20 d dat khi tong 60 100 va khong bai nao duoi diem liet ky nang nghe 6 doc 9 viet 9 noi 6"
     },
     {
       "entry_id": "TB-HPU-015",
@@ -1921,7 +2015,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "dang ky hoc phan roi thi lich hoc cu the nhu the nao xem o dau",
+        "dang ky hoc phan roi thi lich hoc cu the nhu the nao xem o dau",
+        "dot dang ky hoc lai hoc cai thien khi nao mo dang ky o dau va nhu the nao",
+        "lop hoc ky phu cua mot hoc phan co mo khong dang ky nhu the nao"
+      ],
+      "folded_text": "tb hpu 015 dang ky hoc phan roi thi lich hoc cu the nhu the nao xem o dau dang ky hoc phan roi thi lich hoc cu the nhu the nao xem o dau dot dang ky hoc lai hoc cai thien khi nao mo dang ky o dau va nhu the nao lop hoc ky phu cua mot hoc phan co mo khong dang ky nhu the nao thong bao to chuc hoc lai cai thien diem hk i 2026 2027 ngay 12 09 2026 75979 thong bao hoc ky phu ngay 24 06 2026 73769 chuyen muc thoi khoa bieu cong ehpuni truong dai hoc hai phong theo thong bao to chuc hoc lai hoc cai thien diem hoc ky i nam hoc 2026 2027 ngay 12 09 2026 bai dang 75979 thong bao thoi khoa bieu va ke hoach dang ky hoc bo sung hoc ky phu ngay 24 06 2026 bai dang 73769 can cu thong bao so 1748 tb dhhp ngay 14 05 2026 va chuyen muc thoi khoa bieu cua truong dai hoc hai phong 1 xem lich hoc sau khi dang ky hoc phan sinh vien dang nhap cong thong tin sinh vien ehpuni tai dia chi https sv dhhp edu vn de kiem tra thoi khoa bieu ca nhan dong thoi theo doi van ban thoi khoa bieu chinh thuc tung khoa dot hoc do phong quan ly dao tao ban hanh tai chuyen muc dao tao khao thi thoi khoa bieu https dhhp edu vn category details 8 2 ve dot dang ky hoc lai hoc cai thien diem va hoc ky phu phong quan ly dao tao mo cong dang ky truc tuyen tren https sv dhhp edu vn theo thong bao ke hoach tung hoc ky chinh va hoc ky phu quy trinh gom khoa chuyen mon tong hop nhu cau hoc phan phong quan ly dao tao mo lop va lap thoi khoa bieu du kien sinh vien dang ky truc tuyen tren cong ehpuni dung khung ngay thong bao vi du dot hoc ky phu 2025 2026 dang ky tren ehpuni tu 08 06 2026 den 21 06 2026 va bo sung ngay 24 06 2026 dot hoc lai cai thien hk i 2026 2027 cho sv tu k 24 tro ve truoc dang ky tren ehpuni tu 23 09 2026 den 30 09 2026"
     },
     {
       "entry_id": "TB-HPU-016",
@@ -1930,7 +2031,8 @@
       "match_questions": [
         "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
         "Bị điểm F có được thi lại hay phải học lại?",
-        "Trượt môn bị điểm F thì phải làm gì?"
+        "Trượt môn bị điểm F thì phải làm gì?",
+        "Học lại môn bị điểm F thực hiện thế nào và ảnh hưởng điểm trung bình tích lũy (GPA) ra sao?"
       ],
       "required_anchor_groups": [
         [
@@ -1943,7 +2045,10 @@
           "bắt buộc",
           "phải làm gì",
           "trượt môn",
-          "rớt môn"
+          "rớt môn",
+          "gpa",
+          "điểm trung bình",
+          "tích lũy"
         ]
       ],
       "forbidden_terms": [
@@ -1953,7 +2058,7 @@
         "mất bao nhiêu",
         "học bổng"
       ],
-      "answer": "Căn cứ Điều 9 và Điều 10 Quy chế đào tạo trình độ đại học ban hành kèm theo Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (được Trường Đại học Hải Phòng triển khai tại Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 và các thông báo tổ chức học lại trên Cổng eHPUni https://sv.dhhp.edu.vn): Học phần bị điểm F là học phần không đạt và không được tính tích lũy tín chỉ. Sinh viên BẮT BUỘC phải đăng ký học lại đối với học phần bắt buộc bị điểm F cho đến khi đạt điểm tích lũy theo quy định; đối với học phần tự chọn bị điểm F, sinh viên phải đăng ký học lại học phần đó hoặc đổi sang học một học phần tự chọn khác tương đương theo quy định của chương trình đào tạo.",
+      "answer": "Căn cứ Điều 9 và Điều 10 Quy chế đào tạo trình độ đại học ban hành kèm theo Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (được Trường Đại học Hải Phòng triển khai tại Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 và các thông báo tổ chức học lại trên Cổng eHPUni https://sv.dhhp.edu.vn): (1) **Nghĩa vụ học lại:** Học phần bị điểm F (tương đương 0,0 trên thang điểm 4) là học phần không đạt và **không được tính vào số tín chỉ tích lũy**. Sinh viên BẮT BUỘC phải đăng ký học lại đối với học phần bắt buộc bị điểm F cho đến khi đạt điểm tích lũy theo quy định; đối với học phần tự chọn bị điểm F, sinh viên phải đăng ký học lại học phần đó hoặc đổi sang học một học phần tự chọn khác tương đương theo quy định của chương trình đào tạo. (2) **Ảnh hưởng đến điểm trung bình (GPA):** Trong học kỳ phát sinh điểm F, mức 0,0 làm giảm điểm trung bình học kỳ; khi sinh viên học lại và đạt học phần đó, **điểm cao nhất** trong các lần đánh giá được chọn để tính vào điểm trung bình tích lũy (GPA) theo Điều 10 Thông tư 08/2021/TT-BGDĐT (chi tiết triển khai nội bộ theo từng khóa tại Trường ĐH Hải Phòng đối chiếu thêm Văn bản hợp nhất số 5205/VBHN-ĐHHP).",
       "confidence_tier": "A",
       "source_title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (Điều 9, Điều 10) & Thông báo học lại ngày 12/09/2026 của Trường Đại học Hải Phòng",
       "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767",
@@ -1981,7 +2086,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "Điều 9, Điều 10 Thông tư 08/2021/TT-BGDĐT",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "hoc phan bi diem f thi co bat buoc dang ky hoc lai khong",
+        "hoc phan bi diem f thi co bat buoc dang ky hoc lai khong",
+        "bi diem f co duoc thi lai hay phai hoc lai",
+        "truot mon bi diem f thi phai lam gi",
+        "hoc lai mon bi diem f thuc hien the nao va anh huong diem trung binh tich luy gpa ra sao"
+      ],
+      "folded_text": "tb hpu 016 hoc phan bi diem f thi co bat buoc dang ky hoc lai khong hoc phan bi diem f thi co bat buoc dang ky hoc lai khong bi diem f co duoc thi lai hay phai hoc lai truot mon bi diem f thi phai lam gi hoc lai mon bi diem f thuc hien the nao va anh huong diem trung binh tich luy gpa ra sao thong tu so 08 2021 tt bgddt ngay 18 03 2021 cua bo giao duc va dao tao dieu 9 dieu 10 thong bao hoc lai ngay 12 09 2026 cua truong dai hoc hai phong dieu 9 dieu 10 thong tu 08 2021 tt bgddt can cu dieu 9 va dieu 10 quy che dao tao trinh do dai hoc ban hanh kem theo thong tu so 08 2021 tt bgddt ngay 18 03 2021 cua bo giao duc va dao tao duoc truong dai hoc hai phong trien khai tai van ban hop nhat so 5205 vbhn dhhp ngay 30 12 2025 va cac thong bao to chuc hoc lai tren cong ehpuni https sv dhhp edu vn 1 nghia vu hoc lai hoc phan bi diem f tuong duong 0 0 tren thang diem 4 la hoc phan khong dat va khong duoc tinh vao so tin chi tich luy sinh vien bat buoc phai dang ky hoc lai doi voi hoc phan bat buoc bi diem f cho den khi dat diem tich luy theo quy dinh doi voi hoc phan tu chon bi diem f sinh vien phai dang ky hoc lai hoc phan do hoac doi sang hoc mot hoc phan tu chon khac tuong duong theo quy dinh cua chuong trinh dao tao 2 anh huong den diem trung binh gpa trong hoc ky phat sinh diem f muc 0 0 lam giam diem trung binh hoc ky khi sinh vien hoc lai va dat hoc phan do diem cao nhat trong cac lan danh gia duoc chon de tinh vao diem trung binh tich luy gpa theo dieu 10 thong tu 08 2021 tt bgddt chi tiet trien khai noi bo theo tung khoa tai truong dh hai phong doi chieu them van ban hop nhat so 5205 vbhn dhhp"
     },
     {
       "entry_id": "TB-HPU-017",
@@ -2034,7 +2147,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "khong dang nhap duoc cong thong tin sinh vien thi doi mat khau lay lai tai khoan nhu the nao",
+        "khong dang nhap duoc cong thong tin sinh vien thi doi mat khau lay lai tai khoan nhu the nao",
+        "quen mat khau tai khoan cong thong tin sinh vien hoac email truong thi khoi phuc o dau lien he bo phan nao"
+      ],
+      "folded_text": "tb hpu 017 khong dang nhap duoc cong thong tin sinh vien thi doi mat khau lay lai tai khoan nhu the nao khong dang nhap duoc cong thong tin sinh vien thi doi mat khau lay lai tai khoan nhu the nao quen mat khau tai khoan cong thong tin sinh vien hoac email truong thi khoi phuc o dau lien he bo phan nao chuc nang khoi phuc lai mat khau cua sinh vien cong thong tin sinh vien ehpuni truong dai hoc hai phong sv dhhp edu vn help repass 1 theo huong dan truc tuyen tren trang khoi phuc mat khau cua cong thong tin sinh vien ehpuni truong dai hoc hai phong https sv dhhp edu vn help repass 1 kiem chung ngay 16 12 2026 khi quen mat khau hoac khong dang nhap duoc cong thong tin sinh vien https sv dhhp edu vn sinh vien chon muc quen mat khau https sv dhhp edu vn help repass 1 va nhap day du chinh xac 05 thong tin ca nhan da cap nhat tren he thong gom 1 ma sinh vien 2 ho va ten 3 ngay thang nam sinh 4 noi sinh va 5 so dien thoai da dang ky tren he thong neu thong tin trung khop mat khau moi se duoc gui ve so dien thoai da dang ky he thong luu y sinh vien co the mat phi dich vu doi mat khau truong hop thay doi so dien thoai sai lech du lieu ca nhan hoac su co tai khoan email truong sinh vien lien he truc tiep phong quan ly dao tao phong 104 nha a 2 171 phan dang luu hoac trung tam ung dung cong nghe va chuyen doi so citadt de duoc xac minh va cap lai"
     },
     {
       "entry_id": "TB-HPU-018",
@@ -2090,7 +2209,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "lien he phong dao tao cua truong bang cach nao so dien thoai lien he la gi",
+        "lien he phong dao tao cua truong bang cach nao so dien thoai lien he la gi"
+      ],
+      "folded_text": "tb hpu 018 lien he phong dao tao cua truong bang cach nao so dien thoai lien he la gi lien he phong dao tao cua truong bang cach nao so dien thoai lien he la gi trang gioi thieu phong quan ly dao tao 38801 thong bao hoc vu 75979 ngay 12 09 2026 76223 ngay 01 12 2026 truong dai hoc hai phong theo trang gioi thieu phong quan ly dao tao bai dang 38801 thong bao hoc vu ngay 12 09 2026 bai dang 75979 va thong bao hoc vu ngay 01 12 2026 bai dang 76223 tren cong thong tin dien tu truong dai hoc hai phong tu ngay 06 03 2025 theo nghi quyet so 65 nq hdtdhhp cua hoi dong truong phong dao tao va phong quan ly sau dai hoc duoc hop nhat thanh phong quan ly dao tao sinh vien lien he giai quyet thu tuc hoc vu truc tiep tai phong quan ly dao tao phong 104 nha a 2 tru so chinh truong dai hoc hai phong so 171 phan dang luu phuong phu lien thanh pho hai phong cac kenh lien he chinh thuc cong khai tren cong thong tin dien tu nha truong https dhhp edu vn hotline 0773 171 171 0398 171 171 va email info dhhp edu vn doi voi tung dot dang ky hoc phan hoc lai cu the thong bao cua phong quan ly dao tao ghi ro ho ten va so dien thoai chuyen vien phu trach tung dot tai cuoi van ban"
     },
     {
       "entry_id": "TB-HPU-019",
@@ -2134,7 +2258,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "Điều 4 Nghị định 116/2020/NĐ-CP",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "sinh vien su pham cua truong co duoc mien hoc phi va nhan tro cap cua nha nuoc khong",
+        "sinh vien su pham cua truong co duoc mien hoc phi va nhan tro cap cua nha nuoc khong"
+      ],
+      "folded_text": "tb hpu 019 sinh vien su pham cua truong co duoc mien hoc phi va nhan tro cap cua nha nuoc khong sinh vien su pham cua truong co duoc mien hoc phi va nhan tro cap cua nha nuoc khong nghi dinh so 116 2020 nd cp ngay 25 09 2020 cua chinh phu quy dinh ve chinh sach ho tro tien dong hoc phi chi phi sinh hoat doi voi sinh vien su pham dieu 4 dieu 4 nghi dinh 116 2020 nd cp can cu dieu 4 nghi dinh so 116 2020 nd cp ngay 25 09 2020 cua chinh phu quy dinh ve chinh sach ho tro tien dong hoc phi chi phi sinh hoat doi voi sinh vien su pham sinh vien nganh dao tao giao vien su pham he chinh quy thuoc chi tieu duoc giao va nop don de nghi huong chinh sach cam ket phuc vu trong nganh giao duc hoac boi hoan kinh phi neu khong thuc hien dung cam ket duoc nha nuoc ho tro 1 ho tro tien dong hoc phi bang muc thu hoc phi cua co so dao tao giao vien noi theo hoc va 2 ho tro 3 63 trieu dong thang de chi tra chi phi sinh hoat trong thoi gian hoc tap tai truong theo so thang thuc hoc toi da khong qua 10 thang nam hoc va khong vuot qua thoi gian dao tao chuan cua chuong trinh thoi diem nop ho so dang ky va dot giai ngan cu the tung hoc ky tai truong dai hoc hai phong thuc hien theo thong bao cua phong chinh tri cong tac sinh vien va phong ke hoach tai chinh tren co so du toan kinh phi co quan chu quan giao"
     },
     {
       "entry_id": "TB-HPU-020",
@@ -2177,7 +2306,12 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "Điểm g Khoản 1 Điều 41 Luật Nghĩa vụ quân sự 2015",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "giay luan chuyen nghia vu quan su khi nhap hoc xin nhu the nao can giay to gi de duoc tam hoan",
+        "giay luan chuyen nghia vu quan su khi nhap hoc xin nhu the nao can giay to gi de duoc tam hoan"
+      ],
+      "folded_text": "tb hpu 020 giay luan chuyen nghia vu quan su khi nhap hoc xin nhu the nao can giay to gi de duoc tam hoan giay luan chuyen nghia vu quan su khi nhap hoc xin nhu the nao can giay to gi de duoc tam hoan luat nghia vu quan su so 78 2015 qh 13 ngay 19 06 2015 sua doi bo sung nam 2019 dieu 41 khoan 1 diem g diem g khoan 1 dieu 41 luat nghia vu quan su 2015 can cu diem g khoan 1 dieu 41 luat nghia vu quan su so 78 2015 qh 13 ngay 19 06 2015 duoc sua doi bo sung nam 2019 cong dan dang duoc dao tao trinh do dai hoc he chinh quy thuoc co so giao duc dai hoc duoc tam hoan goi nhap ngu trong thoi gian mot khoa dao tao cua mot trinh do dao tao 1 ve giay di chuyen dang ky nghia vu quan su khi nhap hoc nam thi sinh trung tuyen mang giay bao trung tuyen nhap hoc va giay to tuy than den ban chi huy quan su cap xa phuong noi cu tru de xin giay chung nhan dang ky nghia vu quan su va giay gioi thieu di chuyen nghia vu quan su nop theo huong dan nhap hoc cua phong chinh tri cong tac sinh vien truong dai hoc hai phong 2 ve ho so xin tam hoan goi nhap ngu hang nam tai dia phuong sinh vien xin giay xac nhan dang la sinh vien dai hoc he chinh quy cua truong dai hoc hai phong kem ban sao quyet dinh giay bao nhap hoc doi voi tan sinh vien nop ve ban chi huy quan su cap xa phuong noi cu tru de hoi dong nghia vu quan su xem xet quyet dinh tam hoan theo quy dinh"
     },
     {
       "entry_id": "TB-HPU-021-EXPIRED",
@@ -2220,7 +2354,12 @@
       "is_mock": false,
       "status": "qua_han_ra_soat",
       "statutory_clause": "",
-      "notes": "Mục mẫu minh họa cơ chế tự động hạ nhãn 'qua_han_ra_soat' khi ref_date > review_deadline: engine tuyệt đối không trả lời như dữ liệu còn hiệu lực."
+      "notes": "Mục mẫu minh họa cơ chế tự động hạ nhãn 'qua_han_ra_soat' khi ref_date > review_deadline: engine tuyệt đối không trả lời như dữ liệu còn hiệu lực.",
+      "folded_questions": [
+        "diem chuan xet hoc ba nganh logistics cua truong nam truoc la bao nhieu",
+        "diem chuan xet hoc ba nganh logistics cua truong nam truoc la bao nhieu"
+      ],
+      "folded_text": "tb hpu 021 expired diem chuan xet hoc ba nganh logistics cua truong nam truoc la bao nhieu diem chuan xet hoc ba nganh logistics cua truong nam truoc la bao nhieu diem trung tuyen dai hoc chinh quy giai doan 2023 2025 bai dang 62539 ngay 01 04 2026 truong dai hoc hai phong theo bai dang diem trung tuyen dai hoc chinh quy giai doan 2023 2025 ngay 01 04 2026 bai dang 62539 tep bang diem dinh kem cua ky tuyen sinh cu da het han luu tru tren may chu cong khai va ban tong hop nay da qua han ra soat chu ky tuyen sinh 31 08 2026 can doi chieu lai tep goc truoc khi cung cap so diem cu the"
     },
     {
       "entry_id": "TB-HPU-022-TIERC",
@@ -2263,7 +2402,12 @@
       "is_mock": false,
       "status": "unverified_community",
       "statutory_clause": "",
-      "notes": "Mục mẫu mức tin cậy C (câu trả lời cộng đồng chưa kiểm chứng): engine chặn không trả lời thẳng và giữ trong hàng chờ biên soạn."
+      "notes": "Mục mẫu mức tin cậy C (câu trả lời cộng đồng chưa kiểm chứng): engine chặn không trả lời thẳng và giữ trong hàng chờ biên soạn.",
+      "folded_questions": [
+        "co tuyen xe buyt nao di tu noi thanh sang truong khong gio giac va gia ve the nao",
+        "co tuyen xe buyt nao di tu noi thanh sang truong khong gio giac va gia ve the nao"
+      ],
+      "folded_text": "tb hpu 022 tierc co tuyen xe buyt nao di tu noi thanh sang truong khong gio giac va gia ve the nao co tuyen xe buyt nao di tu noi thanh sang truong khong gio giac va gia ve the nao tong hop thao luan cong dong nhom sinhvien dhhp chua co thong bao chinh thuc cua truong so xay dung gtvt ghi chu cong dong chua kiem chung chinh thuc muc c chia se cua sinh vien trong nhom facebook sinhvien dhhp ve cac tuyen xe buyt di qua khu vuc kien an phan dang luu chua co thong bao chinh thuc tren cong dhhp edu vn ve lo trinh va bieu gia hien hanh nen he thong khong dung de tra loi truc tiep"
     },
     {
       "entry_id": "TB-HPU-023",
@@ -2329,7 +2473,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": "Kiểm chứng trực tiếp 28/28 biểu mẫu thật trên onegate.dhhp.edu.vn ngày 23/12/2026."
+      "notes": "Kiểm chứng trực tiếp 28/28 biểu mẫu thật trên onegate.dhhp.edu.vn ngày 23/12/2026.",
+      "folded_questions": [
+        "phong mot cua cua truong nam o dau",
+        "phong mot cua cua truong nam o dau",
+        "phong ban phu trach cong tac sinh vien cua truong nam o dau gio lam viec nhu the nao de nop bo sung ho so",
+        "cong mot cua onegate cua truong co nhung thu tuc nao dang nhap va tra cuu ho so o dau"
+      ],
+      "folded_text": "tb hpu 023 phong mot cua cua truong nam o dau phong mot cua cua truong nam o dau phong ban phu trach cong tac sinh vien cua truong nam o dau gio lam viec nhu the nao de nop bo sung ho so cong mot cua onegate cua truong co nhung thu tuc nao dang nhap va tra cuu ho so o dau cong dich vu cong mot cua dien tu onegate dhhp 28 thu tuc ctsv qldt khtc gdqp ktdb trung tam ssc phong 101 a 7 theo cong dich vu cong mot cua dien tu onegate https onegate dhhp edu vn kiem chung 28 28 bieu mau that ngay 23 12 2026 va cac thong bao hanh chinh chinh thuc cua truong dai hoc hai phong 1 bo phan mot cua trung tam ho tro tu van va dich vu sinh vien ssc dat tai phong 101 nha a 7 truong dai hoc hai phong lam viec thu 2 thu 6 08 h 00 17 h 00 email ssc dhhp edu vn rieng phong chinh tri cong tac sinh vien dat tai phong 107 nha a 6 tiep nhan ho so mien giam hoc phi bhyt mien tru giay nghia vu quan su diem ren luyen 2 sinh vien dang ky truc tuyen 28 thu tuc hanh chinh tren onegate https onegate dhhp edu vn ticket gom 5 nhom cong tac sinh vien ctsv 01 ctsv 09 quan ly dao tao qldt 01 qldt 08 ke hoach tai chinh khtc 01 khtc 04 gdqp an gdqp 01 gdqp 02 va khao thi dbcl ktdb 01 ktdb 05 cach thuc hien dang nhap tai https onegate dhhp edu vn login bang tai khoan microsoft truong cap hoac ma sinh vien dien bieu mau truc tuyen tra cuu tien do bang ma ho so tai https onegate dhhp edu vn search va nhan ket qua tai phong 101 nha a 7 hoac qua email doi voi thu tuc ho tro luu y cong onegate khong cong khai san muc le phi hay so ngay tra ket qua sinh vien kiem tra trong bieu mau sau dang nhap hoac hoi truc tiep trung tam ssc"
     },
     {
       "entry_id": "TB-HPU-024",
@@ -2389,7 +2540,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "dang ky giay xac nhan sinh vien de bo sung ho so ca nhan can gui thong tin gi va gui cho bo phan nao",
+        "dang ky giay xac nhan sinh vien de bo sung ho so ca nhan can gui thong tin gi va gui cho bo phan nao",
+        "xin giay xac nhan sinh vien o dau lam thu tuc ctsv 05 tren onegate can chuan bi gi",
+        "xin giay xac nhan uu dai giao duc lam thu tuc nao tren onegate"
+      ],
+      "folded_text": "tb hpu 024 dang ky giay xac nhan sinh vien de bo sung ho so ca nhan can gui thong tin gi va gui cho bo phan nao dang ky giay xac nhan sinh vien de bo sung ho so ca nhan can gui thong tin gi va gui cho bo phan nao xin giay xac nhan sinh vien o dau lam thu tuc ctsv 05 tren onegate can chuan bi gi xin giay xac nhan uu dai giao duc lam thu tuc nao tren onegate thu tuc onegate ctsv 05 xac nhan sinh vien ctsv 08 xac nhan uu dai giao duc truong dai hoc hai phong theo bieu mau chinh thuc tren cong mot cua onegate truong dai hoc hai phong kiem chung truc tiep ngay 23 12 2026 1 don xin xac nhan sinh vien ma ctsv 05 nop truc tuyen tai https onegate dhhp edu vn ticket center 1009 dang nhap bang tai khoan microsoft truong cap hoac ma sinh vien sinh vien can chuan bi va dien so cccd ngay cap noi cap dia chi thuong tru ly do xin xac nhan xac nhan sinh vien vay von ly do khac email sdt lien he va chon cach nhan ket qua nhan truc tiep tai bo phan mot cua ssc phong 101 nha a 7 hoac qua email luu y mang le phi khi nhan neu co trang khong niem yet san muc thu 2 don xin xac nhan uu dai giao duc ma ctsv 08 nop tai https onegate dhhp edu vn ticket center 1034 dung bieu mau chuan tu dien ma sv ho ten lop nganh email sdt nen hoi truoc trung tam ssc phong 101 a 7 xem co can nop kem giay chung minh doi tuong uu dai ban giay theo doi tien do bang ma ho so tai https onegate dhhp edu vn search lien he ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn"
     },
     {
       "entry_id": "TB-HPU-025",
@@ -2438,7 +2596,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "vay von sinh vien tai ngan hang chinh sach xa hoi dieu kien the nao xin giay xac nhan vay von o truong ra sao va khoan vay duoc giai ngan tra no nhu the nao",
+        "vay von sinh vien tai ngan hang chinh sach xa hoi dieu kien the nao xin giay xac nhan vay von o truong ra sao va khoan vay duoc giai ngan tra no nhu the nao",
+        "muon vay von sinh vien de dong hoc phi thi xin giay xac nhan vay von o dau truong xac nhan nhung thong tin gi",
+        "thu tuc xin giay xac nhan vay von tin dung ctsv 07 tren onegate can chuan bi giay to gi"
+      ],
+      "folded_text": "tb hpu 025 vay von sinh vien tai ngan hang chinh sach xa hoi dieu kien the nao xin giay xac nhan vay von o truong ra sao va khoan vay duoc giai ngan tra no nhu the nao vay von sinh vien tai ngan hang chinh sach xa hoi dieu kien the nao xin giay xac nhan vay von o truong ra sao va khoan vay duoc giai ngan tra no nhu the nao muon vay von sinh vien de dong hoc phi thi xin giay xac nhan vay von o dau truong xac nhan nhung thong tin gi thu tuc xin giay xac nhan vay von tin dung ctsv 07 tren onegate can chuan bi giay to gi thu tuc onegate ctsv 07 don xin vay von tin dung sinh vien ticket center 1033 truong dai hoc hai phong theo bieu mau chinh thuc ctsv 07 don xin vay von tin dung tren cong mot cua onegate truong dai hoc hai phong https onegate dhhp edu vn ticket center 1033 kiem chung truc tiep ngay 23 12 2026 1 cach dang ky tai truong sinh vien dang nhap onegate bang tai khoan microsoft cua truong hoac ma sinh vien mo thu tuc ctsv 07 tai https onegate dhhp edu vn ticket center 1033 va chon dung bieu mau theo nhom nganh ma bieu mau phu 1037 1038 2 thong tin minh chung can chuan bi he dao tao doi voi nhom nganh thuong can dien them so tai khoan cua truong va ngan hang quet san giay chung minh doi tuong de tai len so ho ngheo can ngheo con han nien do co dau gia han hoac giay xac nhan mo coi khuyet tat dan toc thieu so vung dac biet kho khan va anh cccd ro net du goc 3 nhan ket qua luu y theo doi ho so bang ma phieu tai https onegate dhhp edu vn search va nhan giay xac nhan tai bo phan mot cua ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn luu y sinh vien dang trong dien dinh chi bao luu hoc phan co the bi tra ho so ve han muc giai ngan va lich tra no cu the thuc hien theo quy dinh cua ngan hang chinh sach xa hoi tai dia phuong sau khi co giay xac nhan cua truong"
     },
     {
       "entry_id": "TB-HPU-026",
@@ -2493,7 +2658,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "lam lai the sinh vien va the ngan hang lien ket cua truong o dau thu tuc the nao",
+        "lam lai the sinh vien va the ngan hang lien ket cua truong o dau thu tuc the nao",
+        "mat hoac hong the sinh vien thi xin lam lai the sinh vien ctsv 09 o dau"
+      ],
+      "folded_text": "tb hpu 026 lam lai the sinh vien va the ngan hang lien ket cua truong o dau thu tuc the nao lam lai the sinh vien va the ngan hang lien ket cua truong o dau thu tuc the nao mat hoac hong the sinh vien thi xin lam lai the sinh vien ctsv 09 o dau thu tuc onegate ctsv 09 don xin lam lai the sinh vien ticket center 1035 truong dai hoc hai phong theo bieu mau chinh thuc ctsv 09 don xin lam lai the sinh vien tren cong mot cua onegate truong dai hoc hai phong https onegate dhhp edu vn ticket center 1035 kiem chung ngay 23 12 2026 khi bi mat hoac hong the sinh vien sinh vien dang nhap onegate bang tai khoan microsoft cua truong hoac ma sinh vien mo thu tuc ctsv 09 tai https onegate dhhp edu vn ticket center 1035 bieu mau thuoc nhom chuan tu dien ma sv ho ten ngay sinh lop nganh noi sinh email sdt khong co muc tai anh the tren trang sinh vien theo doi tien do bang ma ho so tai https onegate dhhp edu vn search va lien he nhan ket qua tai bo phan mot cua trung tam ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn de xac nhan xem co can nop them anh the le phi in lai the hoac thu tuc lien ket ngan hang truc tiep hay khong"
     },
     {
       "entry_id": "TB-HPU-027",
@@ -2583,7 +2754,16 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "xin thoi hoc rut ho so khi dang hoc do thi thu tuc the nao bao lau nhan lai duoc giay to goc da nop khi nhap hoc",
+        "xin thoi hoc rut ho so khi dang hoc do thi thu tuc the nao bao lau nhan lai duoc giay to goc da nop khi nhap hoc",
+        "da nghi hoc tu nhieu nam truoc nay can xin lai hoc ba giay trung tuyen thi co xin lai duoc khong len khu nao va gap ai",
+        "thu tuc xin nghi hoc tam thoi bao luu tiep tuc hoc sau bao luu thoi hoc hoac muon ho so goc tren onegate lam nhu the nao",
+        "thu tuc bao luu ket qua hoc tap nhu the nao",
+        "xin bao luu can thu tuc gi va nop don o dau"
+      ],
+      "folded_text": "tb hpu 027 xin thoi hoc rut ho so khi dang hoc do thi thu tuc the nao bao lau nhan lai duoc giay to goc da nop khi nhap hoc xin thoi hoc rut ho so khi dang hoc do thi thu tuc the nao bao lau nhan lai duoc giay to goc da nop khi nhap hoc da nghi hoc tu nhieu nam truoc nay can xin lai hoc ba giay trung tuyen thi co xin lai duoc khong len khu nao va gap ai thu tuc xin nghi hoc tam thoi bao luu tiep tuc hoc sau bao luu thoi hoc hoac muon ho so goc tren onegate lam nhu the nao thu tuc bao luu ket qua hoc tap nhu the nao xin bao luu can thu tuc gi va nop don o dau thu tuc onegate ctsv 01 tiep tuc hoc ctsv 02 thoi hoc ctsv 03 bao luu ctsv 06 muon giay to goc dhhp theo cong mot cua onegate truong dai hoc hai phong kiem chung truc tiep 28 28 thu tuc ngay 23 12 2026 04 thu tuc ho so hoc tap tinh trang hoc tap nop truc tuyen gom 1 don xin thoi hoc ctsv 02 https onegate dhhp edu vn ticket center 1029 2 don xin nghi hoc tam thoi va bao luu ket qua hoc tap ctsv 03 https onegate dhhp edu vn ticket center 1030 3 don xin tiep tuc hoc tap ctsv 01 sau bao luu dinh chi https onegate dhhp edu vn ticket center 1028 4 don xin muon giay to trong ho so nhap hoc ctsv 06 nhu hoc ba bang goc https onegate dhhp edu vn ticket center 1032 cach thuc hien dang nhap onegate bang tai khoan microsoft cua truong hoac ma sinh vien dien dung bieu mau chuan kiem tra ky thong tin tu dien va email sdt dang dung theo doi ma ho so tai https onegate dhhp edu vn search vi 4 thu tuc nay dung bieu mau chuan khong co muc nhap ly do hay dinh kem tren he thong va khong cong khai san thoi gian tra giay to goc sinh vien lien he truc tiep bo phan mot cua trung tam ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn hoac phong chinh tri cong tac sinh vien phong 107 nha a 6 de duoc huong dan nop kem don giay minh chung va lich nhan lai hoc ba ho so goc"
     },
     {
       "entry_id": "TB-HPU-028",
@@ -2673,7 +2853,16 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "mat bang tot nghiep thi xin cap ban sao bang nhu the nao thong tin tren bang bi sai ho ten ngay sinh thi dinh chinh cap lai ra sao",
+        "mat bang tot nghiep thi xin cap ban sao bang nhu the nao thong tin tren bang bi sai ho ten ngay sinh thi dinh chinh cap lai ra sao",
+        "xin cap bang diem cac nam hoc truoc sinh vien da ra truong lien he o dau",
+        "giay chung nhan tot nghiep tam thoi xin khi nao o dau dung de xin viec hoac nop ho so hoc tiep duoc khong va co thoi han su dung bao lau",
+        "xin bang diem toan khoa va phu luc van bang ban tieng anh de nop ho so du hoc xin viec o nuoc ngoai thi thu tuc the nao bao lau nhan duoc",
+        "muon xin hoan xet tot nghiep qldt 08 thi nop don o dau va can chuan bi gi"
+      ],
+      "folded_text": "tb hpu 028 mat bang tot nghiep thi xin cap ban sao bang nhu the nao thong tin tren bang bi sai ho ten ngay sinh thi dinh chinh cap lai ra sao mat bang tot nghiep thi xin cap ban sao bang nhu the nao thong tin tren bang bi sai ho ten ngay sinh thi dinh chinh cap lai ra sao xin cap bang diem cac nam hoc truoc sinh vien da ra truong lien he o dau giay chung nhan tot nghiep tam thoi xin khi nao o dau dung de xin viec hoac nop ho so hoc tiep duoc khong va co thoi han su dung bao lau xin bang diem toan khoa va phu luc van bang ban tieng anh de nop ho so du hoc xin viec o nuoc ngoai thi thu tuc the nao bao lau nhan duoc muon xin hoan xet tot nghiep qldt 08 thi nop don o dau va can chuan bi gi thu tuc onegate qldt 01 qldt 04 qldt 06 qldt 07 qldt 08 bang diem ban sao chinh sua van bang xac nhan hoan tot nghiep dhhp theo cong mot cua onegate truong dai hoc hai phong kiem chung truc tiep 28 28 thu tuc ngay 23 12 2026 cac thu tuc ve bang diem van bang va xac nhan tot nghiep dang ky truc tuyen gom 1 cap bang sao trich ket qua hoc tap bang diem qldt 04 https onegate dhhp edu vn ticket center 1014 bieu mau chuan lien he ssc phong 101 a 7 neu can ban tieng anh phu luc rieng 2 cap ban sao van bang chung chi phu luc van bang qldt 01 https onegate dhhp edu vn ticket center 1016 3 chinh sua noi dung van bang chung chi khi sai thong tin qldt 07 https onegate dhhp edu vn ticket center 1011 4 xac nhan hoan thanh ctdt xac nhan tot nghiep qldt 06 https onegate dhhp edu vn ticket center 1012 bieu mau rieng dien cccd day du noi sinh email sdt ly do va cach nhan ket qua khong can dinh kem 5 hoan xet tot nghiep qldt 08 https onegate dhhp edu vn ticket center 1010 bieu mau rieng khai hoc ky nam hoc xin hoan ly do viet san va tai len minh chung quet san tra cuu tien do tai https onegate dhhp edu vn search va nhan ket qua tai bo phan mot cua trung tam ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn luu y cong chua niem yet san muc le phi va so ngay tra ket qua can hoi truc tiep ssc hoac phong quan ly dao tao phong 104 nha a 2"
     },
     {
       "entry_id": "TB-HPU-029",
@@ -2739,7 +2928,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "muon chuyen truong sang truong dai hoc khac hoac chuyen tu truong khac ve thi dieu kien va thu tuc ho so nhu the nao",
+        "muon chuyen truong sang truong dai hoc khac hoac chuyen tu truong khac ve thi dieu kien va thu tuc ho so nhu the nao",
+        "dang hoc o truong dai hoc khac muon chuyen ve truong nay hoc cung nganh thi dieu kien thoi diem tiep nhan va viec cong nhan tin chi da hoc nhu the nao",
+        "nop don xin chuyen nganh qldt 05 tren onegate o duong link nao"
+      ],
+      "folded_text": "tb hpu 029 muon chuyen truong sang truong dai hoc khac hoac chuyen tu truong khac ve thi dieu kien va thu tuc ho so nhu the nao muon chuyen truong sang truong dai hoc khac hoac chuyen tu truong khac ve thi dieu kien va thu tuc ho so nhu the nao dang hoc o truong dai hoc khac muon chuyen ve truong nay hoc cung nganh thi dieu kien thoi diem tiep nhan va viec cong nhan tin chi da hoc nhu the nao nop don xin chuyen nganh qldt 05 tren onegate o duong link nao thu tuc onegate qldt 02 chuyen truong di qldt 03 chuyen truong den qldt 05 chuyen nganh truong dai hoc hai phong theo cong mot cua onegate truong dai hoc hai phong kiem chung truc tiep ngay 23 12 2026 03 thu tuc chuyen truong chuyen nganh nop truc tuyen gom 1 don xin chuyen truong di qldt 02 https onegate dhhp edu vn ticket center 1015 2 don xin xet chuyen truong den dh hai phong qldt 03 https onegate dhhp edu vn ticket center 1036 3 don xin chuyen nganh qldt 05 https onegate dhhp edu vn ticket center 1013 ca 3 thu tuc deu su dung bieu mau chuan tren onegate tu dien thong tin ca nhan email sdt chua co muc dinh kem ho so chuyen mon tren trang sinh vien tao ho so truc tuyen theo doi ma phieu tai https onegate dhhp edu vn search va lien he truc tiep bo phan mot cua ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn hoac phong quan ly dao tao phong 104 nha a 2 de duoc huong dan chi tiet ho so giay dieu kien tiep nhan va doi chieu cong nhan tin chi theo quy che dao tao"
     },
     {
       "entry_id": "TB-HPU-030",
@@ -2823,7 +3019,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "dong thua hoc phi hoac dong trung hai lan cho cung mot ky thi so tien thua duoc hoan lai hay chuyen sang ky sau thu tuc the nao",
+        "dong thua hoc phi hoac dong trung hai lan cho cung mot ky thi so tien thua duoc hoan lai hay chuyen sang ky sau thu tuc the nao",
+        "da dong hoc phi roi muon xin hoa don bien lai thu tien de phu huynh luu ho so hoac quyet toan thi xin o dau xin cap lai ban da mat duoc khong",
+        "rut hoc phan da dang ky trong ky thi khi nao duoc nhan lai tien hoc phan da dong nhan o dau",
+        "sai so tai khoan nhan tien hoan hoc phi hoac hoc bong thi chinh sua thong tin chuyen khoan khtc 04 o dau"
+      ],
+      "folded_text": "tb hpu 030 dong thua hoc phi hoac dong trung hai lan cho cung mot ky thi so tien thua duoc hoan lai hay chuyen sang ky sau thu tuc the nao dong thua hoc phi hoac dong trung hai lan cho cung mot ky thi so tien thua duoc hoan lai hay chuyen sang ky sau thu tuc the nao da dong hoc phi roi muon xin hoa don bien lai thu tien de phu huynh luu ho so hoac quyet toan thi xin o dau xin cap lai ban da mat duoc khong rut hoc phan da dang ky trong ky thi khi nao duoc nhan lai tien hoc phan da dong nhan o dau sai so tai khoan nhan tien hoan hoc phi hoac hoc bong thi chinh sua thong tin chuyen khoan khtc 04 o dau thu tuc onegate khtc 01 hoan tien du khtc 02 xac nhan da nop hoc phi khtc 03 rut hoc phi khtc 04 sua thong tin chuyen khoan dhhp theo cong mot cua onegate truong dai hoc hai phong kiem chung truc tiep 28 28 thu tuc ngay 23 12 2026 04 thu tuc tai chinh hoc phi cua phong ke hoach tai chinh nop truc tuyen gom 1 don xin hoan tien du trong tai khoan hpuni khtc 01 https onegate dhhp edu vn ticket center 1017 2 don xin xac nhan da nop hoc phi khtc 02 https onegate dhhp edu vn ticket center 1018 bieu mau rieng yeu cau chuan bi cccd chung tu dong phi de khai hoc ky nam hoc ngay dong tai khoan da chuyen vao ngan hang so tien va quet bien lai tai len 3 don xin rut hoc phi cac khoan kinh phi khtc 03 https onegate dhhp edu vn ticket center 1019 4 don xin bo sung chinh sua thong tin chuyen khoan khtc 04 https onegate dhhp edu vn ticket center 1020 sinh vien dang nhap onegate nop phieu truc tuyen theo doi tien do tai https onegate dhhp edu vn search va nhan ket qua tai bo phan mot cua ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn thac mac tai chinh lien he them phong ke hoach tai chinh dt 0225 3 591 136"
     },
     {
       "entry_id": "TB-HPU-031",
@@ -2912,7 +3116,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "ban lich ca nhan khong the tham gia ky thi thi xin hoan thi nhu the nao nop don truoc bao lau",
+        "ban lich ca nhan khong the tham gia ky thi thi xin hoan thi nhu the nao nop don truoc bao lau",
+        "om dau tai nan hoac viec gia dinh dot xuat dung ngay thi khong kip xin hoan truoc thi co duoc thi bo sung khong can giay to chung minh gi va nop cho ai trong bao lau",
+        "sap thi ma tren web khong hien cho ngoi phong thi thi phai lam sao",
+        "nop chung chi de xet chuan dau ra thi nop ban goc ban scan hay ban photo cong chung truong co giu ban goc khong va khi nao duoc tra lai"
+      ],
+      "folded_text": "tb hpu 031 ban lich ca nhan khong the tham gia ky thi thi xin hoan thi nhu the nao nop don truoc bao lau ban lich ca nhan khong the tham gia ky thi thi xin hoan thi nhu the nao nop don truoc bao lau om dau tai nan hoac viec gia dinh dot xuat dung ngay thi khong kip xin hoan truoc thi co duoc thi bo sung khong can giay to chung minh gi va nop cho ai trong bao lau sap thi ma tren web khong hien cho ngoi phong thi thi phai lam sao nop chung chi de xet chuan dau ra thi nop ban goc ban scan hay ban photo cong chung truong co giu ban goc khong va khi nao duoc tra lai thu tuc onegate ktdb 01 ktdb 05 bo sung danh sach thi cong nhan diem hoan thi thi bo sung mien thi cdr dhhp theo cong mot cua onegate truong dai hoc hai phong kiem chung truc tiep 28 28 thu tuc ngay 23 12 2026 05 thu tuc khao thi dam bao chat luong dang ky truc tuyen gom 1 don xin hoan thi ktdb 03 https onegate dhhp edu vn ticket center 1025 bieu mau rieng can khai danh sach hoc phan xin hoan hoc ky nam hoc ly do va quet san giay minh chung giay kham dieu tri de tai len 2 don xin thi bo sung ktdb 04 https onegate dhhp edu vn ticket center 1026 bieu mau rieng khai danh sach hoc phan hoc ky nam hoc va ly do khong co muc dinh kem tren trang 3 don xin bo sung vao danh sach du thi hoc phan ktdb 01 khi khong thay ten phong thi tren web https onegate dhhp edu vn ticket center 1023 luu y kiem tra da hoan thanh hoc phi chua vi no hoc phi theo tb 4382 tb dhhp se khong co ten trong danh sach thi 4 don xin cong nhan diem hoc phan ktdb 02 https onegate dhhp edu vn ticket center 1024 5 don xin mien thi cong nhan cdr tin hoc ngoai ngu ktdb 05 https onegate dhhp edu vn ticket center 1027 bieu mau rieng khai thong tin chung chi so hieu ngay cap noi cap va tai len ban quet chung chi tra cuu tien do tai https onegate dhhp edu vn search va nhan ket qua hoi han nop cu the tai trung tam ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn"
     },
     {
       "entry_id": "TB-HPU-032",
@@ -2970,7 +3182,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "khong di hoc giao duc quoc phong theo lich cua khoa minh thi dang ky hoc cung khoa sau nhu the nao",
+        "khong di hoc giao duc quoc phong theo lich cua khoa minh thi dang ky hoc cung khoa sau nhu the nao",
+        "chung chi giao duc quoc phong va an ninh duoc cap khi nao sau khi hoc xong mat chung chi xin cap lai the nao va chua co chung chi thi co duoc xet tot nghiep khong"
+      ],
+      "folded_text": "tb hpu 032 khong di hoc giao duc quoc phong theo lich cua khoa minh thi dang ky hoc cung khoa sau nhu the nao khong di hoc giao duc quoc phong theo lich cua khoa minh thi dang ky hoc cung khoa sau nhu the nao chung chi giao duc quoc phong va an ninh duoc cap khi nao sau khi hoc xong mat chung chi xin cap lai the nao va chua co chung chi thi co duoc xet tot nghiep khong thu tuc onegate gdqp 01 dang ky hoc gdqp an gdqp 02 ban sao chung chi gdqp an truong dai hoc hai phong theo cong mot cua onegate truong dai hoc hai phong kiem chung truc tiep ngay 23 12 2026 02 thu tuc giao duc quoc phong va an ninh nop truc tuyen gom 1 don dang ky hoc gdqp an gdqp 01 danh cho sinh vien dang ky hoc bo sung hoc cung khoa sau https onegate dhhp edu vn ticket center 1021 2 don xin cap ban sao chung chi gdqp an gdqp 02 khi mat hoac can ban sao chung chi https onegate dhhp edu vn ticket center 1022 ca 2 thu tuc dung bieu mau chuan kiem tra thong tin tu dien va email sdt dang dung theo doi tien do tai https onegate dhhp edu vn search va nhan ket qua hoi lich ghep lop cu the tai bo phan mot cua trung tam ssc phong 101 nha a 7 t 2 t 6 08 h 00 17 h 00 ssc dhhp edu vn hoac trung tam gdqp an truong dh hai phong"
     },
     {
       "entry_id": "TB-HPU-033",
@@ -3032,7 +3250,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "email sinh vien xem o dau truong da cap nhung dang nhap khong thay khong vao duoc thi xu ly the nao",
+        "email sinh vien xem o dau truong da cap nhung dang nhap khong thay khong vao duoc thi xu ly the nao",
+        "truong co cap email sinh vien duoi edu khong",
+        "sau khi tot nghiep email va tai khoan sinh vien cua truong con dung duoc bao lau du lieu trong do co bi xoa khong",
+        "cach lay tai khoan email hpuni edu vn va office 365 200 gb cho sinh vien"
+      ],
+      "folded_text": "tb hpu 033 email sinh vien xem o dau truong da cap nhung dang nhap khong thay khong vao duoc thi xu ly the nao email sinh vien xem o dau truong da cap nhung dang nhap khong thay khong vao duoc thi xu ly the nao truong co cap email sinh vien duoi edu khong sau khi tot nghiep email va tai khoan sinh vien cua truong con dung duoc bao lau du lieu trong do co bi xoa khong cach lay tai khoan email hpuni edu vn va office 365 200 gb cho sinh vien thong bao so 4671 tb dhhp ngay 20 10 2026 ve cap tai khoan email hpuni edu vn va dich vu so mien phi office 365 truong dai hoc hai phong theo thong bao so 4671 tb dhhp ngay 20 10 2026 cua truong dai hoc hai phong ve viec cap tai khoan email va cac dich vu so mien phi cho sinh vien dai hoc chinh quy 1 cap email duoi edu vn va cach lay tai khoan truong co cap tai khoan email dinh danh duoi hpuni edu vn kem goi microsoft office 365 mien phi toi da 200 gb luu tru dam may 100 gb email 100 gb onedrive cung teams office web mobile forms sharepoint sway sinh vien truy cap https onboard dhhp edu vn dang nhap bang tai khoan va mat khau cong thong tin sinh vien ehpuni de lay dia chi email va mat khau dang nhap lan dau sau do dang nhap hop thu tai http mail hpuni edu vn hoac https outlook office com mail 2 ho tro su co quen mat khau neu quen mat khau hoac khong vao duoc hop thu sinh vien gui yeu cau toi email support hpuni edu vn hoac lien he trung tam ung dung cntt va chuyen doi so citadt chuyen vien nguyen duy duc dt 0376 762 034 3 thoi han su dung thu hoi thoi han dung email thuc hien theo chinh sach cua microsoft tai khoan bi thu hoi neu sinh vien co quyet dinh buoc thoi hoc vuot qua dung luong cho phep sau toi da 03 lan canh bao email ma khong cat giam hoac su dung sai muc dich vi pham phap luat"
     },
     {
       "entry_id": "TB-HPU-034",
@@ -3091,7 +3317,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "da co the bao hiem y te o dia phuong thi khoan bao hiem y te thu khi nhap hoc co duoc hoan lai khong",
+        "da co the bao hiem y te o dia phuong thi khoan bao hiem y te thu khi nhap hoc co duoc hoan lai khong",
+        "muc dong bao hiem y te bat buoc sinh vien dh hai phong nam 2027 la bao nhieu nop o dau va mien tru the nao",
+        "dong bao hiem y te sinh vien o dau va muc dong bhyt bao nhieu tien"
+      ],
+      "folded_text": "tb hpu 034 da co the bao hiem y te o dia phuong thi khoan bao hiem y te thu khi nhap hoc co duoc hoan lai khong da co the bao hiem y te o dia phuong thi khoan bao hiem y te thu khi nhap hoc co duoc hoan lai khong muc dong bao hiem y te bat buoc sinh vien dh hai phong nam 2027 la bao nhieu nop o dau va mien tru the nao dong bao hiem y te sinh vien o dau va muc dong bhyt bao nhieu tien thong bao so 5680 tb dhhp ngay 07 12 2026 ve bhyt bat buoc sv k 24 k 25 k 26 nam 2027 phu luc hpuni s onboard truong dh hai phong theo thong bao so 5680 tb dhhp ngay 07 12 2026 cua truong dai hoc hai phong kem phu luc huong dan thanh toan tren hpuni s onboard ve trien khai bhyt bat buoc doi voi sinh vien dai hoc k 24 k 25 k 26 nam 2027 1 muc phi bhyt nam 2027 sinh vien k 25 k 26 dong 683 100 dong thoi han the 12 thang 01 01 2027 31 12 2027 sinh vien k 24 dong 398 475 dong thoi han the 07 thang 01 01 2027 31 07 2027 2 cach nop thanh toan truc tuyen bang ma qr qua he thong hpuni s onboard tai https onboard dhhp edu vn dang nhap tai khoan truong cap chon thanh toan bhxh xac nhan so tien quet ma qr han dong dot chinh 08 12 18 12 2026 ho tro ky thuat dinh cong tan dt 0762 559 696 3 doi tuong da co the bhyt duoc mien phi sinh vien thuoc dien cap bhyt mien phi ho ngheo can ngheo vung dbkk xa dao bao tro xa hoi hoac da co ma the bhyt con han su dung sau ngay 31 12 2026 khong phai mua bhyt tai truong nhung bat buoc den phong chinh tri cong tac sinh vien phong 107 nha a 6 gap chuyen vien cao duc toan de khai bao ma bhyt han dot 2027 10 12 25 12 2026 truong hop da nop trung du tien hoc phi hoac khoan thu tren he thong sinh vien lam thu tuc hoan tien du khtc 01 tren onegate https onegate dhhp edu vn ticket center 1017"
     },
     {
       "entry_id": "TB-HPU-035",
@@ -3127,20 +3360,24 @@
           "lịch thu",
           "học kỳ 2",
           "học kỳ ii",
-          "4382"
+          "4382",
+          "2026",
+          "2027"
         ]
       ],
       "forbidden_terms": [
         "tân sinh viên",
         "nhập học trực tuyến",
         "mỗi tín chỉ",
+        "1 tín chỉ",
+        "một tín chỉ",
         "học phí bao nhiêu",
         "bao nhiêu tiền",
         "thương mại điện tử",
         "bảo lưu",
         "vay vốn"
       ],
-      "answer": "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026) và Bảng lịch thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng: (1) **Lịch thu học phí chính thức 03 đợt năm học 2026–2027:** • **Học kỳ I và học kỳ phụ học kỳ I** (SV hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): **08/10/2026 – 25/10/2026**; • **Học kỳ II – đợt 1** (SV Khóa K24): dự kiến **24/01/2027 – 31/01/2027**; • **Học kỳ II – đợt 2** (SV các khóa K25, K26, K27 và các khóa còn lại): dự kiến **01/03/2027 – 20/03/2027**. (2) **Hình thức nộp bắt buộc & phí hoạt động:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn (áp dụng chung cho học phí chính khóa, học lại, học cải thiện điểm, học chương trình 2; kèm mức thu **phí hỗ trợ hoạt động sinh viên là 100.000đ/Học kỳ/Sinh viên**). (3) **Hệ quả khi đóng muộn/nợ học phí:** Sau thời gian thu học phí, **sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** (đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026 thuộc diện bị rà soát xử lý thôi học). (4) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ hoàn thành khi hệ thống báo **“Thanh toán thành công”**. Nếu đã trừ tiền nhưng hệ thống chưa cập nhật, giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** hoặc nộp phiếu xác nhận đã nộp học phí (`KHTC02`: https://onegate.dhhp.edu.vn/ticket/center/1018).",
+      "answer": "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026) và Bảng lịch thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (lưu ý: kho văn bản hiện tại chưa lưu biểu mức đơn giá học phí theo từng tín chỉ/ngành kèm Quyết định số 3457/QĐ-ĐHHP; Thông báo số 4382/TB-ĐHHP quy định lịch thu 03 đợt năm học 2026–2027, phí hỗ trợ hoạt động sinh viên, hình thức nộp trực tuyến và kênh đối soát Phòng Kế hoạch – Tài chính như sau): (1) **Lịch thu học phí chính thức 03 đợt năm học 2026–2027:** • **Học kỳ I và học kỳ phụ học kỳ I** (SV hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): **08/10/2026 – 25/10/2026**; • **Học kỳ II – đợt 1** (SV Khóa K24): dự kiến **24/01/2027 – 31/01/2027**; • **Học kỳ II – đợt 2** (SV các khóa K25, K26, K27 và các khóa còn lại): dự kiến **01/03/2027 – 20/03/2027**. (2) **Hình thức nộp bắt buộc & phí hoạt động:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn (áp dụng chung cho học phí chính khóa, học lại, học cải thiện điểm, học chương trình 2; kèm mức thu **phí hỗ trợ hoạt động sinh viên là 100.000đ/Học kỳ/Sinh viên**). (3) **Hệ quả khi đóng muộn/nợ học phí:** Sau thời gian thu học phí, **sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** (đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026 thuộc diện bị rà soát xử lý thôi học). (4) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ hoàn thành khi hệ thống báo **“Thanh toán thành công”**. Nếu đã trừ tiền nhưng hệ thống chưa cập nhật, giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** hoặc nộp phiếu xác nhận đã nộp học phí (`KHTC02`: https://onegate.dhhp.edu.vn/ticket/center/1018).",
       "confidence_tier": "B",
       "source_title": "Thông báo số 4382/TB-ĐHHP (07/10/2026) & Lịch thu học phí năm học 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
       "source_url": "https://sv.dhhp.edu.vn/",
@@ -3168,7 +3405,17 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "nop hoc phi truc tiep tai truong thay vi nop online co duoc khong hay bat buoc nop truc tuyen",
+        "nop hoc phi truc tiep tai truong thay vi nop online co duoc khong hay bat buoc nop truc tuyen",
+        "hoc phi co duoc dong muon hon han thong bao khong dong muon bi xu ly nhu the nao",
+        "nop hoc phi online bi loi khong tao duoc hoa don dong tien quen ghi ma chuyen khoan roi ma he thong van bao no hoc phi hoac chua cap nhat thi xu ly the nao bao lau tien duoc ghi nhan",
+        "thoi han dong hoc phi hoc ky i nam hoc 2026 2027 va phi hoat dong sinh vien 100 000 d nop o dau",
+        "lich thu hoc phi nam hoc 2026 2027 hoc ky 1 hoc ky 2 dot 1 k 24 va dot 2 k 25 k 27 nhu the nao",
+        "hoc phi nam 2026 dong khi nao va nop o dau"
+      ],
+      "folded_text": "tb hpu 035 nop hoc phi truc tiep tai truong thay vi nop online co duoc khong hay bat buoc nop truc tuyen nop hoc phi truc tiep tai truong thay vi nop online co duoc khong hay bat buoc nop truc tuyen hoc phi co duoc dong muon hon han thong bao khong dong muon bi xu ly nhu the nao nop hoc phi online bi loi khong tao duoc hoa don dong tien quen ghi ma chuyen khoan roi ma he thong van bao no hoc phi hoac chua cap nhat thi xu ly the nao bao lau tien duoc ghi nhan thoi han dong hoc phi hoc ky i nam hoc 2026 2027 va phi hoat dong sinh vien 100 000 d nop o dau lich thu hoc phi nam hoc 2026 2027 hoc ky 1 hoc ky 2 dot 1 k 24 va dot 2 k 25 k 27 nhu the nao hoc phi nam 2026 dong khi nao va nop o dau thong bao so 4382 tb dhhp 07 10 2026 lich thu hoc phi nam hoc 2026 2027 phong kh tc truong dai hoc hai phong theo thong bao so 4382 tb dhhp ngay 07 10 2026 can cu quyet dinh so 3457 qd dhhp ngay 13 08 2026 va bang lich thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong luu y kho van ban hien tai chua luu bieu muc don gia hoc phi theo tung tin chi nganh kem quyet dinh so 3457 qd dhhp thong bao so 4382 tb dhhp quy dinh lich thu 03 dot nam hoc 2026 2027 phi ho tro hoat dong sinh vien hinh thuc nop truc tuyen va kenh doi soat phong ke hoach tai chinh nhu sau 1 lich thu hoc phi chinh thuc 03 dot nam hoc 2026 2027 hoc ky i va hoc ky phu hoc ky i sv he chinh quy k 24 k 25 k 26 cac khoa con nghia vu hoc phi va k 27 theo ke hoach nhap hoc 08 10 2026 25 10 2026 hoc ky ii dot 1 sv khoa k 24 du kien 24 01 2027 31 01 2027 hoc ky ii dot 2 sv cac khoa k 25 k 26 k 27 va cac khoa con lai du kien 01 03 2027 20 03 2027 2 hinh thuc nop bat buoc phi hoat dong sinh vien thanh toan truc tuyen tren cong thong tin sinh vien ehpuni tai https sv dhhp edu vn ap dung chung cho hoc phi chinh khoa hoc lai hoc cai thien diem hoc chuong trinh 2 kem muc thu phi ho tro hoat dong sinh vien la 100 000 d hoc ky sinh vien 3 he qua khi dong muon no hoc phi sau thoi gian thu hoc phi sinh vien chua hoan thanh nghia vu hoc phi se khong co ten trong danh sach thi ket thuc hoc phan dong thoi theo thong bao 5961 tb dhhp thang 12 2026 thuoc dien bi ra soat xu ly thoi hoc 4 xu ly khi giao dich loi chua gach no giao dich chi hoan thanh khi he thong bao thanh toan thanh cong neu da tru tien nhung he thong chua cap nhat giu lai bien lai anh giao dich va lien he ngay phong ke hoach tai chinh dt 0225 3 591 136 hoac nop phieu xac nhan da nop hoc phi khtc 02 https onegate dhhp edu vn ticket center 1018"
     },
     {
       "entry_id": "TB-HPU-036",
@@ -3225,7 +3472,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "sinh vien thuoc dien chinh sach ho ngheo can ngheo vung kho khan duoc huong tro cap xa hoi ho tro chi phi hoc tap mien giam hoc phi the nao ho so nop o dau va moi ky co phai nop lai khong",
+        "sinh vien thuoc dien chinh sach ho ngheo can ngheo vung kho khan duoc huong tro cap xa hoi ho tro chi phi hoc tap mien giam hoc phi the nao ho so nop o dau va moi ky co phai nop lai khong",
+        "sinh vien thuoc dien chinh sach ho ngheo con thuong binh dan toc thieu so xin mien giam hoc phi can ho so gi nop moi ky hay moi nam hoc"
+      ],
+      "folded_text": "tb hpu 036 sinh vien thuoc dien chinh sach ho ngheo can ngheo vung kho khan duoc huong tro cap xa hoi ho tro chi phi hoc tap mien giam hoc phi the nao ho so nop o dau va moi ky co phai nop lai khong sinh vien thuoc dien chinh sach ho ngheo can ngheo vung kho khan duoc huong tro cap xa hoi ho tro chi phi hoc tap mien giam hoc phi the nao ho so nop o dau va moi ky co phai nop lai khong sinh vien thuoc dien chinh sach ho ngheo con thuong binh dan toc thieu so xin mien giam hoc phi can ho so gi nop moi ky hay moi nam hoc thong bao so 4438 tb dhhp ngay 09 10 2026 mien giam hoc phi nd 238 2025 thong bao so 4643 tb dhhp ngay 18 10 2026 htcpht htht dhhp theo thong bao so 4438 tb dhhp ngay 09 10 2026 mien giam hoc phi theo nghi dinh 238 2025 nd cp va thong bao so 4643 tb dhhp ngay 18 10 2026 ho tro chi phi hoc tap theo qd 66 2013 qd ttg ho tro hoc tap theo nd 57 2017 nd cp cua truong dai hoc hai phong 1 muc huong chinh sach mien 100 giam 70 hoac giam 50 hoc phi theo cac nhom doi tuong ma dt 01 07 cua nghi dinh 238 2025 nd cp ho tro chi phi hoc tap ma dt 08 sv dan toc thieu so ho ngheo can ngheo bang 60 muc luong co so toi da 10 thang nam hoc ho tro hoc tap ma dt 09 sv dan toc thieu so rat it nguoi bang 100 muc luong co so 12 thang nam 2 co phai nop lai ho so moi ky khong sinh vien da nop ho so lan dau thuoc ma dt 01 02 03 07 va 09 khong phai nop lai ho so cho ca khoa hoc rieng ma dt 04 va 08 ho ngheo can ngheo phai nop bo sung ban sao giay xac nhan ho ngheo can ngheo con han do ubnd xa phuong dac khu cap ma dt 05 06 phai nop ban chinh hoac ban in co ma qr giay xac nhan thong tin cu tru mau ct 07 3 quy trinh noi nop thuc hien theo 4 buoc sinh vien nop cho lop truong mau 01 mghp 01 htcpht 01 htht co van hoc tap khoa tong hop nop ve phong chinh tri cong tac sinh vien phong 107 nha a 6 chuyen vien ha le van dt 0989 244 711 email phongctcthssv dhhp edu vn"
     },
     {
       "entry_id": "TB-HPU-037",
@@ -3290,7 +3543,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "dieu kien xet hoc bong khuyen khich hoc tap gom nhung gi diem trung binh hoc ky diem ren luyen so tin chi toi thieu khong no mon khong bi ky luat",
+        "dieu kien xet hoc bong khuyen khich hoc tap gom nhung gi diem trung binh hoc ky diem ren luyen so tin chi toi thieu khong no mon khong bi ky luat",
+        "xet hoc bong khuyen khich hoc tap sinh vien co phai tu nop don ho so minh chung khong hay truong tu xet theo diem neu phai nop thi nop o dau va han cuoi khi nao",
+        "sinh vien co the tiep can nhung loai hoc bong nao cua truong va doanh nghiep"
+      ],
+      "folded_text": "tb hpu 037 dieu kien xet hoc bong khuyen khich hoc tap gom nhung gi diem trung binh hoc ky diem ren luyen so tin chi toi thieu khong no mon khong bi ky luat dieu kien xet hoc bong khuyen khich hoc tap gom nhung gi diem trung binh hoc ky diem ren luyen so tin chi toi thieu khong no mon khong bi ky luat xet hoc bong khuyen khich hoc tap sinh vien co phai tu nop don ho so minh chung khong hay truong tu xet theo diem neu phai nop thi nop o dau va han cuoi khi nao sinh vien co the tiep can nhung loai hoc bong nao cua truong va doanh nghiep ke hoach 1779 kh dhhp 08 05 2026 qd 2550 qd dhhp qd 3438 qd dhhp qd 5428 qd dhhp tb 1862 tb dhhp unjung dhhp theo ke hoach so 1779 kh dhhp ngay 08 05 2026 can cu quyet dinh so 2550 qd dhhp ngay 09 07 2025 quyet dinh so 3438 qd dhhp 481 sv hk i 2025 2026 quyet dinh so 5428 qd dhhp 445 sv hk ii 2025 2026 va thong bao hoc bong khoa cntt cua truong dai hoc hai phong 1 05 dieu kien bat buoc de xet hbkkht danh cho sv dhcq van bang thu nhat dang ky va hoc du khoi luong quy dinh toi thieu 15 tin chi hoc ky khong tinh tin chi hoc lai cai thien diem chuyen doi gdtc gdqp an ket qua hoc tap hoc ky dat tu loai kha tro len chi tinh diem thi lan thu nhat khong co hoc phan diem f ket qua ren luyen dat tu loai kha tro len drl 65 diem hoan thanh nghia vu nop hoc phi khong bi ky luat tu muc khien trach tro len 2 nguyen tac cach xet nha truong va hoi dong xet cap hoc bong tu tong hop xet duyet theo khoa khoa nganh tach rieng dai tra va chat luong cao xet tu loai xuat sac gioi kha cho den het quy dinh muc phan bo sinh vien khong phai tu nop don xin xet hbkkht dinh ky tham khao muc cap thuc te nganh cntt hk i 2025 2026 xuat sac 11 880 000 d ky gioi dai tra 10 890 000 d ky gioi clc 16 335 000 d ky 3 hoc bong ngoai ngan sach doanh nghiep ngoai hbkkht va hoc bong dau vao clc sinh vien co the ung tuyen cac hoc bong doanh nghiep quy tai tro cong bo hang nam nhu hoc bong unjung 20 suat 9 244 000 d theo tb 1862 tb dhhp cho nhom nganh cnkt cntt du lich logistics pegatron usi lgdvh"
     },
     {
       "entry_id": "TB-HPU-038",
@@ -3339,7 +3599,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "tan sinh vien co diem dau vao cao co duoc xet hoc bong dau vao khong truong tu xet theo diem trung tuyen hay phai nop ho so dang ky rieng",
+        "tan sinh vien co diem dau vao cao co duoc xet hoc bong dau vao khong truong tu xet theo diem trung tuyen hay phai nop ho so dang ky rieng",
+        "chinh sach hoc bong va uu dai chuong trinh chat luong cao clc nam 2026 cua truong nhu the nao"
+      ],
+      "folded_text": "tb hpu 038 tan sinh vien co diem dau vao cao co duoc xet hoc bong dau vao khong truong tu xet theo diem trung tuyen hay phai nop ho so dang ky rieng tan sinh vien co diem dau vao cao co duoc xet hoc bong dau vao khong truong tu xet theo diem trung tuyen hay phai nop ho so dang ky rieng chinh sach hoc bong va uu dai chuong trinh chat luong cao clc nam 2026 cua truong nhu the nao thong bao nguong bdcl dau vao quy tac quy doi diem chinh sach hoc bong chuong trinh clc nam 2026 hoi dong tuyen sinh dhhp theo muc 3 thong bao nguong bao dam chat luong dau vao va quy tac quy doi diem xet tuyen dai hoc chinh quy nam 2026 cua hoi dong tuyen sinh truong dai hoc hai phong ky pgs ts bui xuan hai truong ap dung chinh sach hoc bong dau vao va uu dai danh rieng cho tan sinh vien trung tuyen cac chuong trinh dao tao chat luong cao clc nam 2026 nhu sau 1 hoc bong 100 hoc phi nam thu nhat cho sinh vien vao hoc chuong trinh clc co diem trung tuyen dat tu 27 00 diem tro len theo phuong thuc xet diem thi tot nghiep thpt nam 2026 pt 1 2 hoc bong 50 hoc phi nam thu nhat cho sinh vien vao hoc chuong trinh clc co diem trung tuyen dat tu 25 00 den duoi 27 00 diem theo pt 1 3 100 sinh vien chuong trinh clc duoc nhan goi qua tang uu dai gom mien phi gui xe va mien phi o ky tuc xa nam thu nhat moi thac mac ve danh sach xet huong lien he hotline tuyen sinh 0398 171 171 hoac https tuyensinh dhhp edu vn"
     },
     {
       "entry_id": "TB-HPU-039",
@@ -3394,7 +3660,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "diem ren luyen duoc tinh nhu the nao tham gia cau lac bo hoat dong tinh nguyen hien mau co duoc cong diem khong va thac mac diem ren luyen thi khieu nai o dau",
+        "diem ren luyen duoc tinh nhu the nao tham gia cau lac bo hoat dong tinh nguyen hien mau co duoc cong diem khong va thac mac diem ren luyen thi khieu nai o dau",
+        "quy trinh danh gia va thang xep loai diem ren luyen sinh vien dh hai phong nhu the nao"
+      ],
+      "folded_text": "tb hpu 039 diem ren luyen duoc tinh nhu the nao tham gia cau lac bo hoat dong tinh nguyen hien mau co duoc cong diem khong va thac mac diem ren luyen thi khieu nai o dau diem ren luyen duoc tinh nhu the nao tham gia cau lac bo hoat dong tinh nguyen hien mau co duoc cong diem khong va thac mac diem ren luyen thi khieu nai o dau quy trinh danh gia va thang xep loai diem ren luyen sinh vien dh hai phong nhu the nao thong bao 1057 tb dhhp 27 03 2026 thong bao 3977 tb dhhp 09 2026 huong dan danh gia diem ren luyen theo qd 58 qd dhhp dhhp theo thong bao so 1057 tb dhhp 27 03 2026 va thong bao so 3977 tb dhhp 09 2026 huong dan danh gia ket qua ren luyen sinh vien can cu thong tu 16 2015 tt bgddt va quyet dinh so 58 qd dhhp ngay 29 01 2016 cua truong dai hoc hai phong 1 thang diem xep loai thang 100 lam tron nguyen tran toi da 100 diem du co diem thuong xuat sac 90 100 diem tot 80 duoi 90 diem kha 65 duoi 80 diem trung binh 50 duoi 65 diem yeu 35 duoi 50 diem kem duoi 35 diem 2 quy trinh 4 buoc moi hoc ky buoc 1 sinh vien tu cham theo cac tieu chi va muc cong diem gom hoc tap chap hanh noi quy hoat dong chinh tri xa hoi van hoa the thao tinh nguyen trong phieu danh gia ren luyen buoc 2 co van hoc tap to chuc hop lop xem xet thong qua diem tung sinh vien buoc 3 hoi dong danh gia cap khoa hop xet va gui truong buoc 4 hoi dong cap truong hop xet trinh hieu truong ra quyet dinh cong nhan 3 khieu nai vuong mac diem ren luyen sinh vien phan anh truoc qua co van hoc tap va hoi dong danh gia cap khoa dau moi thuong truc cap truong la phong chinh tri cong tac sinh vien phong 107 nha a 6 chuyen vien pham thuy trang dt 0962 333 389 email phongctcthssv dhhp edu vn"
     },
     {
       "entry_id": "TB-HPU-040",
@@ -3453,7 +3725,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "tieu chuan xet danh hieu sinh vien xuat sac sinh vien gioi sinh vien kha va muc tien thuong cuoi nam hoc cua truong la bao nhieu",
+        "tieu chuan xet danh hieu sinh vien xuat sac sinh vien gioi sinh vien kha va muc tien thuong cuoi nam hoc cua truong la bao nhieu",
+        "sinh vien xuat sac va sinh vien gioi duoc thuong bao nhieu tien theo quyet dinh 5606",
+        "tieu chuan xet lop sinh vien xuat sac va lop sinh vien tien tien cua truong nhu the nao"
+      ],
+      "folded_text": "tb hpu 040 tieu chuan xet danh hieu sinh vien xuat sac sinh vien gioi sinh vien kha va muc tien thuong cuoi nam hoc cua truong la bao nhieu tieu chuan xet danh hieu sinh vien xuat sac sinh vien gioi sinh vien kha va muc tien thuong cuoi nam hoc cua truong la bao nhieu sinh vien xuat sac va sinh vien gioi duoc thuong bao nhieu tien theo quyet dinh 5606 tieu chuan xet lop sinh vien xuat sac va lop sinh vien tien tien cua truong nhu the nao ke hoach 4927 kh dhhp 30 10 2026 quyet dinh 5606 qd dhhp 30 11 2026 cong nhan danh hieu sinh vien muc thuong dhhp theo ke hoach so 4927 kh dhhp ngay 30 10 2026 va quyet dinh so 5606 qd dhhp ngay 30 11 2026 cua hieu truong truong dai hoc hai phong ap dung quy che chi tieu noi bo qd 5500 qd dhhp ngay 25 11 2026 ve xet khen thuong va cong nhan danh hieu sinh vien nam hoc 2025 2026 1 dieu kien chung hoc chuong trinh thu nhat hoan thanh du tin chi nam hoc khong co hoc phan diem f tinh diem thi lan 1 khong bi ky luat tu muc khien trach tro len 2 tieu chuan muc thuong danh hieu ca nhan sinh vien xuat sac tbc nam hoc 3 60 4 00 va drl ca nam 90 diem thuong 200 000 d sinh vien sinh vien gioi tbc nam hoc 3 20 3 59 va drl ca nam 80 diem thuong 100 000 d sinh vien sinh vien kha tbc nam hoc 2 50 3 19 va drl ca nam 65 diem 3 danh hieu muc thuong tap the lop lop sinh vien tien tien 25 sv dat tu kha tro len co sv gioi tro len khong co sv canh bao hoc tap drl kem ky luat tu khien trach tro len thuong 200 000 d lop lop sinh vien xuat sac dat chuan lop tien tien co 10 sv dat gioi tro len va co ca nhan dat sv xuat sac thuong 500 000 d lop neu phat hien sai thong tin danh sach cong nhan sinh vien phan anh qua co van hoc tap de khoa tong hop gui truong ra soat"
     },
     {
       "entry_id": "TB-HPU-041",
@@ -3513,7 +3792,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "tieu chuan xet chon danh hieu sinh vien 5 tot cap truong va cach quy doi xac nhan ngay tinh nguyen nhu the nao",
+        "tieu chuan xet chon danh hieu sinh vien 5 tot cap truong va cach quy doi xac nhan ngay tinh nguyen nhu the nao",
+        "giay chung nhan sinh vien khoe nhan lay o dau cho lop",
+        "can bao nhieu ngay tinh nguyen de dat sinh vien 5 tot va mang di xac nhan o toa nha nao"
+      ],
+      "folded_text": "tb hpu 041 tieu chuan xet chon danh hieu sinh vien 5 tot cap truong va cach quy doi xac nhan ngay tinh nguyen nhu the nao tieu chuan xet chon danh hieu sinh vien 5 tot cap truong va cach quy doi xac nhan ngay tinh nguyen nhu the nao giay chung nhan sinh vien khoe nhan lay o dau cho lop can bao nhieu ngay tinh nguyen de dat sinh vien 5 tot va mang di xac nhan o toa nha nao tieu chuan sinh vien 5 tot cap truong 2025 2026 qd 24 qd hsv 14 12 2026 tb 12 tb dtn tb 32 tb dtn doan tn hoi sv dhhp theo tieu chuan xet chon sinh vien 5 tot cap truong nam hoc 2025 2026 doan thanh nien hoi sinh vien clb sinh vien 5 tot dhhp quyet dinh so 24 qd hsv ngay 14 12 2026 cua hoi sinh vien tp hai phong thong bao so 12 tb dtn 06 10 2025 va thong bao so 32 tb dtn 18 08 2026 1 05 tieu chuan sinh vien 5 tot cap truong dao duc tot diem ren luyen 80 diem khong vi pham phap luat noi quy duy tri cap nhat ung dung thanh nien viet nam va dat them 01 tieu chi thi tim hieu mac lenin tu tuong hcm doan hoi hoac cuoc thi dao duc phap luat hoc tap tot diem tbc 3 1 4 0 khoi su pham kinh te ke toan du lich ngoai ngu ctxh hoac 2 9 4 0 khoi ky thuat cong nghe the luc tot dat 1 trong 2 tieu chi dat giai the thao phong trao tu cap khoa tro len hoac co giay chung nhan sinh vien khoe tu cap truong tro len do doan tn hoi sv truong cap theo dot kiem tra the luc tinh nguyen tot tham gia it nhat 05 ngay tinh nguyen nam duoc danh gia tich cuc quy doi theo tb 12 tb dtn khong tinh hoat dong tinh nguyen tu phat tai dia phuong hoi nhap tot dat chung chi ngoai ngu b 1 tro len hoac dat cdr ngoai ngu cua truong hoac diem tbc cac hoc phan ngoai ngu co so ngoai ngu 2 7 0 10 3 0 4 0 dong thoi hoan thanh khoa ky nang thuc hanh xa hoi cua doan hoi hoac duoc khen thuong doan hoi tu cap khoa tro len 2 xac nhan ngay tinh nguyen sinh vien tu ke khai theo mau giay xac nhan chuan bi minh chung ban mem tren dien thoai may tinh khong can in va mang den van phong doan thanh nien hoi sinh vien truong toa nha b 9 theo lich tung khoa trong thong bao xac nhan hang nam"
     },
     {
       "entry_id": "TB-HPU-042",
@@ -3567,7 +3853,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "truong co yeu cau bat buoc ve dong phuc trang phuc giay dep khong thay dong phuc moi thi mac dong phuc cu duoc khong",
+        "truong co yeu cau bat buoc ve dong phuc trang phuc giay dep khong thay dong phuc moi thi mac dong phuc cu duoc khong",
+        "dong phuc tan sinh vien mua thanh toan cung luc nhap hoc online the nao mua le tung mon duoc khong khong dang ky hoac quen do dang ky size dong phuc thi bo sung the nao chon size theo chieu cao hay can nang",
+        "do dong phuc roi ma chua nhan quen lay dong phuc thi nhan bo sung nhu the nao"
+      ],
+      "folded_text": "tb hpu 042 truong co yeu cau bat buoc ve dong phuc trang phuc giay dep khong thay dong phuc moi thi mac dong phuc cu duoc khong truong co yeu cau bat buoc ve dong phuc trang phuc giay dep khong thay dong phuc moi thi mac dong phuc cu duoc khong dong phuc tan sinh vien mua thanh toan cung luc nhap hoc online the nao mua le tung mon duoc khong khong dang ky hoac quen do dang ky size dong phuc thi bo sung the nao chon size theo chieu cao hay can nang do dong phuc roi ma chua nhan quen lay dong phuc thi nhan bo sung nhu the nao thong bao so 3485 tb dhhp 08 2026 ve quy dinh mac dong phuc sinh vien tu nam hoc 2026 2027 truong dai hoc hai phong theo thong bao so 3485 tb dhhp thang 08 2026 cua truong dai hoc hai phong ve viec thuc hien quy dinh mac dong phuc doi voi sinh vien ap dung tu nam hoc 2026 2027 cho toan bo sinh vien dhcq van bang thu nhat 1 lo trinh mau cu vs mau moi sinh vien tu khoa k 27 tro di thuc hien dong bo theo mau dong phuc moi sinh vien cac khoa k 24 k 25 k 26 tiep tuc duoc su dung dong phuc hien co nha truong khuyen khich bo sung mau moi khi co nhu cau 2 cac truong hop bat buoc mac dong phuc vao thu hai hang tuan khi den truong hoc tap sinh hoat khi du le su kien hoi nghi hoi thao hoat dong tap the khi tham gia ky thi hoat dong dai dien hinh anh nha truong hoac lam thu tuc hanh chinh tai truong va khi di thuc te thuc hanh thuc tap rieng sinh vien su pham phai mac dong phuc su pham khi thuc hanh thuc tap tai co so giao duc 3 quy cach giay dep 03 nhom dong phuc trang phuc gon gang lich su di giay hoac dep co quai hau khong tu y sua kieu dang mau sac logo quan hoac chan vay do sinh vien tu chon phu hop moi truong giao duc gom 03 nhom nhom 1 dong phuc chung ao so mi ao polo ao khoac dong phuc nhom 2 dong phuc the thao dung trong gio gdtc the thao ngoai troi nhom 3 dong phuc su pham ao so mi ao polo ao khoac blazer 4 dang ky nhan bo sung hoac doi size sinh vien lien he trung tam ho tro tu van va dich vu sinh vien ssc phong 101 nha a 7 la don vi dau moi huong dan nhan biet dang ky va ket noi don vi cung cap dong phuc"
     },
     {
       "entry_id": "TB-HPU-043",
@@ -3621,7 +3914,15 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "noi quy phong hoc giang duong cua truong dai hoc hai phong quy dinh nhung gi co duoc mang do an thuc uong dung dien thoai muon phong hoc ngoai gio khong",
+        "noi quy phong hoc giang duong cua truong dai hoc hai phong quy dinh nhung gi co duoc mang do an thuc uong dung dien thoai muon phong hoc ngoai gio khong",
+        "noi quy phong hoc giang duong truong dai hoc hai phong gom nhung quy dinh gi",
+        "sinh vien co duoc mang do an thuc uong vao phong hoc giang duong khong",
+        "muon dang ky muon phong hoc giang duong ngoai thoi khoa bieu thi lien he don vi nao"
+      ],
+      "folded_text": "tb hpu 043 noi quy phong hoc giang duong cua truong dai hoc hai phong quy dinh nhung gi co duoc mang do an thuc uong dung dien thoai muon phong hoc ngoai gio khong noi quy phong hoc giang duong cua truong dai hoc hai phong quy dinh nhung gi co duoc mang do an thuc uong dung dien thoai muon phong hoc ngoai gio khong noi quy phong hoc giang duong truong dai hoc hai phong gom nhung quy dinh gi sinh vien co duoc mang do an thuc uong vao phong hoc giang duong khong muon dang ky muon phong hoc giang duong ngoai thoi khoa bieu thi lien he don vi nao quyet dinh so 1063 qd dhhp ngay 30 03 2026 ban hanh noi quy phong hoc giang duong truong dai hoc hai phong theo quyet dinh so 1063 qd dhhp ngay 30 03 2026 cua hieu truong truong dai hoc hai phong ky pht pgs ts nguyen thi thanh nhan ban hanh noi quy phong hoc giang duong gom 09 quy dinh chinh 1 gio mo dong cua nhan vien quan ly giang duong mo cua cham nhat 10 phut truoc gio hoc thi tat dien va khoa cua cham nhat 01 gio sau khi ket thuc 2 trang phuc gio giac mac trang phuc gon gang lich su tuan thu quy tac ung xu qd 3693 qd dhhp 24 09 2025 co mat dung gio giu trat tu ra ngoai trong gio hoc thi phai duoc su dong y cua giang vien can bo coi thi 3 cac hanh vi bi nghiem cam khong duoc mang va su dung do an thuc uong trong phong hoc khong hut thuoc khong su dung ruou bia khong su dung dien thoai thiet bi gay mat tap trung tru truong hop phuc vu hoc tap theo yeu cau cua giang vien khong viet ve dan bang dinh len ban ghe tuong khong ngoi len ban hay tu y di chuyen ban ghe ra khoi phong nghiem cam chat chay no vu khi vat cam 4 muon phong hoc ngoai thoi khoa bieu to chuc ca nhan dang ky phong hoc tren he thong hoac gui giay de nghi toi trung tam phuc vu va noi tru de nha truong phe duyet"
     },
     {
       "entry_id": "TB-HPU-044",
@@ -3676,7 +3977,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "ve the gui xe thang dang ky gia han hoac lam lai khi mat o dau chi phi bao nhieu",
+        "ve the gui xe thang dang ky gia han hoac lam lai khi mat o dau chi phi bao nhieu",
+        "bang gia ve gui xe thang xe may xe dien xe dap tai nha xe truong dai hoc hai phong la bao nhieu"
+      ],
+      "folded_text": "tb hpu 044 ve the gui xe thang dang ky gia han hoac lam lai khi mat o dau chi phi bao nhieu ve the gui xe thang dang ky gia han hoac lam lai khi mat o dau chi phi bao nhieu bang gia ve gui xe thang xe may xe dien xe dap tai nha xe truong dai hoc hai phong la bao nhieu bang gia ve xe thang nha xe truong dai hoc hai phong xe may xe dien xe dap theo bang gia ve xe thang chinh thuc cua nha xe truong dai hoc hai phong cap nhat 2026 1 gia ve thang xe may xe dien 01 thang 100 000 d 03 thang 270 000 d 06 thang 500 000 d 12 thang 800 000 d 2 gia ve thang xe dap bang 50 gia xe may 01 thang 50 000 d 03 thang 135 000 d 06 thang 250 000 d 12 thang 400 000 d 3 luu y uu dai thu tuc rieng 100 tan sinh vien cac chuong trinh chat luong cao clc nam 2026 duoc mien phi gui xe nam thu nhat theo thong bao tuyen sinh 2026 de dang ky moi gia han hoac bao mat lam lai the gui xe thang sinh vien lien he truc tiep quay quan ly nha xe trung tam phuc vu va noi tru tai truong 171 phan dang luu"
     },
     {
       "entry_id": "TB-HPU-045",
@@ -3740,7 +4047,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": "Mốc mở cửa ngoài giờ hành chính cụ thể đến 27/12/2026; quy trình KIPOS và nghĩa vụ trả sách tốt nghiệp áp dụng thường xuyên."
+      "notes": "Mốc mở cửa ngoài giờ hành chính cụ thể đến 27/12/2026; quy trình KIPOS và nghĩa vụ trả sách tốt nghiệp áp dụng thường xuyên.",
+      "folded_questions": [
+        "con no hoc phi chua tra sach thu vien hoac chua hoan thanh cac nghia vu khac voi truong thi co duoc xet tot nghiep va nhan bang khong thanh toan hoan tra nhu the nao",
+        "con no hoc phi chua tra sach thu vien hoac chua hoan thanh cac nghia vu khac voi truong thi co duoc xet tot nghiep va nhan bang khong thanh toan hoan tra nhu the nao",
+        "truoc khi ra truong co phai lam thu tuc thanh toan xac nhan khong no hoc phi sach thu vien va tai san cua truong khong lam o nhung dau",
+        "thu vien truong co so vat chat dich vu nhu the nao da mo cua cho muon sach chua va gio mo cua ra sao"
+      ],
+      "folded_text": "tb hpu 045 con no hoc phi chua tra sach thu vien hoac chua hoan thanh cac nghia vu khac voi truong thi co duoc xet tot nghiep va nhan bang khong thanh toan hoan tra nhu the nao con no hoc phi chua tra sach thu vien hoac chua hoan thanh cac nghia vu khac voi truong thi co duoc xet tot nghiep va nhan bang khong thanh toan hoan tra nhu the nao truoc khi ra truong co phai lam thu tuc thanh toan xac nhan khong no hoc phi sach thu vien va tai san cua truong khong lam o nhung dau thu vien truong co so vat chat dich vu nhu the nao da mo cua cho muon sach chua va gio mo cua ra sao tb 5444 tb dhhp 25 11 2026 tb 1120 tb dhhp 02 04 2026 tb 2584 tb dhhp 01 07 2026 trung tam thong tin thu vien dhhp theo thong bao so 5444 tb dhhp ngay 25 11 2026 mo cua ngoai gio hanh chinh thong bao so 1120 tb dhhp ngay 02 04 2026 tai khoan kipos va thong bao so 2584 tb dhhp ngay 01 07 2026 hoan tra giao trinh truoc xet tot nghiep cua truong dai hoc hai phong 1 dia diem gio mo cua thu vien trung tam thong tin thu vien dat tai nha c 4 va quay hoan tra giao trinh tai nha a 8 trong dot on thi hk i nam hoc 2026 2027 tu 30 11 2026 den het 27 12 2026 thu vien mo cua phuc vu ca ngoai gio hanh chinh tu 07 h 30 den 19 h 00 thu hai den thu sau 2 tai khoan thu vien dien tu kipos truy cap https lib dhhp edu vn bang ten dang nhap la ma sinh vien va mat khau gui tu dong tu thuvienso dhhp edu vn ve email hpuni edu vn cua sinh vien 3 nghia vu hoan tra sach truoc xet tot nghiep thong bao 2584 tb dhhp khang dinh viec hoan tra day du tai lieu giao trinh la dieu kien bat buoc de xet tot nghiep sinh vien chua hoan thanh nghia vu se khong du dieu kien xet tot nghiep cach kiem tra dang nhap https lib dhhp edu vn chon muc muon tra tai lieu in de doi chieu va mang tra day du tai trung tam thong tin thu vien ho tro chuyen vien pham thi ngoc lan dt 0853 015 088 dong thoi sinh vien can hoan tat toan bo nghia vu hoc phi tren https sv dhhp edu vn"
     },
     {
       "entry_id": "TB-HPU-046",
@@ -3798,7 +4112,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "thong tin ca nhan tren he thong sinh vien bi sai ho ten ngay sinh so cccd so dien thoai thi xin sua the nao can giay to minh chung gi",
+        "thong tin ca nhan tren he thong sinh vien bi sai ho ten ngay sinh so cccd so dien thoai thi xin sua the nao can giay to minh chung gi",
+        "cap nhat thong tin ca nhan dia chi theo vneid va thong tin in bang tren cong sinh vien ehpuni hemis lam nhu the nao"
+      ],
+      "folded_text": "tb hpu 046 thong tin ca nhan tren he thong sinh vien bi sai ho ten ngay sinh so cccd so dien thoai thi xin sua the nao can giay to minh chung gi thong tin ca nhan tren he thong sinh vien bi sai ho ten ngay sinh so cccd so dien thoai thi xin sua the nao can giay to minh chung gi cap nhat thong tin ca nhan dia chi theo vneid va thong tin in bang tren cong sinh vien ehpuni hemis lam nhu the nao tb 2563 tb dhhp 06 2026 tb 4608 tb dhhp 16 10 2026 huong dan cap nhat ehpuni hemis onegate ctsv 04 dhhp theo thong bao so 2563 tb dhhp 06 2026 thong bao so 4608 tb dhhp 16 10 2026 tai lieu huong dan cap nhat du lieu cong sinh vien ehpuni va thu tuc onegate ctsv 04 cua truong dai hoc hai phong 1 tu cap nhat truc tuyen tren ehpuni dong bo hemis vneid buoc 1 dang nhap https sv dhhp edu vn buoc 2 vao thong tin ca nhan cap nhat thong tin sinh vien doi chieu chinh xac voi cccd gan chip hoac muc thong tin cu tru tren vneid theo don vi hanh chinh 2 cap moi tinh tp va xa phuong dac khu dinh kem anh mat truoc va mat sau cccd cap nhat thong tin gia dinh thong tin lien he roi bam gui buoc 3 vao rieng muc thong tin ca nhan cap nhat thong tin in bang va chon gui yeu cau muc nay doc lap voi thong tin sinh vien bat buoc cap nhat day du de tranh sai lech van bang sau nay sau do co van hoc tap xac nhan tren https qtdh dhhp edu vn 2 sua thong tin ho so nhap hoc da khoa nop truc tuyen ctsv 04 don xin sua thong tin ca nhan trong ho so nhap hoc tai https onegate dhhp edu vn ticket center 1031 va lien he bo phan mot cua ssc phong 101 nha a 7 neu can xuat trinh ban goc cccd giay khai sinh"
     },
     {
       "entry_id": "TB-HPU-047",
@@ -3849,7 +4169,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "ho so nhap hoc khong co giay dang ky nghia vu quan su thi co bat buoc phai nop khong",
+        "ho so nhap hoc khong co giay dang ky nghia vu quan su thi co bat buoc phai nop khong",
+        "giay chuyen sinh hoat doan va giay gioi thieu chuyen nghia vu quan su la giay gi lay xin o dau",
+        "nam sinh vien nop bo sung giay chung nhan dang ky nghia vu quan su va giay di chuyen nvqs o dau"
+      ],
+      "folded_text": "tb hpu 047 ho so nhap hoc khong co giay dang ky nghia vu quan su thi co bat buoc phai nop khong ho so nhap hoc khong co giay dang ky nghia vu quan su thi co bat buoc phai nop khong giay chuyen sinh hoat doan va giay gioi thieu chuyen nghia vu quan su la giay gi lay xin o dau nam sinh vien nop bo sung giay chung nhan dang ky nghia vu quan su va giay di chuyen nvqs o dau thong bao so 962 tb dhhp ngay 19 03 2026 ve nop bo sung ho so nghia vu quan su nam sinh vien truong dh hai phong theo thong bao so 962 tb dhhp ngay 19 03 2026 cua truong dai hoc hai phong ve viec nop bo sung giay chung nhan dang ky nghia vu quan su va giay gioi thieu di chuyen nghia vu quan su cua nam sinh vien dai hoc chinh quy 1 bat buoc phai nop moi nam sinh vien dai hoc chinh quy deu bat buoc hoan thien ho so quan su xin cap tai ban chi huy quan su xa phuong noi cu tru 2 cac giay to phai nop bo sung giay chung nhan dang ky nghia vu quan su ban cong chung giay gioi thieu di chuyen nghia vu quan su do ban chi huy quan su dia phuong cap ban chinh truong hop da hoan thanh nghia vu quan su nghia vu cong an nop quyet dinh ra quan ban cong chung 3 dia diem nop he qua neu khong nop nop truc tiep tai phong chinh tri cong tac sinh vien phong 107 nha a 6 truong dh hai phong thong bao neu ro qua thoi han quy dinh neu nam sinh vien khong nop day du giay to nvqs nha truong se khong xac nhan cac thu tuc hanh chinh lien quan va gui danh sach ve dia phuong xu ly theo luat nghia vu quan su"
     },
     {
       "entry_id": "TB-HPU-048",
@@ -3912,7 +4239,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "dang ky them tin chi hoc phan tren web khi nao mo dang ky nhu the nao vi du tin chi tin hoc tieng anh",
+        "dang ky them tin chi hoc phan tren web khi nao mo dang ky nhu the nao vi du tin chi tin hoc tieng anh",
+        "khoi luong dang ky hoc vuot va rut bot hoc phan toi da trong mot hoc ky la bao nhieu nop don rut hoc phan o dau"
+      ],
+      "folded_text": "tb hpu 048 dang ky them tin chi hoc phan tren web khi nao mo dang ky nhu the nao vi du tin chi tin hoc tieng anh dang ky them tin chi hoc phan tren web khi nao mo dang ky nhu the nao vi du tin chi tin hoc tieng anh khoi luong dang ky hoc vuot va rut bot hoc phan toi da trong mot hoc ky la bao nhieu nop don rut hoc phan o dau thong bao so 3216 tb dhhp ngay 30 07 2026 kem mau 01 don xin rut hoc phan can cu vbhn 5205 vbhn dhhp tb 19 tb dhhp dhhp theo thong bao so 3216 tb dhhp ngay 30 07 2026 ban hanh tkb hk i 2026 2027 can cu van ban hop nhat so 5205 vbhn dhhp ngay 30 12 2025 va thong bao so 19 tb dhhp ngay 06 01 2026 cua truong dai hoc hai phong 1 dang ky hoc vuot hoc lai cai thien diem hoc chuong trinh 2 thuc hien truc tuyen tren cong thong tin sinh vien ehpuni https sv dhhp edu vn theo khung ngay tung hoc ky vi du hk i 2026 2027 mo tu 03 08 den 28 08 2026 khoi luong dang ky hoc vuot khong qua 50 khoi luong hoc tap cua sinh vien quy dinh trong ky khoi luong dang ky hoc lai cai thien diem hoc chuong trinh 2 thuc hien theo kha nang cua sinh vien 2 rut bot hoc phan trong ky sinh vien duoc rut bot toi da bang 1 3 khoi luong hoc tap quy dinh trong ky lap don xin rut hoc phan mau 01 co xac nhan cua cvht khoa va nop truc tiep trong thoi han thong bao tai phong quan ly dao tao phong 104 va phong 106 nha a 2 trong gio hanh chinh tu thu hai den thu sau chuyen vien phu trach tkb vu thi lan phuong dt 0978 419 099"
     },
     {
       "entry_id": "TB-HPU-049",
@@ -3976,7 +4309,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "nhung truong hop nao sinh vien bi ra soat xu ly buoc thoi hoc theo thong bao cua truong dai hoc hai phong",
+        "nhung truong hop nao sinh vien bi ra soat xu ly buoc thoi hoc theo thong bao cua truong dai hoc hai phong",
+        "no hoc phi hoac het han bao luu khong quay lai hoc co bi xu ly buoc thoi hoc khong",
+        "dieu kien ra soat canh bao hoc vu va 3 nhom xu ly buoc thoi hoc theo vbhn 5205"
+      ],
+      "folded_text": "tb hpu 049 nhung truong hop nao sinh vien bi ra soat xu ly buoc thoi hoc theo thong bao cua truong dai hoc hai phong nhung truong hop nao sinh vien bi ra soat xu ly buoc thoi hoc theo thong bao cua truong dai hoc hai phong no hoc phi hoac het han bao luu khong quay lai hoc co bi xu ly buoc thoi hoc khong dieu kien ra soat canh bao hoc vu va 3 nhom xu ly buoc thoi hoc theo vbhn 5205 thong bao so 5961 tb dhhp 12 2026 ra soat xu ly thoi hoc qd 3524 qd dhhp 18 08 2026 truong dai hoc hai phong theo thong bao so 5961 tb dhhp thang 12 2026 can cu van ban hop nhat so 5205 vbhn dhhp ngay 30 12 2025 thong tu 40 2026 tt bgddt va thong tu 56 2026 tt bgddt va quyet dinh so 3524 qd dhhp ngay 18 08 2026 ve canh bao ket qua hoc tap buoc thoi hoc cua truong dai hoc hai phong 1 03 nhom doi tuong bi ra soat xu ly thoi hoc theo tb 5961 tb dhhp sinh vien khong hoan thanh nghia vu hoc phi theo quy dinh sinh vien da het thoi han nghi hoc tam thoi va bao luu ket qua hoc tap nhung khong quay tro lai truong lam thu tuc tiep tuc hoc tap ctsv 01 sinh vien bi ky luat muc dinh chi hoc tap khi het thoi han dinh chi khong lam thu tuc tiep tuc hoc theo quy dinh 2 canh bao hoc vu buoc thoi hoc theo ket qua hoc tap cuoi moi hoc ky hoi dong xet canh bao ket qua hoc tap cua truong ra soat va ban hanh quyet dinh canh bao lan 1 canh bao 2 lan lien tiep va buoc thoi hoc theo vbhn 5205 vbhn dhhp khi bi buoc thoi hoc phong chinh tri cong tac sinh vien gui thong bao ve dia phuong noi dang ky thuong tru sinh vien thuoc dien ra soat can lien he ngay co van hoc tap khoa va phong chinh tri cong tac sinh vien p 107 a 6 phong ke hoach tai chinh de nop giai trinh va hoan thien nghia vu dung han"
     },
     {
       "entry_id": "TB-HPU-050",
@@ -4046,7 +4386,16 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "diem chuan cong bo la diem chung hay diem rieng tung to hop khoi co khac nhau giua to hop goc va cac to hop khac khong",
+        "diem chuan cong bo la diem chung hay diem rieng tung to hop khoi co khac nhau giua to hop goc va cac to hop khac khong",
+        "truong chap nhan ket qua cac ky thi danh gia nang luc danh gia tu duy cua nhung don vi nao",
+        "diem thi danh gia nang luc duoc quy doi ve thang diem xet tuyen nhu the nao khi nao biet diem quy doi",
+        "diem chuan diem trung tuyen nganh luat cua truong co cao khong",
+        "diem trung tuyen dai hoc chinh quy nam 2026 cua truong dai hoc hai phong la bao nhieu"
+      ],
+      "folded_text": "tb hpu 050 diem chuan cong bo la diem chung hay diem rieng tung to hop khoi co khac nhau giua to hop goc va cac to hop khac khong diem chuan cong bo la diem chung hay diem rieng tung to hop khoi co khac nhau giua to hop goc va cac to hop khac khong truong chap nhan ket qua cac ky thi danh gia nang luc danh gia tu duy cua nhung don vi nao diem thi danh gia nang luc duoc quy doi ve thang diem xet tuyen nhu the nao khi nao biet diem quy doi diem chuan diem trung tuyen nganh luat cua truong co cao khong diem trung tuyen dai hoc chinh quy nam 2026 cua truong dai hoc hai phong la bao nhieu thong bao nguong bdcl quy doi diem 2026 6 trang thong bao diem trung tuyen dhcq nam 2026 3 trang hoi dong tuyen sinh dhhp theo thong bao nguong bao dam chat luong dau vao quy tac quy doi tuong duong diem xet tuyen 6 6 trang va thong bao diem trung tuyen dai hoc chinh quy nam 2026 3 3 trang ky pgs ts bui xuan hai cua hoi dong tuyen sinh truong dai hoc hai phong 1 mot nguong diem trung tuyen chung cho moi phuong thuc sau quy doi moi diem xet tuyen tu pt 2 hoc ba pt 3 ket hop chung chi ngoai ngu va pt 4 dgnl dgtd deu duoc quy doi tuong duong ve thang diem 30 cua pt 1 thi tot nghiep thpt 2026 bang cong thuc noi suy tuyen tinh moi ma xet tuyen chi co 01 nguong bdcl dau vao va 01 muc diem trung tuyen chung sau quy doi tra cuu truc tiep tai https tuyensinh dhhp edu vn tool conversion score 2026 2 cac ky thi dgnl dgtd duoc chap nhan pt 4 hsa cua dhqg ha noi thang 150 tsa cua dh bach khoa ha noi thang 100 va spt cua truong dh su pham ha noi thang 30 3 mot so muc diem trung tuyen chinh thuc nam 2026 thang 30 pt 1 su pham tieng anh 25 75 su pham toan hoc 25 50 su pham ngu van 25 50 giao duc tieu hoc 25 00 giao duc mam non 21 75 giao duc the chat 21 50 luat 21 75 nguong dau vao 20 00 va toan 6 hoac ngu van 6 hoac toan van 12 xet hoc ba doi hoi hoc luc tot gioi ca nam lop 12 va 3 mon thi thpt 18 00 quan tri kinh doanh marketing marketing so truyen thong marketing 22 00 thuong mai dien tu quan tri tai chinh ke toan kinh te ngoai thuong 22 75 quan ly kinh te 22 25 ke toan kiem toan 21 75 ke toan doanh nghiep 21 25 tai chinh doanh nghiep 20 50 logistics va van tai da phuong thuc clc 23 25"
     },
     {
       "entry_id": "TB-HPU-051",
@@ -4099,7 +4448,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "truong dai hoc hai phong tuyen sinh trinh do thac si dot ii nam 2026 nhung nganh nao dieu kien ngoai ngu ho so va le phi bao nhieu",
+        "truong dai hoc hai phong tuyen sinh trinh do thac si dot ii nam 2026 nhung nganh nao dieu kien ngoai ngu ho so va le phi bao nhieu",
+        "hoc thac si tai truong dai hoc hai phong mat may nam co duoc mien thi ngoai ngu dau vao khong"
+      ],
+      "folded_text": "tb hpu 051 truong dai hoc hai phong tuyen sinh trinh do thac si dot ii nam 2026 nhung nganh nao dieu kien ngoai ngu ho so va le phi bao nhieu truong dai hoc hai phong tuyen sinh trinh do thac si dot ii nam 2026 nhung nganh nao dieu kien ngoai ngu ho so va le phi bao nhieu hoc thac si tai truong dai hoc hai phong mat may nam co duoc mien thi ngoai ngu dau vao khong thong bao tuyen sinh trinh do thac si dot ii nam 2026 4 4 trang ky pgs ts bui xuan hai truong dai hoc hai phong theo thong bao tuyen sinh trinh do thac si dot ii nam 2026 cua truong dai hoc hai phong du 4 4 trang ky hieu truong pgs ts bui xuan hai 1 07 nganh dao tao tong 157 chi tieu dot ii chinh quy 02 nam quan ly kinh te 8310110 ung dung 53 ct quan tri kinh doanh 8340101 ung dung 27 ct ngon ngu viet nam 8220102 nghien cuu 22 ct giao duc hoc gd tieu hoc gd mam non 8140101 nghien cuu 10 ct ky thuat xay dung 8580201 ung dung 21 ct cong nghe thong tin 8480201 ung dung 24 ct 2 dieu kien ngoai ngu dau vao dat nang luc ngoai ngu tu bac 3 theo khung 6 bac vn tro len duoc mien danh gia dau vao neu co bang dh nganh ngon ngu nuoc ngoai chuong trinh day bang ngoai ngu chung chi tuong duong bac 3 con han hoac bang dh do chinh truong dh hai phong cap trong thoi gian khong qua 02 nam co cdr dap ung yeu cau ngoai ngu 3 le phi tuyen sinh hoc phi bo sung kien thuc xu ly ho so 60 000 d xet tuyen 480 000 d danh gia nang luc ngoai ngu dau vao 240 000 d thi sinh on tap ngoai ngu 580 000 d tc hoc bo sung kien thuc tu 545 000 d den 633 000 d tc tuy nganh cntt 633 k gd hoc 595 k ktxd 594 k qlkt nnvn 580 k qtkd 545 k 4 nop ho so 12 muc lien he nop tai phong 103 tang 1 nha a 2 phong quan ly dao tao dt 0225 3591 464 0982 700 135 ths do thi huyen trang dot ii 2026 nhan ho so 19 06 09 10 2026"
     },
     {
       "entry_id": "TB-HPU-052",
@@ -4154,7 +4509,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "quy dinh hinh thuc trinh bay bao cao tong ket de tai nghien cuu khoa hoc sinh vien nckh sv cua truong dai hoc hai phong nhu the nao",
+        "quy dinh hinh thuc trinh bay bao cao tong ket de tai nghien cuu khoa hoc sinh vien nckh sv cua truong dai hoc hai phong nhu the nao",
+        "de tai nckh sinh vien dh hai phong yeu cau font chu can le so trang va mau bia nhu the nao"
+      ],
+      "folded_text": "tb hpu 052 quy dinh hinh thuc trinh bay bao cao tong ket de tai nghien cuu khoa hoc sinh vien nckh sv cua truong dai hoc hai phong nhu the nao quy dinh hinh thuc trinh bay bao cao tong ket de tai nghien cuu khoa hoc sinh vien nckh sv cua truong dai hoc hai phong nhu the nao de tai nckh sinh vien dh hai phong yeu cau font chu can le so trang va mau bia nhu the nao quy dinh hinh thuc trinh bay bao cao tong ket de tai nckh sinh vien mau sv 5 1 sv 5 2 qd 4936 qd dhhp tb 3747 tb dhhp dhhp theo mau sv 5 1 sv 5 2 quy dinh hinh thuc trinh bay bao cao tong ket de tai nghien cuu khoa hoc sinh vien can cu qd 4936 qd dhhp ngay 17 12 2025 va tb 3747 tb dhhp ngay 07 09 2026 cua truong dai hoc hai phong 1 quy cach in an dinh dang kho giay a 4 210 297 mm dong bia mem mau xanh do dai 30 80 trang khong tinh muc luc tai lieu tham khao va phu luc tai lieu tham khao phu luc toi da 40 trang font chu times new roman co chu 13 14 gian dong 1 3 1 5 line le trai 3 cm le tren le duoi le phai 2 cm so thu tu trang dat o chinh giua phia tren trang 2 quy dinh bat buoc ngon ngu tieng viet neu dung ngon ngu khac phai co ban tom tat tieng viet khong gach duoi cac tu cau khong viet loi cam on va khong duoc ky ten trong bao cao tong ket 3 thu tu cau truc 9 phan bia bao cao mau sv 5 1 muc luc danh muc bang bieu danh muc tu viet tat theo thu tu abc mo dau ket qua nghien cuu phan tich cac chuong 1 2 3 ket luan va kien nghi tai lieu tham khao phu luc"
     },
     {
       "entry_id": "TB-HPU-053",
@@ -4204,7 +4565,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "sinh vien tot nghiep loai gioi xuat sac co chinh sach hoc bong sau dai hoc hoac tuyen dung tro giang giang vien tai truong dai hoc hai phong khong",
+        "sinh vien tot nghiep loai gioi xuat sac co chinh sach hoc bong sau dai hoc hoac tuyen dung tro giang giang vien tai truong dai hoc hai phong khong",
+        "chinh sach thu hut nhan luc chat luong cao theo thong bao 4372 tb dhhp va nghi quyet 53 2025 nq hdnd hai phong nhu the nao"
+      ],
+      "folded_text": "tb hpu 053 sinh vien tot nghiep loai gioi xuat sac co chinh sach hoc bong sau dai hoc hoac tuyen dung tro giang giang vien tai truong dai hoc hai phong khong sinh vien tot nghiep loai gioi xuat sac co chinh sach hoc bong sau dai hoc hoac tuyen dung tro giang giang vien tai truong dai hoc hai phong khong chinh sach thu hut nhan luc chat luong cao theo thong bao 4372 tb dhhp va nghi quyet 53 2025 nq hdnd hai phong nhu the nao thong bao so 4372 tb dhhp ngay 07 10 2026 thu hut tuyen tro giang giang vien theo nq 53 2025 nq hdnd truong dh hai phong theo thong bao so 4372 tb dhhp ngay 07 10 2026 cua truong dai hoc hai phong du 3 3 trang can cu nghi quyet 53 2025 nq hdnd ngay 11 12 2025 va ke hoach 104 kh ubnd ngay 01 04 2026 ve thu hut tuyen nguon nhan luc chat luong cao vao vi tri tro giang giang vien 1 doi tuong mo toi sinh vien moi tot nghiep sinh vien tot nghiep loai gioi xuat sac tu co so dao tao uy tin co ngoai ngu tuong duong ielts 6 5 tro len ngoai gs pgs tien si ncs thac si 2 chinh sach dai ngo dac thu tp hai phong hoc bong 100 hoc phi sau dai hoc cho sv tot nghiep loai gioi xuat sac dung nganh thanh pho can thu hut tiep tuc hoc sau dai hoc ho tro mot lan khi duoc tuyen dung cam ket lam viec 5 nam gs 500 trieu pgs 400 trieu tien si 300 trieu thac si 200 trieu sv tot nghiep xuat sac 150 trieu dong ho tro thu nhap trong 5 nam 1 5 den 4 lan muc luong toi thieu vung thang lam viec thuc te ho tro di lai 5 trieu dong thang neu den tu dia phuong khac ho tro 200 trieu dong sau khi dat trinh do tien si 3 nop ho so phong to chuc can bo va phap che 171 phan dang luu 08 h 00 17 h 00 t 2 t 6 email phongtccb dhhp edu vn"
     },
     {
       "entry_id": "TB-HPU-054",
@@ -4259,7 +4626,13 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": "Lịch nghỉ Tết năm 2026 có valid_until=2026-03-01 để kiểm soát thời hiệu tự động, tránh trả nhầm sang năm 2027."
+      "notes": "Lịch nghỉ Tết năm 2026 có valid_until=2026-03-01 để kiểm soát thời hiệu tự động, tránh trả nhầm sang năm 2027.",
+      "folded_questions": [
+        "lich nghi tet duong lich 2026 va tet nguyen dan binh ngo 2026 cua sinh vien truong dai hoc hai phong la khi nao",
+        "lich nghi tet duong lich 2026 va tet nguyen dan binh ngo 2026 cua sinh vien truong dai hoc hai phong la khi nao",
+        "nghi tet duong lich 2026 co duoc nghi 4 ngay khong"
+      ],
+      "folded_text": "tb hpu 054 lich nghi tet duong lich 2026 va tet nguyen dan binh ngo 2026 cua sinh vien truong dai hoc hai phong la khi nao lich nghi tet duong lich 2026 va tet nguyen dan binh ngo 2026 cua sinh vien truong dai hoc hai phong la khi nao nghi tet duong lich 2026 co duoc nghi 4 ngay khong thong bao 5192 tb dhhp 29 12 2025 thong bao 422 tb dhhp 04 02 2026 ve lich nghi tet nam 2026 truong dh hai phong theo thong bao so 5192 tb dhhp ngay 29 12 2025 nghi tet duong lich 2026 va thong bao so 422 tb dhhp ngay 04 02 2026 nghi tet nguyen dan binh ngo 2026 cua truong dai hoc hai phong 1 tet duong lich 2026 sinh vien hoc vien vien chuc duoc nghi 04 ngay lien tuc tu thu nam 01 01 2026 den het chu nhat 04 01 2026 hoc tap va lam viec bu vao thu bay ngay 10 01 2026 2 tet nguyen dan binh ngo 2026 sinh vien hoc vien nghi tu thu hai 09 02 2026 den het chu nhat 01 03 2026 tuc 22 thang chap nam at ty den het 13 thang gieng nam binh ngo luu y day la lich nghi cua nam 2026 da ket thuc lich nghi tet nam 2027 cho thong bao moi cua nha truong"
     },
     {
       "entry_id": "TB-HPU-055",
@@ -4315,7 +4688,14 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "",
+      "folded_questions": [
+        "sau khi tot nghiep sinh vien co duoc truong gioi thieu viec lam khong",
+        "sau khi tot nghiep sinh vien co duoc truong gioi thieu viec lam khong",
+        "tim thong tin tuyen dung doanh nghiep va ket noi viec lam cua truong o bo phan nao",
+        "sinh vien muon tim viec lam qua trung tam dich vu va ho tro sinh vien ssc thi dang ky the nao"
+      ],
+      "folded_text": "tb hpu 055 sau khi tot nghiep sinh vien co duoc truong gioi thieu viec lam khong sau khi tot nghiep sinh vien co duoc truong gioi thieu viec lam khong tim thong tin tuyen dung doanh nghiep va ket noi viec lam cua truong o bo phan nao sinh vien muon tim viec lam qua trung tam dich vu va ho tro sinh vien ssc thi dang ky the nao cong van so 2013 dhhp ssc ngay 07 05 2026 ve trien khai thong tin viec lam cho sinh vien trung tam ssc dhhp theo cong van so 2013 dhhp ssc ngay 07 05 2026 cua truong dai hoc hai phong ve viec trien khai thong tin viec lam cho sinh vien truong dai hoc hai phong co hoat dong thuong xuyen ket noi gioi thieu co hoi viec lam va trai nghiem nghe nghiep giua sinh vien voi cac doanh nghiep doi tac nhu lg electronics viet nam hai phong liteon viet nam cong ty cp chung khoan hai phong k p electronics premier viet nam dau moi tiep nhan tong hop va tu van ket noi viec lam la trung tam ho tro tu van va dich vu sinh vien ssc phong 101 nha a 7 chuyen vien nguyen quang thai dt 0966 985 314 email thainq dhhp edu vn phoi hop cung ban chu nhiem cac khoa va co van hoc tap thong tin toi sinh vien"
     },
     {
       "entry_id": "TB-HPU-056",
@@ -4332,6 +4712,8 @@
         [
           "2079",
           "chuẩn đầu ra",
+          "cdr",
+          "cđr",
           "chứng chỉ quốc tế",
           "tbc các học phần ngoại ngữ",
           "tin học cơ bản",
@@ -4354,7 +4736,11 @@
           "bảng 3",
           "20 ngày",
           "công nhận",
-          "đạt chuẩn"
+          "đạt chuẩn",
+          "cntt",
+          "công nghệ thông tin",
+          "ngoại ngữ",
+          "tin học"
         ]
       ],
       "forbidden_terms": [
@@ -4392,7 +4778,16 @@
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "Điều 1–9 (Bảng 1–3)",
-      "notes": "Văn bản pháp quy chính thức thay thế QĐ 207/QĐ-ĐHHP ngày 28/03/2019, áp dụng từ Khóa 22 trở đi."
+      "notes": "Văn bản pháp quy chính thức thay thế QĐ 207/QĐ-ĐHHP ngày 28/03/2019, áp dụng từ Khóa 22 trở đi.",
+      "folded_questions": [
+        "chuan dau ra ngoai ngu tin hoc theo quyet dinh 2079 qd dhhp quy dinh the nao va quy doi ielts toeic hsk jlpt mos ic 3 icdl hay tbc 7 0 ra sao",
+        "chuan dau ra ngoai ngu tin hoc theo quyet dinh 2079 qd dhhp quy dinh the nao va ielts toeic bao nhieu thi dat",
+        "diem trung binh cac hoc phan ngoai ngu hoac tin hoc tu 7 0 tro len co duoc cong nhan dat chuan dau ra khong",
+        "quy doi chung chi ielts toeic toefl hsk jlpt topik ic 3 mos icdl de cong nhan chuan dau ra cua truong dai hoc hai phong nhu the nao",
+        "sinh vien nganh cong nghe thong tin hoac hoc cung luc hai chuong trinh co duoc mien chuan dau ra tin hoc ngoai ngu khong",
+        "diem dat thi chuan dau ra tieng anh tieng trung tieng nhat tieng han tin hoc va thoi gian tra ket qua xet cong nhan la bao lau"
+      ],
+      "folded_text": "tb hpu 056 chuan dau ra ngoai ngu tin hoc theo quyet dinh 2079 qd dhhp quy dinh the nao va quy doi ielts toeic hsk jlpt mos ic 3 icdl hay tbc 7 0 ra sao chuan dau ra ngoai ngu tin hoc theo quyet dinh 2079 qd dhhp quy dinh the nao va ielts toeic bao nhieu thi dat diem trung binh cac hoc phan ngoai ngu hoac tin hoc tu 7 0 tro len co duoc cong nhan dat chuan dau ra khong quy doi chung chi ielts toeic toefl hsk jlpt topik ic 3 mos icdl de cong nhan chuan dau ra cua truong dai hoc hai phong nhu the nao sinh vien nganh cong nghe thong tin hoac hoc cung luc hai chuong trinh co duoc mien chuan dau ra tin hoc ngoai ngu khong diem dat thi chuan dau ra tieng anh tieng trung tieng nhat tieng han tin hoc va thoi gian tra ket qua xet cong nhan la bao lau quyet dinh so 2079 qd dhhp ngay 29 06 2022 ban hanh quy dinh chuan dau ra ngoai ngu tin hoc trinh do dai hoc truong dh hai phong dieu 1 9 bang 1 3 theo quyet dinh so 2079 qd dhhp ngay 29 06 2022 cua hieu truong truong dai hoc hai phong ky pgs ts nguyen hoai nam ap dung tu khoa 22 tro di thay the qd 207 qd dhhp ngay 28 03 2019 1 muc toi thieu theo nganh dieu 2 bang 1 ngon ngu anh su pham tieng anh tieng trung hsk 3 hoac tieng nhat jlpt n 4 ngon ngu trung quoc tieng anh bac 3 6 hoac jlpt n 4 su pham anh nhat jlpt n 3 su pham anh han topik ii cap do 3 cac nganh trong diem tieng anh b 1 cefr cac nganh dao tao khac tieng anh bac 3 6 hoac hsk 3 tin hoc chuan ky nang su dung cntt co ban theo thong tu 03 2014 tt btttt mien cho sv nhom nganh cntt sv hoc 2 chuong trinh chi ap dung cdr cho ct 1 va bao luu sang ct 2 sv nuoc ngoai khong ap dung cdr ngoai ngu 2 diem dat ky thi cdr tai truong dieu 5 tieng anh 3 bai 4 ky nang doc 30 viet 30 nghe 20 noi 20 tong 60 100 diem va khong ky nang nao duoi 30 tieng trung 180 300 tieng nhat 90 180 khong phan nao duoi 19 d rieng sp anh nhat n 3 95 180 tieng han 120 300 tin hoc ly thuyet 6 mo dun iu 01 iu 06 thuc hanh word excel powerpoint 5 10 diem cho tung phan 3 quy doi chung chi quoc te dieu 6 bang 2 bang 3 tieng anh bac 3 ielts 4 0 4 5 toeic 450 toefl pbt 450 477 cbt 133 153 ibt 45 53 cambridge pet pass bac 4 ielts 5 0 5 5 toeic 750 bac 5 ielts 6 0 6 5 toeic 850 bac 6 ielts 7 0 7 5 toeic 910 tin hoc ic 3 650 720 620 mos word excel powerpoint moi mon 700 icdl 5 mo dun moi mo dun 270 hoac co bang dh cd tc nhom nganh cntt ngoai ngu co bang dh ngoai ngu 4 cong nhan theo diem hoc phan khoan 3 dieu 6 sv co diem cac hoc phan ngoai ngu dat va tbc 7 0 10 duoc cong nhan dat cdr ngoai ngu khong ap dung cho nganh trong diem sp anh han sp anh nhat tuong tu sv dat cac hoc phan tin hoc co so voi tbc 7 0 10 duoc cong nhan dat cdr tin hoc 5 quy trinh thoi han dieu 7 nop don ban sao chung thuc ban goc ve phong khao thi dbcl chinh quy hoac trung tam nn th dttx vlvh ket qua cong bo sau 20 ngay lam viec tren cong thong tin truong"
     }
   ]
 }

@@ -21,7 +21,7 @@ from .index_version import index_fingerprint
 from .knowledge_library import KnowledgeLibrary, _parse_iso_date, is_mock_regulation
 from .llm import GroundedLLM, LLMError, normalize_llm_mode
 from .models import Reference, Regulation, Response
-from .nlp import has_diacritics, normalize, strip_accents
+from .nlp import NORMALIZED_VI_STOPWORDS, fold_vi, has_diacritics, normalize, strip_accents
 from .question_focus import question_focus
 from .regulation_queries import answer_metadata
 from .searcher import HybridSearcher, StaleIndexError
@@ -93,12 +93,28 @@ def _fmt_vn_date(iso_date: str) -> str:
 _LLM_REFUSAL_LEAD_PATTERNS = (
     r"\bchưa\s+tìm\s+(?:được|thấy)\s+(?:căn\s+cứ|thông\s+tin|quy\s+định)\b",
     r"\bkhông\s+tìm\s+thấy\s+(?:căn\s+cứ|thông\s+tin|quy\s+định)\b",
-    r"\btài\s+liệu\s+(?:hiện\s+có|được\s+cung\s+cấp|trích\s+dẫn)\s+(?:không|chưa)\s+(?:có\s+thông\s+tin|đề\s+cập|chứa|quy\s+định)\b",
-    r"\b(?:nguồn|kho)\s+(?:hiện\s+có|dữ\s+liệu|văn\s+bản)\s+(?:không|chưa)\s+(?:có\s+thông\s+tin|đề\s+cập|đủ\s+căn\s+cứ)\b",
+    r"\b(?:tài\s+liệu|bằng\s+chứng|văn\s+bản|quy\s+định)\s+(?:hiện\s+có|được\s+cung\s+cấp|trích\s+dẫn|gốc)?\s*(?:không|chưa)\s+(?:có\s+thông\s+tin|đề\s+cập|nêu\s+(?:rõ|cụ\s+thể|chi\s+tiết)|chứa|quy\s+định|ghi\s+nhận)\b",
+    r"\b(?:nguồn|kho)\s+(?:hiện\s+có|dữ\s+liệu|văn\s+bản)\s+(?:hiện\s+tại\s+)?(?:không|chưa)\s+(?:có\s+thông\s+tin|đề\s+cập|đủ\s+căn\s+cứ|nêu\s+(?:rõ|cụ\s+thể))\b",
     r"\bkhông\s+đủ\s+(?:căn\s+cứ|thông\s+tin)\s+(?:trong\s+tài\s+liệu\s+)?để\s+trả\s+lời\b",
     r"\b(?:nằm\s+)?ngoài\s+phạm\s+vi\s+(?:quy\s+chế|tài\s+liệu|cơ\s+sở\s+tri\s+thức|hỗ\s+trợ)\b",
     r"\bkhông\s+nằm\s+trong\s+phạm\s+vi\b",
+    r"\b(?:hiện\s+)?(?:chưa|không)\s+có\s+(?:thông\s+tin|dữ\s+liệu|quy\s+định)\s+(?:cụ\s+thể|chi\s+tiết)\s+về\b",
 )
+
+_ANSWER_ADMITS_MISSING_PATTERNS = (
+    r"\b(?:tài\s+liệu|bằng\s+chứng|nguồn|kho\s+văn\s+bản|văn\s+bản)\b.{0,40}\b(?:chưa|không)\s+(?:có\s+(?:thông\s+tin|toàn\s+văn|biểu\s+mức|dữ\s+liệu|quy\s+định)|đề\s+cập|nêu\s+(?:rõ|cụ\s+thể|chi\s+tiết))\b",
+    r"\bchưa\s+lưu\s+toàn\s+văn\b",
+    r"\bchưa\s+đủ\s+căn\s+cứ\b",
+    r"\bchưa\s+có\s+văn\s+bản(?:/biểu\s+mức)?\s+chính\s+thức\b",
+)
+
+
+def _answer_admits_missing_info(answer: str) -> bool:
+    """Detect when an answer honestly discloses missing source data (hard invariant: never label A)."""
+    clean = normalize(answer or "").lower()
+    if not clean:
+        return True
+    return any(re.search(pat, clean) for pat in _ANSWER_ADMITS_MISSING_PATTERNS)
 
 
 def _is_llm_refusal(answer: str) -> bool:
@@ -106,15 +122,97 @@ def _is_llm_refusal(answer: str) -> bool:
     clean = normalize(answer or "").lower()
     if not clean:
         return True
-    lead = clean[:260]
+    lead = clean[:280]
     if any(re.search(pat, lead) for pat in _LLM_REFUSAL_LEAD_PATTERNS):
-        return True
-    if len(clean) <= 320 and re.search(
-        r"\b(?:rất\s+tiếc|xin\s+lỗi)\b.*\b(?:không\s+có\s+thông\s+tin|chưa\s+có\s+thông\s+tin|không\s+đề\s+cập|chưa\s+đề\s+cập|không\s+hỗ\s+trợ)\b",
+        # Distinguish a full refusal from a long, transparent partial answer that
+        # explicitly pivots to concrete cited guidance ("tuy nhiên", "riêng về", "theo thông báo").
+        has_substantive_pivot = (
+            len(clean) > 360
+            and bool(re.search(r"\b(?:tuy\s+nhiên|riêng\s+về|theo\s+thông\s+báo|theo\s+quyết\s+định|cổng\s+một\s+cửa|onegate|sv\.dhhp\.edu\.vn)\b", clean))
+        )
+        if not has_substantive_pivot:
+            return True
+    if len(clean) <= 360 and re.search(
+        r"\b(?:rất\s+tiếc|xin\s+lỗi)\b.*\b(?:không\s+có\s+thông\s+tin|chưa\s+có\s+thông\s+tin|không\s+đề\s+cập|chưa\s+đề\s+cập|chưa\s+nêu|không\s+nêu|không\s+hỗ\s+trợ)\b",
         clean,
     ):
         return True
     return False
+
+
+_TIER_B_FOLLOWUP_FILLERS = frozenset({
+    "the", "con", "vay", "sao", "nhu", "tinh", "khi", "tu", "tro", "len", "xuong",
+    "bao", "nhieu", "nao", "gi", "thi", "la", "duoc", "khong", "co", "cua", "cho",
+    "ve", "voi", "trong", "tai", "theo", "den", "can", "phai", "lam", "neu", "va",
+    "hoac", "hay", "muc", "cach", "quy", "dinh", "truong", "dai", "hoc", "sinh", "vien",
+})
+
+_UNRELATED_FOLLOWUP_CONCEPTS = (
+    "wifi", "ky tuc xa", "ktx", "phuc khao", "thoi tiet", "quan an", "nha hang",
+    "tra sua", "ca phe", "hoc bong", "bao luu", "bhyt", "bao hiem y te",
+)
+
+
+def _tier_b_entry_supports_followup(question: str, entry) -> bool:
+    """Check whether a follow-up turn is genuinely grounded in the previous Tier B entry."""
+    q_folded = fold_vi(question)
+    if not q_folded:
+        return False
+    q_norm = normalize(question).lower()
+    q_ascii = strip_accents(q_norm)
+    q_has_acc = has_diacritics(q_norm)
+    if any(KnowledgeLibrary._phrase_present(q_norm, q_ascii, q_has_acc, ft, q_folded) for ft in entry.forbidden_terms):
+        return False
+    entry_folded = entry.folded_text or fold_vi(f"{entry.canonical_target} {entry.answer}")
+    for concept in _UNRELATED_FOLLOWUP_CONCEPTS:
+        if re.search(rf"(?<!\w){re.escape(concept)}(?!\w)", q_folded) and concept not in entry_folded:
+            return False
+    if is_context_dependent(question):
+        return True
+    raw_words = q_folded.split()
+    specific = [
+        w for w in raw_words
+        if w not in NORMALIZED_VI_STOPWORDS and w not in _TIER_B_FOLLOWUP_FILLERS
+    ]
+    if not specific:
+        return False
+    entry_words = set(entry_folded.split())
+    matched = [w for w in specific if w in entry_words]
+    if len(matched) / len(specific) < 0.70:
+        return False
+    # Require at least one intact adjacent bigram from the follow-up to appear in the previous entry.
+    bigrams = [f"{a} {b}" for a, b in zip(raw_words, raw_words[1:]) if a in specific or b in specific]
+    return any(bg in entry_folded for bg in bigrams)
+
+
+def _build_tier_b_reference(entry, *, excerpt_override: str | None = None, confidence_override: str | None = None) -> Reference:
+    tier_lbl = confidence_override or entry.confidence_tier
+    aid_lbl = entry.statutory_clause or f"Thông báo chính thức (Mức {tier_lbl})"
+    eff_end = entry.valid_until or entry.review_deadline
+    heading_lbl = (
+        f"Mức tin cậy {tier_lbl} · Kiểm chứng {_fmt_vn_date(entry.verified_date)}"
+        f" · Hiệu lực/rà soát đến {_fmt_vn_date(eff_end)}"
+    )
+    urls_list = list(entry.source_urls or ([entry.source_url] if entry.source_url else []))
+    urls_joined = "\n".join(f"- {u}" for u in urls_list) if len(urls_list) > 1 else entry.source_url
+    body_txt = excerpt_override if excerpt_override is not None else entry.answer
+    return Reference(
+        rid=entry.entry_id,
+        reg_title=entry.source_title,
+        aid=aid_lbl,
+        art_heading=heading_lbl,
+        clause_ids=[],
+        excerpt=f"{body_txt}\nNguồn tra cứu chính thức:\n{urls_joined}" if len(urls_list) > 1 else f"{body_txt}\nNguồn tra cứu chính thức: {entry.source_url}",
+        confidence_tier=tier_lbl,
+        verified_date=entry.verified_date,
+        review_deadline=entry.review_deadline,
+        valid_from=entry.valid_from,
+        valid_until=entry.valid_until or "",
+        source_url=entry.source_url,
+        source_urls=urls_list,
+        is_mock=False,
+        grounding_layer="tier_b",
+    )
 
 
 _VI_ASCII_SIGNAL_WORDS = frozenset({
@@ -341,6 +439,15 @@ class HocVuEngine:
             else None
         )
 
+        pure_doc_lookup = bool(
+            question and searcher._is_pure_doc_code_lookup(question, searcher.extract_doc_codes(question))
+        )
+        previous_turn_for_tb = (
+            self.session.latest_grounded_turn(session_id)
+            if (use_context and not invalid_ref_date and not english_only and gpa_result is None and question and intent == Intent.ACADEMIC_RULES and tier_b_active)
+            else None
+        )
+
         if (
             not invalid_ref_date
             and not english_only
@@ -348,44 +455,52 @@ class HocVuEngine:
             and question
             and intent == Intent.ACADEMIC_RULES
             and tier_b_active
+            and not pure_doc_lookup
             and not overview_request(question)
             and not question_focus(question).kind.startswith("metadata_")
-            and not (use_context and is_contextual_follow_up(question) and is_context_dependent(question))
-            and not (use_context and is_conditional_follow_up(question))
         ):
             t_tb = time.perf_counter()
-            tb_res = self.knowledge.match_tier_b(question, ref_date=today_str)
-            if tb_res.outcome == "matched" and tb_res.entry is not None:
+            skip_standalone_tb = (
+                (use_context and is_contextual_follow_up(question) and is_context_dependent(question))
+                or (use_context and is_conditional_follow_up(question))
+            )
+            tb_res = (
+                self.knowledge.match_tier_b(question, ref_date=today_str)
+                if not skip_standalone_tb
+                else None
+            )
+            # Contextual follow-up onto a previous Tier B turn (e.g., Turn 1 quy đổi học bạ ->
+            # Turn 2 điểm ưu tiên từ 22,5) when standalone matching didn't match a new topic.
+            if (tb_res is None or tb_res.outcome == "none") and previous_turn_for_tb:
+                prev_entry = self.knowledge.get_tier_b_entry(previous_turn_for_tb.get("rid", ""))
+                if (
+                    prev_entry is not None
+                    and prev_entry.confidence_tier != "C"
+                    and prev_entry.status != "unverified_community"
+                    and prev_entry.is_active_at(today_date)
+                    and _tier_b_entry_supports_followup(question, prev_entry)
+                ):
+                    from .knowledge_library import TierBMatchResult
+                    tb_res = TierBMatchResult(outcome="matched", entry=prev_entry, score=0.90, matched_exact=False)
+                    context_used = True
+                    context_question = f"{previous_turn_for_tb['question']} | {question}"
+                    context_root = previous_turn_for_tb["question"]
+
+            if tb_res is not None and tb_res.outcome == "matched" and tb_res.entry is not None:
                 entry = tb_res.entry
+                if (
+                    not context_used
+                    and previous_turn_for_tb
+                    and previous_turn_for_tb.get("rid") == entry.entry_id
+                    and (is_contextual_follow_up(question) or is_conditional_follow_up(question))
+                ):
+                    context_used = True
+                    context_question = f"{previous_turn_for_tb['question']} | {question}"
+                    context_root = previous_turn_for_tb["question"]
                 retrieval_ms = (time.perf_counter() - t_tb) * 1000
                 t_gen = time.perf_counter()
-                aid_lbl = entry.statutory_clause or f"Thông báo chính thức (Mức {entry.confidence_tier})"
-                eff_end = entry.valid_until or entry.review_deadline
-                heading_lbl = (
-                    f"Mức tin cậy {entry.confidence_tier} · Kiểm chứng {_fmt_vn_date(entry.verified_date)}"
-                    f" · Hiệu lực/rà soát đến {_fmt_vn_date(eff_end)}"
-                )
                 urls_list = list(entry.source_urls or ([entry.source_url] if entry.source_url else []))
-                urls_joined = "\n".join(f"- {u}" for u in urls_list) if len(urls_list) > 1 else entry.source_url
-                references = [
-                    Reference(
-                        rid=entry.entry_id,
-                        reg_title=entry.source_title,
-                        aid=aid_lbl,
-                        art_heading=heading_lbl,
-                        clause_ids=[],
-                        excerpt=f"{entry.answer}\nNguồn tra cứu chính thức:\n{urls_joined}" if len(urls_list) > 1 else f"{entry.answer}\nNguồn tra cứu chính thức: {entry.source_url}",
-                        confidence_tier=entry.confidence_tier,
-                        verified_date=entry.verified_date,
-                        review_deadline=entry.review_deadline,
-                        valid_from=entry.valid_from,
-                        valid_until=entry.valid_until or "",
-                        source_url=entry.source_url,
-                        source_urls=urls_list,
-                        is_mock=False,
-                        grounding_layer="tier_b",
-                    )
-                ]
+                references = [_build_tier_b_reference(entry)]
                 answer = entry.answer
                 confidence = tb_res.score
                 lexical_coverage = tb_res.score
@@ -399,9 +514,14 @@ class HocVuEngine:
                 is_mock_grounding = False
                 if should_use_ai:
                     t_llm = time.perf_counter()
+                    llm_q = (
+                        f"Ngữ cảnh câu trước: {previous_turn_for_tb['question']}\nCâu hỏi tiếp nối hiện tại: {question}"
+                        if (context_used and previous_turn_for_tb)
+                        else question
+                    )
                     try:
                         rewritten = self.llm.rewrite(
-                            question, answer, references, hits=[],
+                            llm_q, answer, references, hits=[],
                             mode=requested_llm_mode if llm_mode is not None else None,
                         )
                         ai_status = "on"
@@ -427,7 +547,7 @@ class HocVuEngine:
                     llm_ms = (time.perf_counter() - t_llm) * 1000
                 generation_ms = max(0.0, (time.perf_counter() - t_gen) * 1000 - llm_ms)
                 tier_b_handled = True
-            elif tb_res.outcome == "expired" and tb_res.entry is not None:
+            elif tb_res is not None and tb_res.outcome == "expired" and tb_res.entry is not None:
                 entry = tb_res.entry
                 retrieval_ms = (time.perf_counter() - t_tb) * 1000
                 refused = True
@@ -459,7 +579,7 @@ class HocVuEngine:
                         status="qua_han_ra_soat",
                         needed_document=f"Cần cập nhật thông báo mới thay thế nguồn đã hết hạn ({eff_cutoff}): {entry.source_title}",
                     )
-            elif tb_res.outcome == "blocked_tier_c":
+            elif tb_res is not None and tb_res.outcome == "blocked_tier_c":
                 tier_c_blocked = True
 
         if invalid_ref_date:
@@ -824,6 +944,64 @@ class HocVuEngine:
                             answer = f"{answer}\n\n{FOLLOW_UP_COMPLETE_NOTE}"
             generation_ms = max(0.0, (time.perf_counter() - t_gen) * 1000 - llm_ms)
 
+        # Post-Tier-A honest partial fallback (A4): when Tier A has no full VBHN 5205
+        # leave-of-absence conditions yet, transparently disclose the missing regulation
+        # while directing students to the verified CTSV03 OneGate procedure (Mức B, never A).
+        if (
+            refused
+            and tier_b_active
+            and not invalid_ref_date
+            and not english_only
+            and not tier_b_handled
+            and not tier_c_blocked
+            and question
+            and intent == Intent.ACADEMIC_RULES
+        ):
+            q_f = fold_vi(question)
+            asks_leave_cond = (
+                ("bao luu" in q_f or "nghi hoc tam thoi" in q_f)
+                and "dieu kien" in q_f
+                and not any(
+                    tok in q_f
+                    for tok in ("toi da", "bao nhieu hoc ky", "bao lau", "mot ky", "1 ky", "2 ky", "hai ky", "buoc thoi hoc", "hoc phi")
+                )
+            )
+            if asks_leave_cond:
+                ctsv03_entry = self.knowledge.get_tier_b_entry("TB-HPU-027")
+                if ctsv03_entry is not None and ctsv03_entry.is_active_at(today_date):
+                    partial_ans = (
+                        "Kho văn bản hiện có chưa lưu toàn văn Văn bản hợp nhất số 5205/VBHN-ĐHHP nên hệ thống chưa thể "
+                        "kết luận chi tiết các điều kiện và thời hạn tối đa được bảo lưu kết quả học tập; "
+                        "bạn vui lòng đối chiếu VBHN 5205/VBHN-ĐHHP hoặc liên hệ Phòng Quản lý đào tạo (Phòng 104, Nhà A2).\n\n"
+                        "Riêng về thủ tục nộp đơn khi đủ điều kiện, sinh viên thực hiện trực tuyến trên Cổng Một cửa OneGate qua "
+                        "thủ tục **CTSV03 — Đơn xin nghỉ học tạm thời và bảo lưu kết quả học tập** tại "
+                        "https://onegate.dhhp.edu.vn/ticket/center/1030 (tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search, "
+                        "nhận kết quả/tư vấn tại Trung tâm SSC Phòng 101 Nhà A7, email ssc@dhhp.edu.vn)."
+                    )
+                    refused = False
+                    reason = ""
+                    answer = partial_ans
+                    confidence = 0.80
+                    lexical_coverage = 0.80
+                    grounding_layer = "tier_b"
+                    confidence_tier = "B"
+                    verified_date = ctsv03_entry.verified_date
+                    review_deadline = ctsv03_entry.review_deadline
+                    valid_until = ctsv03_entry.valid_until or ""
+                    source_url = "https://onegate.dhhp.edu.vn/ticket/center/1030"
+                    source_urls = [
+                        "https://onegate.dhhp.edu.vn/ticket/center/1030",
+                        "https://onegate.dhhp.edu.vn/search",
+                    ]
+                    is_mock_grounding = False
+                    references = [
+                        _build_tier_b_reference(
+                            ctsv03_entry,
+                            excerpt_override=partial_ans,
+                            confidence_override="B",
+                        )
+                    ]
+
         if refused:
             references = []
             if grounding_layer != "expired_tier_b":
@@ -845,6 +1023,14 @@ class HocVuEngine:
                 confidence_tier = "B"
             else:
                 confidence_tier = "A"
+
+        # Hard invariant (A3): Label A ONLY accompanies complete grounded clause answers;
+        # any response admitting missing corpus detail must NEVER carry confidence_tier="A".
+        if not refused and confidence_tier == "A" and _answer_admits_missing_info(answer):
+            confidence_tier = "B"
+            for ref in references:
+                if getattr(ref, "confidence_tier", "") == "A":
+                    ref.confidence_tier = "B"
 
         sample_reference: dict | None = None
         if refused and not invalid_ref_date and not english_only and question and intent == Intent.ACADEMIC_RULES and not tier_b_handled:

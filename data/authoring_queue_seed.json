@@ -1,9 +1,9 @@
 {
   "ref_date": "2026-12-16",
-  "total_queue_items": 336,
+  "total_queue_items": 334,
   "offset": 0,
   "limit": null,
-  "returned_items": 336,
+  "returned_items": 334,
   "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
   "dhhp_real_ungrounded_questions": 207,
   "dhhp_real_ungrounded_posts": 474,
@@ -13,7 +13,7 @@
   "dhhp_real_expired_or_tier_c_posts": 19,
   "dhhp_real_mock_only_questions": 0,
   "dhhp_real_mock_only_posts": 0,
-  "non_dhhp_zero_freq_questions": 129,
+  "non_dhhp_zero_freq_questions": 127,
   "runtime_live_questions": 0,
   "items": [
     {
@@ -3485,18 +3485,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0286",
-      "category": "Đăng kí học phần, tín chỉ & học vượt",
-      "question": "Rút học phần sau thời hạn quy định hoặc giữa học kỳ thì có bị ghi điểm F và ảnh hưởng đến GPA không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0287",
       "category": "Đăng kí học phần, tín chỉ & học vượt",
       "question": "Đã đăng ký học phần thành công nhưng chưa đóng học phí đúng hạn thì có bị hủy kết quả đăng ký và mất chỗ trong lớp không?",
@@ -3697,18 +3685,6 @@
       "runtime_hits": 0,
       "status": "chua_co_du_lieu",
       "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0383",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Giấy chứng nhận tốt nghiệp tạm thời bị mất thì xin cấp lại được không, giấy này dùng thay bằng tốt nghiệp được trong bao lâu?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
       "source_links_count": 0,
       "last_asked_at": null
     },
