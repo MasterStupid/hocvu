@@ -191,3 +191,52 @@ def try_calculate_gpa(question: str) -> GpaResult | None:
         avg_4=avg_4,
         answer=answer,
     )
+
+
+_GPA_GUIDE_EXCLUDE_RE = re.compile(
+    r"\b(?:diem\s+f|hoc\s+lai|rot\s+mon|truot\s+mon|tot\s+nghiep|hoc\s+bong|hbkkht|"
+    r"song\s+nganh|hai\s+chuong\s+trinh|canh\s+bao|thoi\s+hoc|xep\s+loai|bao\s+luu|"
+    r"so\s+sanh|du\s+dieu\s+kien|co\s+duoc\s+khong|dieu\s+kien)\b"
+)
+_GPA_GUIDE_INTENT_RE = re.compile(
+    r"\b(?:tinh\s+(?:diem\s+)?gpa|cach\s+tinh\s+(?:diem\s+)?(?:gpa|tbc|diem\s+trung\s+binh)|"
+    r"cong\s+thuc\s+(?:tinh\s+)?(?:diem\s+)?(?:gpa|tbc|diem\s+trung\s+binh)|"
+    r"huong\s+dan\s+tinh\s+(?:diem\s+)?gpa|"
+    r"(?:gpa|diem\s+trung\s+binh\s+(?:tich\s+luy|hoc\s+ky))\s+(?:tinh\s+nhu\s+the\s+nao|tinh\s+the\s+nao|tinh\s+ra\s+sao|duoc\s+tinh))\b"
+)
+
+
+def try_gpa_guide(question: str) -> GpaResult | None:
+    """When a student asks how to calculate GPA or asks for GPA calculation help without scores yet,
+    return the statutory Điều 10 Thông tư 08/2021/TT-BGDĐT formula and calculator instructions.
+    """
+    if not question:
+        return None
+    q_ascii = strip_accents(normalize(question).lower())
+    if _GPA_GUIDE_EXCLUDE_RE.search(q_ascii):
+        return None
+    if not _GPA_GUIDE_INTENT_RE.search(q_ascii):
+        return None
+    answer = (
+        "**Hướng dẫn và công thức tính điểm trung bình (GPA) theo Điều 10 Thông tư số 08/2021/TT-BGDĐT:**\n"
+        "1. **Công thức tính trung bình cộng có trọng số tín chỉ:**\n"
+        "   `GPA = Tổng(Điểm học phần × Số tín chỉ) / Tổng số tín chỉ`\n"
+        "2. **Thang quy đổi chuẩn 5 bậc (thang 10 → điểm chữ → thang 4):**\n"
+        "   - **A (4,0):** từ 8,5 đến 10,0\n"
+        "   - **B (3,0):** từ 7,0 đến 8,4\n"
+        "   - **C (2,0):** từ 5,5 đến 6,9\n"
+        "   - **D (1,0):** từ 4,0 đến 5,4\n"
+        "   - **F (0,0):** dưới 4,0 (không đạt, không tính tín chỉ tích lũy)\n"
+        "3. **Tính GPA tự động ngay tại đây:** Bạn chỉ cần gửi danh sách điểm và số tín chỉ từng học phần — hệ thống sẽ tính chính xác cả thang điểm 10 và thang điểm 4.\n"
+        "   - *Ví dụ:* `Tính GPA: môn 1 được 8.0 (3 tín chỉ), môn 2 được 8.0 (2 tín chỉ), môn 3 được 7.0 (2 tín chỉ)`\n"
+        "   - *Lưu ý:* Nếu chương trình đào tạo của bạn áp dụng thêm các bậc cộng (B+ = 3,5; C+ = 2,5; D+ = 1,5), hãy đối chiếu bảng quy đổi chi tiết trên Cổng sinh viên eHPUni (https://sv.dhhp.edu.vn)."
+    )
+    return GpaResult(
+        courses=(),
+        total_credits=Decimal("0"),
+        weighted_sum=Decimal("0"),
+        scale=10,
+        avg_10=None,
+        avg_4=Decimal("0"),
+        answer=answer,
+    )

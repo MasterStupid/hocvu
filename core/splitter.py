@@ -10,13 +10,21 @@ def _gen_chunk_id(rid: str, aid: str, content: str, seq: int) -> str:
 
 
 def _bounded_sentences(text: str, budget: int) -> Iterator[str]:
-    """Prefer word boundaries, but split long tokens rather than dropping text."""
+    """Prefer sentence, semicolon, or comma boundaries before falling back to word boundaries."""
+    min_cut = max(1, budget // 2)
     for sentence in sentences(text):
         while len(sentence) > budget:
-            end = sentence.rfind(" ", 0, budget + 1)
+            end = -1
+            for sep in ("; ", ", "):
+                pos = sentence.rfind(sep, min_cut, budget + 1)
+                if pos > 0:
+                    end = pos + 1  # keep punctuation with the left piece
+                    break
+            if end <= 0:
+                end = sentence.rfind(" ", 0, budget + 1)
             if end <= 0:
                 end = budget
-            yield sentence[:end]
+            yield sentence[:end].strip()
             sentence = sentence[end:].lstrip()
         if sentence:
             yield sentence

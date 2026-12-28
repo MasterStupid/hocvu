@@ -395,10 +395,33 @@ class Generator:
         return "\n\n".join(parts), references
 
 
-def _excerpt(text: str, limit: int = 280) -> str:
-    """Return a readable citation preview without silently cutting a word."""
+_DANGLING_TAIL_RE = re.compile(
+    r"(?:[≤≥<>=+×÷:(\[,;/–—-]|\b(?:và|hoặc|nhưng|theo|tại|gồm|như|của|cho|với|từ|đến|là|để|nếu|khi))\s*$",
+    re.IGNORECASE,
+)
+
+
+def _excerpt(text: str, limit: int = 360) -> str:
+    """Return a readable citation preview cut at a complete sentence/clause boundary."""
     compact = " ".join(text.split())
     if len(compact) <= limit:
         return compact
+    min_cut = max(80, limit // 2)
+    window = compact[: limit - 1]
+    # 1. Prefer a complete sentence boundary (. ! ?) so excerpts never truncate mid-clause.
+    sent_ends = [m.end() for m in re.finditer(r"[.!?](?=\s|$)", window) if m.end() >= min_cut]
+    if sent_ends:
+        return compact[: sent_ends[-1]].rstrip()
+    # 2. Next prefer a complete clause boundary (;).
+    semi_pos = compact.rfind("; ", min_cut, limit - 3)
+    if semi_pos > 0:
+        return f"{compact[:semi_pos].rstrip()}..."
+    # 3. Fallback to word boundary and strip any dangling operator/conjunction (e.g. 'Hệ số ≤').
     boundary = compact.rfind(" ", 0, limit - 3)
-    return f"{compact[:boundary if boundary > 0 else limit - 3].rstrip()}..."
+    head = compact[: boundary if boundary > 0 else limit - 3].rstrip()
+    while head and _DANGLING_TAIL_RE.search(head):
+        trimmed = _DANGLING_TAIL_RE.sub("", head).rstrip(" ,;:-–—")
+        if len(trimmed) < 40 or trimmed == head:
+            break
+        head = trimmed
+    return f"{head}..."

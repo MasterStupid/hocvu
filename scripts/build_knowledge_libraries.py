@@ -685,18 +685,18 @@ def build_tier_b_entries() -> list[dict]:
             ],
             "forbidden_terms": ["phòng học", "bao nhiêu người", "gom sinh viên", "học phí", "phụ thu", "bóng rổ", "có nên"],
             "answer": (
-                "Theo Thông báo tổ chức học lại, học cải thiện điểm Học kỳ I năm học 2026–2027 ngày 12/09/2026 (bài đăng 75979), "
-                "Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 về tổ chức học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 (cho SV ĐHCQ từ K24 trở về trước), "
+                "Theo Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 về tổ chức học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 (cho SV ĐHCQ từ K24 trở về trước), "
                 "Thông báo Thời khóa biểu học kỳ phụ ngày 24/06/2026 (bài đăng 73769) và chuyên mục Thời khóa biểu của Trường Đại học Hải Phòng: "
-                "(1) Xem lịch học sau khi đăng ký học phần: sinh viên đăng nhập Cổng thông tin sinh viên eHPUni tại địa chỉ https://sv.dhhp.edu.vn để kiểm tra thời khóa biểu cá nhân, "
-                "đồng thời theo dõi văn bản Thời khóa biểu chính thức từng khóa/đợt học do Phòng Quản lý đào tạo ban hành tại chuyên mục Đào tạo - Khảo thí → Thời khóa biểu (https://dhhp.edu.vn/category/details/8). "
-                "(2) Quy trình & lịch đăng ký học lại, học cải thiện điểm mới nhất — **Học kỳ II năm học 2026–2027 (TB 6008/TB-ĐHHP, áp dụng SV ĐHCQ từ K24 trở về trước còn trong thời gian đào tạo)**: "
+                "(1) **Lịch đăng ký học lại, học cải thiện điểm hiện hành — Học kỳ II năm học 2026–2027 (TB 6008/TB-ĐHHP, áp dụng SV ĐHCQ từ K24 trở về trước còn trong thời gian đào tạo):** "
                 "• Trước **10/01/2027**: Khoa chuyên môn tổng hợp nhu cầu theo **Mẫu 01** và lập thời khóa biểu dự kiến theo **Mẫu 02**; "
                 "• Trước **17/01/2027**: Phòng QLĐT tạo lớp học phần và lập thời khóa biểu; "
-                "• **Từ 18/01/2027 đến 31/01/2027**: Sinh viên đăng ký trực tiếp trên Cổng eHPUni (https://sv.dhhp.edu.vn); "
+                "• **Từ 18/01/2027 đến 31/01/2027**: Sinh viên đăng ký trực tuyến trên Cổng eHPUni (https://sv.dhhp.edu.vn); "
                 "• Trước **26/02/2027**: Ban hành thời khóa biểu chính thức; "
                 "• **01/03/2027 – 13/06/2027**: Tổ chức học tập (các ngày trong tuần, kể cả Thứ 7 và Chủ nhật theo Mẫu 02); "
-                "• **14/06/2027 – 04/07/2027**: Phòng KT&ĐBCL tổ chức thi (liên hệ Phòng QLĐT — chuyên viên Vũ Thị Lan Phương, ĐT: 0978.419.099)."
+                "• **14/06/2027 – 04/07/2027**: Phòng KT&ĐBCL tổ chức thi (liên hệ Phòng QLĐT — chuyên viên Vũ Thị Lan Phương, ĐT: 0978.419.099). "
+                "(2) **Xem lịch học & thời khóa biểu:** Sinh viên đăng nhập Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn để kiểm tra thời khóa biểu cá nhân, "
+                "đồng thời theo dõi văn bản Thời khóa biểu chính thức từng khóa/đợt học tại chuyên mục Đào tạo - Khảo thí → Thời khóa biểu (https://dhhp.edu.vn/category/details/8). "
+                "*(Lưu ý: đợt học lại HK I 2026–2027 theo bài đăng 75979 ngày 12/09/2026 đã kết thúc từ 30/09/2026; sinh viên đăng ký đợt mới theo TB 6008/TB-ĐHHP nêu trên.)*"
             ),
             "confidence_tier": "B",
             "source_title": "Thông báo số 6008/TB-ĐHHP (21/12/2026 — Học lại/cải thiện HK II 2026–2027, Mẫu 01/02), TB 75979 (12/09/2026) & Cổng eHPUni — Trường Đại học Hải Phòng",

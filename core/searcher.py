@@ -378,21 +378,21 @@ class HybridSearcher:
                 supported.update((left, right))
                 in_phrase.update((left, right))
         raw_sequence = [cls._query_form(word) for word in cls._raw_words(query)]
-        if len(set(raw_sequence)) == 1:
-            # A one-word unaccented token has no neighbour to disambiguate with.
-            # Anchor it only when the clause literally contains that unaccented
-            # word (e.g. "wifi", "IELTS", "TOEIC") or when the query itself kept
-            # diacritics — never via accent-stripping collisions ("ngu"->"ngữ",
-            # "quan"->"quản", "ca"->"cá", "di"->"đi").
-            for form in supported:
-                if form.startswith("a:") or f"a:{form[2:]}" in words:
-                    in_phrase.add(form)
-        else:
+        if len(set(raw_sequence)) > 1:
             # Adjacency is checked both on content words (so a stopword
             # between them does not matter) and on the raw wording (so a
             # neighbour that is a stopword, e.g. "bao" in "bao luu", counts).
             for neighbours in (zip(sequence, sequence[1:]), zip(raw_sequence, raw_sequence[1:])):
                 in_phrase.update(form for pair in neighbours if pair in pairs for form in pair)
+        if len(set(raw_sequence)) == 1 or len(set(sequence)) == 1:
+            # A single content word (e.g. "wifi", "OneGate là gì?", "IELTS là gì?")
+            # has no content-word neighbour to disambiguate with. Anchor it only when
+            # the clause literally contains that exact unaccented word (never via
+            # accent-stripping collisions like "ngu"->"ngữ", "bong"->"bổng") or when
+            # the query itself kept diacritics.
+            for form in supported:
+                if form.startswith("a:") or f"a:{form[2:]}" in words:
+                    in_phrase.add(form)
         anchored = {
             form for form in supported
             if not form[2:].isdigit() and (form.startswith("a:") or form in in_phrase)
@@ -424,10 +424,19 @@ class HybridSearcher:
         return codes
 
     @classmethod
-    def _doc_code_matches_chunk(cls, doc_codes: set[str], chunk: Chunk, *, id_only: bool = False) -> bool:
+    def _doc_code_matches_chunk(
+        cls,
+        doc_codes: set[str],
+        chunk: Chunk,
+        *,
+        id_only: bool = False,
+        rid_only: bool = False,
+    ) -> bool:
         if not doc_codes:
             return False
-        if id_only:
+        if rid_only:
+            hay = fold_vi(chunk.rid)
+        elif id_only:
             hay = fold_vi(f"{chunk.rid} {chunk.version}")
         else:
             hay = chunk.folded_text or fold_vi(f"{chunk.rid} {chunk.version} {chunk.reg_title} {chunk.text}")
@@ -495,8 +504,31 @@ class HybridSearcher:
         fillers = {"sinh", "vien", "can", "so", "he"}
         return " ".join(word for word, form in zip(words, forms) if form not in fillers)
 
+    _ISSUE_DATE_PREFIX_RE = re.compile(
+        r"(?i)(?:số\s+[\w/-]+|(?:/(?:tb|qđ|qd|kh|vbhn|tt|nđ|nd)[-\w]*)|ban\s+hành|ký)\s+ngày\s+\d{1,2}/\d{1,2}/20\d{2}"
+    )
+    _DMY_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d{2})\b")
+
     @classmethod
-    def rerank_by_coverage(cls, query: str, hits: list[RankedChunk]) -> list[RankedChunk]:
+    def notice_schedule_dates(cls, text: str) -> list[date]:
+        """Extract operational schedule/deadline dates (excluding document issue dates)."""
+        scrubbed = cls._ISSUE_DATE_PREFIX_RE.sub(" ", text or "")
+        out: list[date] = []
+        for d_s, m_s, y_s in cls._DMY_DATE_RE.findall(scrubbed):
+            try:
+                out.append(date(int(y_s), int(m_s), int(d_s)))
+            except ValueError:
+                continue
+        return out
+
+    @classmethod
+    def rerank_by_coverage(
+        cls,
+        query: str,
+        hits: list[RankedChunk],
+        *,
+        ref_date: str | None = None,
+    ) -> list[RankedChunk]:
         """Prefer the evidence that covers most of the student's question.
 
         BM25 remains the retrieval score; coverage is a transparent second
@@ -538,20 +570,102 @@ class HybridSearcher:
         }
         comparable_amounts = focus.kind == "amount" and focus.maximum and len(units) == 1 and len(reward_sources) == 1
         doc_codes = cls.extract_doc_codes(query)
-        asks_grad = bool(re.search(r"\b(?:thac\s+si|cao\s+hoc|sau\s+dai\s+hoc)\b", strip_accents(normalize(query)).lower()))
+        q_ascii_norm = strip_accents(normalize(query)).lower()
+        asks_grad = bool(re.search(r"\b(?:thac\s+si|tien\s+si|cao\s+hoc|sau\s+dai\s+hoc)\b", q_ascii_norm))
+        asks_second_prog = bool(re.search(r"\b(?:thu\s+2|thu\s+hai|song\s+nganh|hai\s+chuong\s+trinh|van\s+bang\s+2|van\s+bang\s+thu\s+hai|vb2)\b", q_ascii_norm))
+        asks_clc = bool(re.search(r"\b(?:chat\s+luong\s+cao|clc|thiet\s+ke\s+game|vi\s+mach|ban\s+dan|acca|logistic)\b", q_ascii_norm))
+        asks_non_regular = bool(re.search(r"\b(?:vua\s+lam\s+vua\s+hoc|vlvh|tu\s+xa|dao\s+tao\s+thuong\s+xuyen|nuoc\s+ngoai)\b", q_ascii_norm))
+        asks_definition = bool(re.search(r"\bla\s+gi\b", q_ascii_norm))
+        asks_schedule_or_how = bool(re.search(
+            r"\b(?:khi\s+nao|bao\s+gio|thoi\s+gian|lich|han|nhu\s+the\s+nao|the\s+nao|cach)\b",
+            q_ascii_norm,
+        ))
+        # Temporal recency & active-term preference applies ONLY to period notices/plans
+        # (TB/KH) so newer operational notices beat older semester notices without letting
+        # newer procedural catalogs (e.g. OneGate) outrank permanent Decisions (QĐ).
+        ref_dt: date | None = None
+        if ref_date and not doc_codes and not re.search(r"\b(?:quy dinh cu|ban cu|phien ban cu|so sanh|khac nhau|nam 2024)\b", q_ascii_norm):
+            try:
+                ref_dt = date.fromisoformat(ref_date)
+            except ValueError:
+                ref_dt = None
+        valid_from_ordinals: list[int] = []
+        notice_rids: set[str] = set()
+        if ref_dt is not None:
+            for h in hits:
+                if (
+                    re.search(r"/(?:tb|kh)-", h.chunk.rid.lower())
+                    and h.chunk.valid_from
+                    and re.fullmatch(r"\d{4}-\d{2}-\d{2}", h.chunk.valid_from)
+                ):
+                    try:
+                        vf = date.fromisoformat(h.chunk.valid_from)
+                        if vf <= ref_dt:
+                            valid_from_ordinals.append(vf.toordinal())
+                            notice_rids.add(h.chunk.rid)
+                    except ValueError:
+                        pass
+        vf_min = min(valid_from_ordinals) if valid_from_ordinals else 0
+        vf_max = max(valid_from_ordinals) if valid_from_ordinals else 0
+        vf_span = vf_max - vf_min
+        specific_topic_forms = {
+            cls._query_form(term) for term in accented_content_tokens(topic_query)
+            if not cls._is_non_specific(term)
+        }
 
         def rank(hit: RankedChunk) -> float:
             base_rel = (hit.score / peak_score) if hit.score > 0 else (hit.bm25 / peak_bm25)
             coverage = cls.lexical_coverage(topic_query, hit)
+            phrase = cls.phrase_coverage(topic_query, hit)
+            if specific_topic_forms and not doc_codes:
+                supported_here = cls._supported_terms(topic_query, hit.chunk)
+                if not (supported_here & specific_topic_forms):
+                    # Generic boilerplate words ("trường", "tổ chức", "sinh viên") alone
+                    # must not promote an off-topic clause above a higher-scoring retrieval hit.
+                    coverage = 0.0
+                    phrase = 0.0
             value = (
                 (0.40 * coverage)
-                + (0.30 * cls.phrase_coverage(topic_query, hit))
+                + (0.30 * phrase)
                 + (0.30 * base_rel)
             )
-            if doc_codes and cls._doc_code_matches_chunk(doc_codes, hit.chunk, id_only=True):
-                value += 0.35
-            if not asks_grad and re.search(r"\b(?:thac\s+si|cao\s+hoc|sau\s+dai\s+hoc)\b", strip_accents(hit.chunk.reg_title).lower()):
+            if doc_codes:
+                if cls._doc_code_matches_chunk(doc_codes, hit.chunk, rid_only=True):
+                    value += 0.55
+                elif cls._doc_code_matches_chunk(doc_codes, hit.chunk, id_only=True):
+                    value += 0.15
+            if asks_definition and hit.chunk.seq == 1:
+                # Definition asks ("OneGate là gì?") should prefer the overview/Mục 1 section.
+                value += 0.12
+            if ref_dt is not None and coverage >= 0.45:
+                is_period_notice = bool(re.search(r"/(?:tb|kh)-", hit.chunk.rid.lower()))
+                if is_period_notice:
+                    # Penalize older/past-window notices relative to the newest notice instead of
+                    # giving a positive bonus that could let a TB outrank a permanent Decision (QĐ).
+                    if len(notice_rids) >= 2 and vf_span >= 30 and hit.chunk.valid_from and re.fullmatch(r"\d{4}-\d{2}-\d{2}", hit.chunk.valid_from):
+                        try:
+                            vf_ord = date.fromisoformat(hit.chunk.valid_from).toordinal()
+                            if vf_min <= vf_ord <= vf_max:
+                                value -= 0.18 * ((vf_max - vf_ord) / vf_span)
+                        except ValueError:
+                            pass
+                    sched_dates = cls.notice_schedule_dates(hit.chunk.text)
+                    if sched_dates and max(sched_dates) < ref_dt:
+                        value -= 0.28
+                    elif not sched_dates and asks_schedule_or_how:
+                        # Within a notice, timing/procedure asks prefer the schedule/steps clause
+                        # over an eligibility/subject-only intro clause.
+                        value -= 0.18
+            title_heading_ascii = strip_accents(f"{hit.chunk.reg_title} {hit.chunk.art_heading}").lower()
+            heading_ascii = strip_accents(hit.chunk.art_heading).lower()
+            if not asks_grad and re.search(r"\b(?:thac\s+si|tien\s+si|cao\s+hoc|sau\s+dai\s+hoc)\b", title_heading_ascii):
                 value -= 0.25
+            if not asks_second_prog and re.search(r"\b(?:thu\s+2|song\s+nganh|van\s+bang\s+thu\s+hai|vb2)\b", heading_ascii):
+                value -= 0.22
+            if not asks_clc and re.search(r"\b(?:chat\s+luong\s+cao|clc)\b", heading_ascii):
+                value -= 0.18
+            if not asks_non_regular and re.search(r"\b(?:vua\s+lam\s+vua\s+hoc|vlvh|tu\s+xa|nuoc\s+ngoai)\b", heading_ascii):
+                value -= 0.18
             if asks_for_conditions:
                 evidence = cls._chunk_features(hit.chunk).body_lower
                 # "Từ" alone also occurs in funding/payment descriptions,

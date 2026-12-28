@@ -117,7 +117,9 @@ class Chunk:
         return lbl
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        d.pop("folded_text", None)
+        return d
 
     @classmethod
     def from_dict(cls, d: dict) -> Chunk:

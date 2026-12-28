@@ -805,7 +805,7 @@ _OFFICIAL_DOCS: list[dict] = [
                     {
                         "cid": "1",
                         "content": (
-                            "Theo Thông báo 3216/TB-ĐHHP ngày 30/07/2026 (căn cứ VBHN 5205/VBHN-ĐHHP ngày 30/12/2025 và TB 2169/TB-ĐHHP): "
+                            "Theo Thông báo 3216/TB-ĐHHP ngày 30/07/2026 (căn cứ Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học và TB 2169/TB-ĐHHP): "
                             "Thời khóa biểu và lịch học Học kỳ I năm học 2026–2027 áp dụng cho sinh viên đại học chính quy các khóa K24, K25 và K26, "
                             "thời gian giảng dạy và học tập bắt đầu từ ngày 17/08/2026. Sinh viên xem thời khóa biểu và lịch học chi tiết trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn)."
                         ),
@@ -1411,41 +1411,21 @@ _OFFICIAL_DOCS: list[dict] = [
                     {
                         "cid": "1",
                         "content": (
-                            "Theo Phụ lục Mức thu học phí năm học 2026–2027 ban hành kèm theo Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 (đơn vị bảng gốc: 1.000 đồng/người học): "
-                            "Khối ngành I — Khoa học giáo dục và đào tạo giáo viên (gồm: Sư phạm Toán học, Sư phạm Ngữ văn, Giáo dục Tiểu học, Giáo dục Thể chất, Giáo dục Mầm non, Sư phạm Tiếng Anh, Giáo dục chính trị): "
-                            "mức học phí theo tháng là 2.045.000 đồng/tháng; mức học phí theo tín chỉ là 654.000 đồng/tín chỉ. "
-                            "Ghi chú đối với Khối ngành I: Chỉ áp dụng thu học phí với đối tượng sinh viên sư phạm theo hình thức đào tạo chính quy đăng ký không hưởng chế độ theo Nghị định số 116/2020/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định số 65/2025/NĐ-CP)."
+                            "Theo Phụ lục Mức thu học phí năm học 2026–2027 ban hành kèm theo Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 (Chương trình đào tạo chuẩn đại học, đơn vị gốc: 1.000 đồng/người học): "
+                            "Khối ngành I (Khoa học giáo dục và đào tạo giáo viên: Sư phạm Toán, Ngữ văn, Tiếng Anh, GD Tiểu học, GD Mầm non, GD Thể chất, GD Chính trị): 2.045.000 đồng/tháng và 654.000 đồng/tín chỉ. "
+                            "Khối ngành III (Kinh doanh và quản lý, pháp luật: Quản trị kinh doanh, Tài chính ngân hàng, Marketing, Thương mại điện tử, Kế toán, Luật): 1.876.000 đồng/tháng và 600.000 đồng/tín chỉ. "
+                            "Khối ngành V: 2.178.000 đồng/tháng; theo tín chỉ ngành Công nghệ thông tin (CNTT) là 697.000 đồng/tín chỉ, các ngành Kỹ thuật (Xây dựng, Điện–điện tử, Chế tạo máy, Cơ điện tử, Điều khiển & TĐH) và Kiến trúc là 653.000 đồng/tín chỉ. "
+                            "Khối ngành VII (Nhân văn, Khoa học xã hội, Du lịch: Ngôn ngữ Anh, Ngôn ngữ Trung Quốc, Văn học, Kinh tế, Tâm lý học, Đông phương học, Việt Nam học, Du lịch & lữ hành, Công tác xã hội): 1.997.000 đồng/tháng và 639.000 đồng/tín chỉ."
                         ),
                     },
                     {
                         "cid": "2",
                         "content": (
-                            "Khối ngành III — Kinh doanh và quản lý, pháp luật (gồm: Quản trị kinh doanh, Tài chính ngân hàng, Marketing, Thương mại điện tử, Kế toán, Luật) — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP): "
-                            "mức học phí theo tháng là 1.876.000 đồng/tháng; mức học phí theo tín chỉ là 600.000 đồng/tín chỉ."
-                        ),
-                    },
-                    {
-                        "cid": "3",
-                        "content": (
-                            "Khối ngành V — Công nghệ thông tin, Công nghệ kỹ thuật, kiến trúc và xây dựng — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP): "
-                            "mức học phí theo tháng là 2.178.000 đồng/tháng. "
-                            "Mức học phí theo tín chỉ: ngành Công nghệ thông tin (CNTT) là 697.000 đồng/tín chỉ; "
-                            "các ngành Công nghệ kỹ thuật xây dựng, Công nghệ kỹ thuật Điện – điện tử, Công nghệ chế tạo máy, Công nghệ kỹ thuật Cơ điện tử, Công nghệ kỹ thuật điều khiển và tự động hóa, Kiến trúc là 653.000 đồng/tín chỉ."
-                        ),
-                    },
-                    {
-                        "cid": "4",
-                        "content": (
-                            "Khối ngành VII — Nhân văn, Khoa học xã hội và hành vi, dịch vụ xã hội, du lịch (gồm: Ngôn ngữ Anh, Ngôn ngữ Trung Quốc, Văn học, Kinh tế, Tâm lý học, Đông phương học, Việt Nam học, Quản trị dịch vụ du lịch và lữ hành, Công tác xã hội) — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP): "
-                            "mức học phí theo tháng là 1.997.000 đồng/tháng; mức học phí theo tín chỉ là 639.000 đồng/tín chỉ."
-                        ),
-                    },
-                    {
-                        "cid": "5",
-                        "content": (
-                            "Phạm vi áp dụng đơn giá học phí theo tín chỉ (QĐ 3457/QĐ-ĐHHP): Mức thu học phí theo tín chỉ (Khối I: 654.000 đồng/tín chỉ; Khối III: 600.000 đồng/tín chỉ; Khối V CNTT: 697.000 đồng/tín chỉ; Khối V Kỹ thuật/Kiến trúc: 653.000 đồng/tín chỉ; Khối VII: 639.000 đồng/tín chỉ) "
-                            "áp dụng đối với học lại (kể cả học lại môn điểm F), học cải thiện điểm, học phần ngoài khung chương trình đào tạo và các trường hợp khác theo quy định của Trường "
-                            "(trường hợp lớp học lại, học cải thiện điểm, học kỳ phụ dưới 05 sinh viên áp dụng thêm hệ số theo Thông báo 3465/TB-ĐHHP: 1 SV nhân 3; 2 SV nhân 2; 3 SV nhân 1,5; 4 SV nhân 1,2)."
+                            "Ghi chú áp dụng Mục 1.1 (QĐ 3457/QĐ-ĐHHP): "
+                            "Đối với Khối ngành I, chỉ áp dụng thu học phí với sinh viên sư phạm hệ chính quy đăng ký không hưởng chế độ theo Nghị định số 116/2020/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định số 65/2025/NĐ-CP). "
+                            "Mức thu học phí theo tín chỉ (Khối I: 654.000 đồng/tín chỉ; Khối III: 600.000 đồng/tín chỉ; Khối V CNTT: 697.000 đồng/tín chỉ; Khối V Kỹ thuật/Kiến trúc: 653.000 đồng/tín chỉ; Khối VII: 639.000 đồng/tín chỉ) "
+                            "áp dụng đối với học lại (kể cả học lại môn điểm F), cải thiện điểm, học phần ngoài khung chương trình đào tạo và các trường hợp khác theo quy định của Trường "
+                            "(lớp học lại, cải thiện điểm, học kỳ phụ dưới 05 sinh viên áp dụng hệ số theo TB 3465/TB-ĐHHP: 1 SV nhân 3; 2 SV nhân 2; 3 SV nhân 1,5; 4 SV nhân 1,2)."
                         ),
                     },
                 ],
@@ -1550,12 +1530,12 @@ _OFFICIAL_DOCS: list[dict] = [
         "articles": [
             {
                 "aid": "Mục 1",
-                "heading": "Lịch thu học phí dự kiến 05 đợt năm học 2026–2027 (TB 3465/TB-ĐHHP)",
+                "heading": "Lịch thu và thời hạn nộp học phí dự kiến 05 đợt năm học 2026–2027 (TB 3465/TB-ĐHHP)",
                 "clauses": [
                     {
                         "cid": "1",
                         "content": (
-                            "Theo Mục 1 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, kế hoạch thời gian thu học phí hệ chính quy năm học 2026–2027 gồm 05 đợt dự kiến: "
+                            "Theo Mục 1 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, kế hoạch thời gian thu (hạn nộp, hạn đóng) học phí hệ chính quy năm học 2026–2027 gồm 05 đợt dự kiến: "
                             "(1) Học phí học kỳ I và học phí học kỳ phụ học kỳ I (SV hệ chính quy K24, K25, K26 và các khóa còn nghĩa vụ học phí; K27 thu theo kế hoạch nhập học): 08/10/2026 – 25/10/2026; "
                             "(2) Học phí học kỳ II – đợt 1 (SV K24): 24/01/2027 – 31/01/2027; "
                             "(3) Học phí học kỳ II – đợt 2 (SV K25, K26, K27 và các khóa còn lại): 01/03/2027 – 20/03/2027; "
@@ -1574,11 +1554,18 @@ _OFFICIAL_DOCS: list[dict] = [
                         "cid": "1",
                         "content": (
                             "Theo Mục 2 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, mức học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần có dưới 05 sinh viên được tính theo hệ số sĩ số lớp như sau: "
-                            "Lớp 01 sinh viên: Học phí = Số tín chỉ × 3 × Mức học phí/tín chỉ của khối ngành đào tạo; "
-                            "Lớp 02 sinh viên: Học phí = Số tín chỉ × 2 × Mức học phí/tín chỉ của khối ngành đào tạo; "
-                            "Lớp 03 sinh viên: Học phí = Số tín chỉ × 1,5 × Mức học phí/tín chỉ của khối ngành đào tạo; "
-                            "Lớp 04 sinh viên: Học phí = Số tín chỉ × 1,2 × Mức học phí/tín chỉ của khối ngành đào tạo "
-                            "(mức học phí/tín chỉ áp dụng theo Phụ lục Quyết định 3457/QĐ-ĐHHP: Khối I 654.000 đồng/tín chỉ, Khối III 600.000 đồng/tín chỉ, Khối V CNTT 697.000 đồng/tín chỉ, Khối V Kỹ thuật/Kiến trúc 653.000 đồng/tín chỉ, Khối VII 639.000 đồng/tín chỉ)."
+                            "Lớp 01 sinh viên: Học phí = Số tín chỉ × 3 × Mức học phí/tín chỉ của khối ngành đào tạo. "
+                            "Lớp 02 sinh viên: Học phí = Số tín chỉ × 2 × Mức học phí/tín chỉ của khối ngành đào tạo. "
+                            "Lớp 03 sinh viên: Học phí = Số tín chỉ × 1,5 × Mức học phí/tín chỉ của khối ngành đào tạo. "
+                            "Lớp 04 sinh viên: Học phí = Số tín chỉ × 1,2 × Mức học phí/tín chỉ của khối ngành đào tạo."
+                        ),
+                    },
+                    {
+                        "cid": "2",
+                        "content": (
+                            "Đơn giá học phí/tín chỉ áp dụng cho công thức trên căn cứ Phụ lục Quyết định 3457/QĐ-ĐHHP: "
+                            "Khối I là 654.000 đồng/tín chỉ; Khối III là 600.000 đồng/tín chỉ; Khối V ngành CNTT là 697.000 đồng/tín chỉ; "
+                            "Khối V ngành Kỹ thuật và Kiến trúc là 653.000 đồng/tín chỉ; Khối VII là 639.000 đồng/tín chỉ."
                         ),
                     },
                 ],
@@ -1627,7 +1614,7 @@ _OFFICIAL_DOCS: list[dict] = [
             },
             {
                 "aid": "Mục 2",
-                "heading": "Kế hoạch 07 bước tổ chức đăng ký, lịch học, lịch thi và biểu mẫu Mẫu 01, Mẫu 02 (TB 6008/TB-ĐHHP)",
+                "heading": "Kế hoạch 07 bước đăng ký học lại, học cải thiện điểm, lịch học, lịch thi và Mẫu 01, Mẫu 02 (TB 6008/TB-ĐHHP)",
                 "clauses": [
                     {
                         "cid": "1",

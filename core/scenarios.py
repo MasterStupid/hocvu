@@ -241,9 +241,20 @@ _ILLUSTRATIVE_PAREN_RE = re.compile(
 )
 
 _INTERROGATIVE_CLAUSE_RE = re.compile(
-    r"\b(?:như\s+thế\s+nào|thế\s+nào|như\s+nào|ra\s+sao|bao\s+nhiêu|bao\s+lâu|khi\s+nào|bao\s+giờ"
-    r"|ở\s+đâu|mục\s+nào|phòng\s+nào|là\s+gì|những\s+gì|giấy\s+tờ\s+gì|phải\s+không|được\s+không"
-    r"|hay\s+không|chưa)\b|\bcó\b.+\bkhông\b|\bnên\b.+\bhay\b",
+    r"\b(?:như\s+thế\s+nào|nhu\s+the\s+nao|thế\s+nào|the\s+nao|như\s+nào|nhu\s+nao|ra\s+sao"
+    r"|bao\s+nhiêu|bao\s+nhieu|bao\s+lâu|bao\s+lau|khi\s+nào|khi\s+nao|bao\s+giờ|bao\s+gio"
+    r"|ở\s+đâu|o\s+dau|mục\s+nào|muc\s+nao|phòng\s+nào|phong\s+nao|là\s+gì|la\s+gi"
+    r"|những\s+gì|nhung\s+gi|giấy\s+tờ\s+gì|giay\s+to\s+gi|phải\s+không|phai\s+khong"
+    r"|được\s+không|duoc\s+khong|hay\s+không|hay\s+khong|chưa|chua)\b"
+    r"|\bcó\b.+\bkhông\b|\bnên\b.+\bhay\b",
+    flags=re.IGNORECASE,
+)
+
+_EXPLICIT_SECOND_ASPECT_RE = re.compile(
+    r"^(?:hạn\s+nộp|han\s+nop|hạn\s+đóng|han\s+dong|thời\s+hạn|thoi\s+han"
+    r"|lịch\s+thu|lich\s+thu|lịch\s+đóng|lich\s+dong|lịch\s+học|lich\s+hoc|lịch\s+thi|lich\s+thi"
+    r"|học\s+phí|hoc\s+phi|lệ\s+phí|le\s+phi|thủ\s+tục|thu\s+tuc|cách\s+đăng\s+ký|cach\s+dang\s+ky"
+    r"|địa\s+điểm|dia\s+diem|liên\s+hệ|lien\s+he)\b",
     flags=re.IGNORECASE,
 )
 
@@ -314,18 +325,33 @@ def split_compound_questions(question: str) -> list[str]:
                 return built
 
     # 3. Conjoined two-part interrogative joined by " và " / " va "
-    # e.g. "Học phí bao nhiêu và hạn nộp học phí kỳ 1 khi nào?"
+    # e.g. "Học phí năm học 2026-2027 là bao nhiêu và hạn nộp khi nào?"
+    #      "Học phí bao nhiêu và hạn nộp học phí kỳ 1 khi nào?"
     if "," not in single:
         va_match = re.match(r"^(.+?)\s+(?:và|va)\s+(.+)$", single, flags=re.IGNORECASE)
         if va_match:
             left_c, right_c = va_match.group(1).strip(), va_match.group(2).strip()
-            if (
-                _INTERROGATIVE_CLAUSE_RE.search(left_c)
-                and _INTERROGATIVE_CLAUSE_RE.search(right_c)
-                and len(content_tokens(left_c)) >= 2
-                and len(content_tokens(right_c)) >= 3
-            ):
-                return [f"{left_c}?", f"{right_c}?"]
+            left_q = bool(_INTERROGATIVE_CLAUSE_RE.search(left_c))
+            right_q = bool(_INTERROGATIVE_CLAUSE_RE.search(right_c))
+            right_aspect = bool(_EXPLICIT_SECOND_ASPECT_RE.search(right_c))
+            left_toks = content_tokens(left_c)
+            right_toks = content_tokens(right_c)
+            if left_q and (right_q or right_aspect) and len(left_toks) >= 2 and len(right_toks) >= 2:
+                # If the second clause omits the core topic (e.g. "hạn nộp khi nào"),
+                # carry the leading topic noun + year span from the first clause.
+                right_out = right_c
+                if len(right_toks) < 3 or not (set(left_toks[:2]) & set(right_toks)):
+                    head_words = re.findall(r"\w+(?:[-–]\d{4})?", left_c)
+                    topic_prefix = " ".join(head_words[:2]) if len(head_words) >= 2 else ""
+                    yr_m = re.search(r"\b20\d{2}(?:[-–]20\d{2})?\b", left_c)
+                    yr_txt = yr_m.group(0) if yr_m and yr_m.group(0) not in right_c else ""
+                    if topic_prefix and strip_accents(topic_prefix).lower() not in strip_accents(right_c).lower():
+                        # Only inherit head topic when right_c is an elliptical aspect ("hạn nộp khi nào", "thời hạn...")
+                        if right_aspect or len(right_toks) <= 2:
+                            right_out = f"{topic_prefix} {yr_txt} {right_c}".replace("  ", " ").strip()
+                if not right_q and right_aspect:
+                    right_out = f"{right_out} khi nào" if re.match(r"^(?:hạn|han|lịch|lich|thời\s+hạn|thoi\s+han)\b", right_c, re.I) else f"{right_out} thế nào"
+                return [f"{left_c}?", f"{right_out}?"]
         return []
     prefix = ""
     body = single

@@ -302,7 +302,11 @@ class VerificationSuiteTests(unittest.TestCase):
             r = self.ask(q)
             self.assertFalse(r.refused, f"Failed for {q}")
             self.assertIn("5205", r.answer)
-            self.assertEqual(r.metadata.get("confidence_tier"), "A")
+            self.assertIn("chưa lưu toàn văn", r.answer.lower())
+            self.assertIn("quy chế đào tạo", r.answer.lower())
+            # Must NEVER carry Label A when admitting the archive lacks the full text
+            self.assertEqual(r.metadata.get("confidence_tier"), "B")
+            self.assertNotEqual(r.metadata.get("confidence_tier"), "A")
 
         for q in ("QĐ 2079", "QĐ2079", "QĐ-2079"):
             r = self.ask(q)
@@ -340,8 +344,8 @@ class VerificationSuiteTests(unittest.TestCase):
 
         r5205 = self.ask("VBHN 5205")
         self.assertFalse(r5205.refused)
-        notes_joined = " ".join(n["text"] for n in (r5205.card or {}).get("notes", []))
-        self.assertIn("dẫn chiếu VBHN 5205", notes_joined)
+        self.assertIn("chưa lưu toàn văn", r5205.answer.lower())
+        self.assertIn("dẫn chiếu", r5205.answer.lower())
 
     # ── New official documents (2026-12-25): QĐ 3457, TB 3465, TB 6008 ───────
     def test_new_docs_qd3457_tb3465_tb6008_accented_and_unaccented(self):

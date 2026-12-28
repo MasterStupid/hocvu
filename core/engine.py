@@ -16,7 +16,7 @@ from .official_corpus import OFFICIAL_STARTER_TOPICS, build_official_corpus
 from .documents import DocumentRepository
 from .document_overview import answer_overview, overview_card, overview_request
 from .generator import DECLINE_MSG, Generator
-from .gpa_calculator import try_calculate_gpa
+from .gpa_calculator import try_calculate_gpa, try_gpa_guide
 from .index_version import index_fingerprint
 from .knowledge_library import KnowledgeLibrary, _parse_iso_date, is_mock_regulation
 from .llm import GroundedLLM, LLMError, normalize_llm_mode
@@ -183,6 +183,92 @@ def _tier_b_entry_supports_followup(question: str, entry) -> bool:
     # Require at least one intact adjacent bigram from the follow-up to appear in the previous entry.
     bigrams = [f"{a} {b}" for a, b in zip(raw_words, raw_words[1:]) if a in specific or b in specific]
     return any(bg in entry_folded for bg in bigrams)
+
+
+def _build_citation_only_doc_pair(
+    question: str,
+    doc_codes: set[str],
+    citing_hits: list,
+    knowledge: KnowledgeLibrary | None = None,
+) -> tuple[str, list[Reference]]:
+    """Build a transparent disclosure when a pure doc-code lookup (e.g. 'VBHN 5205') has
+    no full text in the archive and only appears via cross-references in other official docs.
+    """
+    codes_sorted = sorted(doc_codes)
+    code_label = ", ".join(codes_sorted)
+    # Extract any natural description of the cited document directly from citing corpus/Tier B text.
+    descriptions: list[str] = []
+    search_texts = [h.chunk.text for h in citing_hits]
+    if knowledge is not None:
+        for ent in knowledge.tier_b_entries:
+            if any(re.search(rf"(?<!\d){re.escape(c)}(?!\d)", ent.answer) for c in codes_sorted):
+                search_texts.append(ent.answer)
+    for txt in search_texts:
+        for c in codes_sorted:
+            m = re.search(
+                rf"(?i)(?:văn\s+bản\s+hợp\s+nhất|quyết\s+định|thông\s+báo|quy\s+định|kế\s+hoạch)"
+                rf"(?:\s+số)?\s+{re.escape(c)}(?:/[\wĐđ-]+)?(?:\s+ngày\s+\d{{1,2}}/\d{{1,2}}/20\d{{2}})?\s+"
+                rf"(?:về\s+[^.;()\n]{{8,120}}|ban\s+hành\s+[^.;()\n]{{8,120}})",
+                txt,
+            )
+            if m:
+                desc = " ".join(m.group(0).split()).strip(" .,;:")
+                desc = re.sub(
+                    r"(?i)\s+và\s+(?:TB|QĐ|KH|TT|NĐ|VBHN|Thông\s+báo|Quyết\s+định|Kế\s+hoạch|các\s+thông\s+báo)\b.*$",
+                    "",
+                    desc,
+                ).strip(" .,;:")
+                if desc and desc not in descriptions:
+                    descriptions.append(desc)
+    # Deduplicate citing documents neutrally (do not let an expulsion notice masquerade as the target doc).
+    unique_hits = []
+    seen_rids: set[str] = set()
+    for h in citing_hits:
+        if h.chunk.rid not in seen_rids:
+            seen_rids.add(h.chunk.rid)
+            unique_hits.append(h)
+    # Prefer general academic/training notices over expulsion review notices in the listing order.
+    unique_hits.sort(
+        key=lambda h: (
+            1 if re.search(r"thôi\s+học|buộc\s+thôi\s+học", h.chunk.reg_title.lower()) else 0,
+            h.chunk.rid,
+        )
+    )
+    selected = unique_hits[:3]
+    lines = [
+        f"Kho văn bản hiện tại **chưa lưu toàn văn** văn bản mang ký hiệu bạn tra cứu ({question.strip() or code_label}), "
+        "nên hệ thống chưa thể trích trực tiếp các điều, khoản chi tiết của văn bản gốc."
+    ]
+    if descriptions:
+        lines.append(f"Theo các văn bản chính thức dẫn chiếu trong kho, đây là: **{descriptions[0]}**.")
+    if selected:
+        cite_bullets = "\n".join(
+            f"- **{h.chunk.rid}** — {h.chunk.reg_title} ({h.chunk.aid})"
+            for h in selected
+        )
+        lines.append(
+            "Các văn bản chính thức hiện có trong kho có dẫn chiếu tới ký hiệu này gồm:\n"
+            + cite_bullets
+        )
+    lines.append(
+        "Để xem đầy đủ điều khoản gốc, bạn vui lòng tra cứu trực tiếp trên Cổng thông tin Trường Đại học Hải Phòng "
+        "(https://dhhp.edu.vn) hoặc liên hệ Phòng Quản lý đào tạo (Phòng 104, Nhà A2)."
+    )
+    refs = [
+        Reference(
+            rid=h.chunk.rid,
+            reg_title=h.chunk.reg_title,
+            aid=h.chunk.aid,
+            art_heading=h.chunk.art_heading,
+            clause_ids=list(h.chunk.clause_ids),
+            excerpt=f"Văn bản chính thức dẫn chiếu tới {code_label}: {h.chunk.reg_title} ({h.chunk.aid}).",
+            confidence_tier="B",
+            is_mock=is_mock_regulation(h.chunk.rid),
+            grounding_layer="tier_a",
+        )
+        for h in selected
+    ]
+    return "\n\n".join(lines), refs
 
 
 def _build_tier_b_reference(entry, *, excerpt_override: str | None = None, confidence_override: str | None = None) -> Reference:
@@ -434,14 +520,31 @@ class HocVuEngine:
 
         english_only = _is_english_only_query(question) if (not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES) else False
         gpa_result = (
-            try_calculate_gpa(question)
+            (try_calculate_gpa(question) or try_gpa_guide(question))
             if (not invalid_ref_date and not english_only and question and intent == Intent.ACADEMIC_RULES)
             else None
         )
 
+        pure_doc_codes = searcher.extract_doc_codes(question) if question else set()
         pure_doc_lookup = bool(
-            question and searcher._is_pure_doc_code_lookup(question, searcher.extract_doc_codes(question))
+            question and pure_doc_codes and searcher._is_pure_doc_code_lookup(question, pure_doc_codes)
         )
+        early_compound_subs = (
+            split_compound_questions(question)
+            if (
+                not invalid_ref_date
+                and not english_only
+                and gpa_result is None
+                and question
+                and intent == Intent.ACADEMIC_RULES
+                and not pure_doc_lookup
+                and not overview_request(question)
+                and not question_focus(question).kind.startswith("metadata_")
+            )
+            else []
+        )
+        early_factual_subs = [sq for sq in early_compound_subs if not is_advisory_clause(sq)]
+        is_multi_part_compound = len(early_factual_subs) >= 2
         previous_turn_for_tb = (
             self.session.latest_grounded_turn(session_id)
             if (use_context and not invalid_ref_date and not english_only and gpa_result is None and question and intent == Intent.ACADEMIC_RULES and tier_b_active)
@@ -469,6 +572,10 @@ class HocVuEngine:
                 if not skip_standalone_tb
                 else None
             )
+            # For multi-part compound asks that are NOT an exact canonical Tier B entry,
+            # decompose and retrieve each sub-question independently so no clause is dropped.
+            if is_multi_part_compound and tb_res is not None and not tb_res.matched_exact:
+                tb_res = None
             # Contextual follow-up onto a previous Tier B turn (e.g., Turn 1 quy đổi học bạ ->
             # Turn 2 điểm ưu tiên từ 22,5) when standalone matching didn't match a new topic.
             if (tb_res is None or tb_res.outcome == "none") and previous_turn_for_tb:
@@ -661,14 +768,35 @@ class HocVuEngine:
 
             def retrieve(query):
                 return searcher.rerank_by_coverage(
-                    query, searcher.search(
+                    query,
+                    searcher.search(
                         query, retrieval_limit, today_str, include_expired=historical,
                     ),
+                    ref_date=None if historical else today_str,
                 )
 
             # Always try the current subject first. A discourse prefix such as
             # "Thế còn học phí?" must not force a previous, unrelated topic in.
             hits = retrieve(retrieval_question)
+            citation_only_doc_pair = None
+            if pure_doc_lookup and pure_doc_codes:
+                primary_id_hits = [
+                    h for h in hits
+                    if searcher._doc_code_matches_chunk(pure_doc_codes, h.chunk, rid_only=True)
+                ]
+                if primary_id_hits:
+                    # Strictly prioritize the exact target document in its natural article order (Điều 1 / Mục 1 first).
+                    hits = sorted(primary_id_hits, key=lambda h: (h.chunk.rid, h.chunk.seq))
+                else:
+                    citing_hits = [
+                        h for h in hits
+                        if searcher._doc_code_matches_chunk(pure_doc_codes, h.chunk, rid_only=False)
+                    ]
+                    if citing_hits:
+                        citation_only_doc_pair = _build_citation_only_doc_pair(
+                            question, pure_doc_codes, citing_hits, knowledge=self.knowledge,
+                        )
+                        hits = citing_hits
             if subjects:
                 # Give both sides their own bounded retrieval allowance;
                 # combined-query ranking can otherwise omit the shorter side.
@@ -788,9 +916,15 @@ class HocVuEngine:
                         )
                         question_for_gen = stripped_q
 
-            if (not hits or confidence < floor or not specific_evidence) and not comparison and not dependent and not scenario:
-                # 2. Compound decomposition: evaluate each factual sub-question independently (Tier B + Tier A).
-                sub_qs = split_compound_questions(question)
+            if (
+                citation_only_doc_pair is None
+                and (is_multi_part_compound or not hits or confidence < floor or not specific_evidence)
+                and not comparison
+                and not dependent
+                and not scenario
+            ):
+                # 2. Compound decomposition: evaluate each factual sub-question independently (Official Tier A -> Tier B -> Mock Tier A).
+                sub_qs = early_compound_subs or split_compound_questions(question)
                 if len(sub_qs) >= 2:
                     factual_subs = [sq for sq in sub_qs if not is_advisory_clause(sq)]
                     advisory_subs = [sq for sq in sub_qs if is_advisory_clause(sq)]
@@ -800,36 +934,57 @@ class HocVuEngine:
                         sub_confs, sub_covs = [], []
                         ungrounded_subs: list[str] = []
                         any_sem = False
-                        any_tier_b_matched = False
+                        any_official_matched = False
+
+                        def _append_tier_a_sub(sq_ans: str, sq_refs: list[Reference], sq_hits: list, sq_sem: bool, sq_conf: float, sq_cov: float) -> None:
+                            nonlocal any_sem, any_official_matched
+                            any_sem = any_sem or sq_sem
+                            if any(not is_mock_regulation(r.rid) for r in sq_refs):
+                                any_official_matched = True
+                            sub_confs.append(sq_conf)
+                            sub_covs.append(sq_cov)
+                            for para in sq_ans.split("\n\n"):
+                                p_clean = para.strip()
+                                if p_clean and p_clean not in seen_ans:
+                                    seen_ans.add(p_clean)
+                                    sub_answers.append(p_clean)
+                            for ref in sq_refs:
+                                r_key = (ref.rid, ref.aid, tuple(ref.clause_ids))
+                                if r_key not in seen_ref:
+                                    seen_ref.add(r_key)
+                                    sub_refs.append(ref)
+                            for h in sq_hits[:4]:
+                                h_key = (h.chunk.rid, h.chunk.cid)
+                                if h_key not in seen_hit:
+                                    seen_hit.add(h_key)
+                                    sub_hits_all.append(h)
+
                         for sq in factual_subs:
                             sq_matched = False
-                            if tier_b_active:
+                            # First try official (non-mock) Tier A directly so multi-doc official asks
+                            # (e.g. QĐ 3457 tuition + TB 3465 deadline) cite each exact primary document.
+                            sq_ret = expand_retrieval_query(sq)
+                            sq_hits = retrieve(sq_ret)
+                            sq_sem = any(h.vec != 0 for h in sq_hits)
+                            sq_cov = searcher.lexical_coverage(question_focus(sq_ret).topic, sq_hits)
+                            sq_conf = min(1.0, sq_hits[0].score) if sq_sem and sq_hits else sq_cov
+                            sq_floor = self.config.semantic_floor if sq_sem else self.config.lexical_coverage_floor
+                            sq_spec = searcher.has_specific_evidence(sq_ret, sq_hits)
+                            if sq_spec and not has_joint_grounded_hit(sq_ret, sq_hits, sq_sem, self.config.lexical_coverage_floor):
+                                sq_spec = False
+                            tier_a_candidate = None
+                            if sq_hits and sq_conf >= sq_floor and sq_spec:
+                                sq_ans, sq_refs = self.generator.generate(sq, sq_hits, comparison=False)
+                                if sq_refs:
+                                    tier_a_candidate = (sq_ans, sq_refs, sq_hits, sq_sem, sq_conf, sq_cov)
+                                    if all(not is_mock_regulation(r.rid) for r in sq_refs):
+                                        _append_tier_a_sub(*tier_a_candidate)
+                                        sq_matched = True
+                            if not sq_matched and tier_b_active:
                                 sq_tb = self.knowledge.match_tier_b(sq, ref_date=today_str)
                                 if sq_tb.outcome == "matched" and sq_tb.entry is not None:
                                     e_tb = sq_tb.entry
-                                    urls_tb = list(e_tb.source_urls or ([e_tb.source_url] if e_tb.source_url else []))
-                                    urls_j = "\n".join(f"- {u}" for u in urls_tb) if len(urls_tb) > 1 else e_tb.source_url
-                                    eff_end_tb = e_tb.valid_until or e_tb.review_deadline
-                                    ref_tb = Reference(
-                                        rid=e_tb.entry_id,
-                                        reg_title=e_tb.source_title,
-                                        aid=e_tb.statutory_clause or f"Thông báo chính thức (Mức {e_tb.confidence_tier})",
-                                        art_heading=(
-                                            f"Mức tin cậy {e_tb.confidence_tier} · Kiểm chứng {_fmt_vn_date(e_tb.verified_date)}"
-                                            f" · Hiệu lực/rà soát đến {_fmt_vn_date(eff_end_tb)}"
-                                        ),
-                                        clause_ids=[],
-                                        excerpt=f"{e_tb.answer}\nNguồn tra cứu chính thức:\n{urls_j}" if len(urls_tb) > 1 else f"{e_tb.answer}\nNguồn tra cứu chính thức: {e_tb.source_url}",
-                                        confidence_tier=e_tb.confidence_tier,
-                                        verified_date=e_tb.verified_date,
-                                        review_deadline=e_tb.review_deadline,
-                                        valid_from=e_tb.valid_from,
-                                        valid_until=e_tb.valid_until or "",
-                                        source_url=e_tb.source_url,
-                                        source_urls=urls_tb,
-                                        is_mock=False,
-                                        grounding_layer="tier_b",
-                                    )
+                                    ref_tb = _build_tier_b_reference(e_tb)
                                     r_key = (ref_tb.rid, ref_tb.aid, ())
                                     if r_key not in seen_ref:
                                         seen_ref.add(r_key)
@@ -840,46 +995,17 @@ class HocVuEngine:
                                         sub_answers.append(p_clean)
                                     sub_confs.append(sq_tb.score)
                                     sub_covs.append(sq_tb.score)
-                                    any_tier_b_matched = True
+                                    any_official_matched = True
                                     sq_matched = True
-                            if not sq_matched:
-                                sq_ret = expand_retrieval_query(sq)
-                                sq_hits = retrieve(sq_ret)
-                                sq_sem = any(h.vec != 0 for h in sq_hits)
-                                sq_cov = searcher.lexical_coverage(question_focus(sq_ret).topic, sq_hits)
-                                sq_conf = min(1.0, sq_hits[0].score) if sq_sem and sq_hits else sq_cov
-                                sq_floor = self.config.semantic_floor if sq_sem else self.config.lexical_coverage_floor
-                                sq_spec = searcher.has_specific_evidence(sq_ret, sq_hits)
-                                if sq_spec and not has_joint_grounded_hit(sq_ret, sq_hits, sq_sem, self.config.lexical_coverage_floor):
-                                    sq_spec = False
-                                if sq_hits and sq_conf >= sq_floor and sq_spec:
-                                    sq_ans, sq_refs = self.generator.generate(sq, sq_hits, comparison=False)
-                                    if sq_refs:
-                                        any_sem = any_sem or sq_sem
-                                        sub_confs.append(sq_conf)
-                                        sub_covs.append(sq_cov)
-                                        for para in sq_ans.split("\n\n"):
-                                            p_clean = para.strip()
-                                            if p_clean and p_clean not in seen_ans:
-                                                seen_ans.add(p_clean)
-                                                sub_answers.append(p_clean)
-                                        for ref in sq_refs:
-                                            r_key = (ref.rid, ref.aid, tuple(ref.clause_ids))
-                                            if r_key not in seen_ref:
-                                                seen_ref.add(r_key)
-                                                sub_refs.append(ref)
-                                        for h in sq_hits[:4]:
-                                            h_key = (h.chunk.rid, h.chunk.cid)
-                                            if h_key not in seen_hit:
-                                                seen_hit.add(h_key)
-                                                sub_hits_all.append(h)
-                                        sq_matched = True
+                            if not sq_matched and tier_a_candidate is not None:
+                                _append_tier_a_sub(*tier_a_candidate)
+                                sq_matched = True
                             if not sq_matched:
                                 ungrounded_subs.append(sq)
                         all_grounded = len(ungrounded_subs) == 0
-                        # Allow transparent partial answering ONLY for clean 2-part compound asks where
-                        # a verified Tier B official entry directly answers one part, explicitly flagging the missing part.
-                        allow_partial = len(factual_subs) == 2 and any_tier_b_matched
+                        # Allow transparent partial answering for clean 2-part compound asks when at least
+                        # one verified official document/entry grounds one part, explicitly disclosing the missing part.
+                        allow_partial = len(factual_subs) == 2 and any_official_matched
                         if sub_refs and (all_grounded or allow_partial):
                             if ungrounded_subs:
                                 missing_list = "; ".join(f"“{u}”" for u in ungrounded_subs)
@@ -898,7 +1024,15 @@ class HocVuEngine:
 
             retrieval_ms = (time.perf_counter() - t_ret) * 1000
             t_gen = time.perf_counter()
-            if compound_answer_pair is None and (not hits or confidence < floor or not specific_evidence):
+            if citation_only_doc_pair is not None:
+                answer, references = citation_only_doc_pair
+                refused = False
+                reason = ""
+                confidence = 0.80
+                lexical_coverage = 0.80
+                confidence_tier = "B"
+                grounding_layer = "tier_a"
+            elif compound_answer_pair is None and (not hits or confidence < floor or not specific_evidence):
                 answer, refused, reason = DECLINE_MSG, True, "Insufficient grounded context"
             else:
                 if compound_answer_pair is not None:
@@ -909,6 +1043,25 @@ class HocVuEngine:
                     answer, references = scenario_answer or self.generator.generate(
                         gen_q, hits, comparison=comparison,
                     )
+                    # LỖI 2 transparency: if the only matching Tier A period notice (TB/KH) has all
+                    # schedule dates strictly before today_date (and user didn't ask historically),
+                    # explicitly clarify its period rather than presenting an old term as active.
+                    if (
+                        references
+                        and not historical
+                        and not comparison
+                        and not pure_doc_lookup
+                        and hits
+                        and all(re.search(r"/(?:tb|kh)-", ref.rid.lower()) for ref in references)
+                    ):
+                        primary_chunk = next((h.chunk for h in hits if h.chunk.rid == references[0].rid and h.chunk.aid == references[0].aid), hits[0].chunk)
+                        sched_dates = searcher.notice_schedule_dates(answer)
+                        if sched_dates and max(sched_dates) < today_date:
+                            answer = (
+                                f"*(Lưu ý thời hiệu kỳ học: thông báo hiện có trong kho là **{primary_chunk.rid}** — phiên bản {primary_chunk.version}, "
+                                f"có mốc thời gian áp dụng đã qua tính đến ngày {_fmt_vn_date(today_str)}; chưa có thông báo mới hơn cho kỳ tiếp theo.)*\n\n"
+                                + answer
+                            )
                 refused = not bool(references)
                 reason = "Insufficient grounded context" if refused else ""
                 if should_use_ai and not refused:

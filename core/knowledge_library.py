@@ -945,12 +945,14 @@ class KnowledgeLibrary:
         })
         q_ascii = q_folded
         q_toks = frozenset(w for w in fold_vi_tokens(q_folded) if len(w) >= 2 and w not in stop)
-        if len(q_toks) < 2:
+        # Strict fuzzy gate: short/broad freeform refused queries (e.g. "Phúc khảo bài thi",
+        # "KTX đăng ký thế nào?") must refuse cleanly rather than attaching loose/off-topic sample drafts.
+        if len(q_toks) < 5:
             return None
 
         # High-specificity domain anchors: prevent cross-topic sample suggestions
-        # (e.g. "phúc khảo bài thi" must NEVER suggest "thi năng khiếu"; "học lại điểm F"
-        # must NEVER suggest "tiền học tiếng Anh" or "lệ phí xét tuyển").
+        # (e.g. "phúc khảo bài thi" must NEVER suggest Q0244 "thi chuẩn đầu ra ... phúc khảo"
+        # or "thi năng khiếu"; KTX asks must NEVER attach loose generic drafts).
         domain_concepts = (
             ("phuc khao", "phuc tra"),
             ("nang khieu",),
@@ -964,36 +966,40 @@ class KnowledgeLibrary:
             ("bao hiem", "bhyt"),
             ("tot nghiep", "khoa luan", "do an"),
             ("hoc lai", "diem f", "cai thien diem"),
+            ("chuan dau ra", "cdr", "chung chi"),
+            ("le phi", "gia phong"),
+            ("nhap hoc", "tan sinh vien"),
         )
+        specialized_domains = {1, 2, 3, 4, 5, 6, 7, 12, 13, 14}
         q_domains = {
             idx for idx, phrases in enumerate(domain_concepts)
             if any(re.search(rf"\b{re.escape(p)}\b", q_ascii) for p in phrases)
         }
 
-        min_inter = 2 if len(q_toks) <= 3 else 3
+        min_inter = 4
         best_item: dict | None = None
         best_score = 0.0
         for it, cand_toks in tokenized:
             inter = len(q_toks & cand_toks)
             if inter < min_inter:
                 continue
-            cand_ascii = strip_accents(normalize(str(it.get("question") or "")).lower())
+            cand_ascii = str(it.get("folded_question") or "") or fold_vi(str(it.get("question") or ""))
             c_domains = {
                 idx for idx, phrases in enumerate(domain_concepts)
                 if any(re.search(rf"\b{re.escape(p)}\b", cand_ascii) for p in phrases)
             }
-            # If the student named a clear academic domain, the sample question must share it;
-            # and never suggest a specialized admission/talent-exam/language draft when not asked.
+            # Require shared domain when student named one, and NEVER introduce a specialized
+            # sub-topic (such as CĐR/chứng chỉ, năng khiếu, tuyển sinh, học bổng, bảo lưu) not asked by the user.
             if q_domains and not (q_domains & c_domains):
                 continue
-            if (c_domains - q_domains) & {1, 2, 3, 4, 5, 6}:
+            if (c_domains - q_domains) & specialized_domains:
                 continue
             q_cov = inter / len(q_toks)
             c_cov = inter / len(cand_toks)
-            if q_cov < 0.65:
+            if q_cov < 0.78 or c_cov < 0.65:
                 continue
             f1 = (2.0 * q_cov * c_cov) / (q_cov + c_cov) if (q_cov + c_cov) > 0 else 0.0
-            if f1 < 0.50:
+            if f1 < 0.72:
                 continue
             # Slight tie-break in favor of real DHHP student demand entries
             bonus = 0.02 if it.get("provenance") == "dhhp_real" else 0.0

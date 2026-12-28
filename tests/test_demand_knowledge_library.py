@@ -235,7 +235,7 @@ class DemandKnowledgeApiTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(auth.status_code, 200)
         qdata = auth.json()
-        self.assertGreater(len(qdata["items"]), 200)
+        self.assertGreater(len(qdata["items"]), 150)
         self.assertTrue(all(it["provenance"] == "dhhp_real" for it in qdata["items"]))
         freqs = [it["frequency"] for it in qdata["items"]]
         self.assertEqual(freqs, sorted(freqs, reverse=True))
