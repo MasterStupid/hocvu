@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { AlertTriangle, ArrowUp, CalendarDays, Cloud, Cpu, Mic, MicOff, Radio, Sparkles, Square, Volume2, VolumeX, Wand2, X } from 'lucide-react';
 import { useDictation } from '@/hooks/use-voice';
 import type { LlmMode, LlmModesStatus } from '@/lib/api';
+import { getLocalQwenSuspension } from '@/lib/llm';
 import type { SttMode } from '@/lib/prefs';
 import { normalizeSpeechTranscript } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -34,6 +35,7 @@ interface Props {
   liveActive?: boolean;
   onToggleLive?: () => void;
   llmConfigured?: boolean;
+  onLocalLlmSuspendedClick?: (reason: string) => void;
 }
 
 type MicPhase = 'idle' | 'starting' | 'listening' | 'stopping';
@@ -48,9 +50,10 @@ export function Composer({
   autoSpeak = false, onToggleAutoSpeak,
   onVoiceStart, voiceRequest = 0, sttPostProcess = false,
   serverSttAvailable = false, sttMode = 'auto',
-  liveActive = false, onToggleLive, llmConfigured,
+  liveActive = false, onToggleLive, llmConfigured, onLocalLlmSuspendedClick,
 }: Props) {
   const [dateOpen, setDateOpen] = useState(Boolean(refDate));
+  const [localNoticeDismissed, setLocalNoticeDismissed] = useState(false);
   const effectiveMode: LlmMode = llmMode ?? (useAi ? 'api' : 'off');
   const setMode = (next: LlmMode) => {
     if (next === 'off' && openAiExplain) onOpenAiExplain?.(false);
@@ -59,6 +62,8 @@ export function Composer({
   };
   const apiInfo = llmModes?.modes?.api;
   const qwenInfo = llmModes?.modes?.local_qwen;
+  const localQwenState = getLocalQwenSuspension(llmModes);
+  const showLocalSuspendedBanner = localQwenState.suspended && !localNoticeDismissed;
   const area = useRef<HTMLTextAreaElement>(null);
   const base = useRef('');
   const onChangeRef = useRef(onChange);
@@ -163,6 +168,41 @@ export function Composer({
               Tắt
             </button>
           )}
+        </div>
+      )}
+      {showLocalSuspendedBanner && (
+        <div
+          className={cn(
+            'flex items-center gap-2 px-3.5 py-2 border-b border-ochre/25 bg-ochre/[0.06] text-xs leading-snug text-foreground',
+            !openAiExplain && 'rounded-t-[inherit]',
+          )}
+          role="status"
+          data-testid="banner-local-llm-suspended"
+        >
+          <Cpu className="w-3.5 h-3.5 text-ochre shrink-0" aria-hidden="true" />
+          <p className="flex-1 min-w-0">
+            <strong className="font-semibold text-ochre">Tạm ngưng LLM Local:</strong>{' '}
+            {localQwenState.reason}
+          </p>
+          {effectiveMode !== 'api' && apiInfo?.ready && (
+            <button
+              type="button"
+              onClick={() => setMode('api')}
+              className="shrink-0 rounded px-2 py-0.5 text-[.7rem] font-medium border border-seal/40 text-seal hover:bg-seal/10"
+              data-testid="button-switch-to-api-from-banner"
+            >
+              Dùng API
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setLocalNoticeDismissed(true)}
+            aria-label="Ẩn thông báo tạm ngưng LLM Local"
+            className="shrink-0 p-0.5 text-muted-foreground hover:text-foreground"
+            data-testid="button-dismiss-local-suspended"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
       {active && (
@@ -274,23 +314,40 @@ export function Composer({
           </button>
           <button
             type="button"
-            onClick={() => setMode(effectiveMode === 'local_qwen' ? 'off' : 'local_qwen')}
-            aria-pressed={effectiveMode === 'local_qwen'}
+            onClick={() => {
+              if (localQwenState.suspended) {
+                setLocalNoticeDismissed(false);
+                onLocalLlmSuspendedClick?.(localQwenState.reason);
+                return;
+              }
+              setMode(effectiveMode === 'local_qwen' ? 'off' : 'local_qwen');
+            }}
+            aria-pressed={!localQwenState.suspended && effectiveMode === 'local_qwen'}
+            aria-disabled={localQwenState.suspended || undefined}
             className={cn(
               'flex items-center gap-1 h-6 px-2 rounded-md text-[.7rem] transition-colors',
-              effectiveMode === 'local_qwen'
-                ? 'bg-paper text-jade shadow-xs font-medium'
-                : 'text-muted-foreground hover:text-foreground',
+              localQwenState.suspended
+                ? 'text-muted-foreground/65 hover:text-ochre'
+                : effectiveMode === 'local_qwen'
+                  ? 'bg-paper text-jade shadow-xs font-medium'
+                  : 'text-muted-foreground hover:text-foreground',
             )}
             title={
-              qwenInfo?.ready
-                ? `Cách 2 · Local Qwen sẵn sàng (${qwenInfo.engine}: ${qwenInfo.model})`
-                : `Cách 2 · Local Qwen (${qwenInfo?.model || 'Qwen/Qwen2.5-1.5B-Instruct'})`
+              localQwenState.suspended
+                ? localQwenState.reason
+                : qwenInfo?.ready
+                  ? `Cách 2 · Local Qwen sẵn sàng (${qwenInfo.engine}: ${qwenInfo.model})`
+                  : `Cách 2 · Local Qwen (${qwenInfo?.model || 'Qwen/Qwen2.5-1.5B-Instruct'})`
             }
             data-testid="button-llm-mode-local_qwen"
           >
             <Cpu className="w-3 h-3" aria-hidden="true" />
             <span>Local Qwen</span>
+            {localQwenState.suspended && (
+              <span className="ml-0.5 rounded bg-ochre/15 px-1 py-px text-[.6rem] font-medium text-ochre">
+                Tạm ngưng
+              </span>
+            )}
           </button>
         </div>
         {onOpenAiExplain && (

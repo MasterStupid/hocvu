@@ -126,6 +126,7 @@ export interface LlmModesStatus {
   default_mode: LlmMode;
   configured: boolean;
   active_label: string;
+  cloud_mode?: boolean;
   modes: {
     api: {
       label: string;
@@ -138,6 +139,8 @@ export interface LlmModesStatus {
       label: string;
       configured: boolean;
       ready: boolean;
+      suspended?: boolean;
+      suspension_reason?: string;
       engine: string;
       model: string;
       ollama_running: boolean;

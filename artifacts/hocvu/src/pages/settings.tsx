@@ -6,6 +6,7 @@ import { ErrorPanel, SkeletonLines } from '@/components/states';
 import { useHealth } from '@/hooks/use-public';
 import { useSpeaker } from '@/hooks/use-voice';
 import { describeError, type LlmMode } from '@/lib/api';
+import { getLocalQwenSuspension } from '@/lib/llm';
 import { retrievalLabel } from '@/lib/format';
 import { RATES, VOICES, usePrefs, type SttMode, type ThemePref } from '@/lib/prefs';
 import { cn } from '@/lib/utils';
@@ -36,6 +37,7 @@ export default function SettingsPage() {
   const health = useHealth();
   const speaker = useSpeaker(p.voice, p.rate);
   const testing = speaker.activeKey === 'test';
+  const localQwenState = getLocalQwenSuspension(health.data?.llm_modes);
 
   return (
     <div className="px-4 sm:px-8 lg:px-12 py-8 sm:py-12 max-w-4xl">
@@ -58,15 +60,31 @@ export default function SettingsPage() {
         >
           <Segmented
             label="llm-mode"
-            value={p.llmMode}
-            onChange={(v: LlmMode) => p.set('llmMode', v)}
+            value={localQwenState.suspended && p.llmMode === 'local_qwen' ? (health.data?.llm_modes?.modes.api.ready ? 'api' : 'off') : p.llmMode}
+            onChange={(v: LlmMode) => {
+              if (v === 'local_qwen' && localQwenState.suspended) return;
+              p.set('llmMode', v);
+            }}
             options={[
               { id: 'off', label: 'Tắt (Trích xuất)', icon: <Sparkles className="w-3.5 h-3.5" /> },
               { id: 'api', label: '1. API', icon: <Cloud className="w-3.5 h-3.5" /> },
-              { id: 'local_qwen', label: '2. Local Qwen', icon: <Cpu className="w-3.5 h-3.5" /> },
+              { id: 'local_qwen', label: localQwenState.suspended ? '2. Local Qwen (Tạm ngưng)' : '2. Local Qwen', icon: <Cpu className="w-3.5 h-3.5" /> },
             ]}
           />
         </Row>
+        {localQwenState.suspended && (
+          <div
+            className="mt-2 mb-3 flex items-start gap-2.5 rounded-md border border-ochre/35 bg-ochre/[0.08] px-3.5 py-2.5 text-xs text-foreground"
+            role="status"
+            data-testid="settings-banner-local-llm-suspended"
+          >
+            <Cpu className="w-4 h-4 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-semibold text-ochre">LLM Local đang tạm ngưng khi chạy Cloud</p>
+              <p className="text-muted-foreground mt-0.5">{localQwenState.reason}</p>
+            </div>
+          </div>
+        )}
         <Row
           title="AI diễn giải mở cho câu hỏi tùy biến (kèm miễn trừ trách nhiệm)"
           hint="Khi bật, nếu câu hỏi của bạn chưa có trong văn bản quy chế gốc, AI (API hoặc Local Qwen) sẽ tự diễn giải tham khảo kèm thông báo miễn trừ trách nhiệm rõ ràng. Tắt mặc định để chỉ trả lời khi có trích dẫn chính thức."
@@ -100,13 +118,26 @@ export default function SettingsPage() {
                 <span className="font-medium text-foreground flex items-center gap-1.5">
                   <Cpu className="w-3.5 h-3.5 text-jade" /> Cách 2 · Local Qwen
                 </span>
-                <span className={cn('rounded px-1.5 py-0.5 font-mono text-[.66rem]', health.data.llm_modes.modes.local_qwen.ready ? 'bg-jade/12 text-jade' : 'bg-ochre/15 text-ochre')}>
-                  {health.data.llm_modes.modes.local_qwen.ready ? 'Sẵn sàng cục bộ' : 'Chưa tải trọng số'}
+                <span
+                  className={cn('rounded px-1.5 py-0.5 font-mono text-[.66rem]', health.data.llm_modes.modes.local_qwen.ready && !localQwenState.suspended ? 'bg-jade/12 text-jade' : 'bg-ochre/15 text-ochre')}
+                  data-testid="badge-local-llm-status"
+                >
+                  {localQwenState.suspended
+                    ? 'Tạm ngưng (Cloud)'
+                    : health.data.llm_modes.modes.local_qwen.ready
+                      ? 'Sẵn sàng cục bộ'
+                      : 'Chưa tải trọng số'}
                 </span>
               </div>
               <p className="text-muted-foreground mt-1.5">
-                Động cơ: <span className="font-mono text-foreground">{health.data.llm_modes.modes.local_qwen.engine}</span> · Model: <span className="font-mono text-foreground">{health.data.llm_modes.modes.local_qwen.model}</span>.
-                {!health.data.llm_modes.modes.local_qwen.ready && ' Chạy python manage.py download-qwen hoặc bật Ollama (qwen2.5:3b).'}
+                {localQwenState.suspended ? (
+                  localQwenState.reason
+                ) : (
+                  <>
+                    Động cơ: <span className="font-mono text-foreground">{health.data.llm_modes.modes.local_qwen.engine}</span> · Model: <span className="font-mono text-foreground">{health.data.llm_modes.modes.local_qwen.model}</span>.
+                    {!health.data.llm_modes.modes.local_qwen.ready && ' Chạy python manage.py download-qwen hoặc bật Ollama (qwen2.5:3b).'}
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -167,7 +198,7 @@ export default function SettingsPage() {
               ['Văn bản lập chỉ mục', `${health.data.documents}${health.data.chunks ? ` (${health.data.chunks} đoạn)` : ''}`],
               ['Truy xuất', retrievalLabel(health.data.retrieval)],
               ['AI diễn đạt', health.data.llm_modes
-                ? `API: ${health.data.llm_modes.modes.api.ready ? health.data.llm_modes.modes.api.model : 'chưa có key'} · Local Qwen: ${health.data.llm_modes.modes.local_qwen.ready ? health.data.llm_modes.modes.local_qwen.model : 'chưa tải'}`
+                ? `API: ${health.data.llm_modes.modes.api.ready ? health.data.llm_modes.modes.api.model : 'chưa có key'} · Local Qwen: ${localQwenState.suspended ? 'tạm ngưng (Cloud)' : health.data.llm_modes.modes.local_qwen.ready ? health.data.llm_modes.modes.local_qwen.model : 'chưa tải'}`
                 : (health.data.llm_configured ? `${health.data.llm_backend || 'LLM'} · Sẵn sàng` : 'Trích xuất cục bộ (tắt LLM)')],
               ['Giọng đọc & STT', `${health.data.voice || 'edge-tts'} · STT Server: ${health.data.stt_available ? (health.data.stt_provider || 'sẵn sàng') : 'chưa cấu hình'}`],
               ['Nền tảng API', `${health.data.api_framework || 'FastAPI'}${health.data.api_version ? ` · ${health.data.api_version}` : ''}`],

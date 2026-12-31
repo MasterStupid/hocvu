@@ -235,6 +235,38 @@ class GroundedLLMTests(unittest.TestCase):
             with self.assertRaises(LLMError):
                 llm.open_explain("bạn chào lại tôi đi", mode="api")
 
+    def test_cloud_mode_suspends_local_llm_with_clear_notice(self):
+        import os
+        from core.llm import CLOUD_LOCAL_LLM_NOTICE, is_cloud_environment, is_local_llm_suspended
+
+        cfg = AppConfig(llm_backend="api", gemini_key="synthetic-key", gemini_model="gemini-3.1-flash-lite")
+        llm = GroundedLLM(cfg)
+        with patch.dict(os.environ, {"HV_CLOUD_MODE": "1", "HV_LOCAL_LLM_SUSPENDED": ""}, clear=False), \
+             patch.object(llm, "_resolve_local_qwen", return_value={
+                 "engine": "unavailable", "configured": False, "ready": False,
+                 "model": "Qwen/Qwen2.5-1.5B-Instruct", "ollama_running": False,
+                 "ollama_models": [], "transformers_installed": False, "weights_cached": False,
+             }):
+            self.assertTrue(is_cloud_environment())
+            self.assertTrue(is_local_llm_suspended(local_ready=False))
+            st = llm.status(probe_ollama=False)
+            self.assertTrue(st["cloud_mode"])
+            qwen_st = st["modes"]["local_qwen"]
+            self.assertTrue(qwen_st["suspended"])
+            self.assertFalse(qwen_st["ready"])
+            self.assertEqual(qwen_st["engine"], "suspended")
+            self.assertEqual(qwen_st["suspension_reason"], CLOUD_LOCAL_LLM_NOTICE)
+            ref = Reference(
+                rid="3457/QĐ-ĐHHP", reg_title="Quyết định học phí", aid="Mục 1.1",
+                art_heading="Học phí chuẩn", clause_ids=["1"], excerpt="Học phí CNTT 2.178.000 đồng/tháng.",
+            )
+            with self.assertRaises(LLMError) as ctx_rw:
+                llm.rewrite("Học phí?", "Học phí 2.178.000đ", [ref], mode="local_qwen")
+            self.assertIn("tạm ngưng", str(ctx_rw.exception).lower())
+            with self.assertRaises(LLMError) as ctx_oe:
+                llm.open_explain("Chào bạn", mode="local_qwen")
+            self.assertIn("tạm ngưng", str(ctx_oe.exception).lower())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -21,6 +21,7 @@ import { useHealth } from '@/hooks/use-public';
 import { useLiveVoice, useSpeaker } from '@/hooks/use-voice';
 import { useToast } from '@/hooks/use-toast';
 import { usePrefs } from '@/lib/prefs';
+import { getLocalQwenSuspension } from '@/lib/llm';
 import { downloadBlob, todayISO } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -170,12 +171,26 @@ export default function ChatPage() {
     setStageOpen(true);
   };
 
+  const localQwenState = getLocalQwenSuspension(health.data?.llm_modes);
+  useEffect(() => {
+    if (localQwenState.suspended && prefs.llmMode === 'local_qwen') {
+      const apiReady = health.data?.llm_modes?.modes?.api?.ready;
+      prefs.set('llmMode', apiReady ? 'api' : 'off');
+      toast({
+        title: 'Tạm ngưng LLM Local trên bản Cloud',
+        description: apiReady
+          ? 'Đã tự động chuyển sang chế độ API (Cloud). Bạn cũng có thể chọn chế độ Trích xuất.'
+          : localQwenState.reason,
+      });
+    }
+  }, [localQwenState.suspended, localQwenState.reason, prefs.llmMode, health.data?.llm_modes?.modes?.api?.ready]);
+
   const toggleOpenAi = (next: boolean) => {
     prefs.set('openAiExplain', next);
     if (next) {
       if (prefs.llmMode === 'off') {
         const apiReady = health.data?.llm_modes?.modes?.api?.ready;
-        const qwenReady = health.data?.llm_modes?.modes?.local_qwen?.ready;
+        const qwenReady = health.data?.llm_modes?.modes?.local_qwen?.ready && !localQwenState.suspended;
         if (apiReady) prefs.set('llmMode', 'api');
         else if (qwenReady) prefs.set('llmMode', 'local_qwen');
       }
@@ -469,6 +484,10 @@ export default function ChatPage() {
               useAi={prefs.aiEnabled} onUseAi={(v) => prefs.set('aiEnabled', v)}
               llmMode={prefs.llmMode} onLlmMode={(m) => prefs.set('llmMode', m)}
               llmModes={health.data?.llm_modes}
+              onLocalLlmSuspendedClick={(reason) => toast({
+                title: 'Tạm ngưng LLM Local (Cloud)',
+                description: reason,
+              })}
               openAiExplain={prefs.openAiExplain}
               onOpenAiExplain={toggleOpenAi}
               autoSpeak={prefs.autoSpeak}

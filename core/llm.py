@@ -37,6 +37,51 @@ LLM_TIMEOUT_SECONDS = max(4.0, min(60.0, float(os.environ.get("HV_LLM_TIMEOUT_SE
 LOCAL_LLM_TIMEOUT_SECONDS = 90
 _LLM_SEMAPHORE = threading.BoundedSemaphore(6)
 
+CLOUD_LOCAL_LLM_NOTICE = (
+    "LLM Local (Local Qwen) đang tạm ngưng khi chạy trên phiên bản Cloud. "
+    "Vui lòng sử dụng chế độ API (Cloud) hoặc Trích xuất."
+)
+
+
+def _env_truthy(name: str) -> bool | None:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return None
+    val = raw.strip().lower()
+    if val in {"1", "true", "yes", "on"}:
+        return True
+    if val in {"0", "false", "no", "off"}:
+        return False
+    return None
+
+
+def is_cloud_environment() -> bool:
+    """Detect whether the backend is running in a cloud deployment."""
+    explicit = _env_truthy("HV_CLOUD_MODE")
+    if explicit is not None:
+        return explicit
+    if any(
+        _env_truthy(flag) is True
+        for flag in ("REPLIT_DEPLOYMENT", "RENDER", "VERCEL")
+    ):
+        return True
+    if any(
+        (os.environ.get(var) or "").strip()
+        for var in ("RAILWAY_ENVIRONMENT", "FLY_APP_NAME", "K_SERVICE", "DYNO")
+    ):
+        return True
+    backend = (os.environ.get("HV_STORAGE_BACKEND") or "").strip().lower()
+    return backend in {"postgres", "replit"}
+
+
+def is_local_llm_suspended(*, local_ready: bool = False) -> bool:
+    """Whether Local Qwen is suspended (explicit env override or cloud deployment without local weights)."""
+    for flag in ("HV_LOCAL_LLM_SUSPENDED", "HV_DISABLE_LOCAL_LLM"):
+        explicit = _env_truthy(flag)
+        if explicit is not None:
+            return explicit
+    return is_cloud_environment() and not local_ready
+
 DEFAULT_LOCAL_QWEN_HF_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 DEFAULT_LOCAL_QWEN_OLLAMA_MODEL = "qwen2.5:3b"
 RECOMMENDED_LOCAL_QWEN_MODELS = (
@@ -555,17 +600,23 @@ class GroundedLLM:
         """Safe non-secret status summary for both Mode 1 (API) and Mode 2 (Local Qwen)."""
         api_provider, api_model = self._resolve_api_provider()
         qwen = self._resolve_local_qwen(probe=probe_ollama)
+        cloud_mode = is_cloud_environment()
+        qwen_suspended = is_local_llm_suspended(local_ready=bool(qwen["ready"]))
+        qwen_ready = False if qwen_suspended else bool(qwen["ready"])
+        qwen_configured = False if qwen_suspended else bool(qwen["configured"])
+        qwen_engine = "suspended" if qwen_suspended else qwen["engine"]
         default_mode = normalize_llm_mode(getattr(self.config, "llm_backend", "local"))
         if default_mode == "api" and api_provider:
             active_label = f"API ({api_provider}: {api_model})"
-        elif default_mode == "local_qwen" and qwen["configured"]:
-            active_label = f"Local Qwen ({qwen['engine']}: {qwen['model']})"
+        elif default_mode == "local_qwen" and qwen_configured:
+            active_label = f"Local Qwen ({qwen_engine}: {qwen['model']})"
         else:
             active_label = "Trích xuất cục bộ (tắt LLM)"
         return {
             "default_mode": default_mode,
             "configured": self.configured,
             "active_label": active_label,
+            "cloud_mode": cloud_mode,
             "modes": {
                 "api": {
                     "label": "Cách 1 · API (Cloud)",
@@ -576,11 +627,13 @@ class GroundedLLM:
                 },
                 "local_qwen": {
                     "label": "Cách 2 · Local Qwen",
-                    "configured": qwen["configured"],
-                    "ready": qwen["ready"],
-                    "engine": qwen["engine"],
+                    "configured": qwen_configured,
+                    "ready": qwen_ready,
+                    "suspended": qwen_suspended,
+                    "suspension_reason": CLOUD_LOCAL_LLM_NOTICE if qwen_suspended else "",
+                    "engine": qwen_engine,
                     "model": qwen["model"],
-                    "ollama_running": qwen["ollama_running"],
+                    "ollama_running": False if qwen_suspended else qwen["ollama_running"],
                     "transformers_installed": qwen["transformers_installed"],
                     "weights_cached": qwen["weights_cached"],
                     "recommended_models": list(RECOMMENDED_LOCAL_QWEN_MODELS),
@@ -817,6 +870,8 @@ class GroundedLLM:
                 raise LLMError("Chế độ AI API chưa được cấu hình API key (Gemini, OpenAI hoặc cổng tương thích OpenAI).")
         else:
             qwen_info = self._resolve_local_qwen(probe=getattr(self.config, "llm_backend", "") != "ollama")
+            if is_local_llm_suspended(local_ready=bool(qwen_info["ready"])):
+                raise LLMError(CLOUD_LOCAL_LLM_NOTICE)
             if not qwen_info["configured"] or qwen_info["engine"] == "unavailable":
                 raise LLMError("Chế độ Local Qwen chưa sẵn sàng (cần cài `torch`/`transformers` hoặc chạy Ollama).")
 
@@ -868,6 +923,8 @@ class GroundedLLM:
                 raise LLMError("Chế độ AI API chưa được cấu hình API key.")
         else:
             qwen_info = self._resolve_local_qwen(probe=getattr(self.config, "llm_backend", "") != "ollama")
+            if is_local_llm_suspended(local_ready=bool(qwen_info["ready"])):
+                raise LLMError(CLOUD_LOCAL_LLM_NOTICE)
             if not qwen_info["configured"] or qwen_info["engine"] == "unavailable":
                 raise LLMError("Chế độ Local Qwen chưa sẵn sàng.")
 

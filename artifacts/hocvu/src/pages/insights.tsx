@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/app-shell';
 import { ErrorPanel, SkeletonLines } from '@/components/states';
 import { useEvaluation, useSystemOverview } from '@/hooks/use-public';
 import { describeError } from '@/lib/api';
+import { getLocalQwenSuspension } from '@/lib/llm';
 import { formatLatency, retrievalLabel } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -25,6 +26,7 @@ export default function InsightsPage() {
   const pipe = overview.data?.pipeline;
   const corpus = overview.data?.corpus;
   const ev = evaluation.data;
+  const localQwenState = getLocalQwenSuspension(pipe?.llm_modes);
 
   const stages = [
     {
@@ -70,8 +72,10 @@ export default function InsightsPage() {
       tech: 'Extractive + Grounded LLM',
       status: pipe?.llm_modes
         ? (pipe.llm_modes.modes.api.ready || pipe.llm_modes.modes.local_qwen.ready
-          ? `2 chế độ: API ${pipe.llm_modes.modes.api.ready ? '✓' : '—'} · Qwen ${pipe.llm_modes.modes.local_qwen.ready ? '✓' : '—'}`
-          : 'Trích xuất (API / Local Qwen sẵn sàng cấu hình)')
+          ? `2 chế độ: API ${pipe.llm_modes.modes.api.ready ? '✓' : '—'} · Qwen ${localQwenState.suspended ? 'tạm ngưng (Cloud)' : pipe.llm_modes.modes.local_qwen.ready ? '✓' : '—'}`
+          : localQwenState.suspended
+            ? 'Trích xuất (LLM Local tạm ngưng trên Cloud)'
+            : 'Trích xuất (API / Local Qwen sẵn sàng cấu hình)')
         : (pipe?.llm_configured ? `LLM ${pipe.llm_backend.toUpperCase()} sẵn sàng` : 'Trích xuất nguyên văn'),
       active: true,
       detail: 'Trả về phiếu kết luận gắn số nguồn [1], [2] đối chiếu thẳng tới Điều, Khoản và trích đoạn gốc; tùy chọn LLM chỉ diễn đạt lại trên đúng đoạn đã truy xuất.',
@@ -313,7 +317,7 @@ export default function InsightsPage() {
                   ['Bộ nhớ hội thoại', `${pipe.max_history} lượt`],
                   ['Mô hình vector', pipe.embedding_model],
                   ['Chế độ LLM', pipe.llm_modes
-                    ? `Cách 1 API (${pipe.llm_modes.modes.api.ready ? pipe.llm_modes.modes.api.model : 'chưa key'}) | Cách 2 Local Qwen (${pipe.llm_modes.modes.local_qwen.model})`
+                    ? `Cách 1 API (${pipe.llm_modes.modes.api.ready ? pipe.llm_modes.modes.api.model : 'chưa key'}) | Cách 2 Local Qwen (${localQwenState.suspended ? 'tạm ngưng khi chạy Cloud' : pipe.llm_modes.modes.local_qwen.model})`
                     : (pipe.llm_configured ? `${pipe.llm_backend} (sẵn sàng)` : `${pipe.llm_backend} (trích xuất)`)],
                 ].map(([label, val]) => (
                   <div key={label} className="border-b border-border/60 pb-2">
