@@ -370,6 +370,137 @@ class Retest2712FixesTests(unittest.TestCase):
         # 5. Pytest collection hygiene: TestQuestion is marked non-test
         self.assertFalse(TestQuestion.__test__)
 
+    # ── Live 31/12/2026 40-Question Audit Regressions ────────────────────────
+    def test_retest_3112_40q_audit_guarantees(self):
+        # 1. Compound splitting: mandatory examples + partial missing disclosure
+        r_hp_han = self.ask("Học phí CNTT bao nhiêu và hạn đóng khi nào?", ref_date="2026-12-31")
+        self.assertFalse(r_hp_han.refused)
+        rids_hp_han = {r.rid for r in r_hp_han.references}
+        self.assertIn("3457/QĐ-ĐHHP", rids_hp_han)
+        self.assertIn("3465/TB-ĐHHP", rids_hp_han)
+        self.assertIn("2.178.000", r_hp_han.answer)
+        self.assertIn("08/10/2026", r_hp_han.answer)
+
+        r_ielts_th = self.ask("IELTS 5.0 và tin học 7,0 có đạt chuẩn đầu ra không?", ref_date="2026-12-31")
+        self.assertFalse(r_ielts_th.refused)
+        self.assertIn("2079/QĐ-ĐHHP", {r.rid for r in r_ielts_th.references})
+        self.assertIn("Kết luận vế Ngoại ngữ (IELTS 5.0)", r_ielts_th.answer)
+        self.assertIn("Kết luận vế Tin học (điểm 7,0/10)", r_ielts_th.answer)
+        self.assertIn("Đạt", r_ielts_th.answer)
+
+        r_hp_pk = self.ask("Học phí CNTT bao nhiêu và thủ tục phúc khảo thế nào?", ref_date="2026-12-31")
+        self.assertFalse(r_hp_pk.refused)
+        self.assertIn("2.178.000", r_hp_pk.answer)
+        self.assertIn("chưa đủ căn cứ", r_hp_pk.answer.lower())
+        self.assertEqual(r_hp_pk.metadata.get("confidence_tier"), "B")
+
+        r_qtkd = self.ask("Học phí ngành QTKD bao nhiêu và đóng qua đâu?", ref_date="2026-12-31")
+        self.assertFalse(r_qtkd.refused)
+        self.assertEqual({r.rid for r in r_qtkd.references}, {"3457/QĐ-ĐHHP", "4382/TB-ĐHHP"})
+
+        # 2. Combined multi-abbreviations (accented & unaccented): BHYT, KTX, GPA, VBHN, CĐR, ĐRL, TKB, GDQP
+        for q in ("BHYT và KTX năm 2026-2027 thế nào?", "bhyt va ktx nam 2026-2027 the nao?"):
+            with self.subTest(bhyt_ktx=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                self.assertIn("683.100", r.answer)
+                self.assertIn("chưa đủ căn cứ", r.answer.lower())
+                self.assertEqual(r.metadata.get("confidence_tier"), "B")
+
+        for q in ("CĐR tiếng Anh và ĐRL tính thế nào?", "cdr va drl tinh the nao?"):
+            with self.subTest(cdr_drl=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                rids = {ref.rid for ref in r.references}
+                self.assertIn("2079/QĐ-ĐHHP", rids)
+                self.assertIn("1057/TB-ĐHHP", rids)
+                self.assertNotIn("24-QĐ/HSV", rids)
+
+        for q in ("TKB K26 và GDQP đóng bao nhiêu?", "tkb k26 va gdqp dong bao nhieu"):
+            with self.subTest(tkb_gdqp=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                rids = {ref.rid for ref in r.references}
+                self.assertIn("3216/TB-ĐHHP", rids)
+                self.assertIn("3457/QĐ-ĐHHP", rids)
+                self.assertIn("2.178.000", r.answer)
+
+        for q in ("GPA và VBHN 5205 quy định thế nào?", "gpa va vbhn 5205"):
+            with self.subTest(gpa_vbhn=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                self.assertIn("TT-08-2021-BGDDT", {ref.rid for ref in r.references})
+                self.assertIn("chưa lưu toàn văn", r.answer.lower())
+
+        r_hp_dkhp = self.ask("hp cntt va dkhp hk2", ref_date="2026-12-31")
+        self.assertFalse(r_hp_dkhp.refused)
+        self.assertEqual({ref.rid for ref in r_hp_dkhp.references}, {"3457/QĐ-ĐHHP", "6008/TB-ĐHHP"})
+
+        # 3. Year consistency (BHYT 2026-2027 only TB 5680, zero 2025-2026) & latest retake TB 6008
+        for q in ("BHYT năm 2026-2027 đóng bao nhiêu tiền?", "bhyt 2026 2027 k25 dong bao nhieu"):
+            with self.subTest(bhyt_year=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                self.assertIn("683.100", r.answer)
+                self.assertIn("398.475", r.answer)
+                self.assertIn("5680/TB-ĐHHP", r.answer)
+                self.assertNotIn("2025-2026", r.answer)
+                self.assertNotIn("2025–2026", r.answer)
+
+        for q in ("Đăng ký học lại khi nào và ở đâu?", "hoc lai dang ky khi nao"):
+            with self.subTest(retake=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                self.assertEqual({ref.rid for ref in r.references}, {"6008/TB-ĐHHP"})
+                self.assertIn("18/01/2027", r.answer)
+
+        # 4. Short definitions with official links
+        for q in ("OneGate là gì", "onegate la gi"):
+            with self.subTest(onegate=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                self.assertIn("https://onegate.dhhp.edu.vn", r.answer)
+        for q in ("GPA tính thế nào theo quy chế", "gpa tinh the nao theo quy che"):
+            with self.subTest(gpa_def=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                self.assertIn("08/2021/TT-BGDĐT", r.answer)
+                self.assertIn("https://sv.dhhp.edu.vn", r.answer)
+
+        # 5. Uniform-credit GPA calculator, multi-turn tuition follow-up, and clean graduation refusal
+        r_calc = self.ask("Tính GPA giúp mình: 3 môn 3 tín chỉ được 8.0, 7.5, 7.6", ref_date="2026-12-31")
+        self.assertFalse(r_calc.refused)
+        self.assertIn("7,70 / 10", r_calc.answer)
+        self.assertIn("3,00 / 4,00", r_calc.answer)
+
+        r_fu1 = self.engine.ask(
+            "Học phí ngành CNTT năm 2026-2027 là bao nhiêu?",
+            "fu-3112",
+            ref_date="2026-12-31",
+            use_context=True,
+            record_session=True,
+        )
+        r_fu2 = self.engine.ask(
+            "Còn hạn nộp thì sao?",
+            "fu-3112",
+            ref_date="2026-12-31",
+            use_context=True,
+            record_session=True,
+        )
+        self.assertFalse(r_fu1.refused)
+        self.assertFalse(r_fu2.refused)
+        self.assertEqual(r_fu2.references[0].rid, "3465/TB-ĐHHP")
+        self.assertNotIn("5680/TB-ĐHHP", {ref.rid for ref in r_fu2.references})
+
+        r_xettn = self.ask("Điều kiện xét tốt nghiệp đại học là gì?", ref_date="2026-12-31")
+        self.assertTrue(r_xettn.refused)
+        self.assertEqual(r_xettn.references, [])
+
+        # KTX comma-clause refusal must NOT leak to library opening hours
+        r_ktx_open = self.ask("Ký túc xá có mở cửa không, thời gian mở cửa thế nào?", ref_date="2026-12-31")
+        self.assertTrue(r_ktx_open.refused)
+        self.assertEqual(r_ktx_open.references, [])
+
 
 if __name__ == "__main__":
     unittest.main()

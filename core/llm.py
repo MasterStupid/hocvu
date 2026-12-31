@@ -595,20 +595,28 @@ class GroundedLLM:
         return _NO_REDIRECT_OPENER.open(request, timeout=timeout)
 
     def _build_prompts(self, question: str, extractive_answer: str, references: list[Reference]) -> tuple[str, str]:
-        # Keep the LLM prompt lean so remote API latency stays well under timeout:
-        # truncate long extractive text at sentence boundary and avoid repeating identical text twice.
+        # Keep the LLM prompt lean for fast API latency while never slicing off the second half
+        # of multi-part compound answers or QĐ 2079 / TB 3465 thresholds.
         clean_extractive = (extractive_answer or "").strip()
-        if len(clean_extractive) > 1800:
-            cut = clean_extractive[:1800]
+        if len(clean_extractive) > 3400:
+            cut = clean_extractive[:3400]
             last_end = max(cut.rfind(". "), cut.rfind(".\n"), cut.rfind("; "))
-            clean_extractive = cut[: last_end + 1].strip() if last_end >= 900 else cut.strip()
+            clean_extractive = cut[: last_end + 1].strip() if last_end >= 1800 else cut.strip()
+        single_dup = (
+            len(references) == 1
+            and clean_extractive
+            and (references[0].excerpt or "").strip().startswith(clean_extractive[:120])
+        )
         evidence = json.dumps([
             {
                 "source": index + 1,
                 "rid": ref.rid,
                 "title": ref.reg_title,
                 "article": ref.art_heading,
-                "excerpt": (ref.excerpt[:520] if len(ref.excerpt) > 520 else ref.excerpt),
+                "excerpt": (
+                    (ref.excerpt[:320] + "…") if (single_dup and len(ref.excerpt) > 320)
+                    else (ref.excerpt[:1200] if len(ref.excerpt) > 1200 else ref.excerpt)
+                ),
             }
             for index, ref in enumerate(references)
         ], ensure_ascii=False)
@@ -632,8 +640,13 @@ class GroundedLLM:
             "hoặc khẳng định đủ điều kiện mới. Giữ nguyên phủ định, ngoại lệ và mức độ có điều kiện. "
             "Nếu dùng ký hiệu [n], n phải đúng số source trong BẰNG CHỨNG.\n"
             "9. CÂU HỎI NHIỀU Ý VÀ TÍNH TRỌN VẸN: Nếu câu hỏi gồm nhiều ý (ví dụ vừa hỏi mức học phí vừa hỏi thời hạn nộp), "
-            "phải trình bày đầy đủ TẤT CẢ các ý có căn cứ trong BẰNG CHỨNG; ý nào chưa có căn cứ thì nêu rõ chưa có dữ liệu. "
-            "Tuyệt đối không mở đầu hứa hẹn nội dung mà thân bài không trình bày và luôn kết thúc trọn câu."
+            "phải trình bày đầy đủ TẤT CẢ các ý có căn cứ trong BẰNG CHỨNG; ý nào chưa có căn cứ thì nêu rõ riêng ý đó chưa có căn cứ "
+            "(tuyệt đối không kết luận toàn bộ câu hỏi không có thông tin). "
+            "Tuyệt đối không mở đầu hứa hẹn nội dung mà thân bài không trình bày và luôn kết thúc trọn câu.\n"
+            "10. NHẤT QUÁN NĂM HỌC & HIỆU LỰC: Chỉ dùng số liệu và mốc thời gian của đúng năm học/văn bản mới nhất có trong BẰNG CHỨNG "
+            "(ví dụ BHYT 2026–2027/năm 2027 theo TB 5680/TB-ĐHHP, học lại HK II theo TB 6008/TB-ĐHHP); không trộn số liệu năm cũ 2025–2026 hay kỳ cũ.\n"
+            "11. ĐỐI CHIẾU NHIỀU ĐIỀU KIỆN/CHỨNG CHỈ: Khi người học hỏi kiểm tra nhiều tiêu chí cùng lúc (ví dụ vừa hỏi điểm IELTS vừa hỏi điểm Tin học), "
+            "phải đối chiếu và kết luận rõ ràng cho TỪNG vế dựa trên ngưỡng trong BẰNG CHỨNG (kèm lưu ý ngoại lệ theo ngành nếu có)."
         )
         prompt = (
             f"Câu hỏi người học: {question}\n\n"

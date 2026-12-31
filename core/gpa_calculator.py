@@ -108,6 +108,28 @@ def _extract_courses(q_ascii: str) -> list[CourseScore]:
     else:
         pairs = stc if len(stc) >= 2 else cts
 
+    # Pattern C: uniform-credit shorthand ("3 môn 3 tín chỉ được 8.0, 7.5, 7.6",
+    # "mỗi môn 3 TC: 8.5, 7.0, 6.5", "3 môn đều 3 tín chỉ: 8,0; 7,5; 7,6")
+    if len(pairs) < 2:
+        uni_m = re.search(
+            r"(?:\b(\d+)\s*mon\b[^0-9]{0,20})?(?:(?:moi\s+mon|deu|cung)\s+)?"
+            r"(\d+(?:[.,]\d+)?)\s*(?:tin\s*chi|tc|tin)\b[^0-9]{0,30}"
+            r"(?:duoc|dat|diem|:)\s*([0-9]+(?:[.,][0-9]+)?(?:\s*[,;/]\s*[0-9]+(?:[.,][0-9]+)?)+)",
+            cleaned,
+        )
+        if uni_m:
+            expected_n = int(uni_m.group(1)) if uni_m.group(1) else None
+            cred = _to_dec(uni_m.group(2))
+            raw_scores = re.findall(r"\d+(?:[.,]\d+)?", uni_m.group(3))
+            parsed_scores = [_to_dec(s) for s in raw_scores]
+            if (
+                Decimal("0") < cred <= Decimal("30")
+                and len(parsed_scores) >= 2
+                and all(Decimal("0") <= s <= Decimal("10") for s in parsed_scores)
+                and (expected_n is None or expected_n == len(parsed_scores))
+            ):
+                pairs = [(s, cred) for s in parsed_scores]
+
     return [CourseScore(index=i + 1, score=s, credits=c) for i, (s, c) in enumerate(pairs)]
 
 
@@ -202,6 +224,7 @@ _GPA_GUIDE_INTENT_RE = re.compile(
     r"\b(?:tinh\s+(?:diem\s+)?gpa|cach\s+tinh\s+(?:diem\s+)?(?:gpa|tbc|diem\s+trung\s+binh)|"
     r"cong\s+thuc\s+(?:tinh\s+)?(?:diem\s+)?(?:gpa|tbc|diem\s+trung\s+binh)|"
     r"huong\s+dan\s+tinh\s+(?:diem\s+)?gpa|"
+    r"(?:diem\s+)?gpa\s+(?:la\s+gi|quy\s+dinh\s+(?:nhu\s+)?the\s+nao)|"
     r"(?:gpa|diem\s+trung\s+binh\s+(?:tich\s+luy|hoc\s+ky))\s+(?:tinh\s+nhu\s+the\s+nao|tinh\s+the\s+nao|tinh\s+ra\s+sao|duoc\s+tinh))\b"
 )
 
@@ -215,7 +238,7 @@ def try_gpa_guide(question: str) -> GpaResult | None:
     q_ascii = strip_accents(normalize(question).lower())
     if _GPA_GUIDE_EXCLUDE_RE.search(q_ascii):
         return None
-    if not _GPA_GUIDE_INTENT_RE.search(q_ascii):
+    if not _GPA_GUIDE_INTENT_RE.search(q_ascii) and not re.fullmatch(r"(?:diem\s+)?gpa", q_ascii.strip(" ?.!")):
         return None
     answer = (
         "**Hướng dẫn và công thức tính điểm trung bình (GPA) theo Điều 10 Thông tư số 08/2021/TT-BGDĐT:**\n"

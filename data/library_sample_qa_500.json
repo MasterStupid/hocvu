@@ -7,10 +7,10 @@
     "total_questions": 500,
     "by_origin": {
       "verified_tier_b": 97,
-      "tier_a_official": 119,
+      "tier_a_official": 116,
       "tier_a_mock": 0,
       "expired_or_unverified": 3,
-      "sample_draft": 281
+      "sample_draft": 284
     },
     "by_provenance": {
       "dhhp_real": 314,
@@ -690,7 +690,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.\n\nTheo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.",
+      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "ONEGATE-HPU-2026 · Mục 3 (QLDT01–08)",
       "source_urls": [
@@ -704,15 +704,7 @@
           "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
           "aid": "Mục 3 (QLDT01–08)",
           "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "ONEGATE-HPU-2026",
-          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
-          "aid": "Mục 3 (QLDT01–08)",
-          "clauses": [
+            "2",
             "1"
           ],
           "is_mock": false
@@ -720,7 +712,7 @@
       ],
       "needed_document": "",
       "folded_question": "muon chuyen nganh thi lam the nao dieu kien va thu tuc ra sao",
-      "folded_text": "q 0149 muon chuyen nganh thi lam the nao dieu kien va thu tuc ra sao theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 nganh chuyen nganh song nganh van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0149 muon chuyen nganh thi lam the nao dieu kien va thu tuc ra sao theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 nganh chuyen nganh song nganh van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0395",
@@ -822,7 +814,8 @@
           "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
           "aid": "Điều 6",
           "clauses": [
-            "2"
+            "2",
+            "1"
           ],
           "is_mock": false
         }
@@ -1012,31 +1005,21 @@
       "provenance": "dhhp_real",
       "frequency": 5,
       "question": "Ký túc xá các khu (K1, K2) cơ sở vật chất như thế nào, khi vào ở cần chuẩn bị/bổ sung những gì?",
-      "answer_origin": "tier_a_official",
-      "confidence_tier": "A",
-      "is_sample_draft": false,
-      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 5 (KTDB01–05) (05 thủ tục Phòng Khảo thí & ĐBCL trên OneGate (Bổ sung danh sách thi, Hoãn thi, Thi bổ sung, Miễn CĐR)):\n• Khoản 1: Nhóm 05 thủ tục KT&ĐBCL trên OneGate: KTDB01 — Đơn xin bổ sung vào danh sách dự thi học phần: https://onegate.dhhp.edu.vn/ticket/center/1023; KTDB02 — Đơn xin công nhận điểm học phần: https://onegate.dhhp.edu.vn/ticket/center/1024; KTDB03 — Đơn xin hoãn thi (có tải lên minh chứng): https://onegate.dhhp.edu.vn/ticket/center/1025; KTDB04 — Đơn xin thi bổ sung: https://onegate.dhhp.edu.vn/ticket/center/1026; KTDB05 — Đơn xin miễn thi, công nhận chuẩn đầu ra Tin học, Ngoại ngữ: https://onegate.dhhp.edu.vn/ticket/center/1027.",
-      "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
-      "source_title": "ONEGATE-HPU-2026 · Mục 5 (KTDB01–05)",
+      "answer_origin": "sample_draft",
+      "confidence_tier": "SAMPLE",
+      "is_sample_draft": true,
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Đăng ký ở Ký túc xá (K1/K2), chọn loại phòng, mức phí nội trú – điện nước và danh sách đối tượng ưu tiên được Ban Quản lý Ký túc xá thông báo vào đầu mỗi năm học/học kỳ.\n• Trường hợp đã đăng ký nhưng muốn chuyển phòng hoặc làm thủ tục hủy/trả phòng KTX, sinh viên cần báo trực tiếp Ban Quản lý KTX để thanh lý phòng, chốt chỉ số điện nước và xác nhận hoàn/quyết toán khoản thu (nếu đủ điều kiện theo nội quy).\n• Với nhu cầu ở trọ ngoài trường hoặc di chuyển xe buýt, sinh viên nên kiểm tra thực tế khu vực Kiến An và đối chiếu tuyến xe buýt công cộng thành phố Hải Phòng.\n• Tài liệu gốc cần đối chiếu bổ sung: Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP.",
+      "office_contact": "Trung tâm Phục vụ & Nội trú (Ban Quản lý Ký túc xá ĐHHP)",
+      "source_title": "",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "",
       "valid_until": "",
-      "citations": [
-        {
-          "rid": "ONEGATE-HPU-2026",
-          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
-          "aid": "Mục 5 (KTDB01–05)",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": false
-        }
-      ],
-      "needed_document": "",
+      "citations": [],
+      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
       "folded_question": "ky tuc xa cac khu k 1 k 2 co so vat chat nhu the nao khi vao o can chuan bi bo sung nhung gi",
-      "folded_text": "q 0311 ky tuc xa cac khu k 1 k 2 co so vat chat nhu the nao khi vao o can chuan bi bo sung nhung gi theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 5 ktdb 01 05 05 thu tuc phong khao thi dbcl tren onegate bo sung danh sach thi hoan thi thi bo sung mien cdr khoan 1 nhom 05 thu tuc kt dbcl tren onegate ktdb 01 don xin bo sung vao danh sach du thi hoc phan https onegate dhhp edu vn ticket center 1023 ktdb 02 don xin cong nhan diem hoc phan https onegate dhhp edu vn ticket center 1024 ktdb 03 don xin hoan thi co tai len minh chung https onegate dhhp edu vn ticket center 1025 ktdb 04 don xin thi bo sung https onegate dhhp edu vn ticket center 1026 ktdb 05 don xin mien thi cong nhan chuan dau ra tin hoc ngoai ngu https onegate dhhp edu vn ticket center 1027 ky tuc xa doi song van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0311 ky tuc xa cac khu k 1 k 2 co so vat chat nhu the nao khi vao o can chuan bi bo sung nhung gi cau tra loi mau tham khao cho xac minh dang ky o ky tuc xa k 1 k 2 chon loai phong muc phi noi tru dien nuoc va danh sach doi tuong uu tien duoc ban quan ly ky tuc xa thong bao vao dau moi nam hoc hoc ky truong hop da dang ky nhung muon chuyen phong hoac lam thu tuc huy tra phong ktx sinh vien can bao truc tiep ban quan ly ktx de thanh ly phong chot chi so dien nuoc va xac nhan hoan quyet toan khoan thu neu du dieu kien theo noi quy voi nhu cau o tro ngoai truong hoac di chuyen xe buyt sinh vien nen kiem tra thuc te khu vuc kien an va doi chieu tuyen xe buyt cong cong thanh pho hai phong tai lieu goc can doi chieu bo sung thong bao tiep nhan sinh vien noi tru bieu phi phong o k 1 k 2 va noi quy ky tuc xa cua trung tam phuc vu va noi tru dhhp ky tuc xa doi song trung tam phuc vu noi tru ban quan ly ky tuc xa dhhp thong bao tiep nhan sinh vien noi tru bieu phi phong o k 1 k 2 va noi quy ky tuc xa cua trung tam phuc vu va noi tru dhhp"
     },
     {
       "question_id": "Q0396",
@@ -1917,40 +1900,21 @@
       "provenance": "dhhp_real",
       "frequency": 3,
       "question": "Lịch học quân sự của khóa/ngành diễn ra khi nào, có bị chuyển thời gian không?",
-      "answer_origin": "tier_a_official",
-      "confidence_tier": "A",
-      "is_sample_draft": false,
-      "sample_answer": "Theo Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP) — Mục 1 (Lịch thu và thời hạn nộp học phí dự kiến 05 đợt năm học 2026–2027 (TB 3465/TB-ĐHHP)):\n• Khoản 1: Theo Mục 1 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, kế hoạch thời gian thu (hạn nộp, hạn đóng) học phí hệ chính quy năm học 2026–2027 gồm 05 đợt dự kiến: (1) Học phí học kỳ I và học phí học kỳ phụ học kỳ I (SV hệ chính quy K24, K25, K26 và các khóa còn nghĩa vụ học phí; K27 thu theo kế hoạch nhập học): 08/10/2026 – 25/10/2026; (2) Học phí học kỳ II – đợt 1 (SV K24): 24/01/2027 – 31/01/2027; (3) Học phí học kỳ II – đợt 2 (SV K25, K26, K27 và các khóa còn lại): 01/03/2027 – 20/03/2027; (4) Học phí học kỳ phụ học kỳ II (SV đăng ký học kỳ phụ theo thông báo của Phòng QLĐT): 12/04/2027 – 25/04/2027; (5) Học phí học kỳ phụ (Hè 2027, SV đăng ký học kỳ hè/học kỳ phụ): 19/07/2027 – 01/08/2027. Số tiền học phí phải nộp được cập nhật, hiển thị trên Cổng thông tin sinh viên e-HPUni (https://sv.dhhp.edu.vn).\n\nTheo Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP) — Mục 3 (Xử lý sau thời hạn thu học phí và đầu mối liên hệ Phòng Kế hoạch – Tài chính (TB 3465/TB-ĐHHP)):\n• Khoản 1: Theo Mục 3 Thông báo số 3465/TB-ĐHHP: Sau khi kết thúc từng đợt thu, Phòng Kế hoạch – Tài chính đối soát và chuyển danh sách sinh viên chưa hoàn thành nghĩa vụ học phí đến Phòng KT&ĐBCL, Phòng QLĐT, Phòng CT-CTSV, các Khoa và Cố vấn học tập để đôn đốc, xử lý. Sinh viên chưa hoàn thành nghĩa vụ học phí sau thời gian thu sẽ không có tên trong danh sách thi kết thúc học phần. Mọi vướng mắc về công nợ và thanh toán học phí phản ánh kịp thời về Phòng Kế hoạch – Tài chính (Điện thoại: 0225.3591136).",
-      "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
-      "source_title": "3465/TB-ĐHHP · Mục 1",
+      "answer_origin": "sample_draft",
+      "confidence_tier": "SAMPLE",
+      "is_sample_draft": true,
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học phần Giáo dục Quốc phòng và An ninh (GDQP-AN) được tổ chức học tập trung theo đợt tại Trung tâm GDQP-AN Trường ĐH Hải Phòng; sinh viên chuẩn bị quân phục theo cấp phát, đồ dùng cá nhân và tuân thủ nội quy ăn ở tập trung.\n• Sinh viên thuộc diện được miễn hoặc tạm hoãn học GDQP-AN (sức khỏe, đã có chứng chỉ tương đương, hoàn thành NVQS) nộp đơn kèm minh chứng về Trung tâm GDQP-AN trước đợt học.\n• Giấy xác nhận đang theo học để tạm hoãn nghĩa vụ quân sự (theo Luật NVQS 2015) được xin tại bộ phận Một cửa / Phòng Công tác Sinh viên vào đầu năm học.\n• Tài liệu gốc cần đối chiếu bổ sung: Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng.",
+      "office_contact": "Trung tâm Giáo dục Quốc phòng và An ninh & Phòng Công tác Sinh viên ĐHHP",
+      "source_title": "",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "",
       "valid_until": "",
-      "citations": [
-        {
-          "rid": "3465/TB-ĐHHP",
-          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
-          "aid": "Mục 1",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "3465/TB-ĐHHP",
-          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
-          "aid": "Mục 3",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": false
-        }
-      ],
-      "needed_document": "",
+      "citations": [],
+      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng",
       "folded_question": "lich hoc quan su cua khoa nganh dien ra khi nao co bi chuyen thoi gian khong",
-      "folded_text": "q 0454 lich hoc quan su cua khoa nganh dien ra khi nao co bi chuyen thoi gian khong theo thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien 3465 tb dhhp muc 1 lich thu va thoi han nop hoc phi du kien 05 dot nam hoc 2026 2027 tb 3465 tb dhhp khoan 1 theo muc 1 thong bao so 3465 tb dhhp ngay 14 08 2026 ke hoach thoi gian thu han nop han dong hoc phi he chinh quy nam hoc 2026 2027 gom 05 dot du kien 1 hoc phi hoc ky i va hoc phi hoc ky phu hoc ky i sv he chinh quy k 24 k 25 k 26 va cac khoa con nghia vu hoc phi k 27 thu theo ke hoach nhap hoc 08 10 2026 25 10 2026 2 hoc phi hoc ky ii dot 1 sv k 24 24 01 2027 31 01 2027 3 hoc phi hoc ky ii dot 2 sv k 25 k 26 k 27 va cac khoa con lai 01 03 2027 20 03 2027 4 hoc phi hoc ky phu hoc ky ii sv dang ky hoc ky phu theo thong bao cua phong qldt 12 04 2027 25 04 2027 5 hoc phi hoc ky phu he 2027 sv dang ky hoc ky he hoc ky phu 19 07 2027 01 08 2027 so tien hoc phi phai nop duoc cap nhat hien thi tren cong thong tin sinh vien e hpuni https sv dhhp edu vn theo thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien 3465 tb dhhp muc 3 xu ly sau thoi han thu hoc phi va dau moi lien he phong ke hoach tai chinh tb 3465 tb dhhp khoan 1 theo muc 3 thong bao so 3465 tb dhhp sau khi ket thuc tung dot thu phong ke hoach tai chinh doi soat va chuyen danh sach sinh vien chua hoan thanh nghia vu hoc phi den phong kt dbcl phong qldt phong ct ctsv cac khoa va co van hoc tap de don doc xu ly sinh vien chua hoan thanh nghia vu hoc phi sau thoi gian thu se khong co ten trong danh sach thi ket thuc hoc phan moi vuong mac ve cong no va thanh toan hoc phi phan anh kip thoi ve phong ke hoach tai chinh dien thoai 0225 3591136 quan su gdqp an van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0454 lich hoc quan su cua khoa nganh dien ra khi nao co bi chuyen thoi gian khong cau tra loi mau tham khao cho xac minh hoc phan giao duc quoc phong va an ninh gdqp an duoc to chuc hoc tap trung theo dot tai trung tam gdqp an truong dh hai phong sinh vien chuan bi quan phuc theo cap phat do dung ca nhan va tuan thu noi quy an o tap trung sinh vien thuoc dien duoc mien hoac tam hoan hoc gdqp an suc khoe da co chung chi tuong duong hoan thanh nvqs nop don kem minh chung ve trung tam gdqp an truoc dot hoc giay xac nhan dang theo hoc de tam hoan nghia vu quan su theo luat nvqs 2015 duoc xin tai bo phan mot cua phong cong tac sinh vien vao dau nam hoc tai lieu goc can doi chieu bo sung ke hoach giang day lich hoc tap trung va noi quy cua trung tam giao duc quoc phong va an ninh truong dh hai phong quan su gdqp an trung tam giao duc quoc phong va an ninh phong cong tac sinh vien dhhp ke hoach giang day lich hoc tap trung va noi quy cua trung tam giao duc quoc phong va an ninh truong dh hai phong"
     },
     {
       "question_id": "Q0027",
@@ -2683,7 +2647,8 @@
           "reg_title": "Nội quy phòng học, giảng đường Trường Đại học Hải Phòng (QĐ 1063/QĐ-ĐHHP)",
           "aid": "Mục 4 (Khoản 8–9)",
           "clauses": [
-            "9"
+            "9",
+            "8"
           ],
           "is_mock": false
         }
@@ -2868,7 +2833,8 @@
           "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
           "aid": "Điều 6",
           "clauses": [
-            "3"
+            "3",
+            "2"
           ],
           "is_mock": false
         }
@@ -3106,9 +3072,9 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.\n\nTheo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.",
+      "sample_answer": "Theo Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026) — Mục 1 (Chỉ tiêu 07 ngành đào tạo Thạc sĩ, điều kiện miễn ngoại ngữ và lệ phí):\n• Khoản 1: Tổng 157 chỉ tiêu cho 07 ngành (Quản lý giáo dục, Quản lý kinh tế, Kế toán, Ngôn ngữ Việt Nam, Toán giải tích, Lịch sử Việt Nam, Khoa học máy tính). Ngoại ngữ đầu vào đạt Bậc 3/6 trở lên (miễn thi đánh giá ngoại ngữ đối với cựu sinh viên tốt nghiệp ĐH Hải Phòng không quá 02 năm đã đạt CĐR Ngoại ngữ bậc 3/6 theo quy định). Lệ phí hồ sơ 60.000đ, lệ phí xét tuyển 480.000đ, đánh giá ngoại ngữ 240.000đ; học phí học bổ sung kiến thức 545.000đ – 633.000đ/tín chỉ; nhận hồ sơ 19/06–09/10/2026.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
-      "source_title": "ONEGATE-HPU-2026 · Mục 3 (QLDT01–08)",
+      "source_title": "TB-TS-THACSI-2026 · Mục 1",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
@@ -3116,18 +3082,9 @@
       "valid_until": "",
       "citations": [
         {
-          "rid": "ONEGATE-HPU-2026",
-          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
-          "aid": "Mục 3 (QLDT01–08)",
-          "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "ONEGATE-HPU-2026",
-          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
-          "aid": "Mục 3 (QLDT01–08)",
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
           "clauses": [
             "1"
           ],
@@ -3136,7 +3093,7 @@
       ],
       "needed_document": "",
       "folded_question": "sap co dot xet tot nghiep chua khi nao xet",
-      "folded_text": "q 0469 sap co dot xet tot nghiep chua khi nao xet theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 tot nghiep bang cap nghe nghiep van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0469 sap co dot xet tot nghiep chua khi nao xet theo thong bao tuyen sinh trinh do thac si dot ii nam 2026 7 nganh 157 chi tieu tb ts thacsi 2026 muc 1 chi tieu 07 nganh dao tao thac si dieu kien mien ngoai ngu va le phi khoan 1 tong 157 chi tieu cho 07 nganh quan ly giao duc quan ly kinh te ke toan ngon ngu viet nam toan giai tich lich su viet nam khoa hoc may tinh ngoai ngu dau vao dat bac 3 6 tro len mien thi danh gia ngoai ngu doi voi cuu sinh vien tot nghiep dh hai phong khong qua 02 nam da dat cdr ngoai ngu bac 3 6 theo quy dinh le phi ho so 60 000 d le phi xet tuyen 480 000 d danh gia ngoai ngu 240 000 d hoc phi hoc bo sung kien thuc 545 000 d 633 000 d tin chi nhan ho so 19 06 09 10 2026 tot nghiep bang cap nghe nghiep van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0470",
@@ -5245,7 +5202,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.\n\nTheo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.",
+      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "ONEGATE-HPU-2026 · Mục 3 (QLDT01–08)",
       "source_urls": [
@@ -5259,15 +5216,7 @@
           "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
           "aid": "Mục 3 (QLDT01–08)",
           "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "ONEGATE-HPU-2026",
-          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
-          "aid": "Mục 3 (QLDT01–08)",
-          "clauses": [
+            "2",
             "1"
           ],
           "is_mock": false
@@ -5275,7 +5224,7 @@
       ],
       "needed_document": "",
       "folded_question": "nganh dien cong nghiep va dan dung cua truong hoc nhu the nao",
-      "folded_text": "q 0189 nganh dien cong nghiep va dan dung cua truong hoc nhu the nao theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 nganh chuyen nganh song nganh van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0189 nganh dien cong nghiep va dan dung cua truong hoc nhu the nao theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 nganh chuyen nganh song nganh van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0190",
@@ -5465,7 +5414,8 @@
           "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
           "aid": "Điều 6",
           "clauses": [
-            "3"
+            "3",
+            "2"
           ],
           "is_mock": false
         }
@@ -6456,31 +6406,21 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Ký túc xá có mở cửa không, thời gian mở cửa thế nào?",
-      "answer_origin": "tier_a_official",
-      "confidence_tier": "A",
-      "is_sample_draft": false,
-      "sample_answer": "Theo Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4, A8), KIPOS và hoàn trả sách xét tốt nghiệp (5444/TB-ĐHHP) — Mục 1 (Giờ mở cửa Nhà C4 (07h30–19h00) và dịch vụ Thư viện số KIPOS lib.dhhp.edu.vn):\n• Khoản 1: Theo Thông báo 5444/TB-ĐHHP (25/11/2026): Trung tâm Thông tin – Thư viện (Nhà C4) mở cửa phục vụ ngoài giờ hành chính từ 07h30 đến 19h00 các ngày Thứ Hai đến Thứ Sáu trong đợt ôn thi HK I (30/11–27/12/2026). Trên phần mềm Thư viện điện tử KIPOS (https://lib.dhhp.edu.vn), bạn đọc có thể quản lý lịch sử mượn/trả, đặt mượn tài liệu trực tuyến, nhận email nhắc hạn tự động và tự gia hạn thời gian mượn trực tuyến mà không cần đến trực tiếp thư viện.",
-      "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
-      "source_title": "5444/TB-ĐHHP · Mục 1",
+      "answer_origin": "sample_draft",
+      "confidence_tier": "SAMPLE",
+      "is_sample_draft": true,
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Đăng ký ở Ký túc xá (K1/K2), chọn loại phòng, mức phí nội trú – điện nước và danh sách đối tượng ưu tiên được Ban Quản lý Ký túc xá thông báo vào đầu mỗi năm học/học kỳ.\n• Trường hợp đã đăng ký nhưng muốn chuyển phòng hoặc làm thủ tục hủy/trả phòng KTX, sinh viên cần báo trực tiếp Ban Quản lý KTX để thanh lý phòng, chốt chỉ số điện nước và xác nhận hoàn/quyết toán khoản thu (nếu đủ điều kiện theo nội quy).\n• Với nhu cầu ở trọ ngoài trường hoặc di chuyển xe buýt, sinh viên nên kiểm tra thực tế khu vực Kiến An và đối chiếu tuyến xe buýt công cộng thành phố Hải Phòng.\n• Tài liệu gốc cần đối chiếu bổ sung: Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP.",
+      "office_contact": "Trung tâm Phục vụ & Nội trú (Ban Quản lý Ký túc xá ĐHHP)",
+      "source_title": "",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "",
       "valid_until": "",
-      "citations": [
-        {
-          "rid": "5444/TB-ĐHHP",
-          "reg_title": "Quy định phục vụ Trung tâm Thông tin – Thư viện (Nhà C4, A8), KIPOS và hoàn trả sách xét tốt nghiệp",
-          "aid": "Mục 1",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": false
-        }
-      ],
-      "needed_document": "",
+      "citations": [],
+      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
       "folded_question": "ky tuc xa co mo cua khong thoi gian mo cua the nao",
-      "folded_text": "q 0322 ky tuc xa co mo cua khong thoi gian mo cua the nao theo quy dinh phuc vu trung tam thong tin thu vien nha c 4 a 8 kipos va hoan tra sach xet tot nghiep 5444 tb dhhp muc 1 gio mo cua nha c 4 07 h 30 19 h 00 va dich vu thu vien so kipos lib dhhp edu vn khoan 1 theo thong bao 5444 tb dhhp 25 11 2026 trung tam thong tin thu vien nha c 4 mo cua phuc vu ngoai gio hanh chinh tu 07 h 30 den 19 h 00 cac ngay thu hai den thu sau trong dot on thi hk i 30 11 27 12 2026 tren phan mem thu vien dien tu kipos https lib dhhp edu vn ban doc co the quan ly lich su muon tra dat muon tai lieu truc tuyen nhan email nhac han tu dong va tu gia han thoi gian muon truc tuyen ma khong can den truc tiep thu vien ky tuc xa doi song van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0322 ky tuc xa co mo cua khong thoi gian mo cua the nao cau tra loi mau tham khao cho xac minh dang ky o ky tuc xa k 1 k 2 chon loai phong muc phi noi tru dien nuoc va danh sach doi tuong uu tien duoc ban quan ly ky tuc xa thong bao vao dau moi nam hoc hoc ky truong hop da dang ky nhung muon chuyen phong hoac lam thu tuc huy tra phong ktx sinh vien can bao truc tiep ban quan ly ktx de thanh ly phong chot chi so dien nuoc va xac nhan hoan quyet toan khoan thu neu du dieu kien theo noi quy voi nhu cau o tro ngoai truong hoac di chuyen xe buyt sinh vien nen kiem tra thuc te khu vuc kien an va doi chieu tuyen xe buyt cong cong thanh pho hai phong tai lieu goc can doi chieu bo sung thong bao tiep nhan sinh vien noi tru bieu phi phong o k 1 k 2 va noi quy ky tuc xa cua trung tam phuc vu va noi tru dhhp ky tuc xa doi song trung tam phuc vu noi tru ban quan ly ky tuc xa dhhp thong bao tiep nhan sinh vien noi tru bieu phi phong o k 1 k 2 va noi quy ky tuc xa cua trung tam phuc vu va noi tru dhhp"
     },
     {
       "question_id": "Q0323",
@@ -6832,7 +6772,8 @@
           "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
           "aid": "Điều 7",
           "clauses": [
-            "2"
+            "2",
+            "1"
           ],
           "is_mock": false
         }
@@ -7397,7 +7338,8 @@
           "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
           "aid": "Mục 2",
           "clauses": [
-            "2"
+            "2",
+            "1"
           ],
           "is_mock": false
         }
@@ -7429,7 +7371,8 @@
           "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
           "aid": "Điều 6",
           "clauses": [
-            "3"
+            "3",
+            "2"
           ],
           "is_mock": false
         }
@@ -8507,7 +8450,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.\n\nTheo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.",
+      "sample_answer": "Theo Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe (ONEGATE-HPU-2026) — Mục 3 (QLDT01–08) (08 thủ tục Phòng Quản lý Đào tạo trên OneGate (Bảng điểm, Chuyển ngành/trường, Bản sao bằng, Tốt nghiệp)):\n• Khoản 1: Nhóm 08 thủ tục QLĐT nộp trực tuyến trên OneGate: QLDT01 — Đơn xin cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng: https://onegate.dhhp.edu.vn/ticket/center/1016; QLDT02 — Đơn xin chuyển trường đi: https://onegate.dhhp.edu.vn/ticket/center/1015; QLDT03 — Đơn xin xét chuyển trường đến ĐH Hải Phòng: https://onegate.dhhp.edu.vn/ticket/center/1036; QLDT04 — Đơn xin cấp bảng sao trích kết quả học tập (bảng điểm): https://onegate.dhhp.edu.vn/ticket/center/1014.\n• Khoản 2: Các thủ tục QLĐT tiếp theo trên OneGate: QLDT05 — Đơn xin chuyển ngành: https://onegate.dhhp.edu.vn/ticket/center/1013; QLDT06 — Đơn xin xác nhận hoàn thành CTĐT / Xác nhận tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1012; QLDT07 — Đơn xin chỉnh sửa nội dung văn bằng, chứng chỉ: https://onegate.dhhp.edu.vn/ticket/center/1011; QLDT08 — Đơn xin hoãn xét tốt nghiệp: https://onegate.dhhp.edu.vn/ticket/center/1010.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "ONEGATE-HPU-2026 · Mục 3 (QLDT01–08)",
       "source_urls": [
@@ -8521,15 +8464,7 @@
           "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
           "aid": "Mục 3 (QLDT01–08)",
           "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "ONEGATE-HPU-2026",
-          "reg_title": "Danh mục 28 thủ tục Cổng Một cửa điện tử OneGate ĐHHP, Dịch vụ sinh viên SSC & Nhà xe",
-          "aid": "Mục 3 (QLDT01–08)",
-          "clauses": [
+            "2",
             "1"
           ],
           "is_mock": false
@@ -8537,7 +8472,7 @@
       ],
       "needed_document": "",
       "folded_question": "truong dao tao bao nhieu nganh quy mo sinh vien va chi tieu tuyen sinh tung nganh la bao nhieu",
-      "folded_text": "q 0121 truong dao tao bao nhieu nganh quy mo sinh vien va chi tieu tuyen sinh tung nganh la bao nhieu theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 tuyen sinh nhap hoc van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0121 truong dao tao bao nhieu nganh quy mo sinh vien va chi tieu tuyen sinh tung nganh la bao nhieu theo danh muc 28 thu tuc cong mot cua dien tu onegate dhhp dich vu sinh vien ssc nha xe onegate hpu 2026 muc 3 qldt 01 08 08 thu tuc phong quan ly dao tao tren onegate bang diem chuyen nganh truong ban sao bang tot nghiep khoan 1 nhom 08 thu tuc qldt nop truc tuyen tren onegate qldt 01 don xin cap ban sao van bang chung chi phu luc van bang https onegate dhhp edu vn ticket center 1016 qldt 02 don xin chuyen truong di https onegate dhhp edu vn ticket center 1015 qldt 03 don xin xet chuyen truong den dh hai phong https onegate dhhp edu vn ticket center 1036 qldt 04 don xin cap bang sao trich ket qua hoc tap bang diem https onegate dhhp edu vn ticket center 1014 khoan 2 cac thu tuc qldt tiep theo tren onegate qldt 05 don xin chuyen nganh https onegate dhhp edu vn ticket center 1013 qldt 06 don xin xac nhan hoan thanh ctdt xac nhan tot nghiep https onegate dhhp edu vn ticket center 1012 qldt 07 don xin chinh sua noi dung van bang chung chi https onegate dhhp edu vn ticket center 1011 qldt 08 don xin hoan xet tot nghiep https onegate dhhp edu vn ticket center 1010 tuyen sinh nhap hoc van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0122",
@@ -8971,21 +8906,31 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Sau khi phúc khảo bài thi tốt nghiệp THPT mà điểm thay đổi thì điểm xét tuyển và nguyện vọng đã đăng ký có được cập nhật lại không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Trường ĐH Hải Phòng xét tuyển đa phương thức theo Đề án tuyển sinh từng năm: kết quả thi tốt nghiệp THPT, học bạ THPT, kết quả thi đánh giá năng lực/tư duy (nếu áp dụng trong năm đó) và xét tuyển thẳng theo quy chế Bộ GD&ĐT.\n• Điểm ưu tiên khu vực, đối tượng áp dụng quy tắc giảm tuyến tính từ mức 22,5 điểm trở lên theo Thông tư 08/2022/TT-BGDĐT; ngưỡng đảm bảo chất lượng đầu vào (nhất là khối ngành Sư phạm) và bảng điểm chuẩn từng ngành được công bố chính thức trên `tuyensinh.dhhp.edu.vn`.\n• Tài liệu gốc cần đối chiếu bổ sung: Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn).",
-      "office_contact": "Hội đồng Tuyển sinh ĐHHP",
-      "source_title": "",
+      "answer_origin": "tier_a_official",
+      "confidence_tier": "A",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (dẫn chiếu VBHN 5205) (5961/TB-ĐHHP) — Mục 2 (Quy trình 07 bước rà soát, quyền nộp đơn giải trình về Khoa và cập nhật HEMIS (TB 5961/TB-ĐHHP)):\n• Khoản 1: Quy trình rà soát xử lý thôi học theo Mục 2 TB 5961/TB-ĐHHP (16/12/2026) gồm 07 bước: Bước 1: P.CT-CTSV gửi danh sách dự kiến; Bước 2: P.KH-TC (mẫu 01 học phí), P.QLĐT (mẫu 02 đăng ký HP), P.KT&ĐBCL (mẫu 03 dự thi), TT.CITADT (mẫu 04 điểm danh) rà soát đồng thời; sinh viên chủ động theo dõi thông báo, kiểm tra học phí/kết quả học tập và nộp đơn giải trình kèm minh chứng về Khoa đúng hạn (đợt 12/2026: trước 21/12/2026) để Hội đồng Khoa họp xét đề xuất buộc thôi học hoặc giữ lại (mẫu 06a–06e); Bước 3–7: P.CT-CTSV thẩm định, Hội đồng cấp Trường họp xét, Hiệu trưởng ban hành Quyết định và cập nhật trạng thái lên hệ thống nội bộ cùng HEMIS.",
+      "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
+      "source_title": "5961/TB-ĐHHP · Mục 2",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/"
+        "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
-      "citations": [],
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "citations": [
+        {
+          "rid": "5961/TB-ĐHHP",
+          "reg_title": "Thông báo rà soát cảnh báo kết quả học tập và 03 nhóm xử lý buộc thôi học (dẫn chiếu VBHN 5205)",
+          "aid": "Mục 2",
+          "clauses": [
+            "1"
+          ],
+          "is_mock": false
+        }
+      ],
+      "needed_document": "",
       "folded_question": "sau khi phuc khao bai thi tot nghiep thpt ma diem thay doi thi diem xet tuyen va nguyen vong da dang ky co duoc cap nhat lai khong",
-      "folded_text": "q 0139 sau khi phuc khao bai thi tot nghiep thpt ma diem thay doi thi diem xet tuyen va nguyen vong da dang ky co duoc cap nhat lai khong cau tra loi mau tham khao cho xac minh truong dh hai phong xet tuyen da phuong thuc theo de an tuyen sinh tung nam ket qua thi tot nghiep thpt hoc ba thpt ket qua thi danh gia nang luc tu duy neu ap dung trong nam do va xet tuyen thang theo quy che bo gd dt diem uu tien khu vuc doi tuong ap dung quy tac giam tuyen tinh tu muc 22 5 diem tro len theo thong tu 08 2022 tt bgddt nguong dam bao chat luong dau vao nhat la khoi nganh su pham va bang diem chuan tung nganh duoc cong bo chinh thuc tren tuyensinh dhhp edu vn tai lieu goc can doi chieu bo sung de an thong tin tuyen sinh dai hoc chinh quy hang nam cua hoi dong tuyen sinh truong dh hai phong tuyensinh dhhp edu vn tuyen sinh nhap hoc hoi dong tuyen sinh dhhp de an thong tin tuyen sinh dai hoc chinh quy hang nam cua hoi dong tuyen sinh truong dh hai phong tuyensinh dhhp edu vn"
+      "folded_text": "q 0139 sau khi phuc khao bai thi tot nghiep thpt ma diem thay doi thi diem xet tuyen va nguyen vong da dang ky co duoc cap nhat lai khong theo thong bao ra soat canh bao ket qua hoc tap va 03 nhom xu ly buoc thoi hoc dan chieu vbhn 5205 5961 tb dhhp muc 2 quy trinh 07 buoc ra soat quyen nop don giai trinh ve khoa va cap nhat hemis tb 5961 tb dhhp khoan 1 quy trinh ra soat xu ly thoi hoc theo muc 2 tb 5961 tb dhhp 16 12 2026 gom 07 buoc buoc 1 p ct ctsv gui danh sach du kien buoc 2 p kh tc mau 01 hoc phi p qldt mau 02 dang ky hp p kt dbcl mau 03 du thi tt citadt mau 04 diem danh ra soat dong thoi sinh vien chu dong theo doi thong bao kiem tra hoc phi ket qua hoc tap va nop don giai trinh kem minh chung ve khoa dung han dot 12 2026 truoc 21 12 2026 de hoi dong khoa hop xet de xuat buoc thoi hoc hoac giu lai mau 06 a 06 e buoc 3 7 p ct ctsv tham dinh hoi dong cap truong hop xet hieu truong ban hanh quyet dinh va cap nhat trang thai len he thong noi bo cung hemis tuyen sinh nhap hoc van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0140",
@@ -9272,7 +9217,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP) — Điều 6 (Điều kiện công nhận đạt Chuẩn đầu ra Ngoại ngữ, Tin học (Bảng 2 & Bảng 3)):\n• Khoản 1: Quy đổi chứng chỉ quốc tế Ngoại ngữ theo Bảng 2 (QĐ 2079/QĐ-ĐHHP): Tiếng Anh Bậc 3/6 tương đương IELTS 4.0–4.5, TOEIC 450, TOEFL PBT 450–477, TOEFL CBT 133–153, TOEFL iBT 45–53 hoặc Cambridge PET (pass); Bậc 4/6 tương đương IELTS 5.0–5.5, TOEIC 750, TOEFL PBT 527–550, CBT 173–197, iBT 61–71, Cambridge FCE (pass); Bậc 5/6 tương đương IELTS 6.0–6.5, TOEIC 850, Cambridge CAE (pass); Bậc 6/6 tương đương IELTS 7.0–7.5, TOEIC 910, Cambridge CPE (pass). Tiếng Trung: Bậc 3 = HSK cấp độ 3, Bậc 4 = HSK 4, Bậc 5 = HSK 5. Tiếng Nhật: Bậc 3 = JLPT N4, Bậc 4 = JLPT N3, Bậc 5 = JLPT N2. Tiếng Hàn: Bậc 3 = Topik II cấp độ 3, Bậc 4 = Topik II cấp độ 4, Bậc 5 = Topik II cấp độ 5. Sinh viên có bằng tốt nghiệp đại học Ngoại ngữ được công nhận đạt chuẩn đầu ra Ngoại ngữ.\n• Khoản 2: Quy đổi chứng chỉ Tin học theo Bảng 3 (QĐ 2079/QĐ-ĐHHP): Chứng chỉ ứng dụng CNTT cơ bản theo Thông tư 03/2014/TT-BTTTT; IC3 (Certiport Hoa Kỳ): Máy tính căn bản ≥ 650, Phần mềm máy tính ≥ 720, Kết nối trực tuyến ≥ 620; MOS (Microsoft Office Specialist — Certiport): MOS Word ≥ 700, MOS Excel ≥ 700, MOS PowerPoint ≥ 700; ICDL (ICDL Asia / ICDL Việt Nam): 05 mô-đun mỗi mô-đun ≥ 270 điểm (ICT, Mạng trực tuyến, Xử lý văn bản, Bảng tính, Trình chiếu). Sinh viên có bằng tốt nghiệp đại học, cao đẳng, trung cấp thuộc nhóm ngành Công nghệ thông tin được công nhận đạt chuẩn đầu ra Tin học.\n• Khoản 3: Công nhận đạt chuẩn đầu ra theo điểm trung bình chung (TBC) học phần trong chương trình đào tạo: Sinh viên có điểm các học phần Ngoại ngữ đạt và điểm TBC các học phần Ngoại ngữ từ 7,0 trở lên (thang điểm 10) được công nhận đạt chuẩn đầu ra Ngoại ngữ (áp dụng cho Ngoại ngữ 2 của Ngôn ngữ Anh/Trung/SP Tiếng Anh và Ngoại ngữ cơ sở của các ngành còn lại; KHÔNG áp dụng đối với sinh viên ngành trọng điểm, Sư phạm Anh – Hàn và Sư phạm Anh – Nhật). Sinh viên có điểm học phần Tin học đạt và điểm TBC các học phần Tin học cơ sở từ 7,0 trở lên (thang điểm 10) được công nhận đạt chuẩn đầu ra Tin học.\n\nTheo Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP) — Điều 6 (Điều kiện công nhận đạt Chuẩn đầu ra Ngoại ngữ, Tin học (Bảng 2 & Bảng 3)):\n• Khoản 1: Quy đổi chứng chỉ quốc tế Ngoại ngữ theo Bảng 2 (QĐ 2079/QĐ-ĐHHP): Tiếng Anh Bậc 3/6 tương đương IELTS 4.0–4.5, TOEIC 450, TOEFL PBT 450–477, TOEFL CBT 133–153, TOEFL iBT 45–53 hoặc Cambridge PET (pass); Bậc 4/6 tương đương IELTS 5.0–5.5, TOEIC 750, TOEFL PBT 527–550, CBT 173–197, iBT 61–71, Cambridge FCE (pass); Bậc 5/6 tương đương IELTS 6.0–6.5, TOEIC 850, Cambridge CAE (pass); Bậc 6/6 tương đương IELTS 7.0–7.5, TOEIC 910, Cambridge CPE (pass). Tiếng Trung: Bậc 3 = HSK cấp độ 3, Bậc 4 = HSK 4, Bậc 5 = HSK 5. Tiếng Nhật: Bậc 3 = JLPT N4, Bậc 4 = JLPT N3, Bậc 5 = JLPT N2. Tiếng Hàn: Bậc 3 = Topik II cấp độ 3, Bậc 4 = Topik II cấp độ 4, Bậc 5 = Topik II cấp độ 5. Sinh viên có bằng tốt nghiệp đại học Ngoại ngữ được công nhận đạt chuẩn đầu ra Ngoại ngữ.\n• Khoản 2: Quy đổi chứng chỉ Tin học theo Bảng 3 (QĐ 2079/QĐ-ĐHHP): Chứng chỉ ứng dụng CNTT cơ bản theo Thông tư 03/2014/TT-BTTTT; IC3 (Certiport Hoa Kỳ): Máy tính căn bản ≥ 650, Phần mềm máy tính ≥ 720, Kết nối trực tuyến ≥ 620; MOS (Microsoft Office Specialist — Certiport): MOS Word ≥ 700, MOS Excel ≥ 700, MOS PowerPoint ≥ 700; ICDL (ICDL Asia / ICDL Việt Nam): 05 mô-đun mỗi mô-đun ≥ 270 điểm (ICT, Mạng trực tuyến, Xử lý văn bản, Bảng tính, Trình chiếu). Sinh viên có bằng tốt nghiệp đại học, cao đẳng, trung cấp thuộc nhóm ngành Công nghệ thông tin được công nhận đạt chuẩn đầu ra Tin học.\n• Khoản 3: Công nhận đạt chuẩn đầu ra theo điểm trung bình chung (TBC) học phần trong chương trình đào tạo: Sinh viên có điểm các học phần Ngoại ngữ đạt và điểm TBC các học phần Ngoại ngữ từ 7,0 trở lên (thang điểm 10) được công nhận đạt chuẩn đầu ra Ngoại ngữ (áp dụng cho Ngoại ngữ 2 của Ngôn ngữ Anh/Trung/SP Tiếng Anh và Ngoại ngữ cơ sở của các ngành còn lại; KHÔNG áp dụng đối với sinh viên ngành trọng điểm, Sư phạm Anh – Hàn và Sư phạm Anh – Nhật). Sinh viên có điểm học phần Tin học đạt và điểm TBC các học phần Tin học cơ sở từ 7,0 trở lên (thang điểm 10) được công nhận đạt chuẩn đầu ra Tin học.",
+      "sample_answer": "Theo Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP) — Điều 6 (Điều kiện công nhận đạt Chuẩn đầu ra Ngoại ngữ, Tin học (Bảng 2 & Bảng 3)):\n• Khoản 1: Quy đổi chứng chỉ quốc tế Ngoại ngữ theo Bảng 2 (QĐ 2079/QĐ-ĐHHP): Tiếng Anh Bậc 3/6 tương đương IELTS 4.0–4.5, TOEIC 450, TOEFL PBT 450–477, TOEFL CBT 133–153, TOEFL iBT 45–53 hoặc Cambridge PET (pass); Bậc 4/6 tương đương IELTS 5.0–5.5, TOEIC 750, TOEFL PBT 527–550, CBT 173–197, iBT 61–71, Cambridge FCE (pass); Bậc 5/6 tương đương IELTS 6.0–6.5, TOEIC 850, Cambridge CAE (pass); Bậc 6/6 tương đương IELTS 7.0–7.5, TOEIC 910, Cambridge CPE (pass). Tiếng Trung: Bậc 3 = HSK cấp độ 3, Bậc 4 = HSK 4, Bậc 5 = HSK 5. Tiếng Nhật: Bậc 3 = JLPT N4, Bậc 4 = JLPT N3, Bậc 5 = JLPT N2. Tiếng Hàn: Bậc 3 = Topik II cấp độ 3, Bậc 4 = Topik II cấp độ 4, Bậc 5 = Topik II cấp độ 5. Sinh viên có bằng tốt nghiệp đại học Ngoại ngữ được công nhận đạt chuẩn đầu ra Ngoại ngữ.\n• Khoản 2: Quy đổi chứng chỉ Tin học theo Bảng 3 (QĐ 2079/QĐ-ĐHHP): Chứng chỉ ứng dụng CNTT cơ bản theo Thông tư 03/2014/TT-BTTTT; IC3 (Certiport Hoa Kỳ): Máy tính căn bản ≥ 650, Phần mềm máy tính ≥ 720, Kết nối trực tuyến ≥ 620; MOS (Microsoft Office Specialist — Certiport): MOS Word ≥ 700, MOS Excel ≥ 700, MOS PowerPoint ≥ 700; ICDL (ICDL Asia / ICDL Việt Nam): 05 mô-đun mỗi mô-đun ≥ 270 điểm (ICT, Mạng trực tuyến, Xử lý văn bản, Bảng tính, Trình chiếu). Sinh viên có bằng tốt nghiệp đại học, cao đẳng, trung cấp thuộc nhóm ngành Công nghệ thông tin được công nhận đạt chuẩn đầu ra Tin học.\n• Khoản 3: Công nhận đạt chuẩn đầu ra theo điểm trung bình chung (TBC) học phần trong chương trình đào tạo: Sinh viên có điểm các học phần Ngoại ngữ đạt và điểm TBC các học phần Ngoại ngữ từ 7,0 trở lên (thang điểm 10) được công nhận đạt chuẩn đầu ra Ngoại ngữ (áp dụng cho Ngoại ngữ 2 của Ngôn ngữ Anh/Trung/SP Tiếng Anh và Ngoại ngữ cơ sở của các ngành còn lại; KHÔNG áp dụng đối với sinh viên ngành trọng điểm, Sư phạm Anh – Hàn và Sư phạm Anh – Nhật). Sinh viên có điểm học phần Tin học đạt và điểm TBC các học phần Tin học cơ sở từ 7,0 trở lên (thang điểm 10) được công nhận đạt chuẩn đầu ra Tin học.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "2079/QĐ-ĐHHP · Điều 6",
       "source_urls": [
@@ -9286,15 +9231,7 @@
           "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
           "aid": "Điều 6",
           "clauses": [
-            "3"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "2079/QĐ-ĐHHP",
-          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
-          "aid": "Điều 6",
-          "clauses": [
+            "3",
             "2"
           ],
           "is_mock": false
@@ -9302,7 +9239,7 @@
       ],
       "needed_document": "",
       "folded_question": "chuyen sang nganh khac thi cac hoc phan da hoc o nganh cu duoc cong nhan bao nhieu tin chi mon nao phai hoc lai va thoi gian tot nghiep co bi keo dai khong",
-      "folded_text": "q 0202 chuyen sang nganh khac thi cac hoc phan da hoc o nganh cu duoc cong nhan bao nhieu tin chi mon nao phai hoc lai va thoi gian tot nghiep co bi keo dai khong theo quy dinh chuan dau ra ngoai ngu tin hoc trinh do dai hoc cua truong dai hoc hai phong 2079 qd dhhp dieu 6 dieu kien cong nhan dat chuan dau ra ngoai ngu tin hoc bang 2 bang 3 khoan 1 quy doi chung chi quoc te ngoai ngu theo bang 2 qd 2079 qd dhhp tieng anh bac 3 6 tuong duong ielts 4 0 4 5 toeic 450 toefl pbt 450 477 toefl cbt 133 153 toefl ibt 45 53 hoac cambridge pet pass bac 4 6 tuong duong ielts 5 0 5 5 toeic 750 toefl pbt 527 550 cbt 173 197 ibt 61 71 cambridge fce pass bac 5 6 tuong duong ielts 6 0 6 5 toeic 850 cambridge cae pass bac 6 6 tuong duong ielts 7 0 7 5 toeic 910 cambridge cpe pass tieng trung bac 3 hsk cap do 3 bac 4 hsk 4 bac 5 hsk 5 tieng nhat bac 3 jlpt n 4 bac 4 jlpt n 3 bac 5 jlpt n 2 tieng han bac 3 topik ii cap do 3 bac 4 topik ii cap do 4 bac 5 topik ii cap do 5 sinh vien co bang tot nghiep dai hoc ngoai ngu duoc cong nhan dat chuan dau ra ngoai ngu khoan 2 quy doi chung chi tin hoc theo bang 3 qd 2079 qd dhhp chung chi ung dung cntt co ban theo thong tu 03 2014 tt btttt ic 3 certiport hoa ky may tinh can ban 650 phan mem may tinh 720 ket noi truc tuyen 620 mos microsoft office specialist certiport mos word 700 mos excel 700 mos powerpoint 700 icdl icdl asia icdl viet nam 05 mo dun moi mo dun 270 diem ict mang truc tuyen xu ly van ban bang tinh trinh chieu sinh vien co bang tot nghiep dai hoc cao dang trung cap thuoc nhom nganh cong nghe thong tin duoc cong nhan dat chuan dau ra tin hoc khoan 3 cong nhan dat chuan dau ra theo diem trung binh chung tbc hoc phan trong chuong trinh dao tao sinh vien co diem cac hoc phan ngoai ngu dat va diem tbc cac hoc phan ngoai ngu tu 7 0 tro len thang diem 10 duoc cong nhan dat chuan dau ra ngoai ngu ap dung cho ngoai ngu 2 cua ngon ngu anh trung sp tieng anh va ngoai ngu co so cua cac nganh con lai khong ap dung doi voi sinh vien nganh trong diem su pham anh han va su pham anh nhat sinh vien co diem hoc phan tin hoc dat va diem tbc cac hoc phan tin hoc co so tu 7 0 tro len thang diem 10 duoc cong nhan dat chuan dau ra tin hoc theo quy dinh chuan dau ra ngoai ngu tin hoc trinh do dai hoc cua truong dai hoc hai phong 2079 qd dhhp dieu 6 dieu kien cong nhan dat chuan dau ra ngoai ngu tin hoc bang 2 bang 3 khoan 1 quy doi chung chi quoc te ngoai ngu theo bang 2 qd 2079 qd dhhp tieng anh bac 3 6 tuong duong ielts 4 0 4 5 toeic 450 toefl pbt 450 477 toefl cbt 133 153 toefl ibt 45 53 hoac cambridge pet pass bac 4 6 tuong duong ielts 5 0 5 5 toeic 750 toefl pbt 527 550 cbt 173 197 ibt 61 71 cambridge fce pass bac 5 6 tuong duong ielts 6 0 6 5 toeic 850 cambridge cae pass bac 6 6 tuong duong ielts 7 0 7 5 toeic 910 cambridge cpe pass tieng trung bac 3 hsk cap do 3 bac 4 hsk 4 bac 5 hsk 5 tieng nhat bac 3 jlpt n 4 bac 4 jlpt n 3 bac 5 jlpt n 2 tieng han bac 3 topik ii cap do 3 bac 4 topik ii cap do 4 bac 5 topik ii cap do 5 sinh vien co bang tot nghiep dai hoc ngoai ngu duoc cong nhan dat chuan dau ra ngoai ngu khoan 2 quy doi chung chi tin hoc theo bang 3 qd 2079 qd dhhp chung chi ung dung cntt co ban theo thong tu 03 2014 tt btttt ic 3 certiport hoa ky may tinh can ban 650 phan mem may tinh 720 ket noi truc tuyen 620 mos microsoft office specialist certiport mos word 700 mos excel 700 mos powerpoint 700 icdl icdl asia icdl viet nam 05 mo dun moi mo dun 270 diem ict mang truc tuyen xu ly van ban bang tinh trinh chieu sinh vien co bang tot nghiep dai hoc cao dang trung cap thuoc nhom nganh cong nghe thong tin duoc cong nhan dat chuan dau ra tin hoc khoan 3 cong nhan dat chuan dau ra theo diem trung binh chung tbc hoc phan trong chuong trinh dao tao sinh vien co diem cac hoc phan ngoai ngu dat va diem tbc cac hoc phan ngoai ngu tu 7 0 tro len thang diem 10 duoc cong nhan dat chuan dau ra ngoai ngu ap dung cho ngoai ngu 2 cua ngon ngu anh trung sp tieng anh va ngoai ngu co so cua cac nganh con lai khong ap dung doi voi sinh vien nganh trong diem su pham anh han va su pham anh nhat sinh vien co diem hoc phan tin hoc dat va diem tbc cac hoc phan tin hoc co so tu 7 0 tro len thang diem 10 duoc cong nhan dat chuan dau ra tin hoc nganh chuyen nganh song nganh van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0202 chuyen sang nganh khac thi cac hoc phan da hoc o nganh cu duoc cong nhan bao nhieu tin chi mon nao phai hoc lai va thoi gian tot nghiep co bi keo dai khong theo quy dinh chuan dau ra ngoai ngu tin hoc trinh do dai hoc cua truong dai hoc hai phong 2079 qd dhhp dieu 6 dieu kien cong nhan dat chuan dau ra ngoai ngu tin hoc bang 2 bang 3 khoan 1 quy doi chung chi quoc te ngoai ngu theo bang 2 qd 2079 qd dhhp tieng anh bac 3 6 tuong duong ielts 4 0 4 5 toeic 450 toefl pbt 450 477 toefl cbt 133 153 toefl ibt 45 53 hoac cambridge pet pass bac 4 6 tuong duong ielts 5 0 5 5 toeic 750 toefl pbt 527 550 cbt 173 197 ibt 61 71 cambridge fce pass bac 5 6 tuong duong ielts 6 0 6 5 toeic 850 cambridge cae pass bac 6 6 tuong duong ielts 7 0 7 5 toeic 910 cambridge cpe pass tieng trung bac 3 hsk cap do 3 bac 4 hsk 4 bac 5 hsk 5 tieng nhat bac 3 jlpt n 4 bac 4 jlpt n 3 bac 5 jlpt n 2 tieng han bac 3 topik ii cap do 3 bac 4 topik ii cap do 4 bac 5 topik ii cap do 5 sinh vien co bang tot nghiep dai hoc ngoai ngu duoc cong nhan dat chuan dau ra ngoai ngu khoan 2 quy doi chung chi tin hoc theo bang 3 qd 2079 qd dhhp chung chi ung dung cntt co ban theo thong tu 03 2014 tt btttt ic 3 certiport hoa ky may tinh can ban 650 phan mem may tinh 720 ket noi truc tuyen 620 mos microsoft office specialist certiport mos word 700 mos excel 700 mos powerpoint 700 icdl icdl asia icdl viet nam 05 mo dun moi mo dun 270 diem ict mang truc tuyen xu ly van ban bang tinh trinh chieu sinh vien co bang tot nghiep dai hoc cao dang trung cap thuoc nhom nganh cong nghe thong tin duoc cong nhan dat chuan dau ra tin hoc khoan 3 cong nhan dat chuan dau ra theo diem trung binh chung tbc hoc phan trong chuong trinh dao tao sinh vien co diem cac hoc phan ngoai ngu dat va diem tbc cac hoc phan ngoai ngu tu 7 0 tro len thang diem 10 duoc cong nhan dat chuan dau ra ngoai ngu ap dung cho ngoai ngu 2 cua ngon ngu anh trung sp tieng anh va ngoai ngu co so cua cac nganh con lai khong ap dung doi voi sinh vien nganh trong diem su pham anh han va su pham anh nhat sinh vien co diem hoc phan tin hoc dat va diem tbc cac hoc phan tin hoc co so tu 7 0 tro len thang diem 10 duoc cong nhan dat chuan dau ra tin hoc nganh chuyen nganh song nganh van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0203",
@@ -9661,9 +9598,9 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP) — Mục 2 (Cách đóng học phí trực tuyến, đóng ở đâu, phí hoạt động 100.000đ và xử lý nợ học phí):\n• Khoản 1: Căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 về mức thu học phí năm học 2026–2027, sinh viên thanh toán trực tuyến (cách đóng, đóng qua cổng trực tuyến) học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên tại Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”.\n• Khoản 2: Sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần và thuộc diện rà soát xử lý thôi học theo Thông báo 5961/TB-ĐHHP. Nếu chuyển khoản lỗi hoặc chưa gạch nợ, liên hệ Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136) hoặc nộp thủ tục OneGate KHTC02 (Xác nhận đã nộp học phí).",
+      "sample_answer": "Theo Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu) (TB-TS-THACSI-2026) — Mục 1 (Chỉ tiêu 07 ngành đào tạo Thạc sĩ, điều kiện miễn ngoại ngữ và lệ phí):\n• Khoản 1: Tổng 157 chỉ tiêu cho 07 ngành (Quản lý giáo dục, Quản lý kinh tế, Kế toán, Ngôn ngữ Việt Nam, Toán giải tích, Lịch sử Việt Nam, Khoa học máy tính). Ngoại ngữ đầu vào đạt Bậc 3/6 trở lên (miễn thi đánh giá ngoại ngữ đối với cựu sinh viên tốt nghiệp ĐH Hải Phòng không quá 02 năm đã đạt CĐR Ngoại ngữ bậc 3/6 theo quy định). Lệ phí hồ sơ 60.000đ, lệ phí xét tuyển 480.000đ, đánh giá ngoại ngữ 240.000đ; học phí học bổ sung kiến thức 545.000đ – 633.000đ/tín chỉ; nhận hồ sơ 19/06–09/10/2026.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
-      "source_title": "4382/TB-ĐHHP · Mục 2",
+      "source_title": "TB-TS-THACSI-2026 · Mục 1",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
@@ -9671,18 +9608,18 @@
       "valid_until": "",
       "citations": [
         {
-          "rid": "4382/TB-ĐHHP",
-          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
-          "aid": "Mục 2",
+          "rid": "TB-TS-THACSI-2026",
+          "reg_title": "Thông báo Tuyển sinh trình độ Thạc sĩ đợt II năm 2026 (7 ngành, 157 chỉ tiêu)",
+          "aid": "Mục 1",
           "clauses": [
-            "2"
+            "1"
           ],
           "is_mock": false
         }
       ],
       "needed_document": "",
       "folded_question": "le phi thi chuan dau ra dong o dau da dong tien ma muon huy hoac hoan sang dot thi khac thi co duoc chuyen le phi hay hoan tien khong",
-      "folded_text": "q 0241 le phi thi chuan dau ra dong o dau da dong tien ma muon huy hoac hoan sang dot thi khac thi co duoc chuyen le phi hay hoan tien khong theo thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii 4382 tb dhhp muc 2 cach dong hoc phi truc tuyen dong o dau phi hoat dong 100 000 d va xu ly no hoc phi khoan 1 can cu quyet dinh so 3457 qd dhhp ngay 13 08 2026 ve muc thu hoc phi nam hoc 2026 2027 sinh vien thanh toan truc tuyen cach dong dong qua cong truc tuyen hoc phi chinh khoa hoc lai cai thien diem chuong trinh 2 va phi ho tro hoat dong sinh vien 100 000 d hoc ky sinh vien tai cong thong tin sinh vien ehpuni https sv dhhp edu vn giao dich chi hoan thanh khi he thong bao thanh toan thanh cong khoan 2 sau thoi gian thu hoc phi sinh vien chua hoan thanh nghia vu hoc phi se khong co ten trong danh sach thi ket thuc hoc phan va thuoc dien ra soat xu ly thoi hoc theo thong bao 5961 tb dhhp neu chuyen khoan loi hoac chua gach no lien he phong ke hoach tai chinh dt 0225 3 591 136 hoac nop thu tuc onegate khtc 02 xac nhan da nop hoc phi chung chi chuan dau ra van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0241 le phi thi chuan dau ra dong o dau da dong tien ma muon huy hoac hoan sang dot thi khac thi co duoc chuyen le phi hay hoan tien khong theo thong bao tuyen sinh trinh do thac si dot ii nam 2026 7 nganh 157 chi tieu tb ts thacsi 2026 muc 1 chi tieu 07 nganh dao tao thac si dieu kien mien ngoai ngu va le phi khoan 1 tong 157 chi tieu cho 07 nganh quan ly giao duc quan ly kinh te ke toan ngon ngu viet nam toan giai tich lich su viet nam khoa hoc may tinh ngoai ngu dau vao dat bac 3 6 tro len mien thi danh gia ngoai ngu doi voi cuu sinh vien tot nghiep dh hai phong khong qua 02 nam da dat cdr ngoai ngu bac 3 6 theo quy dinh le phi ho so 60 000 d le phi xet tuyen 480 000 d danh gia ngoai ngu 240 000 d hoc phi hoc bo sung kien thuc 545 000 d 633 000 d tin chi nhan ho so 19 06 09 10 2026 chung chi chuan dau ra van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0242",
@@ -9774,7 +9711,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP) — Điều 7 (Quy trình và thời hạn xét công nhận đạt chuẩn đầu ra):\n• Khoản 1: Sinh viên đủ điều kiện công nhận chuẩn đầu ra bằng văn bằng, chứng chỉ nộp đơn kèm bản sao có chứng thực và bản gốc văn bằng, chứng chỉ về Phòng Khảo thí & Đảm bảo chất lượng (đối với hệ chính quy; kết hợp thủ tục OneGate KTDB02/KTDB05) hoặc Trung tâm Ngoại ngữ, Tin học & Đào tạo thường xuyên (đối với hệ vừa làm vừa học) để kiểm tra, đối chiếu xác nhận.\n• Khoản 2: Phòng Khảo thí & Đảm bảo chất lượng (hệ chính quy) hoặc Trung tâm Ngoại ngữ, Tin học & ĐTTX (hệ VLVH) thông báo kết quả xét công nhận đạt chuẩn đầu ra cho sinh viên trên Cổng thông tin điện tử Trường Đại học Hải Phòng sau 20 ngày làm việc kể từ ngày tiếp nhận đủ hồ sơ.\n\nTheo Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP) — Điều 7 (Quy trình và thời hạn xét công nhận đạt chuẩn đầu ra):\n• Khoản 1: Sinh viên đủ điều kiện công nhận chuẩn đầu ra bằng văn bằng, chứng chỉ nộp đơn kèm bản sao có chứng thực và bản gốc văn bằng, chứng chỉ về Phòng Khảo thí & Đảm bảo chất lượng (đối với hệ chính quy; kết hợp thủ tục OneGate KTDB02/KTDB05) hoặc Trung tâm Ngoại ngữ, Tin học & Đào tạo thường xuyên (đối với hệ vừa làm vừa học) để kiểm tra, đối chiếu xác nhận.\n• Khoản 2: Phòng Khảo thí & Đảm bảo chất lượng (hệ chính quy) hoặc Trung tâm Ngoại ngữ, Tin học & ĐTTX (hệ VLVH) thông báo kết quả xét công nhận đạt chuẩn đầu ra cho sinh viên trên Cổng thông tin điện tử Trường Đại học Hải Phòng sau 20 ngày làm việc kể từ ngày tiếp nhận đủ hồ sơ.",
+      "sample_answer": "Theo Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng (2079/QĐ-ĐHHP) — Điều 7 (Quy trình và thời hạn xét công nhận đạt chuẩn đầu ra):\n• Khoản 1: Sinh viên đủ điều kiện công nhận chuẩn đầu ra bằng văn bằng, chứng chỉ nộp đơn kèm bản sao có chứng thực và bản gốc văn bằng, chứng chỉ về Phòng Khảo thí & Đảm bảo chất lượng (đối với hệ chính quy; kết hợp thủ tục OneGate KTDB02/KTDB05) hoặc Trung tâm Ngoại ngữ, Tin học & Đào tạo thường xuyên (đối với hệ vừa làm vừa học) để kiểm tra, đối chiếu xác nhận.\n• Khoản 2: Phòng Khảo thí & Đảm bảo chất lượng (hệ chính quy) hoặc Trung tâm Ngoại ngữ, Tin học & ĐTTX (hệ VLVH) thông báo kết quả xét công nhận đạt chuẩn đầu ra cho sinh viên trên Cổng thông tin điện tử Trường Đại học Hải Phòng sau 20 ngày làm việc kể từ ngày tiếp nhận đủ hồ sơ.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "2079/QĐ-ĐHHP · Điều 7",
       "source_urls": [
@@ -9788,15 +9725,7 @@
           "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
           "aid": "Điều 7",
           "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "2079/QĐ-ĐHHP",
-          "reg_title": "Quy định chuẩn đầu ra Ngoại ngữ, Tin học trình độ đại học của Trường Đại học Hải Phòng",
-          "aid": "Điều 7",
-          "clauses": [
+            "2",
             "1"
           ],
           "is_mock": false
@@ -9804,7 +9733,7 @@
       ],
       "needed_document": "",
       "folded_question": "thi chuan dau ra khong dat thi bao lau sau duoc dang ky thi lai co gioi han so lan thi chuan dau ra khong",
-      "folded_text": "q 0245 thi chuan dau ra khong dat thi bao lau sau duoc dang ky thi lai co gioi han so lan thi chuan dau ra khong theo quy dinh chuan dau ra ngoai ngu tin hoc trinh do dai hoc cua truong dai hoc hai phong 2079 qd dhhp dieu 7 quy trinh va thoi han xet cong nhan dat chuan dau ra khoan 1 sinh vien du dieu kien cong nhan chuan dau ra bang van bang chung chi nop don kem ban sao co chung thuc va ban goc van bang chung chi ve phong khao thi dam bao chat luong doi voi he chinh quy ket hop thu tuc onegate ktdb 02 ktdb 05 hoac trung tam ngoai ngu tin hoc dao tao thuong xuyen doi voi he vua lam vua hoc de kiem tra doi chieu xac nhan khoan 2 phong khao thi dam bao chat luong he chinh quy hoac trung tam ngoai ngu tin hoc dttx he vlvh thong bao ket qua xet cong nhan dat chuan dau ra cho sinh vien tren cong thong tin dien tu truong dai hoc hai phong sau 20 ngay lam viec ke tu ngay tiep nhan du ho so theo quy dinh chuan dau ra ngoai ngu tin hoc trinh do dai hoc cua truong dai hoc hai phong 2079 qd dhhp dieu 7 quy trinh va thoi han xet cong nhan dat chuan dau ra khoan 1 sinh vien du dieu kien cong nhan chuan dau ra bang van bang chung chi nop don kem ban sao co chung thuc va ban goc van bang chung chi ve phong khao thi dam bao chat luong doi voi he chinh quy ket hop thu tuc onegate ktdb 02 ktdb 05 hoac trung tam ngoai ngu tin hoc dao tao thuong xuyen doi voi he vua lam vua hoc de kiem tra doi chieu xac nhan khoan 2 phong khao thi dam bao chat luong he chinh quy hoac trung tam ngoai ngu tin hoc dttx he vlvh thong bao ket qua xet cong nhan dat chuan dau ra cho sinh vien tren cong thong tin dien tu truong dai hoc hai phong sau 20 ngay lam viec ke tu ngay tiep nhan du ho so chung chi chuan dau ra van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0245 thi chuan dau ra khong dat thi bao lau sau duoc dang ky thi lai co gioi han so lan thi chuan dau ra khong theo quy dinh chuan dau ra ngoai ngu tin hoc trinh do dai hoc cua truong dai hoc hai phong 2079 qd dhhp dieu 7 quy trinh va thoi han xet cong nhan dat chuan dau ra khoan 1 sinh vien du dieu kien cong nhan chuan dau ra bang van bang chung chi nop don kem ban sao co chung thuc va ban goc van bang chung chi ve phong khao thi dam bao chat luong doi voi he chinh quy ket hop thu tuc onegate ktdb 02 ktdb 05 hoac trung tam ngoai ngu tin hoc dao tao thuong xuyen doi voi he vua lam vua hoc de kiem tra doi chieu xac nhan khoan 2 phong khao thi dam bao chat luong he chinh quy hoac trung tam ngoai ngu tin hoc dttx he vlvh thong bao ket qua xet cong nhan dat chuan dau ra cho sinh vien tren cong thong tin dien tu truong dai hoc hai phong sau 20 ngay lam viec ke tu ngay tiep nhan du ho so chung chi chuan dau ra van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0246",
@@ -10143,31 +10072,22 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Học phần thực tập, đồ án hoặc khóa luận tốt nghiệp có phải tự đăng ký tín chỉ trên hệ thống như môn học thường không, điều kiện để được đăng ký là gì?",
-      "answer_origin": "tier_a_official",
-      "confidence_tier": "A",
-      "is_sample_draft": false,
-      "sample_answer": "Theo Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026 (1779/KH-ĐHHP) — Mục 1 (05 điều kiện bắt buộc xét Học bổng khuyến khích học tập (Điều 5 QĐ 2550 & KH 1779/KH-ĐHHP)):\n• Khoản 1: Căn cứ Kế hoạch 1779/KH-ĐHHP ngày 08/05/2026 và Điều 5 Quy định 2550/QĐ-ĐHHP ngày 09/07/2025, sinh viên đại học chính quy văn bằng thứ nhất được xét cấp HBKKHT phải đồng thời đáp ứng 05 điều kiện: (1) Đăng ký và học đủ khối lượng tối thiểu 15 tín chỉ/học kỳ theo khung CTĐT (không tính tín chỉ học lại, cải thiện điểm, chuyển đổi, GDTC, GDQP&AN); (2) Kết quả học tập học kỳ đạt từ loại Khá trở lên (chỉ tính điểm thi lần thứ nhất, không có học phần bị điểm F); (3) Kết quả rèn luyện học kỳ đạt từ loại Khá trở lên (ĐRL ≥ 65 điểm); (4) Hoàn thành nghĩa vụ nộp học phí; (5) Không bị kỷ luật từ mức khiển trách trở lên.\n• Khoản 2: Nguyên tắc xét và mức cấp HBKKHT (KH 1779/KH-ĐHHP, QĐ 3438/QĐ-ĐHHP ngày 13/08/2026 và QĐ 5428/QĐ-ĐHHP ngày 15/11/2026): Xét theo Khoa/Khóa/Ngành (tách riêng chương trình đại trà và chất lượng cao), xét từ cao xuống thấp (Xuất sắc → Giỏi → Khá) đến hết quỹ định mức phân bổ. Nhà trường, Khoa và Lớp (CVHT chủ trì họp lớp lập Mẫu 01a/01b-HBKKHT) tự tổng hợp dữ liệu điểm, ĐRL và học phí để xét duyệt (sinh viên không phải nộp đơn xin riêng). Tham khảo mức cấp thực tế ngành CNTT (HK I 2025–2026): Xuất sắc 11.880.000đ/kỳ, Giỏi đại trà 10.890.000đ/kỳ, Giỏi CLC 16.335.000đ/kỳ.",
-      "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
-      "source_title": "1779/KH-ĐHHP · Mục 1",
+      "answer_origin": "sample_draft",
+      "confidence_tier": "SAMPLE",
+      "is_sample_draft": true,
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên thực hiện đăng ký, điều chỉnh hoặc rút bớt học phần trực tuyến trên cổng `sv.dhhp.edu.vn` đúng khung thời gian từng đợt (đợt chính và đợt điều chỉnh đầu học kỳ); quá hạn rút học phần, học phần giữ nguyên kết quả và học phí.\n• Khối lượng tín chỉ mỗi học kỳ chính (tối thiểu/tối đa, điều kiện học vượt) và điều kiện xin nghỉ học tạm thời (bảo lưu kết quả) thực hiện theo Quy chế đào tạo tín chỉ hiện hành của Trường (theo khung Thông tư 08/2021/TT-BGDĐT).\n• Khi gặp lỗi trùng lịch, hết chỗ hoặc cần mở rộng tín chỉ, sinh viên liên hệ Cố vấn học tập và Phòng Quản lý Đào tạo trong tuần điều chỉnh.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng.",
+      "office_contact": "Phòng Quản lý Đào tạo & Cố vấn học tập",
+      "source_title": "",
       "source_urls": [
+        "https://sv.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "2026-12-24",
+      "verified_date": "",
       "valid_until": "",
-      "citations": [
-        {
-          "rid": "1779/KH-ĐHHP",
-          "reg_title": "Kế hoạch xét, cấp Học bổng khuyến khích học tập (HBKKHT) và Học bổng Unjung năm 2026",
-          "aid": "Mục 1",
-          "clauses": [
-            "1"
-          ],
-          "is_mock": false
-        }
-      ],
-      "needed_document": "",
+      "citations": [],
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "folded_question": "hoc phan thuc tap do an hoac khoa luan tot nghiep co phai tu dang ky tin chi tren he thong nhu mon hoc thuong khong dieu kien de duoc dang ky la gi",
-      "folded_text": "q 0282 hoc phan thuc tap do an hoac khoa luan tot nghiep co phai tu dang ky tin chi tren he thong nhu mon hoc thuong khong dieu kien de duoc dang ky la gi theo ke hoach xet cap hoc bong khuyen khich hoc tap hbkkht va hoc bong unjung nam 2026 1779 kh dhhp muc 1 05 dieu kien bat buoc xet hoc bong khuyen khich hoc tap dieu 5 qd 2550 kh 1779 kh dhhp khoan 1 can cu ke hoach 1779 kh dhhp ngay 08 05 2026 va dieu 5 quy dinh 2550 qd dhhp ngay 09 07 2025 sinh vien dai hoc chinh quy van bang thu nhat duoc xet cap hbkkht phai dong thoi dap ung 05 dieu kien 1 dang ky va hoc du khoi luong toi thieu 15 tin chi hoc ky theo khung ctdt khong tinh tin chi hoc lai cai thien diem chuyen doi gdtc gdqp an 2 ket qua hoc tap hoc ky dat tu loai kha tro len chi tinh diem thi lan thu nhat khong co hoc phan bi diem f 3 ket qua ren luyen hoc ky dat tu loai kha tro len drl 65 diem 4 hoan thanh nghia vu nop hoc phi 5 khong bi ky luat tu muc khien trach tro len khoan 2 nguyen tac xet va muc cap hbkkht kh 1779 kh dhhp qd 3438 qd dhhp ngay 13 08 2026 va qd 5428 qd dhhp ngay 15 11 2026 xet theo khoa khoa nganh tach rieng chuong trinh dai tra va chat luong cao xet tu cao xuong thap xuat sac gioi kha den het quy dinh muc phan bo nha truong khoa va lop cvht chu tri hop lop lap mau 01 a 01 b hbkkht tu tong hop du lieu diem drl va hoc phi de xet duyet sinh vien khong phai nop don xin rieng tham khao muc cap thuc te nganh cntt hk i 2025 2026 xuat sac 11 880 000 d ky gioi dai tra 10 890 000 d ky gioi clc 16 335 000 d ky dang ki hoc phan tin chi hoc vuot van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0282 hoc phan thuc tap do an hoac khoa luan tot nghiep co phai tu dang ky tin chi tren he thong nhu mon hoc thuong khong dieu kien de duoc dang ky la gi cau tra loi mau tham khao cho xac minh sinh vien thuc hien dang ky dieu chinh hoac rut bot hoc phan truc tuyen tren cong sv dhhp edu vn dung khung thoi gian tung dot dot chinh va dot dieu chinh dau hoc ky qua han rut hoc phan hoc phan giu nguyen ket qua va hoc phi khoi luong tin chi moi hoc ky chinh toi thieu toi da dieu kien hoc vuot va dieu kien xin nghi hoc tam thoi bao luu ket qua thuc hien theo quy che dao tao tin chi hien hanh cua truong theo khung thong tu 08 2021 tt bgddt khi gap loi trung lich het cho hoac can mo rong tin chi sinh vien lien he co van hoc tap va phong quan ly dao tao trong tuan dieu chinh tai lieu goc can doi chieu bo sung van ban hop nhat so 5205 vbhn dhhp ngay 30 12 2025 ve quy che dao tao trinh do dai hoc quy dinh dang ky tin chi hoc vuot si so toi thieu mo lop hoc phan theo nhu cau cua truong dh hai phong dang ki hoc phan tin chi hoc vuot phong quan ly dao tao co van hoc tap van ban hop nhat so 5205 vbhn dhhp ngay 30 12 2025 ve quy che dao tao trinh do dai hoc quy dinh dang ky tin chi hoc vuot si so toi thieu mo lop hoc phan theo nhu cau cua truong dh hai phong"
     },
     {
       "question_id": "Q0283",
@@ -10489,7 +10409,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP) — Mục 2 (Cách đóng học phí trực tuyến, đóng ở đâu, phí hoạt động 100.000đ và xử lý nợ học phí):\n• Khoản 1: Căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 về mức thu học phí năm học 2026–2027, sinh viên thanh toán trực tuyến (cách đóng, đóng qua cổng trực tuyến) học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên tại Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”.\n• Khoản 2: Sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần và thuộc diện rà soát xử lý thôi học theo Thông báo 5961/TB-ĐHHP. Nếu chuyển khoản lỗi hoặc chưa gạch nợ, liên hệ Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136) hoặc nộp thủ tục OneGate KHTC02 (Xác nhận đã nộp học phí).\n\nTheo Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP) — Mục 2 (Cách đóng học phí trực tuyến, đóng ở đâu, phí hoạt động 100.000đ và xử lý nợ học phí):\n• Khoản 1: Căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 về mức thu học phí năm học 2026–2027, sinh viên thanh toán trực tuyến (cách đóng, đóng qua cổng trực tuyến) học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên tại Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”.\n• Khoản 2: Sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần và thuộc diện rà soát xử lý thôi học theo Thông báo 5961/TB-ĐHHP. Nếu chuyển khoản lỗi hoặc chưa gạch nợ, liên hệ Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136) hoặc nộp thủ tục OneGate KHTC02 (Xác nhận đã nộp học phí).",
+      "sample_answer": "Theo Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II) (4382/TB-ĐHHP) — Mục 2 (Cách đóng học phí trực tuyến, đóng ở đâu, phí hoạt động 100.000đ và xử lý nợ học phí):\n• Khoản 1: Căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 về mức thu học phí năm học 2026–2027, sinh viên thanh toán trực tuyến (cách đóng, đóng qua cổng trực tuyến) học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên tại Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”.\n• Khoản 2: Sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần và thuộc diện rà soát xử lý thôi học theo Thông báo 5961/TB-ĐHHP. Nếu chuyển khoản lỗi hoặc chưa gạch nợ, liên hệ Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136) hoặc nộp thủ tục OneGate KHTC02 (Xác nhận đã nộp học phí).\n\nTheo Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng (3457/QĐ-ĐHHP) — Mục 1.1 (Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)):\n• Khoản 1: Theo Phụ lục Mức thu học phí năm học 2026–2027 ban hành kèm theo Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 (Chương trình đào tạo chuẩn đại học, đơn vị gốc: 1.000 đồng/người học): Khối ngành I (Khoa học giáo dục và đào tạo giáo viên: Sư phạm Toán, Ngữ văn, Tiếng Anh, GD Tiểu học, GD Mầm non, GD Thể chất, GD Chính trị): 2.045.000 đồng/tháng và 654.000 đồng/tín chỉ. Khối ngành III (Kinh doanh và quản lý, pháp luật: Quản trị kinh doanh, Tài chính ngân hàng, Marketing, Thương mại điện tử, Kế toán, Luật): 1.876.000 đồng/tháng và 600.000 đồng/tín chỉ. Khối ngành V: 2.178.000 đồng/tháng; theo tín chỉ ngành Công nghệ thông tin (CNTT) là 697.000 đồng/tín chỉ, các ngành Kỹ thuật (Xây dựng, Điện–điện tử, Chế tạo máy, Cơ điện tử, Điều khiển & TĐH) và Kiến trúc là 653.000 đồng/tín chỉ. Khối ngành VII (Nhân văn, Khoa học xã hội, Du lịch: Ngôn ngữ Anh, Ngôn ngữ Trung Quốc, Văn học, Kinh tế, Tâm lý học, Đông phương học, Việt Nam học, Du lịch & lữ hành, Công tác xã hội): 1.997.000 đồng/tháng và 639.000 đồng/tín chỉ.\n• Khoản 2: Ghi chú áp dụng Mục 1.1 (QĐ 3457/QĐ-ĐHHP): Đối với Khối ngành I, chỉ áp dụng thu học phí với sinh viên sư phạm hệ chính quy đăng ký không hưởng chế độ theo Nghị định số 116/2020/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định số 65/2025/NĐ-CP). Mức thu học phí theo tín chỉ (Khối I: 654.000 đồng/tín chỉ; Khối III: 600.000 đồng/tín chỉ; Khối V CNTT: 697.000 đồng/tín chỉ; Khối V Kỹ thuật/Kiến trúc: 653.000 đồng/tín chỉ; Khối VII: 639.000 đồng/tín chỉ) áp dụng đối với học lại (kể cả học lại môn điểm F), cải thiện điểm, học phần ngoài khung chương trình đào tạo và các trường hợp khác theo quy định của Trường (lớp học lại, cải thiện điểm, học kỳ phụ dưới 05 sinh viên áp dụng hệ số theo TB 3465/TB-ĐHHP: 1 SV nhân 3; 2 SV nhân 2; 3 SV nhân 1,5; 4 SV nhân 1,2).",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "4382/TB-ĐHHP · Mục 2",
       "source_urls": [
@@ -10503,15 +10423,7 @@
           "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
           "aid": "Mục 2",
           "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "4382/TB-ĐHHP",
-          "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
-          "aid": "Mục 2",
-          "clauses": [
+            "2",
             "1"
           ],
           "is_mock": false
@@ -10528,7 +10440,7 @@
       ],
       "needed_document": "",
       "folded_question": "hoc lai mot hoc phan co phai dong hoc phi nhu hoc lan dau khong hoc phi hoc lai va hoc cai thien duoc tinh va dong nhu the nao",
-      "folded_text": "q 0304 hoc lai mot hoc phan co phai dong hoc phi nhu hoc lan dau khong hoc phi hoc lai va hoc cai thien duoc tinh va dong nhu the nao theo thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii 4382 tb dhhp muc 2 cach dong hoc phi truc tuyen dong o dau phi hoat dong 100 000 d va xu ly no hoc phi khoan 1 can cu quyet dinh so 3457 qd dhhp ngay 13 08 2026 ve muc thu hoc phi nam hoc 2026 2027 sinh vien thanh toan truc tuyen cach dong dong qua cong truc tuyen hoc phi chinh khoa hoc lai cai thien diem chuong trinh 2 va phi ho tro hoat dong sinh vien 100 000 d hoc ky sinh vien tai cong thong tin sinh vien ehpuni https sv dhhp edu vn giao dich chi hoan thanh khi he thong bao thanh toan thanh cong khoan 2 sau thoi gian thu hoc phi sinh vien chua hoan thanh nghia vu hoc phi se khong co ten trong danh sach thi ket thuc hoc phan va thuoc dien ra soat xu ly thoi hoc theo thong bao 5961 tb dhhp neu chuyen khoan loi hoac chua gach no lien he phong ke hoach tai chinh dt 0225 3 591 136 hoac nop thu tuc onegate khtc 02 xac nhan da nop hoc phi theo thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii 4382 tb dhhp muc 2 cach dong hoc phi truc tuyen dong o dau phi hoat dong 100 000 d va xu ly no hoc phi khoan 1 can cu quyet dinh so 3457 qd dhhp ngay 13 08 2026 ve muc thu hoc phi nam hoc 2026 2027 sinh vien thanh toan truc tuyen cach dong dong qua cong truc tuyen hoc phi chinh khoa hoc lai cai thien diem chuong trinh 2 va phi ho tro hoat dong sinh vien 100 000 d hoc ky sinh vien tai cong thong tin sinh vien ehpuni https sv dhhp edu vn giao dich chi hoan thanh khi he thong bao thanh toan thanh cong khoan 2 sau thoi gian thu hoc phi sinh vien chua hoan thanh nghia vu hoc phi se khong co ten trong danh sach thi ket thuc hoc phan va thuoc dien ra soat xu ly thoi hoc theo thong bao 5961 tb dhhp neu chuyen khoan loi hoac chua gach no lien he phong ke hoach tai chinh dt 0225 3 591 136 hoac nop thu tuc onegate khtc 02 xac nhan da nop hoc phi hoc lai no mon cai thien diem van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0304 hoc lai mot hoc phan co phai dong hoc phi nhu hoc lan dau khong hoc phi hoc lai va hoc cai thien duoc tinh va dong nhu the nao theo thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii 4382 tb dhhp muc 2 cach dong hoc phi truc tuyen dong o dau phi hoat dong 100 000 d va xu ly no hoc phi khoan 1 can cu quyet dinh so 3457 qd dhhp ngay 13 08 2026 ve muc thu hoc phi nam hoc 2026 2027 sinh vien thanh toan truc tuyen cach dong dong qua cong truc tuyen hoc phi chinh khoa hoc lai cai thien diem chuong trinh 2 va phi ho tro hoat dong sinh vien 100 000 d hoc ky sinh vien tai cong thong tin sinh vien ehpuni https sv dhhp edu vn giao dich chi hoan thanh khi he thong bao thanh toan thanh cong khoan 2 sau thoi gian thu hoc phi sinh vien chua hoan thanh nghia vu hoc phi se khong co ten trong danh sach thi ket thuc hoc phan va thuoc dien ra soat xu ly thoi hoc theo thong bao 5961 tb dhhp neu chuyen khoan loi hoac chua gach no lien he phong ke hoach tai chinh dt 0225 3 591 136 hoac nop thu tuc onegate khtc 02 xac nhan da nop hoc phi theo quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong 3457 qd dhhp muc 1 1 muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp khoan 1 theo phu luc muc thu hoc phi nam hoc 2026 2027 ban hanh kem theo quyet dinh so 3457 qd dhhp ngay 13 08 2026 chuong trinh dao tao chuan dai hoc don vi goc 1 000 dong nguoi hoc khoi nganh i khoa hoc giao duc va dao tao giao vien su pham toan ngu van tieng anh gd tieu hoc gd mam non gd the chat gd chinh tri 2 045 000 dong thang va 654 000 dong tin chi khoi nganh iii kinh doanh va quan ly phap luat quan tri kinh doanh tai chinh ngan hang marketing thuong mai dien tu ke toan luat 1 876 000 dong thang va 600 000 dong tin chi khoi nganh v 2 178 000 dong thang theo tin chi nganh cong nghe thong tin cntt la 697 000 dong tin chi cac nganh ky thuat xay dung dien dien tu che tao may co dien tu dieu khien tdh va kien truc la 653 000 dong tin chi khoi nganh vii nhan van khoa hoc xa hoi du lich ngon ngu anh ngon ngu trung quoc van hoc kinh te tam ly hoc dong phuong hoc viet nam hoc du lich lu hanh cong tac xa hoi 1 997 000 dong thang va 639 000 dong tin chi khoan 2 ghi chu ap dung muc 1 1 qd 3457 qd dhhp doi voi khoi nganh i chi ap dung thu hoc phi voi sinh vien su pham he chinh quy dang ky khong huong che do theo nghi dinh so 116 2020 nd cp duoc sua doi bo sung boi nghi dinh so 65 2025 nd cp muc thu hoc phi theo tin chi khoi i 654 000 dong tin chi khoi iii 600 000 dong tin chi khoi v cntt 697 000 dong tin chi khoi v ky thuat kien truc 653 000 dong tin chi khoi vii 639 000 dong tin chi ap dung doi voi hoc lai ke ca hoc lai mon diem f cai thien diem hoc phan ngoai khung chuong trinh dao tao va cac truong hop khac theo quy dinh cua truong lop hoc lai cai thien diem hoc ky phu duoi 05 sinh vien ap dung he so theo tb 3465 tb dhhp 1 sv nhan 3 2 sv nhan 2 3 sv nhan 1 5 4 sv nhan 1 2 hoc lai no mon cai thien diem van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0305",
@@ -10649,7 +10561,8 @@
           "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
           "aid": "Mục 2",
           "clauses": [
-            "2"
+            "2",
+            "1"
           ],
           "is_mock": false
         },
@@ -11559,7 +11472,7 @@
       "answer_origin": "verified_tier_b",
       "confidence_tier": "B",
       "is_sample_draft": false,
-      "sample_answer": "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 của Trường Đại học Hải Phòng (kèm Phụ lục hướng dẫn thanh toán trên HPUni's Onboard) về triển khai BHYT bắt buộc đối với sinh viên Đại học K24, K25, K26 năm 2027: (1) **Mức phí BHYT năm 2027:** Sinh viên K25, K26 đóng **683.100 đồng** (thời hạn thẻ 12 tháng: 01/01/2027 – 31/12/2027); sinh viên K24 đóng **398.475 đồng** (thời hạn thẻ 07 tháng: 01/01/2027 – 31/07/2027). (2) **Cách nộp:** Thanh toán trực tuyến bằng mã QR qua hệ thống HPUni's Onboard tại https://onboard.dhhp.edu.vn (đăng nhập tài khoản trường cấp → chọn *Thanh toán BHXH* → xác nhận số tiền → quét mã QR; hạn đóng đợt chính 08/12–18/12/2026; hỗ trợ kỹ thuật: Đinh Công Tân, ĐT 0762.559.696). (3) **Đối tượng đã có thẻ BHYT / được miễn phí:** Sinh viên thuộc diện cấp BHYT miễn phí (hộ nghèo, cận nghèo, vùng ĐBKK, xã đảo, bảo trợ xã hội...) hoặc đã có mã thẻ BHYT còn hạn sử dụng sau ngày 31/12/2026 **không phải mua BHYT tại Trường**, nhưng bắt buộc đến **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6, gặp chuyên viên Cao Đức Toàn)** để khai báo mã BHYT (hạn đợt 2027: 10/12–25/12/2026). Trường hợp đã nộp trùng/dư tiền học phí hoặc khoản thu trên hệ thống, sinh viên làm thủ tục hoàn tiền dư `KHTC01` trên OneGate (https://onegate.dhhp.edu.vn/ticket/center/1017).",
+      "sample_answer": "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 của Trường Đại học Hải Phòng (triển khai trong năm học 2026–2027 cho thẻ BHYT năm 2027, kèm Phụ lục hướng dẫn thanh toán trên HPUni's Onboard) về triển khai BHYT bắt buộc đối với sinh viên Đại học K24, K25, K26: (1) **Mức phí BHYT năm học 2026–2027 (thẻ năm 2027):** Sinh viên K25, K26 đóng **683.100 đồng** (thời hạn thẻ 12 tháng: 01/01/2027 – 31/12/2027); sinh viên K24 đóng **398.475 đồng** (thời hạn thẻ 07 tháng: 01/01/2027 – 31/07/2027). (2) **Cách nộp:** Thanh toán trực tuyến bằng mã QR qua hệ thống HPUni's Onboard tại https://onboard.dhhp.edu.vn (đăng nhập tài khoản trường cấp → chọn *Thanh toán BHXH* → xác nhận số tiền → quét mã QR; hạn đóng đợt chính 08/12–18/12/2026; hỗ trợ kỹ thuật: Đinh Công Tân, ĐT 0762.559.696). (3) **Đối tượng đã có thẻ BHYT / được miễn phí:** Sinh viên thuộc diện cấp BHYT miễn phí (hộ nghèo, cận nghèo, vùng ĐBKK, xã đảo, bảo trợ xã hội...) hoặc đã có mã thẻ BHYT còn hạn sử dụng sau ngày 31/12/2026 **không phải mua BHYT tại Trường**, nhưng bắt buộc đến **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6, gặp chuyên viên Cao Đức Toàn)** để khai báo mã BHYT (hạn đợt 2027: 10/12–25/12/2026). Trường hợp đã nộp trùng/dư tiền học phí hoặc khoản thu trên hệ thống, sinh viên làm thủ tục hoàn tiền dư `KHTC01` trên OneGate (https://onegate.dhhp.edu.vn/ticket/center/1017).",
       "office_contact": "Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 về BHYT bắt buộc SV K24, K25, K26 năm 2027 & Phụ lục HPUni's Onboard — Trường ĐH Hải Phòng",
       "source_title": "Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 về BHYT bắt buộc SV K24, K25, K26 năm 2027 & Phụ lục HPUni's Onboard — Trường ĐH Hải Phòng",
       "source_urls": [
@@ -11571,7 +11484,7 @@
       "citations": [],
       "needed_document": "",
       "folded_question": "da co the bao hiem y te o dia phuong thi khoan bao hiem y te thu khi nhap hoc co duoc hoan lai khong",
-      "folded_text": "q 0412 da co the bao hiem y te o dia phuong thi khoan bao hiem y te thu khi nhap hoc co duoc hoan lai khong theo thong bao so 5680 tb dhhp ngay 07 12 2026 cua truong dai hoc hai phong kem phu luc huong dan thanh toan tren hpuni s onboard ve trien khai bhyt bat buoc doi voi sinh vien dai hoc k 24 k 25 k 26 nam 2027 1 muc phi bhyt nam 2027 sinh vien k 25 k 26 dong 683 100 dong thoi han the 12 thang 01 01 2027 31 12 2027 sinh vien k 24 dong 398 475 dong thoi han the 07 thang 01 01 2027 31 07 2027 2 cach nop thanh toan truc tuyen bang ma qr qua he thong hpuni s onboard tai https onboard dhhp edu vn dang nhap tai khoan truong cap chon thanh toan bhxh xac nhan so tien quet ma qr han dong dot chinh 08 12 18 12 2026 ho tro ky thuat dinh cong tan dt 0762 559 696 3 doi tuong da co the bhyt duoc mien phi sinh vien thuoc dien cap bhyt mien phi ho ngheo can ngheo vung dbkk xa dao bao tro xa hoi hoac da co ma the bhyt con han su dung sau ngay 31 12 2026 khong phai mua bhyt tai truong nhung bat buoc den phong chinh tri cong tac sinh vien phong 107 nha a 6 gap chuyen vien cao duc toan de khai bao ma bhyt han dot 2027 10 12 25 12 2026 truong hop da nop trung du tien hoc phi hoac khoan thu tren he thong sinh vien lam thu tuc hoan tien du khtc 01 tren onegate https onegate dhhp edu vn ticket center 1017 hoc phi thong bao so 5680 tb dhhp ngay 07 12 2026 ve bhyt bat buoc sv k 24 k 25 k 26 nam 2027 phu luc hpuni s onboard truong dh hai phong"
+      "folded_text": "q 0412 da co the bao hiem y te o dia phuong thi khoan bao hiem y te thu khi nhap hoc co duoc hoan lai khong theo thong bao so 5680 tb dhhp ngay 07 12 2026 cua truong dai hoc hai phong trien khai trong nam hoc 2026 2027 cho the bhyt nam 2027 kem phu luc huong dan thanh toan tren hpuni s onboard ve trien khai bhyt bat buoc doi voi sinh vien dai hoc k 24 k 25 k 26 1 muc phi bhyt nam hoc 2026 2027 the nam 2027 sinh vien k 25 k 26 dong 683 100 dong thoi han the 12 thang 01 01 2027 31 12 2027 sinh vien k 24 dong 398 475 dong thoi han the 07 thang 01 01 2027 31 07 2027 2 cach nop thanh toan truc tuyen bang ma qr qua he thong hpuni s onboard tai https onboard dhhp edu vn dang nhap tai khoan truong cap chon thanh toan bhxh xac nhan so tien quet ma qr han dong dot chinh 08 12 18 12 2026 ho tro ky thuat dinh cong tan dt 0762 559 696 3 doi tuong da co the bhyt duoc mien phi sinh vien thuoc dien cap bhyt mien phi ho ngheo can ngheo vung dbkk xa dao bao tro xa hoi hoac da co ma the bhyt con han su dung sau ngay 31 12 2026 khong phai mua bhyt tai truong nhung bat buoc den phong chinh tri cong tac sinh vien phong 107 nha a 6 gap chuyen vien cao duc toan de khai bao ma bhyt han dot 2027 10 12 25 12 2026 truong hop da nop trung du tien hoc phi hoac khoan thu tren he thong sinh vien lam thu tuc hoan tien du khtc 01 tren onegate https onegate dhhp edu vn ticket center 1017 hoc phi thong bao so 5680 tb dhhp ngay 07 12 2026 ve bhyt bat buoc sv k 24 k 25 k 26 nam 2027 phu luc hpuni s onboard truong dh hai phong"
     },
     {
       "question_id": "Q0413",
@@ -11627,7 +11540,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP) — Mục 2 (Học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần dưới 5 sinh viên (TB 3465/TB-ĐHHP)):\n• Khoản 1: Theo Mục 2 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, mức học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần có dưới 05 sinh viên được tính theo hệ số sĩ số lớp như sau: Lớp 01 sinh viên: Học phí = Số tín chỉ × 3 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 02 sinh viên: Học phí = Số tín chỉ × 2 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 03 sinh viên: Học phí = Số tín chỉ × 1,5 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 04 sinh viên: Học phí = Số tín chỉ × 1,2 × Mức học phí/tín chỉ của khối ngành đào tạo.\n• Khoản 2: Đơn giá học phí/tín chỉ áp dụng cho công thức trên căn cứ Phụ lục Quyết định 3457/QĐ-ĐHHP: Khối I là 654.000 đồng/tín chỉ; Khối III là 600.000 đồng/tín chỉ; Khối V ngành CNTT là 697.000 đồng/tín chỉ; Khối V ngành Kỹ thuật và Kiến trúc là 653.000 đồng/tín chỉ; Khối VII là 639.000 đồng/tín chỉ.\n\nTheo Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP) — Mục 2 (Học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần dưới 5 sinh viên (TB 3465/TB-ĐHHP)):\n• Khoản 1: Theo Mục 2 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, mức học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần có dưới 05 sinh viên được tính theo hệ số sĩ số lớp như sau: Lớp 01 sinh viên: Học phí = Số tín chỉ × 3 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 02 sinh viên: Học phí = Số tín chỉ × 2 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 03 sinh viên: Học phí = Số tín chỉ × 1,5 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 04 sinh viên: Học phí = Số tín chỉ × 1,2 × Mức học phí/tín chỉ của khối ngành đào tạo.\n• Khoản 2: Đơn giá học phí/tín chỉ áp dụng cho công thức trên căn cứ Phụ lục Quyết định 3457/QĐ-ĐHHP: Khối I là 654.000 đồng/tín chỉ; Khối III là 600.000 đồng/tín chỉ; Khối V ngành CNTT là 697.000 đồng/tín chỉ; Khối V ngành Kỹ thuật và Kiến trúc là 653.000 đồng/tín chỉ; Khối VII là 639.000 đồng/tín chỉ.",
+      "sample_answer": "Theo Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên (3465/TB-ĐHHP) — Mục 2 (Học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần dưới 5 sinh viên (TB 3465/TB-ĐHHP)):\n• Khoản 1: Theo Mục 2 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, mức học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần có dưới 05 sinh viên được tính theo hệ số sĩ số lớp như sau: Lớp 01 sinh viên: Học phí = Số tín chỉ × 3 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 02 sinh viên: Học phí = Số tín chỉ × 2 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 03 sinh viên: Học phí = Số tín chỉ × 1,5 × Mức học phí/tín chỉ của khối ngành đào tạo. Lớp 04 sinh viên: Học phí = Số tín chỉ × 1,2 × Mức học phí/tín chỉ của khối ngành đào tạo.\n• Khoản 2: Đơn giá học phí/tín chỉ áp dụng cho công thức trên căn cứ Phụ lục Quyết định 3457/QĐ-ĐHHP: Khối I là 654.000 đồng/tín chỉ; Khối III là 600.000 đồng/tín chỉ; Khối V ngành CNTT là 697.000 đồng/tín chỉ; Khối V ngành Kỹ thuật và Kiến trúc là 653.000 đồng/tín chỉ; Khối VII là 639.000 đồng/tín chỉ.",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "3465/TB-ĐHHP · Mục 2",
       "source_urls": [
@@ -11641,15 +11554,7 @@
           "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
           "aid": "Mục 2",
           "clauses": [
-            "2"
-          ],
-          "is_mock": false
-        },
-        {
-          "rid": "3465/TB-ĐHHP",
-          "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
-          "aid": "Mục 2",
-          "clauses": [
+            "2",
             "1"
           ],
           "is_mock": false
@@ -11657,7 +11562,7 @@
       ],
       "needed_document": "",
       "folded_question": "hoc lai hoac hoc cai thien mot hoc phan thi hoc phi tinh nhu the nao co khac muc hoc phi hoc lan dau khong",
-      "folded_text": "q 0415 hoc lai hoac hoc cai thien mot hoc phan thi hoc phi tinh nhu the nao co khac muc hoc phi hoc lan dau khong theo thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien 3465 tb dhhp muc 2 hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan duoi 5 sinh vien tb 3465 tb dhhp khoan 1 theo muc 2 thong bao so 3465 tb dhhp ngay 14 08 2026 muc hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan co duoi 05 sinh vien duoc tinh theo he so si so lop nhu sau lop 01 sinh vien hoc phi so tin chi 3 muc hoc phi tin chi cua khoi nganh dao tao lop 02 sinh vien hoc phi so tin chi 2 muc hoc phi tin chi cua khoi nganh dao tao lop 03 sinh vien hoc phi so tin chi 1 5 muc hoc phi tin chi cua khoi nganh dao tao lop 04 sinh vien hoc phi so tin chi 1 2 muc hoc phi tin chi cua khoi nganh dao tao khoan 2 don gia hoc phi tin chi ap dung cho cong thuc tren can cu phu luc quyet dinh 3457 qd dhhp khoi i la 654 000 dong tin chi khoi iii la 600 000 dong tin chi khoi v nganh cntt la 697 000 dong tin chi khoi v nganh ky thuat va kien truc la 653 000 dong tin chi khoi vii la 639 000 dong tin chi theo thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien 3465 tb dhhp muc 2 hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan duoi 5 sinh vien tb 3465 tb dhhp khoan 1 theo muc 2 thong bao so 3465 tb dhhp ngay 14 08 2026 muc hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan co duoi 05 sinh vien duoc tinh theo he so si so lop nhu sau lop 01 sinh vien hoc phi so tin chi 3 muc hoc phi tin chi cua khoi nganh dao tao lop 02 sinh vien hoc phi so tin chi 2 muc hoc phi tin chi cua khoi nganh dao tao lop 03 sinh vien hoc phi so tin chi 1 5 muc hoc phi tin chi cua khoi nganh dao tao lop 04 sinh vien hoc phi so tin chi 1 2 muc hoc phi tin chi cua khoi nganh dao tao khoan 2 don gia hoc phi tin chi ap dung cho cong thuc tren can cu phu luc quyet dinh 3457 qd dhhp khoi i la 654 000 dong tin chi khoi iii la 600 000 dong tin chi khoi v nganh cntt la 697 000 dong tin chi khoi v nganh ky thuat va kien truc la 653 000 dong tin chi khoi vii la 639 000 dong tin chi hoc phi van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0415 hoc lai hoac hoc cai thien mot hoc phan thi hoc phi tinh nhu the nao co khac muc hoc phi hoc lan dau khong theo thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien 3465 tb dhhp muc 2 hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan duoi 5 sinh vien tb 3465 tb dhhp khoan 1 theo muc 2 thong bao so 3465 tb dhhp ngay 14 08 2026 muc hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan co duoi 05 sinh vien duoc tinh theo he so si so lop nhu sau lop 01 sinh vien hoc phi so tin chi 3 muc hoc phi tin chi cua khoi nganh dao tao lop 02 sinh vien hoc phi so tin chi 2 muc hoc phi tin chi cua khoi nganh dao tao lop 03 sinh vien hoc phi so tin chi 1 5 muc hoc phi tin chi cua khoi nganh dao tao lop 04 sinh vien hoc phi so tin chi 1 2 muc hoc phi tin chi cua khoi nganh dao tao khoan 2 don gia hoc phi tin chi ap dung cho cong thuc tren can cu phu luc quyet dinh 3457 qd dhhp khoi i la 654 000 dong tin chi khoi iii la 600 000 dong tin chi khoi v nganh cntt la 697 000 dong tin chi khoi v nganh ky thuat va kien truc la 653 000 dong tin chi khoi vii la 639 000 dong tin chi hoc phi van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0416",
@@ -12573,7 +12478,7 @@
       "answer_origin": "tier_a_official",
       "confidence_tier": "A",
       "is_sample_draft": false,
-      "sample_answer": "Theo Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027 (5680/TB-ĐHHP) — Mục 1 (Mức đóng, thời hạn nộp và cổng thanh toán Bảo hiểm y tế bắt buộc năm 2027 theo từng khóa học):\n• Khoản 1: Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 (căn cứ NĐ 188/2025/NĐ-CP, NĐ 233/2025/NĐ-CP, TT 116/2025/TT-BTC và QĐ 366/QĐ-BHXH): Áp dụng đối với sinh viên đại học chính quy K24, K25, K26 có thẻ BHYT hết hạn ngày 31/12/2026. Sinh viên Đại học Khóa K25, K26 có mức đóng 683.100 đồng (thời hạn thẻ 12 tháng, từ 01/01/2027 đến hết 31/12/2027); sinh viên Đại học Khóa K24 có mức đóng 398.475 đồng (thời hạn thẻ 07 tháng, từ 01/01/2027 đến hết 31/07/2027). Thời hạn nộp BHYT: từ ngày 08/12/2026 đến 18/12/2026, đóng trực tuyến bằng mã QR qua Hệ thống HPUni's Onboard (https://onboard.dhhp.edu.vn).",
+      "sample_answer": "Theo Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027 (5680/TB-ĐHHP) — Mục 1 (Mức đóng, thời hạn nộp và cổng thanh toán Bảo hiểm y tế bắt buộc năm 2027 theo từng khóa học):\n• Khoản 1: Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 (triển khai trong năm học 2026–2027 cho thẻ BHYT năm 2027, căn cứ NĐ 188/2025/NĐ-CP, NĐ 233/2025/NĐ-CP, TT 116/2025/TT-BTC và QĐ 366/QĐ-BHXH): Áp dụng đối với sinh viên đại học chính quy K24, K25, K26 có thẻ BHYT hết hạn ngày 31/12/2026. Sinh viên Đại học Khóa K25, K26 có mức đóng 683.100 đồng (thời hạn thẻ 12 tháng, từ 01/01/2027 đến hết 31/12/2027); sinh viên Đại học Khóa K24 có mức đóng 398.475 đồng (thời hạn thẻ 07 tháng, từ 01/01/2027 đến hết 31/07/2027). Thời hạn nộp BHYT: từ ngày 08/12/2026 đến 18/12/2026, đóng trực tuyến bằng mã QR qua Hệ thống HPUni's Onboard (https://onboard.dhhp.edu.vn).",
       "office_contact": "Văn bản quy định chính thức Trường Đại học Hải Phòng (Tầng A)",
       "source_title": "5680/TB-ĐHHP · Mục 1",
       "source_urls": [
@@ -12594,7 +12499,7 @@
       ],
       "needed_document": "",
       "folded_question": "bao hiem than the sinh vien co bat buoc khong chi phi bao nhieu va dong trong bao lau",
-      "folded_text": "q 0491 bao hiem than the sinh vien co bat buoc khong chi phi bao nhieu va dong trong bao lau theo thong bao trien khai bao hiem y te bat buoc sinh vien k 24 k 25 k 26 nam 2027 5680 tb dhhp muc 1 muc dong thoi han nop va cong thanh toan bao hiem y te bat buoc nam 2027 theo tung khoa hoc khoan 1 theo thong bao so 5680 tb dhhp ngay 07 12 2026 can cu nd 188 2025 nd cp nd 233 2025 nd cp tt 116 2025 tt btc va qd 366 qd bhxh ap dung doi voi sinh vien dai hoc chinh quy k 24 k 25 k 26 co the bhyt het han ngay 31 12 2026 sinh vien dai hoc khoa k 25 k 26 co muc dong 683 100 dong thoi han the 12 thang tu 01 01 2027 den het 31 12 2027 sinh vien dai hoc khoa k 24 co muc dong 398 475 dong thoi han the 07 thang tu 01 01 2027 den het 31 07 2027 thoi han nop bhyt tu ngay 08 12 2026 den 18 12 2026 dong truc tuyen bang ma qr qua he thong hpuni s onboard https onboard dhhp edu vn hoc bong ho tro van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
+      "folded_text": "q 0491 bao hiem than the sinh vien co bat buoc khong chi phi bao nhieu va dong trong bao lau theo thong bao trien khai bao hiem y te bat buoc sinh vien k 24 k 25 k 26 nam 2027 5680 tb dhhp muc 1 muc dong thoi han nop va cong thanh toan bao hiem y te bat buoc nam 2027 theo tung khoa hoc khoan 1 theo thong bao so 5680 tb dhhp ngay 07 12 2026 trien khai trong nam hoc 2026 2027 cho the bhyt nam 2027 can cu nd 188 2025 nd cp nd 233 2025 nd cp tt 116 2025 tt btc va qd 366 qd bhxh ap dung doi voi sinh vien dai hoc chinh quy k 24 k 25 k 26 co the bhyt het han ngay 31 12 2026 sinh vien dai hoc khoa k 25 k 26 co muc dong 683 100 dong thoi han the 12 thang tu 01 01 2027 den het 31 12 2027 sinh vien dai hoc khoa k 24 co muc dong 398 475 dong thoi han the 07 thang tu 01 01 2027 den het 31 07 2027 thoi han nop bhyt tu ngay 08 12 2026 den 18 12 2026 dong truc tuyen bang ma qr qua he thong hpuni s onboard https onboard dhhp edu vn hoc bong ho tro van ban quy dinh chinh thuc truong dai hoc hai phong tang a"
     },
     {
       "question_id": "Q0492",

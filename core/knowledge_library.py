@@ -463,6 +463,17 @@ class KnowledgeLibrary:
         q_has_acc = has_diacritics(raw_norm)
         q_ascii = strip_accents(raw_norm)
         q_folded = fold_vi(raw_cased)
+        # Expand only explicit academic abbreviations (BHYT, KTX, GPA, VBHN, CĐR, ĐRL, TKB, GDQP, ...)
+        # without injecting broad prose synonyms that could accidentally match expired Tier B notices.
+        exp_parts: list[str] = []
+        for raw_tok in re.findall(r"\w+", raw_norm):
+            alias = ACADEMIC_TOKEN_ALIASES.get(strip_accents(raw_tok))
+            if alias:
+                exp_parts.append(" ".join(alias))
+        q_abbrev_exp = " ".join(exp_parts)
+        q_norm_match = f"{raw_norm} {q_abbrev_exp}".strip() if q_abbrev_exp else raw_norm
+        q_ascii_match = strip_accents(q_norm_match)
+        q_folded_match = f"{q_folded} {fold_vi(q_abbrev_exp)}".strip() if q_abbrev_exp else q_folded
 
         # 1. Exact canonical/variant match (disabled in paraphrase generalization tests via allow_exact=False)
         if allow_exact:
@@ -503,8 +514,8 @@ class KnowledgeLibrary:
         best_score = 0.0
 
         for entry in self.tier_b_entries:
-            # Forbidden term check
-            if any(self._phrase_present(raw_norm, q_ascii, q_has_acc, ft, q_folded) for ft in entry.forbidden_terms):
+            # Forbidden term check (also catches abbreviated forms like KTX -> ký túc xá)
+            if any(self._phrase_present(q_norm_match, q_ascii_match, q_has_acc, ft, q_folded_match) for ft in entry.forbidden_terms):
                 continue
 
             # Explicit year check (e.g., query asks specifically about 2024 on a 2026 notice)
@@ -533,12 +544,12 @@ class KnowledgeLibrary:
                 if not codes_ok:
                     continue
 
-            # Every required anchor OR-group must match
+            # Every required anchor OR-group must match (recognizing expanded academic abbreviations)
             if not entry.required_anchor_groups:
                 continue
             anchors_ok = True
             for group in entry.required_anchor_groups:
-                if not any(self._phrase_present(raw_norm, q_ascii, q_has_acc, phrase, q_folded) for phrase in group):
+                if not any(self._phrase_present(q_norm_match, q_ascii_match, q_has_acc, phrase, q_folded_match) for phrase in group):
                     anchors_ok = False
                     break
             if not anchors_ok:

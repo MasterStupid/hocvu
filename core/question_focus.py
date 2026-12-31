@@ -114,6 +114,7 @@ def question_focus(question: str) -> QuestionFocus:
         and "%" not in question
         and (
             re.search(r"\bbao nhieu tien\b", q)
+            or re.search(r"\b(?:dong|nop)\s+bao\s+nhieu\b", q)
             or re.search(
                 r"\b(?:hoc phi|le phi|chi phi|sinh hoat phi|tri gia|gia (?:tien|ca|ban|ve|com|phong|suat|bao nhieu|la bao nhieu|may)|tien hoc|tien gui|tien phong|tien dien|tien nuoc|tien an|tien xe)\b",
                 q,
@@ -122,6 +123,8 @@ def question_focus(question: str) -> QuestionFocus:
     ):
         phrases = (
             "mất bao nhiêu tiền", "mất bao nhiêu",
+            "đóng bao nhiêu tiền", "đóng bao nhiêu",
+            "nộp bao nhiêu tiền", "nộp bao nhiêu",
             "là bao nhiêu tiền", "bao nhiêu tiền", "là bao nhiêu", "bao nhiêu",
             "mấy", "tiền", "mức", "một", "mỗi",
         )

@@ -105,6 +105,7 @@ ACADEMIC_TOKEN_ALIASES = {
     "nncs": ("ngoại", "ngữ", "cơ", "sở"),
     "mghp": ("miễn", "giảm", "học", "phí"),
     "vb2": ("văn", "bằng", "thứ", "hai"),
+    "vbhn": ("văn", "bản", "hợp", "nhất"),
     "vlvh": ("vừa", "làm", "vừa", "học"),
     "nna": ("ngôn", "ngữ", "anh"),
     "nntq": ("ngôn", "ngữ", "trung", "quốc"),
@@ -146,6 +147,7 @@ def expand_academic_terms(text: str) -> str:
         )
     replacements = (
         (r"\bgpa\b", "điểm trung bình tích lũy"),
+        (r"\bvbhn\b", "văn bản hợp nhất"),
         (r"\bđrl\b|\bdrl\b|\brl\b", "điểm rèn luyện"),
         (r"\bbhyt\b", "bảo hiểm y tế"),
         (r"\bktx\b", "ký túc xá"),
@@ -157,6 +159,12 @@ def expand_academic_terms(text: str) -> str:
         (r"\bhk\s*2\b", "học kỳ 2"),
         (r"\bnncs\b", "ngoại ngữ cơ sở"),
         (r"\bmghp\b", "miễn giảm học phí"),
+        (r"\bqtkd\b", "quản trị kinh doanh"),
+        (r"\btmdt\b", "thương mại điện tử"),
+        (r"\bnna\b", "ngôn ngữ anh"),
+        (r"\bnntq\b", "ngôn ngữ trung quốc"),
+        (r"\bvb2\b", "văn bằng thứ hai"),
+        (r"\bvlvh\b", "vừa làm vừa học"),
         (r"\bsv\s*5\s*(?:tốt|tot)\b|\bsv5t\b", "sinh viên 5 tốt"),
         (r"\bgdqp(?:\s*[-–]?\s*an)?\b", "giáo dục quốc phòng"),
         (

@@ -839,9 +839,11 @@ class HybridSearcher:
             (r"\bhoc\s+vuot\b", r"\bhoc\s+vuot\b"),
             (r"\brut\s+(?:bot\s+)?hoc\s+phan\b", r"\brut\s+(?:bot\s+)?hoc\s+phan\b"),
             (r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b", r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b"),
+            (r"\b(?:chuan\s+dau\s+ra|cdr)\b", r"\b(?:chuan\s+dau\s+ra|cdr)\b"),
             (r"\bgom\s+lop\b", r"\b(?:gom\s+lop|mo\s+lop)\b"),
             (r"\bdiem\s+uu\s+tien\b", r"\bdiem\s+uu\s+tien\b"),
             (r"\b(?:nghi\s+tet|lich\s+nghi(?:\s+le)?)\b[^?]{0,30}\b2027\b", r"\b(?:nghi\s+tet|nghi\s+le)[^.]{0,80}2027\b"),
+            (r"\b(?:dieu\s+kien\s+(?:xet\s+)?tot\s+nghiep|cong\s+nhan\s+tot\s+nghiep)\b", r"\b(?:xet\s+(?:cong\s+nhan\s+)?tot\s+nghiep|dieu\s+kien\s+(?:xet\s+)?tot\s+nghiep|cong\s+nhan\s+tot\s+nghiep)\b"),
             (r"\b(?:quan\s+an|nha\s+hang|tra\s+sua|ca\s+phe)\b", r"\b(?:quan\s+an|nha\s+hang|tra\s+sua|ca\s+phe)\b"),
         ):
             if re.search(q_pat, q_ascii) and not re.search(b_pat, evidence_ascii):
@@ -857,6 +859,32 @@ class HybridSearcher:
             if (
                 re.search(r"\b(?:hoc\s+bong|danh\s+hieu|khen\s+thuong)\b", title_heading_ascii)
                 and not re.search(r"\b(?:dang\s+ky\s+hoc\s+lai|phai\s+hoc\s+lai|hoc\s+phan\s+bat\s+buoc)\b", body_ascii)
+            ):
+                return True
+
+        # 0f. Anti-confusion guard: "điều kiện xét tốt nghiệp" / "xét tốt nghiệp đại học" must NEVER
+        # be answered by scholarships, library textbook-return notices, OneGate copy forms, or CĐR-only docs
+        # unless the student specifically asked about CĐR / thư viện / OneGate / giấy chứng nhận tạm thời.
+        if (
+            re.search(r"\b(?:dieu\s+kien\s+(?:xet\s+)?tot\s+nghiep|xet\s+tot\s+nghiep)\b", q_ascii)
+            and not re.search(r"\b(?:chuan\s+dau\s+ra|cdr|ngoai\s+ngu|tin\s+hoc|thu\s+vien|giao\s+trinh|onegate|ban\s+sao|chung\s+nhan\s+tot\s+nghiep\s+tam\s+thoi|qldt0[18])\b", q_ascii)
+        ):
+            if (
+                re.search(r"\b(?:hoc\s+bong|thu\s+vien|chuan\s+dau\s+ra|onegate|mot\s+cua)\b", title_heading_ascii)
+                and not re.search(r"\b(?:tich\s+luy\s+du\s+so\s+tin\s+chi|diem\s+trung\s+binh\s+tich\s+luy\s+cua\s+toan\s+khoa|dieu\s+kien\s+xet\s+cong\s+nhan\s+tot\s+nghiep)\b", body_ascii)
+            ):
+                return True
+
+        # 0g. Anti-confusion guard: "điểm rèn luyện / ĐRL" or "chuẩn đầu ra / CĐR" queries without
+        # SV5T/scholarship/award wording must hit their dedicated regulation (1057/TB-ĐHHP or 2079/QĐ-ĐHHP),
+        # never an incidental criterion inside Sinh viên 5 tốt (24-QĐ/HSV) or a scholarship/title notice.
+        if (
+            re.search(r"\b(?:diem\s+ren\s+luyen|ket\s+qua\s+ren\s+luyen|drl|chuan\s+dau\s+ra|cdr)\b", q_ascii)
+            and not re.search(r"\b(?:sinh\s+vien\s+5\s+tot|sv5t|hoc\s+bong|hbkkht|danh\s+hieu|khen\s+thuong|tinh\s+nguyen)\b", q_ascii)
+        ):
+            if (
+                re.search(r"\b(?:sinh\s+vien\s+5\s+tot|hoc\s+bong|danh\s+hieu|khen\s+thuong)\b", title_heading_ascii)
+                and not re.search(r"\b(?:thang\s+diem\s+ren\s+luyen|quy\s+trinh\s+danh\s+gia\s+diem\s+ren\s+luyen)\b", body_ascii)
             ):
                 return True
 

@@ -271,6 +271,87 @@ def _build_citation_only_doc_pair(
     return "\n\n".join(lines), refs
 
 
+def _qd2079_score_verdict(sub_question: str, refs: list[Reference]) -> str:
+    """Grounded deterministic comparison against exact QĐ 2079/QĐ-ĐHHP Điều 2, 5, 6 thresholds."""
+    if not any(r.rid == "2079/QĐ-ĐHHP" for r in refs):
+        return ""
+    q_ascii = strip_accents(normalize(sub_question).lower())
+    if not re.search(r"\b(?:co\s+dat|dat\s+chuan|duoc\s+cong\s+nhan|duoc\s+mien|du\s+chuan|chuan\s+dau\s+ra)\b", q_ascii):
+        return ""
+
+    ielts_m = re.search(r"\bielts\s*(\d+(?:[.,]\d+)?)\b", q_ascii)
+    if ielts_m:
+        raw = ielts_m.group(1)
+        try:
+            val = float(raw.replace(",", "."))
+        except ValueError:
+            return ""
+        if 5.0 <= val <= 9.0:
+            return (
+                f"**Kết luận vế Ngoại ngữ (IELTS {raw}):** **Đạt** mức quy đổi từ **Bậc 4/6** trở lên "
+                "(IELTS 5.0–5.5 tương đương Bậc 4/6 theo Bảng 2 Điều 6 QĐ 2079/QĐ-ĐHHP), đáp ứng và vượt chuẩn tối thiểu "
+                "Tiếng Anh Bậc 3/6 (IELTS 4.0–4.5) cho các ngành đào tạo chung cũng như B1 (CEFR) cho các ngành trọng điểm "
+                "*(lưu ý: các ngành Ngôn ngữ Anh, SP Tiếng Anh, SP Anh–Nhật, SP Anh–Hàn yêu cầu ngoại ngữ thứ 2 riêng theo Bảng 1 Điều 2)*."
+            )
+        if 4.0 <= val < 5.0:
+            return (
+                f"**Kết luận vế Ngoại ngữ (IELTS {raw}):** **Đạt** mức quy đổi **Bậc 3/6** "
+                "(IELTS 4.0–4.5 theo Bảng 2 Điều 6 QĐ 2079/QĐ-ĐHHP), đáp ứng chuẩn đầu ra Tiếng Anh Bậc 3/6 cho các ngành đào tạo chung "
+                "*(lưu ý: các ngành trọng điểm yêu cầu B1 CEFR; các ngành Ngoại ngữ yêu cầu ngoại ngữ thứ 2 riêng theo Bảng 1 Điều 2)*."
+            )
+        if 0.0 < val < 4.0:
+            return (
+                f"**Kết luận vế Ngoại ngữ (IELTS {raw}):** **Chưa đạt** chuẩn đầu ra Tiếng Anh tối thiểu "
+                "(Bảng 2 Điều 6 QĐ 2079/QĐ-ĐHHP yêu cầu từ IELTS 4.0–4.5 trở lên cho Bậc 3/6)."
+            )
+
+    mos_m = re.search(r"\bmos(?:\s+(word|excel|powerpoint))?\s*(\d{3,4})\b", q_ascii)
+    if mos_m:
+        subj = (mos_m.group(1) or "").capitalize()
+        raw = mos_m.group(2)
+        val = int(raw)
+        if val >= 700:
+            if subj:
+                return (
+                    f"**Kết luận vế Tin học (MOS {subj} {raw}):** Điểm môn {subj} đạt ngưỡng **≥ 700** theo Bảng 3 Điều 6 QĐ 2079/QĐ-ĐHHP; "
+                    "tuy nhiên để được công nhận đủ chuẩn đầu ra Tin học bằng chứng chỉ MOS, sinh viên cần đạt đủ **cả 03 môn MOS Word ≥ 700, MOS Excel ≥ 700 và MOS PowerPoint ≥ 700** "
+                    "*(riêng nhóm ngành CNTT được miễn chuẩn đầu ra Tin học theo Điều 1–2)*."
+                )
+            return (
+                f"**Kết luận vế Tin học (MOS {raw}):** Đạt ngưỡng **≥ 700** mỗi môn theo Bảng 3 Điều 6 QĐ 2079/QĐ-ĐHHP "
+                "(cần đủ cả 03 môn Word, Excel, PowerPoint ≥ 700; nhóm ngành CNTT được miễn)."
+            )
+        return (
+            f"**Kết luận vế Tin học (MOS {subj + ' ' if subj else ''}{raw}):** **Chưa đạt** ngưỡng tối thiểu **≥ 700 điểm/môn** "
+            "theo Bảng 3 Điều 6 QĐ 2079/QĐ-ĐHHP."
+        )
+
+    th_m = re.search(r"\btin\s+hoc(?:\s+co\s+so)?(?:\s+(?:dat|duoc|tbc|diem))?\s*(\d+(?:[.,]\d+)?)\b", q_ascii)
+    if th_m:
+        raw = th_m.group(1)
+        try:
+            val = float(raw.replace(",", "."))
+        except ValueError:
+            return ""
+        if 7.0 <= val <= 10.0:
+            return (
+                f"**Kết luận vế Tin học (điểm {raw}/10):** **Đạt** chuẩn đầu ra Tin học theo Khoản 3 Điều 6 QĐ 2079/QĐ-ĐHHP "
+                "nếu các học phần Tin học cơ sở đều đạt và có điểm trung bình chung (TBC) từ **7,0/10** trở lên "
+                "*(riêng nhóm ngành CNTT được miễn theo Điều 1–2; nếu là điểm thi đánh giá CĐR Tin học tại Trường theo Điều 5 thì yêu cầu ≥ 5/10 từng phần Lý thuyết và Thực hành)*."
+            )
+        if 5.0 <= val < 7.0:
+            return (
+                f"**Kết luận vế Tin học (điểm {raw}/10):** Nếu là TBC học phần Tin học cơ sở thì **chưa đủ mức 7,0/10** để xét miễn thi theo Khoản 3 Điều 6 QĐ 2079/QĐ-ĐHHP; "
+                "còn nếu là điểm thi đánh giá CĐR Tin học do Trường tổ chức (Điều 5) thì mức **≥ 5/10 từng phần** Lý thuyết và Thực hành là **đạt**."
+            )
+        if 0.0 < val < 5.0:
+            return (
+                f"**Kết luận vế Tin học (điểm {raw}/10):** **Chưa đạt** (dưới mức 7,0/10 TBC học phần theo Khoản 3 Điều 6 "
+                "và dưới mức 5/10 từng phần thi CĐR theo Điều 5 QĐ 2079/QĐ-ĐHHP)."
+            )
+    return ""
+
+
 def _build_tier_b_reference(entry, *, excerpt_override: str | None = None, confidence_override: str | None = None) -> Reference:
     tier_lbl = confidence_override or entry.confidence_tier
     aid_lbl = entry.statutory_clause or f"Thông báo chính thức (Mức {tier_lbl})"
@@ -828,11 +909,41 @@ class HocVuEngine:
                     session_id, retrieval_question, limit=self.config.max_history,
                 )
                 if context_q != retrieval_question:
+                    root_ascii = strip_accents(normalize(root).lower())
+                    q_ascii_fu = strip_accents(normalize(question).lower())
+                    tuition_facet_re = re.search(
+                        r"\b(?:han\s+(?:nop|dong)|thoi\s+han|lich\s+(?:thu|dong)|cach\s+(?:dong|nop)|(?:dong|nop)\s+(?:o\s+dau|qua\s+dau)|cong\s+(?:nop|dong))\b",
+                        q_ascii_fu,
+                    )
+                    tuition_facet_evidence_re = (
+                        r"\b(?:han\s+(?:nop|dong)|thoi\s+han|thoi\s+gian\s+thu|lich\s+thu|dot\s+\d|thanh\s+toan|sv\.dhhp|cong\s+thong\s+tin)\b"
+                    )
                     context_hits = [hit for hit in retrieve(context_q) if searcher.has_root_topic(root, hit)]
-                    if searcher.has_specific_evidence(context_q, context_hits):
+                    if "hoc phi" in root_ascii and tuition_facet_re:
+                        context_hits = [
+                            h for h in context_hits
+                            if re.search(tuition_facet_evidence_re, strip_accents(f"{h.chunk.art_heading} {h.chunk.text}").lower())
+                        ]
+                    if context_hits and searcher.has_specific_evidence(context_q, context_hits):
                         hits, retrieval_question = context_hits, context_q
                         context_used = True
                         context_question, context_root = context_q, root
+                    elif "hoc phi" in root_ascii and tuition_facet_re:
+                        # Previous turn scoped tuition by a specific major ("Học phí ngành CNTT 2026-2027")
+                        # and the follow-up asks a universal tuition administrative facet ("Còn hạn nộp thì sao?"):
+                        # resolve against the school-wide tuition root so TB 3465 / TB 4382 can match cleanly.
+                        yr_m = re.search(r"\b20\d{2}(?:[-–]20\d{2})?\b", root)
+                        broad_root = f"Học phí {yr_m.group(0)}" if yr_m else "Học phí"
+                        broad_q = f"{broad_root} | {retrieval_question}"
+                        broad_hits = [
+                            hit for hit in retrieve(broad_q)
+                            if searcher.has_root_topic(broad_root, hit)
+                            and re.search(tuition_facet_evidence_re, strip_accents(f"{hit.chunk.art_heading} {hit.chunk.text}").lower())
+                        ]
+                        if broad_hits and searcher.has_specific_evidence(broad_q, broad_hits):
+                            hits, retrieval_question = broad_hits, broad_q
+                            context_used = True
+                            context_question, context_root = broad_q, broad_root
             # Generic "conditions" can match any regulation. Without a usable
             # antecedent, never answer a reference-only question from such hits.
             if dependent and not context_used:
@@ -950,35 +1061,112 @@ class HocVuEngine:
                         any_sem = False
                         any_official_matched = False
 
-                        def _append_tier_a_sub(sq_ans: str, sq_refs: list[Reference], sq_hits: list, sq_sem: bool, sq_conf: float, sq_cov: float) -> None:
+                        def _merge_ref(ref: Reference) -> None:
+                            key = (ref.rid, ref.aid)
+                            if key not in seen_ref:
+                                seen_ref[key] = ref
+                                sub_refs.append(ref)
+                            else:
+                                existing = seen_ref[key]
+                                for cid in (ref.clause_ids or []):
+                                    if cid not in existing.clause_ids:
+                                        existing.clause_ids.append(cid)
+
+                        def _append_tier_a_sub(sq_label: str, sq_ans: str, sq_refs: list[Reference], sq_hits: list, sq_sem: bool, sq_conf: float, sq_cov: float) -> None:
                             nonlocal any_sem, any_official_matched
                             any_sem = any_sem or sq_sem
                             if any(not is_mock_regulation(r.rid) for r in sq_refs):
                                 any_official_matched = True
                             sub_confs.append(sq_conf)
                             sub_covs.append(sq_cov)
+                            verdict = _qd2079_score_verdict(sq_label, sq_refs)
+                            block_parts = [verdict] if verdict else []
                             for para in sq_ans.split("\n\n"):
                                 p_clean = para.strip()
                                 if p_clean and p_clean not in seen_ans:
                                     seen_ans.add(p_clean)
-                                    sub_answers.append(p_clean)
+                                    block_parts.append(p_clean)
+                            if block_parts:
+                                sub_answers.append("\n\n".join(block_parts))
                             for ref in sq_refs:
-                                r_key = (ref.rid, ref.aid, tuple(ref.clause_ids))
-                                if r_key not in seen_ref:
-                                    seen_ref.add(r_key)
-                                    sub_refs.append(ref)
+                                _merge_ref(ref)
                             for h in sq_hits[:4]:
                                 h_key = (h.chunk.rid, h.chunk.cid)
                                 if h_key not in seen_hit:
                                     seen_hit.add(h_key)
                                     sub_hits_all.append(h)
 
+                        seen_ref = {}
                         for sq in factual_subs:
                             sq_matched = False
+                            # 0a. Deterministic GPA calculation/guide for GPA sub-clauses in compound asks
+                            sq_gpa = try_calculate_gpa(sq) or try_gpa_guide(sq)
+                            if sq_gpa is not None:
+                                gpa_ref = Reference(
+                                    rid="TT-08-2021-BGDDT",
+                                    reg_title="Thông tư số 08/2021/TT-BGDĐT ban hành Quy chế đào tạo trình độ đại học (Công cụ tính GPA xác định)",
+                                    aid="Điều 10",
+                                    art_heading="Đánh giá kết quả học tập theo tín chỉ (Thang điểm 10 & quy đổi thang điểm 4)",
+                                    clause_ids=["1", "2"],
+                                    excerpt=(
+                                        "Điểm trung bình học kỳ và điểm trung bình tích lũy được tính theo trung bình cộng có trọng số số tín chỉ của các học phần "
+                                        "(thang điểm 10 và quy đổi thang điểm 4: A = 4,0 từ 8,5; B = 3,0 từ 7,0; C = 2,0 từ 5,5; D = 1,0 từ 4,0; F = 0,0 dưới 4,0).\n"
+                                        "Nguồn văn bản: https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767"
+                                    ),
+                                    confidence_tier="A",
+                                    verified_date="2026-12-24",
+                                    review_deadline="2027-12-31",
+                                    valid_from="2021-05-03",
+                                    source_url="https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767",
+                                    source_urls=["https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767"],
+                                    is_mock=False,
+                                    grounding_layer="tier_b",
+                                )
+                                _merge_ref(gpa_ref)
+                                if sq_gpa.answer.strip() not in seen_ans:
+                                    seen_ans.add(sq_gpa.answer.strip())
+                                    sub_answers.append(sq_gpa.answer.strip())
+                                sub_confs.append(1.0)
+                                sub_covs.append(1.0)
+                                any_official_matched = True
+                                sq_matched = True
+                                continue
+
                             # First try official (non-mock) Tier A directly so multi-doc official asks
                             # (e.g. QĐ 3457 tuition + TB 3465 deadline) cite each exact primary document.
                             sq_ret = expand_retrieval_query(sq)
                             sq_hits = retrieve(sq_ret)
+
+                            # 0b. Absent doc-code disclosure per sub-question (e.g. "GPA và VBHN 5205 quy định thế nào?")
+                            sq_doc_codes = searcher.extract_doc_codes(sq)
+                            if sq_doc_codes and not any(
+                                searcher._doc_code_matches_chunk(sq_doc_codes, h.chunk, rid_only=True)
+                                for h in sq_hits
+                            ):
+                                citing_sq = [
+                                    h for h in sq_hits
+                                    if searcher._doc_code_matches_chunk(sq_doc_codes, h.chunk, rid_only=False)
+                                ]
+                                if citing_sq:
+                                    c_ans, c_refs = _build_citation_only_doc_pair(
+                                        sq, sq_doc_codes, citing_sq, knowledge=self.knowledge,
+                                    )
+                                    if c_ans.strip() not in seen_ans:
+                                        seen_ans.add(c_ans.strip())
+                                        sub_answers.append(c_ans.strip())
+                                    for r in c_refs:
+                                        _merge_ref(r)
+                                    for h in citing_sq[:3]:
+                                        h_key = (h.chunk.rid, h.chunk.cid)
+                                        if h_key not in seen_hit:
+                                            seen_hit.add(h_key)
+                                            sub_hits_all.append(h)
+                                    sub_confs.append(0.80)
+                                    sub_covs.append(0.80)
+                                    any_official_matched = True
+                                    sq_matched = True
+                                    continue
+
                             sq_sem = any(h.vec != 0 for h in sq_hits)
                             sq_cov = searcher.lexical_coverage(question_focus(sq_ret).topic, sq_hits)
                             sq_conf = min(1.0, sq_hits[0].score) if sq_sem and sq_hits else sq_cov
@@ -990,7 +1178,7 @@ class HocVuEngine:
                             if sq_hits and sq_conf >= sq_floor and sq_spec:
                                 sq_ans, sq_refs = self.generator.generate(sq, sq_hits, comparison=False)
                                 if sq_refs:
-                                    tier_a_candidate = (sq_ans, sq_refs, sq_hits, sq_sem, sq_conf, sq_cov)
+                                    tier_a_candidate = (sq, sq_ans, sq_refs, sq_hits, sq_sem, sq_conf, sq_cov)
                                     if all(not is_mock_regulation(r.rid) for r in sq_refs):
                                         _append_tier_a_sub(*tier_a_candidate)
                                         sq_matched = True
@@ -999,10 +1187,7 @@ class HocVuEngine:
                                 if sq_tb.outcome == "matched" and sq_tb.entry is not None:
                                     e_tb = sq_tb.entry
                                     ref_tb = _build_tier_b_reference(e_tb)
-                                    r_key = (ref_tb.rid, ref_tb.aid, ())
-                                    if r_key not in seen_ref:
-                                        seen_ref.add(r_key)
-                                        sub_refs.append(ref_tb)
+                                    _merge_ref(ref_tb)
                                     p_clean = e_tb.answer.strip()
                                     if p_clean and p_clean not in seen_ans:
                                         seen_ans.add(p_clean)

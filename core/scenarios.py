@@ -49,8 +49,10 @@ def is_context_dependent(question: str) -> bool:
     for facet in (
         "thời gian", "thời gian tối đa", "thời gian tối thiểu", "thời hạn",
         "thời hạn tối đa", "thời hạn tối thiểu", "điều kiện", "mức tối đa", "mức tối thiểu",
+        "hạn nộp", "hạn đóng", "cách đóng", "cách nộp", "nộp ở đâu", "đóng ở đâu",
+        "nộp qua đâu", "đóng qua đâu", "lịch thu", "cổng nộp", "cổng đóng",
     ):
-        for ending in ("", "là bao lâu", "bao lâu", "là bao nhiêu", "bao nhiêu", "thế nào"):
+        for ending in ("", "là bao lâu", "bao lâu", "là bao nhiêu", "bao nhiêu", "thế nào", "như thế nào", "thì sao", "thì thế nào", "khi nào", "ở đâu"):
             phrase = f"{facet} {ending}".strip()
             if len(facet_words) == len(phrase.split()) and _matches_follow_up_phrase(facet_words, phrase):
                 return True
@@ -355,7 +357,8 @@ def split_compound_questions(question: str) -> list[str]:
     #             "Chuẩn đầu ra tiếng Anh và tin học là gì?")
     #    Case 3c: "Subject, aspect1 và aspect2 <tail>" (e.g. "Học phí ngành CNTT, hạn nộp và cách đóng như thế nào?")
     single_ascii = strip_accents(single).lower()
-    if "," not in single and not any(fp in single_ascii for fp in _FIXED_CONJOINED_PHRASES_ASCII):
+    has_clause_comma = bool(re.search(r",(?!\d)", single))
+    if not has_clause_comma and not any(fp in single_ascii for fp in _FIXED_CONJOINED_PHRASES_ASCII):
         va_match = re.match(r"^(.+?)\s+(?:và|va)\s+(.+)$", single, flags=re.IGNORECASE)
         if va_match:
             left_c, right_c = va_match.group(1).strip(), va_match.group(2).strip()
@@ -376,7 +379,19 @@ def split_compound_questions(question: str) -> list[str]:
                 # Strip trailing verbs like "đóng", "nộp", "là" from carried topic prefix
                 while len(topic_words) > 1 and strip_accents(topic_words[-1]).lower() in {"la", "dong", "nop", "bao", "tien", "mot", "tin", "chi"}:
                     topic_words.pop()
-                topic_prefix = " ".join(topic_words[:3]) if topic_words else (" ".join(head_words[:2]) if len(head_words) >= 2 else "")
+                topic_prefix = " ".join(topic_words[:4]) if topic_words else (" ".join(head_words[:2]) if len(head_words) >= 2 else "")
+                # Universal tuition administrative aspects (deadline / payment portal / schedule)
+                # apply across all majors; strip major-specific modifier so retrieval hits TB 3465 / TB 4382 directly.
+                right_ascii_head = strip_accents(right_c).lower()
+                if (
+                    strip_accents(topic_prefix).lower().startswith("hoc phi")
+                    and re.match(
+                        r"^(?:han\s+(?:nop|dong)|thoi\s+han|lich\s+(?:thu|dong)|cach\s+(?:dong|nop)|"
+                        r"(?:dong|nop)\s+(?:o\s+dau|qua\s+dau|qua\s+cong|bang\s+cach))\b",
+                        right_ascii_head,
+                    )
+                ):
+                    topic_prefix = "Học phí"
                 yr_m = re.search(r"\b20\d{2}(?:[-–]20\d{2})?\b", left_c)
                 yr_txt = yr_m.group(0) if yr_m and yr_m.group(0) not in right_c else ""
                 if len(right_toks) <= 2 and topic_prefix and strip_accents(topic_prefix).lower() not in strip_accents(right_c).lower():
@@ -390,16 +405,50 @@ def split_compound_questions(question: str) -> list[str]:
                 return [f"{left_c}?", f"{right_out}?"]
 
             # Case 3b: Shared predicate on the right ("Subject1 và Subject2 <shared tail>")
-            if not left_q and right_q and len(left_toks) >= 2 and len(right_toks) >= 2:
+            _GENERIC_FACET_ASCII = {
+                "dieu kien", "thu tuc", "thoi han", "thoi gian", "muc dong",
+                "muc thu", "ho so", "doi tuong", "quy dinh", "cach thuc",
+                "cach dong", "cach nop", "han nop", "han dong", "lich thu",
+            }
+            left_norm_ascii = strip_accents(left_c).lower().strip()
+            right_norm_ascii = strip_accents(right_c).lower().strip()
+            left_exp_toks = content_tokens(expand_academic_terms(left_c))
+            right_exp_toks = content_tokens(expand_academic_terms(right_c))
+            if not left_q and right_q and len(left_exp_toks) >= 2 and len(right_exp_toks) >= 2:
+                # Special Case 3b-facet: "Điều kiện và thủ tục <subject> <tail>" -> carry <subject> to both facets
+                if left_norm_ascii in _GENERIC_FACET_ASCII:
+                    facet_m = re.match(
+                        r"^(thủ\s+tục|thu\s+tuc|điều\s+kiện|dieu\s+kien|thời\s+hạn|thoi\s+han|thời\s+gian|thoi\s+gian|"
+                        r"hồ\s+sơ|ho\s+so|mức\s+đóng|muc\s+dong|mức\s+thu|muc\s+thu|cách\s+đóng|cach\s+dong)\s+(.+)$",
+                        right_c,
+                        flags=re.IGNORECASE,
+                    )
+                    if facet_m and len(content_tokens(facet_m.group(2))) >= 2:
+                        shared_body = facet_m.group(2).strip()
+                        return [f"{left_c} {shared_body}?", f"{right_c}?"]
+                # If right_c has a subject-specific fee predicate ("GDQP đóng bao nhiêu") while
+                # left_c is a non-fee standalone topic ("TKB K26"), keep both standalone rather than
+                # copying "đóng bao nhiêu" onto TKB.
+                left_ascii_c = strip_accents(expand_academic_terms(left_c)).lower()
+                right_ascii_c = strip_accents(right_c).lower()
+                if (
+                    re.search(r"\b(?:dong|nop)\s+bao\s+nhieu\b", right_ascii_c)
+                    and not re.search(r"\b(?:hoc\s+phi|le\s+phi|bao\s+hiem|bhyt|ky\s+tuc\s+xa|ktx|quoc\s+phong|gdqp)\b", left_ascii_c)
+                ):
+                    return [f"{left_c}?", f"{right_c}?"]
+
                 tail_m = re.search(
                     r"\s+((?:năm\s+học\s+|nam\s+hoc\s+|năm\s+|nam\s+)?20\d{2}(?:[-–]20\d{2})?\b.*|"
-                    r"(?:điều\s+kiện|dieu\s+kien|thủ\s+tục|thu\s+tuc|mức\s+thu|muc\s+thu|làm\s+thế\s+nào|lam\s+the\s+nao|"
-                    r"như\s+thế\s+nào|nhu\s+the\s+nao|thế\s+nào|the\s+nao|là\s+gì|la\s+gi|là\s+bao\s+nhiêu|la\s+bao\s+nhieu|"
+                    r"(?:có\s+(?:đạt|được|miễn|phải|cần|bị)|co\s+(?:dat|duoc|mien|phai|can|bi))\b.*|"
+                    r"(?:điều\s+kiện|dieu\s+kien|thủ\s+tục|thu\s+tuc|mức\s+thu|muc\s+thu|"
+                    r"quy\s+định|quy\s+dinh|tính\s+(?:như\s+)?thế\s+nào|tinh\s+(?:nhu\s+)?the\s+nao|"
+                    r"làm\s+thế\s+nào|lam\s+the\s+nao|như\s+thế\s+nào|nhu\s+the\s+nao|"
+                    r"thế\s+nào|the\s+nao|là\s+gì|la\s+gi|là\s+bao\s+nhiêu|la\s+bao\s+nhieu|"
                     r"bao\s+nhiêu|bao\s+nhieu|khi\s+nào|khi\s+nao|ở\s+đâu|o\s+dau).*)$",
                     right_c,
                     flags=re.IGNORECASE,
                 )
-                if tail_m and tail_m.start() >= 3:
+                if tail_m and tail_m.start() >= 2:
                     right_subj = right_c[:tail_m.start()].strip()
                     shared_tail = tail_m.group(1).strip()
                     # Check if left_c shares a leading category prefix with right_subj
@@ -411,12 +460,32 @@ def split_compound_questions(question: str) -> list[str]:
                             shared_prefix = pref_m.group(1).strip()
                     sub1 = f"{left_c} {shared_tail}?"
                     sub2 = f"{shared_prefix} {right_subj} {shared_tail}?".strip() if shared_prefix else f"{right_subj} {shared_tail}?"
-                    if len(content_tokens(right_subj)) >= 1 and len(content_tokens(sub1)) >= 3 and len(content_tokens(sub2)) >= 3:
+                    if (
+                        len(content_tokens(expand_academic_terms(right_subj))) >= 1
+                        and len(content_tokens(expand_academic_terms(sub1))) >= 2
+                        and len(content_tokens(expand_academic_terms(sub2))) >= 2
+                    ):
                         return [sub1, sub2]
+
+            # Case 3d: Bare conjoined multi-abbreviation/topic lookup without interrogatives
+            # (e.g. "hp cntt va dkhp hk2", "gpa va vbhn 5205", "bhyt va ktx", "cdr va drl").
+            if (
+                not left_q
+                and not right_q
+                and left_norm_ascii not in _GENERIC_FACET_ASCII
+                and right_norm_ascii not in _GENERIC_FACET_ASCII
+                and 2 <= len(left_exp_toks)
+                and 2 <= len(right_exp_toks)
+                and len(left_c.split()) <= 5
+                and len(right_c.split()) <= 5
+            ):
+                overlap = set(left_exp_toks) & set(right_exp_toks)
+                if len(overlap) < min(len(set(left_exp_toks)), len(set(right_exp_toks))):
+                    return [f"{left_c}?", f"{right_c}?"]
         return []
     # Case 3c: Comma + "và" multi-aspect list with shared subject and trailing question:
     # e.g. "Học phí ngành CNTT, hạn nộp và cách đóng như thế nào?"
-    if "," in single and not any(fp in single_ascii for fp in _FIXED_CONJOINED_PHRASES_ASCII):
+    if has_clause_comma and not any(fp in single_ascii for fp in _FIXED_CONJOINED_PHRASES_ASCII):
         first_comma_left, first_comma_right = [p.strip() for p in single.split(",", 1)]
         if (
             not _INTERROGATIVE_CLAUSE_RE.search(first_comma_left)
@@ -458,7 +527,12 @@ def split_compound_questions(question: str) -> list[str]:
                 result.append(f"{clause}?")
             elif has_subject and (
                 len(content_tokens(clause)) < 4
-                or re.match(r"^(?:đăng\s+ký|xem|lấy|nộp|làm|thủ\s+tục|khi\s+nào|bao\s+lâu|bao\s+nhiêu)\b", clause, flags=re.IGNORECASE)
+                or re.match(
+                    r"^(?:đăng\s+ký|xem|lấy|nộp|làm|thủ\s+tục|khi\s+nào|bao\s+lâu|bao\s+nhiêu|"
+                    r"thời\s+gian|thời\s+hạn|hạn\s+nộp|hạn\s+đóng|giờ|mức|giá|cơ\s+sở|khi\s+|cần\s+|có\s+|điều\s+kiện)\b",
+                    clause,
+                    flags=re.IGNORECASE,
+                )
             ):
                 result.append(f"{candidate_subject} {clause}?")
             elif len(content_tokens(clause)) >= 3:

@@ -1201,7 +1201,7 @@ def build_tier_b_entries() -> list[dict]:
                 ["thôi học", "rút hồ sơ", "mượn học bạ", "giấy tờ gốc", "xin lại học bạ", "tiếp tục học", "bảo lưu", "nghỉ học tạm thời", "ctsv01", "ctsv02", "ctsv03", "ctsv06"],
                 ["thủ tục", "làm như thế nào", "như thế nào", "thế nào", "ở đâu", "khu nào", "gặp ai", "onegate", "đơn xin", "nộp đơn"],
             ],
-            "forbidden_terms": ["tối đa", "bao nhiêu học kỳ", "bao lâu", "buộc thôi học", "nợ môn", "học phí", "điều kiện bảo lưu"],
+            "forbidden_terms": ["tối đa", "bao nhiêu học kỳ", "bao lâu", "buộc thôi học", "nợ môn", "học phí", "điều kiện", "điều kiện bảo lưu"],
             "answer": (
                 "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 04 thủ tục hồ sơ học tập/tình trạng học tập nộp trực tuyến gồm: "
                 "(1) **Đơn xin thôi học (`CTSV02`)**: https://onegate.dhhp.edu.vn/ticket/center/1029; "
@@ -1529,6 +1529,7 @@ def build_tier_b_entries() -> list[dict]:
             "match_questions": [
                 "Đã có thẻ bảo hiểm y tế ở địa phương thì khoản bảo hiểm y tế thu khi nhập học có được hoàn lại không?",
                 "Mức đóng bảo hiểm y tế bắt buộc sinh viên ĐH Hải Phòng năm 2027 là bao nhiêu, nộp ở đâu và miễn trừ thế nào?",
+                "Mức đóng BHYT năm học 2026-2027 cho sinh viên K25, K26, K24 là bao nhiêu?",
                 "Đóng bảo hiểm y tế sinh viên ở đâu và mức đóng BHYT bao nhiêu tiền?",
             ],
             "required_anchor_groups": [
@@ -1537,8 +1538,8 @@ def build_tier_b_entries() -> list[dict]:
             ],
             "forbidden_terms": ["đổi nơi đăng ký khám", "mất thẻ bảo hiểm", "bảo hiểm thân thể", "bảo hiểm tự nguyện"],
             "answer": (
-                "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 của Trường Đại học Hải Phòng (kèm Phụ lục hướng dẫn thanh toán trên HPUni's Onboard) về triển khai BHYT bắt buộc đối với sinh viên Đại học K24, K25, K26 năm 2027: "
-                "(1) **Mức phí BHYT năm 2027:** Sinh viên K25, K26 đóng **683.100 đồng** (thời hạn thẻ 12 tháng: 01/01/2027 – 31/12/2027); sinh viên K24 đóng **398.475 đồng** (thời hạn thẻ 07 tháng: 01/01/2027 – 31/07/2027). "
+                "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 của Trường Đại học Hải Phòng (triển khai trong năm học 2026–2027 cho thẻ BHYT năm 2027, kèm Phụ lục hướng dẫn thanh toán trên HPUni's Onboard) về triển khai BHYT bắt buộc đối với sinh viên Đại học K24, K25, K26: "
+                "(1) **Mức phí BHYT năm học 2026–2027 (thẻ năm 2027):** Sinh viên K25, K26 đóng **683.100 đồng** (thời hạn thẻ 12 tháng: 01/01/2027 – 31/12/2027); sinh viên K24 đóng **398.475 đồng** (thời hạn thẻ 07 tháng: 01/01/2027 – 31/07/2027). "
                 "(2) **Cách nộp:** Thanh toán trực tuyến bằng mã QR qua hệ thống HPUni's Onboard tại https://onboard.dhhp.edu.vn (đăng nhập tài khoản trường cấp → chọn *Thanh toán BHXH* → xác nhận số tiền → quét mã QR; hạn đóng đợt chính 08/12–18/12/2026; hỗ trợ kỹ thuật: Đinh Công Tân, ĐT 0762.559.696). "
                 "(3) **Đối tượng đã có thẻ BHYT / được miễn phí:** Sinh viên thuộc diện cấp BHYT miễn phí (hộ nghèo, cận nghèo, vùng ĐBKK, xã đảo, bảo trợ xã hội...) hoặc đã có mã thẻ BHYT còn hạn sử dụng sau ngày 31/12/2026 **không phải mua BHYT tại Trường**, "
                 "nhưng bắt buộc đến **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6, gặp chuyên viên Cao Đức Toàn)** để khai báo mã BHYT (hạn đợt 2027: 10/12–25/12/2026). "

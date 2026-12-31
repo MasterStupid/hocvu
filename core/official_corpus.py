@@ -460,7 +460,7 @@ _OFFICIAL_DOCS: list[dict] = [
                     {
                         "cid": "1",
                         "content": (
-                            "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 (căn cứ NĐ 188/2025/NĐ-CP, NĐ 233/2025/NĐ-CP, TT 116/2025/TT-BTC và QĐ 366/QĐ-BHXH): "
+                            "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 (triển khai trong năm học 2026–2027 cho thẻ BHYT năm 2027, căn cứ NĐ 188/2025/NĐ-CP, NĐ 233/2025/NĐ-CP, TT 116/2025/TT-BTC và QĐ 366/QĐ-BHXH): "
                             "Áp dụng đối với sinh viên đại học chính quy K24, K25, K26 có thẻ BHYT hết hạn ngày 31/12/2026. "
                             "Sinh viên Đại học Khóa K25, K26 có mức đóng 683.100 đồng (thời hạn thẻ 12 tháng, từ 01/01/2027 đến hết 31/12/2027); "
                             "sinh viên Đại học Khóa K24 có mức đóng 398.475 đồng (thời hạn thẻ 07 tháng, từ 01/01/2027 đến hết 31/07/2027). "

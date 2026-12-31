@@ -1,14 +1,14 @@
 {
   "ref_date": "2026-12-16",
-  "total_queue_items": 284,
+  "total_queue_items": 287,
   "offset": 0,
   "limit": null,
-  "returned_items": 284,
+  "returned_items": 287,
   "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
-  "dhhp_real_ungrounded_questions": 180,
-  "dhhp_real_ungrounded_posts": 386,
-  "dhhp_real_white_gap_questions": 177,
-  "dhhp_real_white_gap_posts": 367,
+  "dhhp_real_ungrounded_questions": 183,
+  "dhhp_real_ungrounded_posts": 395,
+  "dhhp_real_white_gap_questions": 180,
+  "dhhp_real_white_gap_posts": 376,
   "dhhp_real_expired_or_tier_c_questions": 3,
   "dhhp_real_expired_or_tier_c_posts": 19,
   "dhhp_real_mock_only_questions": 0,
@@ -195,6 +195,18 @@
       "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
       "source_links_count": 5,
       "last_asked_at": "2019-11-24"
+    },
+    {
+      "question_id": "Q0311",
+      "category": "Ký túc xá & đời sống",
+      "question": "Ký túc xá các khu (K1, K2) cơ sở vật chất như thế nào, khi vào ở cần chuẩn bị/bổ sung những gì?",
+      "provenance": "dhhp_real",
+      "frequency": 5,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "source_links_count": 5,
+      "last_asked_at": "2025-08-25"
     },
     {
       "question_id": "Q0396",
@@ -423,6 +435,18 @@
       "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
       "source_links_count": 3,
       "last_asked_at": "2019-08-18"
+    },
+    {
+      "question_id": "Q0454",
+      "category": "Quân sự (GDQP-AN)",
+      "question": "Lịch học quân sự của khóa/ngành diễn ra khi nào, có bị chuyển thời gian không?",
+      "provenance": "dhhp_real",
+      "frequency": 3,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng",
+      "source_links_count": 3,
+      "last_asked_at": "2026-11-10"
     },
     {
       "question_id": "Q0313",
@@ -1661,6 +1685,18 @@
       "last_asked_at": "2026-08-28"
     },
     {
+      "question_id": "Q0322",
+      "category": "Ký túc xá & đời sống",
+      "question": "Ký túc xá có mở cửa không, thời gian mở cửa thế nào?",
+      "provenance": "dhhp_real",
+      "frequency": 1,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "source_links_count": 1,
+      "last_asked_at": "2020-02-21"
+    },
+    {
       "question_id": "Q0323",
       "category": "Ký túc xá & đời sống",
       "question": "Làm sao để đi xe vào trong sân trường?",
@@ -2729,18 +2765,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0139",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Sau khi phúc khảo bài thi tốt nghiệp THPT mà điểm thay đổi thì điểm xét tuyển và nguyện vọng đã đăng ký có được cập nhật lại không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0140",
       "category": "Tuyển sinh & nhập học",
       "question": "Thí sinh thuộc diện ưu tiên đối tượng cần nộp minh chứng gì, nộp bản sao hay mang bản gốc đối chiếu và nộp vào thời điểm nào?",
@@ -2936,6 +2960,18 @@
       "question_id": "Q0281",
       "category": "Đăng kí học phần, tín chỉ & học vượt",
       "question": "Hai học phần bị trùng lịch học với nhau thì hệ thống có cho đăng ký cả hai không, sinh viên tự chịu trách nhiệm về việc trùng lịch như thế nào?",
+      "provenance": "synthetic",
+      "frequency": 0,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "source_links_count": 0,
+      "last_asked_at": null
+    },
+    {
+      "question_id": "Q0282",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "question": "Học phần thực tập, đồ án hoặc khóa luận tốt nghiệp có phải tự đăng ký tín chỉ trên hệ thống như môn học thường không, điều kiện để được đăng ký là gì?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,
