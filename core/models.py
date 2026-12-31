@@ -250,6 +250,7 @@ class Response:
 @dataclass
 class TestQuestion:
     """Một câu hỏi kiểm thử có đáp án vàng."""
+    __test__ = False
     qid: str
     question: str
     expected: str           # đáp án vàng

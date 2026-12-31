@@ -290,11 +290,11 @@
         },
         {
           "aid": "Mục 2",
-          "heading": "Hình thức thanh toán trực tuyến, phí hoạt động 100.000đ và xử lý nợ học phí",
+          "heading": "Cách đóng học phí trực tuyến, đóng ở đâu, phí hoạt động 100.000đ và xử lý nợ học phí",
           "clauses": [
             {
               "cid": "1",
-              "content": "Căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 về mức thu học phí năm học 2026–2027, sinh viên thanh toán trực tuyến học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”."
+              "content": "Căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 về mức thu học phí năm học 2026–2027, sinh viên thanh toán trực tuyến (cách đóng, đóng qua cổng trực tuyến) học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên tại Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”."
             },
             {
               "cid": "2",
@@ -319,11 +319,11 @@
       "articles": [
         {
           "aid": "Mục 1",
-          "heading": "Mức đóng Bảo hiểm y tế bắt buộc năm 2027 theo từng khóa học",
+          "heading": "Mức đóng, thời hạn nộp và cổng thanh toán Bảo hiểm y tế bắt buộc năm 2027 theo từng khóa học",
           "clauses": [
             {
               "cid": "1",
-              "content": "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 (căn cứ NĐ 188/2025/NĐ-CP, NĐ 233/2025/NĐ-CP, TT 116/2025/TT-BTC và QĐ 366/QĐ-BHXH): Áp dụng đối với sinh viên đại học chính quy K24, K25, K26 có thẻ BHYT hết hạn ngày 31/12/2026. Sinh viên Đại học Khóa K25, K26 có mức đóng 683.100 đồng cho thời hạn thẻ 12 tháng (từ 01/01/2027 đến hết 31/12/2027); sinh viên Đại học Khóa K24 có mức đóng 398.475 đồng cho thời hạn thẻ 07 tháng (từ 01/01/2027 đến hết 31/07/2027)."
+              "content": "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 (căn cứ NĐ 188/2025/NĐ-CP, NĐ 233/2025/NĐ-CP, TT 116/2025/TT-BTC và QĐ 366/QĐ-BHXH): Áp dụng đối với sinh viên đại học chính quy K24, K25, K26 có thẻ BHYT hết hạn ngày 31/12/2026. Sinh viên Đại học Khóa K25, K26 có mức đóng 683.100 đồng (thời hạn thẻ 12 tháng, từ 01/01/2027 đến hết 31/12/2027); sinh viên Đại học Khóa K24 có mức đóng 398.475 đồng (thời hạn thẻ 07 tháng, từ 01/01/2027 đến hết 31/07/2027). Thời hạn nộp BHYT: từ ngày 08/12/2026 đến 18/12/2026, đóng trực tuyến bằng mã QR qua Hệ thống HPUni's Onboard (https://onboard.dhhp.edu.vn)."
             }
           ]
         },
@@ -393,7 +393,7 @@
       "articles": [
         {
           "aid": "Mục 1",
-          "heading": "Miễn, giảm học phí theo Nghị định 238/2025/NĐ-CP (TB 4438/TB-ĐHHP)",
+          "heading": "Điều kiện, đối tượng và hồ sơ Miễn, giảm học phí theo Nghị định 238/2025/NĐ-CP (TB 4438/TB-ĐHHP)",
           "clauses": [
             {
               "cid": "1",
@@ -475,17 +475,17 @@
       "articles": [
         {
           "aid": "Mục 1",
-          "heading": "Quy trình đánh giá điểm rèn luyện gồm 04 bước",
+          "heading": "Quy trình đánh giá điểm rèn luyện (ĐRL) gồm 04 bước",
           "clauses": [
             {
               "cid": "1",
-              "content": "Theo Thông báo 1057/TB-ĐHHP (27/03/2026) và 3977/TB-ĐHHP (09/2026) thực hiện QĐ 58/QĐ-ĐHHP: Quy trình đánh giá kết quả rèn luyện cuối mỗi học kỳ gồm 04 bước: Bước 1 — Sinh viên tự đánh giá trực tuyến và đính kèm minh chứng trên eHPUni (sv.dhhp.edu.vn); Bước 2 — Lớp sinh viên họp đánh giá dưới sự chủ trì của Cố vấn học tập và Ban cán sự lớp; Bước 3 — Hội đồng đánh giá cấp Khoa rà soát, công khai và giải quyết thắc mắc; Bước 4 — Hội đồng đánh giá cấp Trường thẩm định và trình Hiệu trưởng ký quyết định công nhận."
+              "content": "Theo Thông báo 1057/TB-ĐHHP (27/03/2026) và 3977/TB-ĐHHP (09/2026) thực hiện QĐ 58/QĐ-ĐHHP: Quy trình đánh giá điểm rèn luyện (ĐRL) / kết quả rèn luyện cuối mỗi học kỳ gồm 04 bước: Bước 1 — Sinh viên tự đánh giá trực tuyến và đính kèm minh chứng trên eHPUni (sv.dhhp.edu.vn); Bước 2 — Lớp sinh viên họp đánh giá dưới sự chủ trì của Cố vấn học tập và Ban cán sự lớp; Bước 3 — Hội đồng đánh giá cấp Khoa rà soát, công khai và giải quyết thắc mắc; Bước 4 — Hội đồng đánh giá cấp Trường thẩm định và trình Hiệu trưởng ký quyết định công nhận."
             }
           ]
         },
         {
           "aid": "Mục 2",
-          "heading": "Thang điểm 100 và 06 mức xếp loại kết quả rèn luyện",
+          "heading": "Thang điểm 100 và 06 mức xếp loại điểm rèn luyện (ĐRL)",
           "clauses": [
             {
               "cid": "1",
@@ -1198,11 +1198,11 @@
       "articles": [
         {
           "aid": "Mục 1",
-          "heading": "Đối tượng đăng ký học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 (TB 6008/TB-ĐHHP)",
+          "heading": "Đối tượng, thời gian và cổng đăng ký học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 (TB 6008/TB-ĐHHP)",
           "clauses": [
             {
               "cid": "1",
-              "content": "Theo Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 (căn cứ Kế hoạch đào tạo hệ chính quy năm học 2026–2027 ban hành ngày 02/06/2026): Đối tượng đăng ký học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 gồm: (1) Sinh viên đại học chính quy khóa 24 (K24); và (2) Sinh viên đại học chính quy từ khóa 23 trở về trước còn trong thời gian đào tạo tại Trường."
+              "content": "Theo Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 (căn cứ Kế hoạch đào tạo hệ chính quy năm học 2026–2027 ban hành ngày 02/06/2026): Đối tượng đăng ký học lại, học cải thiện điểm Học kỳ II (học kỳ 2) năm học 2026–2027 gồm: (1) Sinh viên đại học chính quy khóa 24 (K24); và (2) Sinh viên đại học chính quy từ khóa 23 trở về trước còn trong thời gian đào tạo tại Trường. Sinh viên thuộc đối tượng đăng ký trực tiếp từ 18/01/2027 đến 31/01/2027 trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn), thời gian học từ 01/03/2027 đến 13/06/2027 và thi từ 14/06/2027 đến 04/07/2027."
             }
           ]
         },

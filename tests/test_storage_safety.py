@@ -55,7 +55,7 @@ class StorageSafetyTests(unittest.TestCase):
 
     def test_published_local_mode_fails_instead_of_losing_data(self):
         with patch.dict("os.environ", {"REPLIT_DEPLOYMENT": "1", "HV_STORAGE_BACKEND": "local"}):
-            with self.assertRaisesRegex(RuntimeError, "HV_STORAGE_BACKEND=replit"):
+            with self.assertRaisesRegex(RuntimeError, r"HV_STORAGE_BACKEND=(?:postgres|replit)"):
                 storage_backend()
 
     def test_outage_never_falls_back_to_local_history_or_documents(self):

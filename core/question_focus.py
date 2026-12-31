@@ -163,7 +163,7 @@ def facet_supported(kind: str, body_ascii: str) -> bool:
         ))
     if kind == "conditions":
         return bool(re.search(
-            r">=|<=|≥|≤|\b(?:dieu kien|tieu chuan|chi xet|duoc xet|toi thieu|it nhat"
+            r">=|<=|≥|≤|\b(?:dieu kien|tieu chuan|thuoc dien|chi xet|duoc xet|toi thieu|it nhat"
             r"|toi da|khong qua|khong duoc|khong bi|phai|da hoan thanh|tich luy du|tu\s+\d+)\b", body_ascii,
         ))
     if kind == "actor":

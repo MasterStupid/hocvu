@@ -20,6 +20,7 @@ from .documents import DocumentRepository
 from .persistent_db import StorageUnavailable, connect_database
 from .persistent_documents import DocumentState, repository_files
 from .settings import DATA, ROOT
+from .storage_backend import blob_storage
 
 
 TURN_COLUMNS = (
@@ -291,7 +292,7 @@ def import_backup(path, *, apply=False, confirmed=False, blobs=None, state=None)
                     raise StorageUnavailable("Đích đã có dữ liệu. Không ghi đè hoặc trộn lịch sử/quyền sở hữu.")
             if not apply:
                 return report
-            blobs = blobs or BlobStorage()
+            blobs = blobs or blob_storage()
             blobs.check()
             backup_key = blobs.backup(path)
             objects = {

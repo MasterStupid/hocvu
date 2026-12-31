@@ -279,6 +279,97 @@ class Retest2712FixesTests(unittest.TestCase):
                     f"Chunk {c.rid} {c.aid} ({c.cid}) looks truncated: {c.text[-60:]!r}",
                 )
 
+    # ── 5-Point Audit Hardening (31/12/2026) ─────────────────────────────────
+    def test_audit_3112_compound_abbreviations_missing_gaps_and_platform(self):
+        import os
+        from core.llm import LLM_TIMEOUT_SECONDS
+        from core.models import TestQuestion
+        from core.storage_backend import blob_storage, is_durable_backend, storage_backend
+        from core.blob_storage import PostgresBlobStorage
+
+        # 1a. Shared-predicate & multi-aspect compound queries cover EVERY grounded part
+        r_hp_bhyt = self.ask("Học phí và BHYT năm 2026-2027 là bao nhiêu?", ref_date="2026-12-31")
+        self.assertFalse(r_hp_bhyt.refused)
+        self.assertIn("2.178.000", r_hp_bhyt.answer)
+        self.assertIn("683.100", r_hp_bhyt.answer)
+
+        r_mg_hb = self.ask("Miễn giảm học phí và học bổng KKHT điều kiện thế nào?", ref_date="2026-12-31")
+        self.assertFalse(r_mg_hb.refused)
+        rids_mg_hb = {ref.rid for ref in r_mg_hb.references}
+        self.assertIn("4438/TB-ĐHHP", rids_mg_hb)
+        self.assertIn("1779/KH-ĐHHP", rids_mg_hb)
+
+        # 1b. Combined abbreviations route to the right primary docs
+        for q, expected_rid in (
+            ("hp cntt", "3457/QĐ-ĐHHP"),
+            ("hp clc", "3457/QĐ-ĐHHP"),
+            ("dkhp hk2", "6008/TB-ĐHHP"),
+            ("drl", "1057/TB-ĐHHP"),
+            ("bhyt k25", "5680/TB-ĐHHP"),
+        ):
+            with self.subTest(abbrev=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused, f"Abbreviation {q!r} refused")
+                self.assertEqual(r.references[0].rid, expected_rid)
+
+        # tkb k26 must hit a schedule notice (3216 or 3385), NEVER 1063 classroom rules
+        r_tkb_k26 = self.ask("tkb k26", ref_date="2026-12-31")
+        self.assertFalse(r_tkb_k26.refused)
+        self.assertIn(r_tkb_k26.references[0].rid, {"3216/TB-ĐHHP", "3385/TB-ĐHHP"})
+
+        # Học vượt must hit 3216/TB-ĐHHP Mục 2, NEVER 1063/QĐ-ĐHHP
+        r_hv = self.ask("Đăng ký học vượt làm thế nào?", ref_date="2026-12-31")
+        self.assertFalse(r_hv.refused)
+        self.assertEqual(r_hv.references[0].rid, "3216/TB-ĐHHP")
+
+        # Additional VBHN 5205 phrasings never masquerade as expulsion or tuition
+        for q in ("tra cứu VBHN 5205", "quy chế đào tạo 5205", "VBHN 5205/VBHN-ĐHHP"):
+            with self.subTest(vbhn=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertFalse(r.refused)
+                self.assertIn("chưa lưu toàn văn", r.answer.lower())
+                self.assertEqual(r.metadata.get("confidence_tier"), "B")
+                self.assertNotEqual(r.references[0].rid, "5961/TB-ĐHHP")
+
+        # 2. Speed & concise extractive fallback: timeout reduced below 25s, no duplicated headings
+        self.assertLessEqual(LLM_TIMEOUT_SECONDS, 15.0)
+        r_comp = self.ask("Học phí năm học 2026-2027 là bao nhiêu và hạn nộp khi nào?", ref_date="2026-12-31")
+        self.assertEqual(
+            r_comp.answer.count("Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)"),
+            1,
+        )
+
+        # 3. Genuine missing-data items cleanly refuse or disclose citation-only (NEVER Label A)
+        for q in (
+            "Thủ tục phúc khảo bài thi thế nào?",
+            "Đăng ký ký túc xá như thế nào, giá phòng bao nhiêu?",
+            "Học quân sự nội trú ở đâu, mang theo gì?",
+            "Lịch nghỉ Tết Nguyên đán năm 2027 khi nào?",
+            "QĐ 309 quy định tiêu chí rèn luyện như thế nào?",
+        ):
+            with self.subTest(missing=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                self.assertTrue(r.refused, f"Expected clean refusal for missing topic: {q}")
+                self.assertEqual(r.references, [])
+        for q in (
+            "Tiêu chí chấm điểm rèn luyện theo QĐ 58 là gì?",
+            "Mức tiền học bổng khuyến khích học tập theo QĐ 2550 là bao nhiêu?",
+        ):
+            with self.subTest(missing_full_text=q):
+                r = self.ask(q, ref_date="2026-12-31")
+                if not r.refused:
+                    self.assertIn("chưa lưu toàn văn", r.answer.lower())
+                    self.assertNotEqual(r.metadata.get("confidence_tier"), "A")
+
+        # 4. Standard PostgreSQL durable storage backend is wired alongside Replit & local
+        with patch.dict(os.environ, {"HV_STORAGE_BACKEND": "postgres"}, clear=False):
+            self.assertEqual(storage_backend(), "postgres")
+            self.assertTrue(is_durable_backend())
+            self.assertIsInstance(blob_storage(), PostgresBlobStorage)
+
+        # 5. Pytest collection hygiene: TestQuestion is marked non-test
+        self.assertFalse(TestQuestion.__test__)
+
 
 if __name__ == "__main__":
     unittest.main()

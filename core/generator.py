@@ -166,10 +166,10 @@ class Generator:
             art_heading=hit.chunk.art_heading, clause_ids=hit.chunk.clause_ids,
             excerpt=_excerpt(hit.chunk.text),
         ) for hit in selected]
-        # The article/clause identifiers are retained in `references` for
-        # traceability, but are jargon for students reading the reply. Chunks
-        # already begin with their natural section heading.
-        answer = "\n\n".join(hit.chunk.text for hit in selected)
+        # Deduplicate repeated section headings and boundary overlap sentences when
+        # multiple adjacent chunks from the same article are combined, keeping extractive
+        # fallback answers concise and readable without losing grounded facts.
+        answer = self._join_selected_chunks(selected)
         verdict = numeric_verdict(question, HybridSearcher._clause_body(selected[0].chunk))
         if verdict:
             # Same paragraph/citation as the primary clause, not a new source.
@@ -191,6 +191,41 @@ class Generator:
                 + "\nMức thưởng chỉ áp dụng theo cơ sở tính và điều kiện ghi trong nguồn, không áp dụng cho mọi trường hợp."
             )
         return answer, references
+
+    @staticmethod
+    def _join_selected_chunks(selected: list[RankedChunk]) -> str:
+        """Join selected chunks cleanly, removing duplicated article headings and chunk-overlap sentences."""
+        if not selected:
+            return ""
+        parts: list[str] = []
+        seen_headings: set[str] = set()
+        seen_sentences: set[str] = set()
+        for hit in selected:
+            raw = (hit.chunk.text or "").strip()
+            if not raw:
+                continue
+            lines = raw.split("\n", 1)
+            heading = (hit.chunk.art_heading or "").strip()
+            has_heading_prefix = len(lines) == 2 and heading and lines[0].strip() == heading
+            body = lines[1].strip() if has_heading_prefix else raw
+            # Remove exact sentences already emitted by an earlier overlapping chunk
+            sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body) if s.strip()]
+            fresh_sents = [s for s in sents if s not in seen_sentences]
+            for s in fresh_sents:
+                seen_sentences.add(s)
+            dedup_body = " ".join(fresh_sents) if fresh_sents else body
+            if has_heading_prefix:
+                h_key = f"{hit.chunk.rid}|{hit.chunk.aid}|{heading}"
+                if h_key in seen_headings:
+                    if dedup_body and (not parts or dedup_body != parts[-1]):
+                        parts.append(dedup_body)
+                else:
+                    seen_headings.add(h_key)
+                    parts.append(f"{heading}\n{dedup_body}")
+            else:
+                if dedup_body and (not parts or dedup_body != parts[-1]):
+                    parts.append(dedup_body)
+        return "\n\n".join(parts)
 
     @staticmethod
     def _reference(hit: RankedChunk) -> Reference:

@@ -90,7 +90,9 @@ def _b(name: str, fallback: bool) -> bool:
     raise ValueError(f"{name} phải là true/false (hoặc 1/0).")
 
 
-DEFAULT_ADMIN_PASSWORD = "hocvu@2026"
+# No hardcoded default admin password in source code: admin token MUST be supplied via
+# server environment variable HV_API_TOKEN (or HV_ADMIN_PASSWORD). Unset = fail-closed.
+DEFAULT_ADMIN_PASSWORD = ""
 
 def clean_api_key(value: str | None) -> str:
     """Treat old example values as unconfigured without assuming a key format."""
@@ -160,7 +162,7 @@ class AppConfig:
     ollama_model: str = "qwen2.5:3b"
 
     # ── API access ─────────────────────────────
-    api_token: str = DEFAULT_ADMIN_PASSWORD
+    api_token: str = ""
     rate_limit_per_minute: int = 120
 
     # ── Corpus & Misc ──────────────────────────
@@ -228,7 +230,11 @@ def load_config() -> AppConfig:
         gemini_key=clean_api_key(_e("GEMINI_API_KEY", "")),
         gemini_url=_e("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
         gemini_model=_e("GEMINI_MODEL", "gemini-3.1-flash-lite"),
-        api_token=DEFAULT_ADMIN_PASSWORD if os.environ.get("HV_API_TOKEN") is None else os.environ.get("HV_API_TOKEN", "").strip(),
+        api_token=(
+            os.environ.get("HV_API_TOKEN")
+            if os.environ.get("HV_API_TOKEN") is not None
+            else os.environ.get("HV_ADMIN_PASSWORD", "")
+        ).strip(),
         rate_limit_per_minute=_i("HV_RATE_LIMIT_PER_MINUTE", 120),
         include_official_corpus=_b("HV_INCLUDE_OFFICIAL_CORPUS", True),
         include_mock_corpus=_b("HV_INCLUDE_MOCK_CORPUS", False),

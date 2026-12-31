@@ -10,6 +10,7 @@ import tempfile
 from .blob_storage import BlobStorage, safe_relative_path
 from .documents import DocumentRepository
 from .persistent_db import StorageUnavailable, connect_database
+from .storage_backend import blob_storage
 
 
 class DocumentState:
@@ -19,7 +20,7 @@ class DocumentState:
             raise StorageUnavailable("Chỉ khởi tạo kho trong development, không trong bản publish.")
         if not confirmed:
             raise StorageUnavailable("Khởi tạo kho trống cần --confirm; không chuyển dữ liệu local.")
-        (blobs or BlobStorage()).check()
+        (blobs or blob_storage()).check()
         with self.writer(), connect_database() as connection:
             result = connection.execute("""
                 INSERT INTO hv_document_state (id, revision, manifest, objects)
@@ -108,7 +109,7 @@ class PersistentDocumentRepository(DocumentRepository):
 
     def __init__(self, root: Path, *, blobs=None, state=None):
         super().__init__(root)
-        self.blobs = blobs or BlobStorage()
+        self.blobs = blobs or blob_storage()
         self.state = state or DocumentState()
         self.revision = None
         self._entries = []

@@ -33,7 +33,7 @@ from .settings import MODELS, clean_api_key
 
 
 MAX_LLM_RESPONSE_BYTES = 262_144  # 256 KiB cap on LLM HTTP payload
-LLM_TIMEOUT_SECONDS = 25
+LLM_TIMEOUT_SECONDS = max(4.0, min(60.0, float(os.environ.get("HV_LLM_TIMEOUT_SECONDS", "12") or 12)))
 LOCAL_LLM_TIMEOUT_SECONDS = 90
 _LLM_SEMAPHORE = threading.BoundedSemaphore(6)
 
@@ -595,12 +595,20 @@ class GroundedLLM:
         return _NO_REDIRECT_OPENER.open(request, timeout=timeout)
 
     def _build_prompts(self, question: str, extractive_answer: str, references: list[Reference]) -> tuple[str, str]:
+        # Keep the LLM prompt lean so remote API latency stays well under timeout:
+        # truncate long extractive text at sentence boundary and avoid repeating identical text twice.
+        clean_extractive = (extractive_answer or "").strip()
+        if len(clean_extractive) > 1800:
+            cut = clean_extractive[:1800]
+            last_end = max(cut.rfind(". "), cut.rfind(".\n"), cut.rfind("; "))
+            clean_extractive = cut[: last_end + 1].strip() if last_end >= 900 else cut.strip()
         evidence = json.dumps([
             {
                 "source": index + 1,
+                "rid": ref.rid,
                 "title": ref.reg_title,
                 "article": ref.art_heading,
-                "excerpt": ref.excerpt,
+                "excerpt": (ref.excerpt[:520] if len(ref.excerpt) > 520 else ref.excerpt),
             }
             for index, ref in enumerate(references)
         ], ensure_ascii=False)
@@ -629,7 +637,7 @@ class GroundedLLM:
         )
         prompt = (
             f"Câu hỏi người học: {question}\n\n"
-            f"BẢN TRÍCH XUẤT AN TOÀN:\n{extractive_answer}\n\n"
+            f"BẢN TRÍCH XUẤT AN TOÀN:\n{clean_extractive}\n\n"
             f"BẰNG CHỨNG:\n{evidence}\n\n"
             "Hãy trả lời trực tiếp và súc tích nhất theo các nguyên tắc trên."
         )
@@ -640,17 +648,19 @@ class GroundedLLM:
             endpoint, data=json.dumps(payload).encode("utf-8"), method="POST", headers=headers,
         )
         body = None
+        started = time.monotonic()
         for attempt in range(2):
+            remaining = max(2.0, timeout - (time.monotonic() - started))
             try:
-                with self._open_request(request, timeout=timeout) as response:
+                with self._open_request(request, timeout=remaining) as response:
                     raw_bytes = response.read(MAX_LLM_RESPONSE_BYTES + 1)
                     if len(raw_bytes) > MAX_LLM_RESPONSE_BYTES:
                         raise LLMError("Phản hồi từ mô hình AI vượt quá kích thước cho phép.")
                     body = json.loads(raw_bytes.decode("utf-8"))
                 break
             except urllib.error.HTTPError as exc:
-                if exc.code in {429, 500, 502, 503, 504} and attempt == 0:
-                    time.sleep(0.4)
+                if exc.code in {429, 500, 502, 503, 504} and attempt == 0 and (time.monotonic() - started) < timeout * 0.5:
+                    time.sleep(0.25)
                     continue
                 raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError) as exc:
@@ -694,7 +704,7 @@ class GroundedLLM:
                     return out_text
                 elif api_provider == "gemini":
                     gen_cfg: dict = {"maxOutputTokens": 1200, "temperature": 0.2}
-                    if any(tag in api_model.lower() for tag in ("3.1-flash-lite", "2.5-flash")):
+                    if any(tag in api_model.lower() for tag in ("3.1-flash", "3.0-flash", "3-flash", "2.5-flash")):
                         gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
                     payload = {
                         "systemInstruction": {"parts": [{"text": instructions}]},

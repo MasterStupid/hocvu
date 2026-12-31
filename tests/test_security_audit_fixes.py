@@ -478,12 +478,17 @@ class ApiSecurityHeadersAndAbuseProtectionTests(unittest.IsolatedAsyncioTestCase
         import os
         from core.settings import DEFAULT_ADMIN_PASSWORD, load_config
 
-        # Default admin password is hocvu@2026 when HV_API_TOKEN is unset, while explicit "" still fails closed
+        # Admin password MUST come strictly from server env (HV_API_TOKEN / HV_ADMIN_PASSWORD);
+        # zero hardcoded default password in source code (fail-closed when unset).
         with patch.dict(os.environ, {}, clear=True):
-            self.assertEqual(load_config().api_token, DEFAULT_ADMIN_PASSWORD)
-            self.assertEqual(DEFAULT_ADMIN_PASSWORD, "hocvu@2026")
+            self.assertEqual(DEFAULT_ADMIN_PASSWORD, "")
+            self.assertEqual(load_config().api_token, "")
         with patch.dict(os.environ, {"HV_API_TOKEN": ""}, clear=True):
             self.assertEqual(load_config().api_token, "")
+        with patch.dict(os.environ, {"HV_API_TOKEN": "rotated-prod-secret"}, clear=True):
+            self.assertEqual(load_config().api_token, "rotated-prod-secret")
+        with patch.dict(os.environ, {"HV_ADMIN_PASSWORD": "alias-prod-secret"}, clear=True):
+            self.assertEqual(load_config().api_token, "alias-prod-secret")
 
         health = await self.untrusted_client.get("/api/health")
         self.assertEqual(health.status_code, 200)

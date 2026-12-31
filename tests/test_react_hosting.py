@@ -92,6 +92,8 @@ class ReactHostingTests(unittest.IsolatedAsyncioTestCase):
                 patch.object(engine_module, "INDEX_JSON", root / "index" / "index.json"),
             ):
                 shell = await self.client.get("/")
+                stats = await self.client.get("/api/knowledge/stats")
+                qa_lib = await self.client.get("/api/knowledge/qa-library?page=1&page_size=5")
                 health = await self.client.get("/api/health")
                 ask = await self.client.post(
                     "/api/ask",
@@ -99,6 +101,8 @@ class ReactHostingTests(unittest.IsolatedAsyncioTestCase):
                     headers={"X-HocVu-Owner": "a" * 64},
                 )
             self.assertEqual(shell.status_code, 200)
+            self.assertEqual(stats.status_code, 200)
+            self.assertEqual(qa_lib.status_code, 200)
             for response in (health, ask):
                 self.assertEqual(response.status_code, 503)
                 self.assertEqual(response.headers.get("cache-control"), "no-store")

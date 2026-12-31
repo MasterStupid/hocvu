@@ -1,19 +1,19 @@
 {
   "ref_date": "2026-12-16",
-  "total_queue_items": 297,
+  "total_queue_items": 284,
   "offset": 0,
   "limit": null,
-  "returned_items": 297,
+  "returned_items": 284,
   "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
-  "dhhp_real_ungrounded_questions": 190,
-  "dhhp_real_ungrounded_posts": 436,
-  "dhhp_real_white_gap_questions": 187,
-  "dhhp_real_white_gap_posts": 417,
+  "dhhp_real_ungrounded_questions": 180,
+  "dhhp_real_ungrounded_posts": 386,
+  "dhhp_real_white_gap_questions": 177,
+  "dhhp_real_white_gap_posts": 367,
   "dhhp_real_expired_or_tier_c_questions": 3,
   "dhhp_real_expired_or_tier_c_posts": 19,
   "dhhp_real_mock_only_questions": 0,
   "dhhp_real_mock_only_posts": 0,
-  "non_dhhp_zero_freq_questions": 107,
+  "non_dhhp_zero_freq_questions": 104,
   "runtime_live_questions": 0,
   "items": [
     {
@@ -27,18 +27,6 @@
       "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "source_links_count": 35,
       "last_asked_at": "2026-10-08"
-    },
-    {
-      "question_id": "Q0002",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Giấy báo trúng tuyển/email nhập học khi nào nhận được, nhận bằng cách nào (bưu điện hay trực tiếp)?",
-      "provenance": "dhhp_real",
-      "frequency": 31,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
-      "source_links_count": 31,
-      "last_asked_at": "2026-08-19"
     },
     {
       "question_id": "Q0005",
@@ -197,18 +185,6 @@
       "last_asked_at": "2026-08-18"
     },
     {
-      "question_id": "Q0248",
-      "category": "Đăng kí học phần, tín chỉ & học vượt",
-      "question": "Giờ học buổi sáng/chiều (trực tiếp và trực tuyến) như thế nào, học trực tuyến bằng cách nào?",
-      "provenance": "dhhp_real",
-      "frequency": 6,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
-      "source_links_count": 6,
-      "last_asked_at": "2026-08-25"
-    },
-    {
       "question_id": "Q0216",
       "category": "Chứng chỉ & chuẩn đầu ra",
       "question": "Trong trường hoặc gần trường có lớp học thêm ngoại ngữ, tin học văn phòng nào không, thầy cô nào dạy thêm theo nhóm?",
@@ -245,18 +221,6 @@
       "last_asked_at": "2025-08-28"
     },
     {
-      "question_id": "Q0150",
-      "category": "Ngành, chuyển ngành & song ngành",
-      "question": "Ngành Công nghệ thông tin của trường và các chuyên ngành chính học như thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 4,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
-      "source_links_count": 4,
-      "last_asked_at": "2025-08-27"
-    },
-    {
       "question_id": "Q0025",
       "category": "Tuyển sinh & nhập học",
       "question": "Sau khi nhập học bao lâu thì được cấp thẻ sinh viên?",
@@ -279,18 +243,6 @@
       "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
       "source_links_count": 3,
       "last_asked_at": "2024-06-02"
-    },
-    {
-      "question_id": "Q0151",
-      "category": "Ngành, chuyển ngành & song ngành",
-      "question": "Học ngành Logistics cơ hội việc làm và chất lượng giảng dạy thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 3,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
-      "source_links_count": 3,
-      "last_asked_at": "2026-07-06"
     },
     {
       "question_id": "Q0152",
@@ -1001,18 +953,6 @@
       "last_asked_at": "2026-01-05"
     },
     {
-      "question_id": "Q0070",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Thi năng khiếu xem số báo danh và phòng thi ở đâu?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Thông báo tổ chức thi năng khiếu tuyển sinh ĐHCQ hằng năm của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 63616)",
-      "source_links_count": 1,
-      "last_asked_at": "2026-06-15"
-    },
-    {
       "question_id": "Q0072",
       "category": "Tuyển sinh & nhập học",
       "question": "Thứ Bảy trường có mở cửa nhận hồ sơ thi năng khiếu không?",
@@ -1083,18 +1023,6 @@
       "needed_document": "Kế hoạch tổ chức Tuần sinh hoạt công dân – sinh viên đầu khóa của Phòng Chính trị – Công tác sinh viên ĐHHP",
       "source_links_count": 1,
       "last_asked_at": "2026-08-24"
-    },
-    {
-      "question_id": "Q0082",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Tân sinh viên ngành Sư phạm Toán đã được chia lớp chưa, xem danh sách lớp ở đâu?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
-      "source_links_count": 1,
-      "last_asked_at": "2024-08-28"
     },
     {
       "question_id": "Q0086",
@@ -1397,18 +1325,6 @@
       "last_asked_at": "2020-06-20"
     },
     {
-      "question_id": "Q0187",
-      "category": "Ngành, chuyển ngành & song ngành",
-      "question": "Ngành Xây dựng dân dụng và công nghiệp của trường học như thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
-      "source_links_count": 1,
-      "last_asked_at": "2025-08-27"
-    },
-    {
       "question_id": "Q0188",
       "category": "Ngành, chuyển ngành & song ngành",
       "question": "Ngành bán dẫn của trường học như thế nào?",
@@ -1419,18 +1335,6 @@
       "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
       "source_links_count": 1,
       "last_asked_at": "2026-06-11"
-    },
-    {
-      "question_id": "Q0189",
-      "category": "Ngành, chuyển ngành & song ngành",
-      "question": "Ngành Điện công nghiệp và dân dụng của trường học như thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
-      "source_links_count": 1,
-      "last_asked_at": "2025-08-25"
     },
     {
       "question_id": "Q0190",
@@ -1623,18 +1527,6 @@
       "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
       "source_links_count": 1,
       "last_asked_at": "2019-10-14"
-    },
-    {
-      "question_id": "Q0263",
-      "category": "Đăng kí học phần, tín chỉ & học vượt",
-      "question": "Nghỉ hè được nghỉ đến ngày nào, khi nào bắt đầu đi học lại?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
-      "source_links_count": 1,
-      "last_asked_at": "2020-07-02"
     },
     {
       "question_id": "Q0266",
@@ -2093,18 +1985,6 @@
       "last_asked_at": "2021-01-08"
     },
     {
-      "question_id": "Q0407",
-      "category": "Học phí",
-      "question": "Đóng học phí còn nợ qua Efast như thế nào, xin hướng dẫn các bước?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2024-06-17"
-    },
-    {
       "question_id": "Q0432",
       "category": "Thi & phúc khảo",
       "question": "Khi thi tiếng Anh có phải ghi mã đề không, quên ghi thì sao?",
@@ -2561,18 +2441,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0272",
-      "category": "Đăng kí học phần, tín chỉ & học vượt",
-      "question": "Giáo trình và học liệu của môn học lấy ở đâu?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0273",
       "category": "Đăng kí học phần, tín chỉ & học vượt",
       "question": "Lịch học hỏi đáp (Q/A) với giảng viên xem ở đâu?",
@@ -2756,18 +2624,6 @@
       "question_id": "Q0442",
       "category": "Thi & phúc khảo",
       "question": "Muốn phúc tra/phúc khảo điểm đánh giá học phần thì làm thủ tục như thế nào?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0443",
-      "category": "Thi & phúc khảo",
-      "question": "Điểm môn học được công bố sau kỳ thi bao lâu, xem điểm ở đâu?",
       "provenance": "other_university_real",
       "frequency": 0,
       "runtime_hits": 0,
@@ -3332,18 +3188,6 @@
       "question_id": "Q0387",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Sinh viên ở trọ hoặc ở ký túc xá đăng ký tạm trú cần giấy xác nhận gì của trường, thủ tục làm ở đâu?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0390",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Tốt nghiệp rồi nhận lại sổ Đoàn và chuyển sinh hoạt Đoàn về địa phương hoặc nơi làm việc như thế nào?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,

@@ -48,5 +48,12 @@ CREATE TABLE IF NOT EXISTS hv_runtime_authoring_queue (
     first_asked_at TEXT NOT NULL DEFAULT to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
     last_asked_at TEXT NOT NULL DEFAULT to_char(clock_timestamp() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
 );
+CREATE TABLE IF NOT EXISTS hv_document_blobs (
+    blob_key TEXT PRIMARY KEY,
+    sha256 TEXT NOT NULL,
+    size_bytes BIGINT NOT NULL,
+    content BYTEA NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 CREATE INDEX IF NOT EXISTS hv_runtime_authoring_queue_hits_idx
     ON hv_runtime_authoring_queue(runtime_hits DESC, last_asked_at DESC);

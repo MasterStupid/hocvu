@@ -241,9 +241,11 @@ _ILLUSTRATIVE_PAREN_RE = re.compile(
 )
 
 _INTERROGATIVE_CLAUSE_RE = re.compile(
-    r"\b(?:như\s+thế\s+nào|nhu\s+the\s+nao|thế\s+nào|the\s+nao|như\s+nào|nhu\s+nao|ra\s+sao"
+    r"\b(?:như\s+thế\s+nào|nhu\s+the\s+nao|thế\s+nào|the\s+nao|như\s+nào|nhu\s+nao|ra\s+sao|làm\s+sao|lam\s+sao"
     r"|bao\s+nhiêu|bao\s+nhieu|bao\s+lâu|bao\s+lau|khi\s+nào|khi\s+nao|bao\s+giờ|bao\s+gio"
-    r"|ở\s+đâu|o\s+dau|mục\s+nào|muc\s+nao|phòng\s+nào|phong\s+nao|là\s+gì|la\s+gi"
+    r"|tháng\s+mấy|thang\s+may|ngày\s+nào|ngay\s+nao|thứ\s+mấy|thu\s+may"
+    r"|ở\s+đâu|o\s+dau|qua\s+đâu|qua\s+dau|cổng\s+nào|cong\s+nao|kênh\s+nào|kenh\s+nao|cách\s+nào|cach\s+nào|cach\s+nao"
+    r"|mục\s+nào|muc\s+nao|phòng\s+nào|phong\s+nao|là\s+gì|la\s+gi"
     r"|những\s+gì|nhung\s+gi|giấy\s+tờ\s+gì|giay\s+to\s+gi|phải\s+không|phai\s+khong"
     r"|được\s+không|duoc\s+khong|hay\s+không|hay\s+khong|chưa|chua)\b"
     r"|\bcó\b.+\bkhông\b|\bnên\b.+\bhay\b",
@@ -252,10 +254,31 @@ _INTERROGATIVE_CLAUSE_RE = re.compile(
 
 _EXPLICIT_SECOND_ASPECT_RE = re.compile(
     r"^(?:hạn\s+nộp|han\s+nop|hạn\s+đóng|han\s+dong|thời\s+hạn|thoi\s+han"
+    r"|cách\s+đóng|cach\s+dong|cách\s+nộp|cach\s+nop|hình\s+thức\s+đóng|hinh\s+thuc\s+dong"
+    r"|đóng\s+ở\s+đâu|dong\s+o\s+dau|nộp\s+ở\s+đâu|nop\s+o\s+dau|đóng\s+qua|dong\s+qua|nộp\s+qua|nop\s+qua"
     r"|lịch\s+thu|lich\s+thu|lịch\s+đóng|lich\s+dong|lịch\s+học|lich\s+hoc|lịch\s+thi|lich\s+thi"
+    r"|đăng\s+ký|dang\s+ky|rút\s+học\s+phần|rut\s+hoc\s+phan"
     r"|học\s+phí|hoc\s+phi|lệ\s+phí|le\s+phi|thủ\s+tục|thu\s+tuc|cách\s+đăng\s+ký|cach\s+dang\s+ky"
     r"|địa\s+điểm|dia\s+diem|liên\s+hệ|lien\s+he)\b",
     flags=re.IGNORECASE,
+)
+
+_FIXED_CONJOINED_PHRASES_ASCII = (
+    "quoc phong va an ninh",
+    "chinh tri va cong tac",
+    "khao thi va dam bao",
+    "ke hoach va tai chinh",
+    "nghi hoc tam thoi va bao luu",
+    "hoc lai va hoc cai thien",
+    "hoc lai va cai thien",
+    "kien truc va xay dung",
+    "quan tri kinh doanh va marketing",
+    "du lich va lu hanh",
+    "thong tin va truyen thong",
+    "giao duc va dao tao",
+    "thiet ke game va",
+    "vi mach va ban dan",
+    "canh bao ket qua hoc tap va buoc thoi hoc",
 )
 
 _LEADING_PREDICATE_RE = re.compile(
@@ -324,10 +347,15 @@ def split_compound_questions(question: str) -> list[str]:
             if all(len(content_tokens(item)) >= 3 for item in built):
                 return built
 
-    # 3. Conjoined two-part interrogative joined by " và " / " va "
-    # e.g. "Học phí năm học 2026-2027 là bao nhiêu và hạn nộp khi nào?"
-    #      "Học phí bao nhiêu và hạn nộp học phí kỳ 1 khi nào?"
-    if "," not in single:
+    # 3. Conjoined two-part or multi-aspect interrogatives joined by " và " / " va "
+    #    Case 3a: "A <interrogative> và B <interrogative/aspect>"
+    #    Case 3b: "A và B <shared predicate/tail>" (e.g. "Học phí và BHYT năm 2026-2027 là bao nhiêu?",
+    #             "Miễn giảm học phí và học bổng KKHT điều kiện thế nào?",
+    #             "Đăng ký học lại và rút học phần làm thế nào?",
+    #             "Chuẩn đầu ra tiếng Anh và tin học là gì?")
+    #    Case 3c: "Subject, aspect1 và aspect2 <tail>" (e.g. "Học phí ngành CNTT, hạn nộp và cách đóng như thế nào?")
+    single_ascii = strip_accents(single).lower()
+    if "," not in single and not any(fp in single_ascii for fp in _FIXED_CONJOINED_PHRASES_ASCII):
         va_match = re.match(r"^(.+?)\s+(?:và|va)\s+(.+)$", single, flags=re.IGNORECASE)
         if va_match:
             left_c, right_c = va_match.group(1).strip(), va_match.group(2).strip()
@@ -337,22 +365,78 @@ def split_compound_questions(question: str) -> list[str]:
             left_toks = content_tokens(left_c)
             right_toks = content_tokens(right_c)
             if left_q and (right_q or right_aspect) and len(left_toks) >= 2 and len(right_toks) >= 2:
-                # If the second clause omits the core topic (e.g. "hạn nộp khi nào"),
+                # If the second clause omits the core topic (e.g. "hạn nộp khi nào", "đóng ở đâu", "đăng ký khi nào"),
                 # carry the leading topic noun + year span from the first clause.
                 right_out = right_c
-                if len(right_toks) < 3 or not (set(left_toks[:2]) & set(right_toks)):
-                    head_words = re.findall(r"\w+(?:[-–]\d{4})?", left_c)
-                    topic_prefix = " ".join(head_words[:2]) if len(head_words) >= 2 else ""
-                    yr_m = re.search(r"\b20\d{2}(?:[-–]20\d{2})?\b", left_c)
-                    yr_txt = yr_m.group(0) if yr_m and yr_m.group(0) not in right_c else ""
-                    if topic_prefix and strip_accents(topic_prefix).lower() not in strip_accents(right_c).lower():
-                        # Only inherit head topic when right_c is an elliptical aspect ("hạn nộp khi nào", "thời hạn...")
-                        if right_aspect or len(right_toks) <= 2:
-                            right_out = f"{topic_prefix} {yr_txt} {right_c}".replace("  ", " ").strip()
+                head_words = re.findall(r"\w+(?:[-–]\d{4})?", left_c)
+                # Prefer leading topic before interrogative verb ("Học phí CNTT", "BHYT", "Học lại")
+                inter_m = _INTERROGATIVE_CLAUSE_RE.search(left_c)
+                topic_span = left_c[:inter_m.start()].strip() if inter_m and inter_m.start() >= 3 else " ".join(head_words[:2])
+                topic_words = re.findall(r"\w+(?:[-–]\d{4})?", topic_span)
+                # Strip trailing verbs like "đóng", "nộp", "là" from carried topic prefix
+                while len(topic_words) > 1 and strip_accents(topic_words[-1]).lower() in {"la", "dong", "nop", "bao", "tien", "mot", "tin", "chi"}:
+                    topic_words.pop()
+                topic_prefix = " ".join(topic_words[:3]) if topic_words else (" ".join(head_words[:2]) if len(head_words) >= 2 else "")
+                yr_m = re.search(r"\b20\d{2}(?:[-–]20\d{2})?\b", left_c)
+                yr_txt = yr_m.group(0) if yr_m and yr_m.group(0) not in right_c else ""
+                if len(right_toks) <= 2 and topic_prefix and strip_accents(topic_prefix).lower() not in strip_accents(right_c).lower():
+                    # Elliptical second clause ("hạn nộp khi nào", "đóng ở đâu"): inherit core topic + year.
+                    right_out = f"{topic_prefix} {yr_txt} {right_c}".replace("  ", " ").strip()
+                elif yr_txt and right_aspect and not (set(left_toks[:2]) - set(right_toks) - {"nganh", "cntt"}):
+                    # Self-contained second clause sharing the same topic: carry only the year span.
+                    right_out = f"{yr_txt} {right_c}".strip()
                 if not right_q and right_aspect:
                     right_out = f"{right_out} khi nào" if re.match(r"^(?:hạn|han|lịch|lich|thời\s+hạn|thoi\s+han)\b", right_c, re.I) else f"{right_out} thế nào"
                 return [f"{left_c}?", f"{right_out}?"]
+
+            # Case 3b: Shared predicate on the right ("Subject1 và Subject2 <shared tail>")
+            if not left_q and right_q and len(left_toks) >= 2 and len(right_toks) >= 2:
+                tail_m = re.search(
+                    r"\s+((?:năm\s+học\s+|nam\s+hoc\s+|năm\s+|nam\s+)?20\d{2}(?:[-–]20\d{2})?\b.*|"
+                    r"(?:điều\s+kiện|dieu\s+kien|thủ\s+tục|thu\s+tuc|mức\s+thu|muc\s+thu|làm\s+thế\s+nào|lam\s+the\s+nao|"
+                    r"như\s+thế\s+nào|nhu\s+the\s+nao|thế\s+nào|the\s+nao|là\s+gì|la\s+gi|là\s+bao\s+nhiêu|la\s+bao\s+nhieu|"
+                    r"bao\s+nhiêu|bao\s+nhieu|khi\s+nào|khi\s+nao|ở\s+đâu|o\s+dau).*)$",
+                    right_c,
+                    flags=re.IGNORECASE,
+                )
+                if tail_m and tail_m.start() >= 3:
+                    right_subj = right_c[:tail_m.start()].strip()
+                    shared_tail = tail_m.group(1).strip()
+                    # Check if left_c shares a leading category prefix with right_subj
+                    # (e.g. "Chuẩn đầu ra tiếng Anh" + "tin học" -> carry "Chuẩn đầu ra").
+                    shared_prefix = ""
+                    if len(content_tokens(right_subj)) <= 2:
+                        pref_m = re.match(r"^(chuẩn\s+đầu\s+ra|chuan\s+dau\s+ra|học\s+phí|hoc\s+phi|đăng\s+ký|dang\s+ky)\s+(.+)$", left_c, flags=re.IGNORECASE)
+                        if pref_m:
+                            shared_prefix = pref_m.group(1).strip()
+                    sub1 = f"{left_c} {shared_tail}?"
+                    sub2 = f"{shared_prefix} {right_subj} {shared_tail}?".strip() if shared_prefix else f"{right_subj} {shared_tail}?"
+                    if len(content_tokens(right_subj)) >= 1 and len(content_tokens(sub1)) >= 3 and len(content_tokens(sub2)) >= 3:
+                        return [sub1, sub2]
         return []
+    # Case 3c: Comma + "và" multi-aspect list with shared subject and trailing question:
+    # e.g. "Học phí ngành CNTT, hạn nộp và cách đóng như thế nào?"
+    if "," in single and not any(fp in single_ascii for fp in _FIXED_CONJOINED_PHRASES_ASCII):
+        first_comma_left, first_comma_right = [p.strip() for p in single.split(",", 1)]
+        if (
+            not _INTERROGATIVE_CLAUSE_RE.search(first_comma_left)
+            and re.search(r"\s+(?:và|va)\s+", first_comma_right, flags=re.IGNORECASE)
+            and _INTERROGATIVE_CLAUSE_RE.search(first_comma_right)
+            and len(content_tokens(first_comma_left)) >= 2
+        ):
+            va_m = re.match(r"^(.+?)\s+(?:và|va)\s+(.+)$", first_comma_right, flags=re.IGNORECASE)
+            if va_m:
+                mid_aspect = va_m.group(1).strip()
+                last_part = va_m.group(2).strip()
+                inter_m = _INTERROGATIVE_CLAUSE_RE.search(last_part)
+                if inter_m and inter_m.start() >= 3 and _EXPLICIT_SECOND_ASPECT_RE.search(mid_aspect):
+                    last_aspect = last_part[:inter_m.start()].strip()
+                    tail_q = last_part[inter_m.start():].strip()
+                    if _EXPLICIT_SECOND_ASPECT_RE.search(last_aspect):
+                        q1 = f"{first_comma_left} bao nhiêu?" if "hoc phi" in strip_accents(first_comma_left).lower() or "le phi" in strip_accents(first_comma_left).lower() else f"{first_comma_left} {tail_q}?"
+                        q2 = f"{first_comma_left} {mid_aspect} khi nào?" if re.match(r"^(?:hạn|han|lịch|lich|thời\s+hạn|thoi\s+han)\b", mid_aspect, re.I) else f"{first_comma_left} {mid_aspect} {tail_q}?"
+                        q3 = f"{first_comma_left} {last_aspect} {tail_q}?"
+                        return [q1, q2, q3][:MAX_COMPOUND_QUESTIONS]
     prefix = ""
     body = single
     thi_match = re.match(r"^(.+?)\s+thì\s+(.+)$", single, flags=re.IGNORECASE)

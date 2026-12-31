@@ -405,14 +405,15 @@ class HybridSearcher:
 
     _DOC_CODE_PREFIX_FOLDED_RE = re.compile(
         r"\b(?:qd|quyet\s+dinh|tb|thong\s+bao|kh|ke\s+hoach|vbhn|van\s+ban\s+hop\s+nhat|"
-        r"tt|thong\s+tu|nd|nghi\s+dinh)\s+(?:so\s+)?(\d{2,5})\b"
+        r"quy\s+che(?:\s+dao\s+tao)?|tt|thong\s+tu|nd|nghi\s+dinh)\s+(?:so\s+)?(\d{2,5})\b"
     )
     _DOC_CODE_SLASH_RE = re.compile(r"(?i)(?<!\w)(\d{2,5})/(?:qđ|qd|tb|kh|vbhn|tt|nđ|nd)[-\w]*")
     _DOC_META_WORDS_ASCII = frozenset({
         "qd", "quyet", "dinh", "tb", "thong", "bao", "kh", "ke", "hoach",
         "vbhn", "van", "ban", "hop", "nhat", "tt", "tu", "nd", "nghi",
         "noi", "dung", "nhung", "ve", "trong", "cua", "gom", "co",
-        "muc", "dieu", "khoan", "so", "hieu", "quy",
+        "muc", "dieu", "khoan", "so", "hieu", "quy", "che", "dao", "tao",
+        "tra", "cuu", "xem", "tim", "kiem", "toan", "goc", "chi", "tiet", "cai",
     })
 
     @classmethod
@@ -577,7 +578,7 @@ class HybridSearcher:
         asks_non_regular = bool(re.search(r"\b(?:vua\s+lam\s+vua\s+hoc|vlvh|tu\s+xa|dao\s+tao\s+thuong\s+xuyen|nuoc\s+ngoai)\b", q_ascii_norm))
         asks_definition = bool(re.search(r"\bla\s+gi\b", q_ascii_norm))
         asks_schedule_or_how = bool(re.search(
-            r"\b(?:khi\s+nao|bao\s+gio|thoi\s+gian|lich|han|nhu\s+the\s+nao|the\s+nao|cach)\b",
+            r"\b(?:khi\s+nao|bao\s+gio|thoi\s+gian|lich|han|nhu\s+the\s+nao|the\s+nao|cach|o\s+dau|qua\s+dau|cong\s+nao|kenh\s+nao)\b",
             q_ascii_norm,
         ))
         # Temporal recency & active-term preference applies ONLY to period notices/plans
@@ -650,7 +651,7 @@ class HybridSearcher:
                         except ValueError:
                             pass
                     sched_dates = cls.notice_schedule_dates(hit.chunk.text)
-                    if sched_dates and max(sched_dates) < ref_dt:
+                    if len(notice_rids) >= 2 and sched_dates and max(sched_dates) < ref_dt:
                         value -= 0.28
                     elif not sched_dates and asks_schedule_or_how:
                         # Within a notice, timing/procedure asks prefer the schedule/steps clause
@@ -666,6 +667,11 @@ class HybridSearcher:
                 value -= 0.18
             if not asks_non_regular and re.search(r"\b(?:vua\s+lam\s+vua\s+hoc|vlvh|tu\s+xa|nuoc\s+ngoai)\b", heading_ascii):
                 value -= 0.18
+            # When asking specifically about tuition fees (not scholarships), prefer tuition-rate
+            # articles over scholarship/admission-incentive articles that merely mention tuition.
+            if re.search(r"\bhoc\s+phi\b", q_ascii_norm) and not re.search(r"\bhoc\s+bong\b", q_ascii_norm):
+                if re.search(r"\bhoc\s+bong\b", heading_ascii) and not re.search(r"\bhoc\s+phi\b", heading_ascii):
+                    value -= 0.25
             if asks_for_conditions:
                 evidence = cls._chunk_features(hit.chunk).body_lower
                 # "Từ" alone also occurs in funding/payment descriptions,
@@ -799,15 +805,43 @@ class HybridSearcher:
         # 0b. High-risk intact domain concepts: must genuinely appear in the candidate passage,
         # never matched via incidental shared words ("điểm" + "thi", "hải phòng", "nội trú", etc.).
         evidence_ascii = f"{strip_accents(hit.chunk.art_heading).lower()} {body_ascii}"
+
+        # 0c. Explicit cohort code (e.g. "K24", "K25", "K26", "K27"): if the student names a
+        # specific cohort, a passage that never mentions that cohort or a range covering it cannot match.
+        q_cohorts = [int(n) for n in re.findall(r"\bk(2[0-9])\b", q_ascii)]
+        if q_cohorts:
+            full_doc_ascii = strip_accents(f"{hit.chunk.reg_title} {evidence_ascii}").lower()
+            has_cohort = any(
+                re.search(rf"\b(?:k|khoa\s*){num}\b", full_doc_ascii)
+                for num in q_cohorts
+            )
+            if not has_cohort and re.search(r"\b(?:tat\s+ca\s+cac\s+khoa|cac\s+khoa\s+con\s+lai)\b", full_doc_ascii):
+                has_cohort = True
+            if not has_cohort:
+                for m in re.finditer(r"\btu\s+khoa\s+(\d{2})(?:\s*\([^)]*\))?\s+tro\s+ve\s+truoc\b", full_doc_ascii):
+                    if any(num <= int(m.group(1)) for num in q_cohorts):
+                        has_cohort = True
+                        break
+            if not has_cohort:
+                for m in re.finditer(r"\btu\s+khoa\s+(\d{2})(?:\s*\([^)]*\))?\s+tro\s+(?:di|ve\s+sau)\b", full_doc_ascii):
+                    if any(num >= int(m.group(1)) for num in q_cohorts):
+                        has_cohort = True
+                        break
+            if not has_cohort:
+                return True
+
         for q_pat, b_pat in (
             (r"\b(?:phuc\s+khao|phuc\s+tra)\b", r"\b(?:phuc\s+khao|phuc\s+tra)\b"),
             (r"\bthoi\s+tiet\b", r"\bthoi\s+tiet\b"),
             (r"\b(?:ky\s+tuc\s+xa|ktx)\b", r"\b(?:ky\s+tuc\s+xa|ktx)\b"),
             (r"\bnoi\s+tru\b", r"\b(?:ky\s+tuc\s+xa|ktx|noi\s+tru)\b"),
             (r"\bbao\s+luu\b", r"\b(?:bao\s+luu|nghi\s+hoc\s+tam\s+thoi)\b"),
+            (r"\bhoc\s+vuot\b", r"\bhoc\s+vuot\b"),
+            (r"\brut\s+(?:bot\s+)?hoc\s+phan\b", r"\brut\s+(?:bot\s+)?hoc\s+phan\b"),
             (r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b", r"\b(?:lich\s+hoc|thoi\s+khoa\s+bieu)\b"),
             (r"\bgom\s+lop\b", r"\b(?:gom\s+lop|mo\s+lop)\b"),
             (r"\bdiem\s+uu\s+tien\b", r"\bdiem\s+uu\s+tien\b"),
+            (r"\b(?:nghi\s+tet|lich\s+nghi(?:\s+le)?)\b[^?]{0,30}\b2027\b", r"\b(?:nghi\s+tet|nghi\s+le)[^.]{0,80}2027\b"),
             (r"\b(?:quan\s+an|nha\s+hang|tra\s+sua|ca\s+phe)\b", r"\b(?:quan\s+an|nha\s+hang|tra\s+sua|ca\s+phe)\b"),
         ):
             if re.search(q_pat, q_ascii) and not re.search(b_pat, evidence_ascii):

@@ -21,7 +21,7 @@ from .index_version import index_fingerprint
 from .knowledge_library import KnowledgeLibrary, _parse_iso_date, is_mock_regulation
 from .llm import GroundedLLM, LLMError, normalize_llm_mode
 from .models import Reference, Regulation, Response
-from .nlp import NORMALIZED_VI_STOPWORDS, fold_vi, has_diacritics, normalize, strip_accents
+from .nlp import NORMALIZED_VI_STOPWORDS, content_tokens, fold_vi, has_diacritics, normalize, strip_accents
 from .question_focus import question_focus
 from .regulation_queries import answer_metadata
 from .searcher import HybridSearcher, StaleIndexError
@@ -576,6 +576,20 @@ class HocVuEngine:
             # decompose and retrieve each sub-question independently so no clause is dropped.
             if is_multi_part_compound and tb_res is not None and not tb_res.matched_exact:
                 tb_res = None
+            elif (
+                is_multi_part_compound
+                and tb_res is not None
+                and tb_res.entry is not None
+                and tb_res.matched_exact
+            ):
+                # Even on an exact match, never let a single-topic Tier B entry drop a second
+                # distinct topic in a compound question (e.g. "Học phí và BHYT").
+                entry_folded = tb_res.entry.folded_text or fold_vi(tb_res.entry.answer)
+                if not all(
+                    any(tok in entry_folded for tok in content_tokens(sq) if len(tok) >= 3)
+                    for sq in early_factual_subs
+                ):
+                    tb_res = None
             # Contextual follow-up onto a previous Tier B turn (e.g., Turn 1 quy đổi học bạ ->
             # Turn 2 điểm ưu tiên từ 22,5) when standalone matching didn't match a new topic.
             if (tb_res is None or tb_res.outcome == "none") and previous_turn_for_tb:
@@ -1043,6 +1057,26 @@ class HocVuEngine:
                     answer, references = scenario_answer or self.generator.generate(
                         gen_q, hits, comparison=comparison,
                     )
+                    # LỖI 3 non-pure transparency: when the query explicitly cites a doc code
+                    # (e.g. QĐ 58, QĐ 2550, VBHN 5205) whose full text is NOT stored in the archive
+                    # (no rid_only match), transparently disclose missing full text & never keep Label A.
+                    q_doc_codes = searcher.extract_doc_codes(question)
+                    if (
+                        references
+                        and q_doc_codes
+                        and not pure_doc_lookup
+                        and not any(
+                            searcher._doc_code_matches_chunk(q_doc_codes, h.chunk, rid_only=True)
+                            for h in hits
+                            if any(r.rid == h.chunk.rid for r in references)
+                        )
+                    ):
+                        code_disp = ", ".join(sorted(q_doc_codes))
+                        answer = (
+                            f"*(Lưu ý: Kho văn bản hiện tại chưa lưu toàn văn văn bản mang số hiệu **{code_disp}**; "
+                            f"thông tin dưới đây chỉ trích từ văn bản chính thức dẫn chiếu có sẵn trong kho.)*\n\n"
+                            + answer
+                        )
                     # LỖI 2 transparency: if the only matching Tier A period notice (TB/KH) has all
                     # schedule dates strictly before today_date (and user didn't ask historically),
                     # explicitly clarify its period rather than presenting an old term as active.

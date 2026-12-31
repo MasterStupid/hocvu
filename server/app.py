@@ -30,7 +30,7 @@ from starlette.datastructures import UploadFile as StarletteUploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from core.engine import HocVuEngine
-from core.knowledge_library import validate_iso_date_str
+from core.knowledge_library import KnowledgeLibrary, validate_iso_date_str
 from core.session import LEGACY_API_OWNER, MAX_SESSION_ID_LENGTH, SessionAccessError, SessionClosedError, validate_session_id
 from core.documents import DocumentError, DocumentNotFoundError, DocumentRepository
 from core.settings import AUD, AppConfig, DATA, INDEX_JSON, SERVER_META, UI as _DEFAULT_UI, ROOT, ensure_dirs, load_config
@@ -703,7 +703,12 @@ async def knowledge_stats(ref_date: Optional[str] = Query(None, max_length=32, d
         checked_date = validate_iso_date_str(ref_date)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    return await run_in_threadpool(_call_engine, "knowledge_stats", checked_date)
+    try:
+        return await run_in_threadpool(_call_engine, "knowledge_stats", checked_date)
+    except (StorageUnavailable, sqlite3.DatabaseError):
+        # Read-only knowledge stats do not depend on sessions.db; keep available even if session DB is degraded.
+        from datetime import date as _date
+        return await run_in_threadpool(KnowledgeLibrary().coverage_summary, ref_date=checked_date or _date.today().isoformat())
 
 
 @app.get("/api/knowledge/qa-library", summary="Thư viện song song 500 câu hỏi & câu trả lời mẫu (công khai)")
@@ -715,16 +720,27 @@ async def knowledge_qa_library(
     page: int = Query(1, ge=1, le=500, description="Số trang"),
     page_size: int = Query(24, ge=1, le=100, description="Số câu mỗi trang"),
 ):
-    return await run_in_threadpool(
-        _call_engine,
-        "sample_qa_library",
-        query=q,
-        category=category,
-        provenance=provenance,
-        origin=origin,
-        page=page,
-        page_size=page_size,
-    )
+    try:
+        return await run_in_threadpool(
+            _call_engine,
+            "sample_qa_library",
+            query=q,
+            category=category,
+            provenance=provenance,
+            origin=origin,
+            page=page,
+            page_size=page_size,
+        )
+    except (StorageUnavailable, sqlite3.DatabaseError):
+        return await run_in_threadpool(
+            KnowledgeLibrary().sample_qa_library,
+            query=q,
+            category=category,
+            provenance=provenance,
+            origin=origin,
+            page=page,
+            page_size=page_size,
+        )
 
 
 @app.get("/api/admin/authoring-queue", summary="Hàng chờ biên soạn xếp ưu tiên theo tần suất hỏi thật (chỉ quản trị)")

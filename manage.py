@@ -3,7 +3,7 @@ import json
 import os
 import sys
 import uuid
-from core.settings import DEFAULT_ADMIN_PASSWORD, load_config, ensure_dirs, INDEX_JSON, EVAL_JSON, DOCS, SERVER_META, RAW, DATA, ROOT
+from core.settings import load_config, ensure_dirs, INDEX_JSON, EVAL_JSON, DOCS, SERVER_META, RAW, DATA, ROOT
 from core.corpus import build_corpus, build_qa, build_markdown
 from core.index_storage import atomic_write, index_write_lock
 from core.documents import DocumentError, DocumentRepository
@@ -85,7 +85,7 @@ def main():
     config = load_config()
     if args.command in {"backup-storage", "migrate-storage", "init-storage-schema", "init-empty-storage"}:
         from core.persistent_db import StorageUnavailable, connect_database
-        from core.storage_backend import document_repository, storage_backend
+        from core.storage_backend import document_repository, is_durable_backend
         from core.storage_transfer import backup_local, backup_persistent, import_backup
         try:
             if args.command == "init-storage-schema":
@@ -99,7 +99,7 @@ def main():
                 result = DocumentState().initialize_empty(confirmed=args.confirm)
             elif args.command == "backup-storage":
                 repository = document_repository(DOCS)
-                result = backup_persistent(repository) if storage_backend() == "replit" else backup_local(DATA)
+                result = backup_persistent(repository) if is_durable_backend() else backup_local(DATA)
             else:
                 if args.apply and SERVER_META.exists():
                     try:
@@ -132,8 +132,8 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if args.command in {"audit-document-dates", "repair-document-dates"}:
-        from core.storage_backend import storage_backend
-        if storage_backend() == "replit":
+        from core.storage_backend import is_durable_backend
+        if is_durable_backend():
             print("Công cụ phục hồi ngày offline chỉ dùng với bản sao cục bộ. Với kho bền vững, sửa ngày qua trang quản lý.", file=sys.stderr)
             raise SystemExit(1)
         repository = DocumentRepository(DOCS, create_dirs=False)
@@ -167,8 +167,8 @@ def main():
         
     elif args.command == "ingest":
         print("Building index...")
-        from core.storage_backend import storage_backend
-        if storage_backend() == "replit":
+        from core.storage_backend import is_durable_backend
+        if is_durable_backend():
             HocVuEngine.load_or_build(config, INDEX_JSON).rebuild_index()
         else:
             build_index(config)
@@ -216,11 +216,10 @@ def main():
         react_dist = ROOT / "artifacts" / "hocvu" / "dist" / "public"
         if not args.legacy_ui and "HV_UI_DIR" not in os.environ and (react_dist / "index.html").is_file():
             os.environ["HV_UI_DIR"] = str(react_dist)
-        if not os.environ.get("HV_API_TOKEN") and not config.api_token:
-            os.environ["HV_API_TOKEN"] = DEFAULT_ADMIN_PASSWORD
-        if os.environ.get("HV_API_TOKEN", config.api_token) == DEFAULT_ADMIN_PASSWORD:
+        if not config.api_token:
             print(
-                "[HocVu AI] Trang quản trị đang dùng mật khẩu mặc định (đặt HV_API_TOKEN trong .env để đổi mật khẩu riêng)."
+                "[HocVu AI] LỖI BẢO MẬT: Chưa cấu hình HV_API_TOKEN (hoặc HV_ADMIN_PASSWORD) trong biến môi trường máy chủ / .env. "
+                "Không còn dùng mật khẩu mặc định trong mã nguồn."
             )
         from server.app import main as serve_main
         serve_main(host=args.host, port=args.port, verbose=args.verbose, open_browser=args.open_browser)
